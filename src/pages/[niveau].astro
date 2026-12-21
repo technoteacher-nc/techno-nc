@@ -3,11 +3,14 @@ import Base from '../layouts/Base.astro';
 import Citation from '../components/Citation.astro';
 import { getCollection } from 'astro:content';
 import donneesQuiz from '../data/quiz.json';
+import demarche from '../data/demarche.json';
+import { THEMES, themeDe } from '../data/themes';
 
 export async function getStaticPaths() {
   return [
     { params: { niveau: '5eme' }, props: { label: '5ème' } },
     { params: { niveau: '4eme' }, props: { label: '4ème' } },
+    { params: { niveau: '3eme' }, props: { label: '3ème' } },
   ];
 }
 
@@ -35,6 +38,9 @@ const sequences = [...parSeq.entries()]
   .map(([code, v]) => ({
     code,
     titre: v.titre,
+    // La couleur du thème du programme, la même que le bandeau des pages
+    // d'activité : la séquence se reconnaît d'une page à l'autre.
+    theme: themeDe(demarche, v.items[0].id, v.items[0].data.theme),
     quiz: quizExistants.has(`${code}-${niveau}`) ? `${code}-${niveau}` : null,
     items: v.items.sort((x, y) => x.data.code.localeCompare(y.data.code)),
   }));
@@ -50,15 +56,27 @@ const sequences = [...parSeq.entries()]
       Choisis ta séquence ci-dessous. Dans chacune, les étapes sont dans l'ordre :
       chaque activité part de ce que tu as produit à la précédente.
     </p>
+    {niveau === '3eme' && (
+      <p class="leve leve-2">
+        La 3ème se construit pour la rentrée 2027 : la séquence 02 est prête,
+        les autres arrivent au fil de l'année.
+      </p>
+    )}
   </section>
 
   {sequences.map(seq => (
     <section class="niveau-bloc" id={seq.code} aria-labelledby={`titre-${seq.code}`}
-             data-seq={seq.code} data-total={seq.items.length}>
-      <h2 class="niveau-titre" id={`titre-${seq.code}`}>
-        {seq.titre}
-        <span>{seq.items.length} activité{seq.items.length > 1 ? 's' : ''}</span>
-      </h2>
+             data-seq={seq.code} data-total={seq.items.length} data-theme={seq.theme || undefined}>
+      <div class="seq-tete">
+        <span class="seq-chiffre" aria-hidden="true">{seq.code.replace(/\D/g, '')}</span>
+        <div>
+          {seq.theme && <p class="seq-theme">{THEMES[seq.theme].court}</p>}
+          <h2 class="niveau-titre" id={`titre-${seq.code}`}>
+            {seq.titre}
+            <span>{seq.items.length} activité{seq.items.length > 1 ? 's' : ''}</span>
+          </h2>
+        </div>
+      </div>
       {/* Avancement de la séquence, rempli par le navigateur. Il dit
           « ouvertes », jamais « réussies » : le site ne sait pas si l'élève a
           compris, et lui faire croire le contraire serait malhonnête. Caché

@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
 import { notionsDe } from '../../../data/consolidation';
 import demarche from '../../../data/demarche.json';
+import { THEMES, themeDe } from '../../../data/themes';
 import { statSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -15,14 +16,15 @@ export async function getStaticPaths() {
       .filter(x => x.data.niveau === a.data.niveau && x.data.seq === a.data.seq)
       .sort((x, y) => x.data.code.localeCompare(y.data.code));
     const i = freres.findIndex(x => x.id === a.id);
+    const etapes = freres.map(x => ({ id: x.id, titre: x.data.titre, lien: `/${x.data.annee}/${x.data.seq}/${x.id}` }));
     return {
       params: { annee: a.data.annee, seq: a.data.seq, slug: a.id },
-      props: { act: a, prec: freres[i - 1] ?? null, suiv: freres[i + 1] ?? null, rang: i + 1, total: freres.length },
+      props: { act: a, prec: freres[i - 1] ?? null, suiv: freres[i + 1] ?? null, rang: i + 1, total: freres.length, etapes },
     };
   });
 }
 
-const { act, prec, suiv, rang, total } = Astro.props;
+const { act, prec, suiv, rang, total, etapes } = Astro.props;
 const d = act.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
@@ -48,9 +50,17 @@ const pFiche = poids(d.fichePdf), pEbep = poids(d.ebepPdf), pDocx = poids(d.fich
 const seqDeLActivite = demarche.parcours
   .flatMap(p => p.sequences)
   .find(sq => sq.activites.some(x => x.slug === act.id));
+// La 3ème 2027 n'est pas dans demarche.json (elle vit hors des outils de 2026) :
+// elle porte sa démarche dans son frontmatter.
 const laDemarche = seqDeLActivite
   ? seqDeLActivite.activites.find(x => x.slug === act.id)
-  : null;
+  : (d.demarche ? { demarche: d.demarche, demarcheLabel: d.demarcheLabel, objectif: d.objectifEleve } : null);
+
+// LE THÈME DU PROGRAMME, qui donne sa couleur au bandeau — le bandeau de
+// chapitre d'un manuel. Une activité sans thème connu garde l'encre.
+const theme = themeDe(demarche, act.id, d.theme);
+const infoTheme = theme ? THEMES[theme] : null;
+const objectifEleve = laDemarche?.objectif || d.objectifEleve || '';
 const crcn = seqDeLActivite ? seqDeLActivite.crcn : [];
 const NIVEAU_CRCN = { 1: 'découverte', 2: 'application', 3: 'autonomie', 4: 'expertise' };
 
@@ -64,12 +74,28 @@ const aFicheEnLigne = existsSync(cheminFiche);
 // « remplir en ligne », que la plupart des élèves n'ouvrent jamais. Elle
 // appartient pourtant à l'activité : c'est sa phrase de fin.
 let citation = null;
+let situation = d.situation || [];
+let parties = d.etapes || [];
 if (aFicheEnLigne) {
   try {
     const blocs = JSON.parse(readFileSync(cheminFiche, 'utf8')).blocs || [];
     citation = blocs.find(b => b.type === 'citation') || null;
+    // LA FICHE DONNE LA PAGE. La situation et les titres de partie sont ceux
+    // que l'élève a sous les yeux en classe : la page les reprend, dans l'ordre
+    // d'une double page de manuel — situation, problème, ce que tu vas faire.
+    const s = blocs.find(b => b.type === 'situation');
+    if (s && !situation.length) situation = s.lignes || [];
+    if (!parties.length) parties = blocs.filter(b => b.type === 'partie').map(b => b.titre);
   } catch { citation = null; }
 }
+// Un titre de partie porte parfois une indication de classe entre parenthèses
+// (« robot en main + schéma ci-dessous ») : utile sur papier, bruit ici.
+// « si tu as le temps » est gardé, mais devient une mention à part.
+const aFaire = parties.map(t => {
+  const facultatif = /si tu as le temps/i.test(t);
+  const propre = t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*[—-]\s*si tu as le temps.*$/i, '').trim();
+  return { texte: propre, facultatif };
+}).filter(p => p.texte && !/^ce que j.ai compris$/i.test(p.texte));
 
 // Les animations qui parlent de CETTE activité. Proposées ici plutôt que dans
 // un index : au moment où l'élève bloque, il est sur la fiche, pas sur la page
@@ -126,23 +152,44 @@ const donneesLd = [
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
+  <div class="activite" data-theme={theme || undefined}>
   <nav class="fil" aria-label="Fil d'Ariane">
     <a href={u('/')}>Accueil</a> / <a href={u('/' + d.niveau)}>{d.niveauLabel}</a> / <a href={u('/' + d.niveau) + '#' + d.seq}>{d.seqTitre}</a>
   </nav>
 
-  <header class="act-tete leve">
+  {/* LE BANDEAU DE CHAPITRE. Comme dans un manuel, la couleur dit le thème du
+      programme avant tout mot ; le nom du thème est écrit à côté (double
+      codage). En dessous, la séquence entière, étape par étape : l'élève voit
+      où il est, et peut sauter à une autre activité d'un geste. */}
+  <header class="bandeau leve">
+    <span class="bandeau-chiffre" aria-hidden="true">{d.seq.replace(/\D/g, '')}</span>
+    <p class="bandeau-theme">
+      {infoTheme && <span title={infoTheme.libelle}><span class="hors-ecran">Thème du programme : </span>{infoTheme.court}</span>}
+      <span class="bandeau-niveau">{d.niveauLabel}</span>
+    </p>
+    <p class="bandeau-seq">{d.seqTitre.replace(/^S[ée]quence\s*\d+\s*[—-]\s*/i, '')}</p>
+    <p class="bandeau-rang">Séquence {d.seq.replace(/\D/g, '').replace(/^0/, '') || d.seq} · activité {rang} sur {total}</p>
+    <ol class="bandeau-etapes" aria-label="Les activités de la séquence">
+      {etapes.map((e, i) => (
+        <li>
+          {e.id === act.id
+            ? <span class="etape etape--ici" aria-current="step"><span class="hors-ecran">Activité </span>{i + 1}<span class="hors-ecran"> (tu es ici) : {e.titre}</span></span>
+            : <a class="etape" href={u(e.lien)} title={e.titre}><span class="hors-ecran">Activité </span>{i + 1}<span class="hors-ecran"> : {e.titre}</span></a>}
+        </li>
+      ))}
+    </ol>
+  </header>
+
+  <div class="act-ouverture">
     <div class="act-repere leve leve-1">
       {d.phase && <span class="phase" data-phase={d.phase}>{d.phase}</span>}
       {laDemarche && <span class="demarche" data-demarche={laDemarche.demarche}>{laDemarche.demarcheLabel}</span>}
-      <span class="eyebrow-mini">étape {rang} sur {total}{d.semaine && ` · ${d.semaine}`}</span>
     </div>
     <h1 class="leve leve-1">{d.titre}</h1>
-    <p class="question leve leve-2">{question}</p>
 
-    {/* La fiche papier passe en premier : c'est elle qu'on utilise en classe.
-        Le remplissage en ligne reste offert, mais annoncé pour ce qu'il sert
-        vraiment — rattraper une absence et relire la correction. */}
-    <div class="docs leve leve-3">
+    {/* La fiche papier passe en premier : c'est elle qu'on vient chercher, en
+        quelques secondes, depuis le QR code. Le reste de la page se lit après. */}
+    <div class="docs leve leve-2">
       <a class="btn btn--fort" href={u(d.fichePdf)} download>
         Télécharger la fiche{pFiche && <span class="btn-meta">PDF · {pFiche}</span>}
       </a>
@@ -156,53 +203,86 @@ const donneesLd = [
         Fiche modifiable{pDocx && <span class="btn-meta">DOCX · {pDocx}</span>}
       </a>
     </div>
-  </header>
+  </div>
 
-  {(d.objectif || d.competences.length || d.prerequis || d.materiel) && (
-    <section class="meta" aria-label="Repères de l'activité">
-      <dl>
-        {d.objectif && <><dt>Objectif</dt><dd>{d.objectif}</dd></>}
-        {d.competences.length > 0 && <><dt>Compétences</dt><dd><ul>{d.competences.map(c => <li>{c}</li>)}</ul></dd></>}
-        {d.prerequis && <><dt>Prérequis</dt><dd>{d.prerequis}</dd></>}
-        {d.materiel && <><dt>Matériel</dt><dd>{d.materiel}</dd></>}
-        {crcn.length > 0 && <><dt>Compétences numériques</dt><dd><ul>{crcn.map(c => (
-          <li>{c.code} — {c.intitule} <i>({NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)})</i></li>
-        ))}</ul></dd></>}
-      </dl>
-      <p class="meta-lien">
-        Ce que veulent dire ces repères : <a href={u('/demarche')}>comment on travaille en technologie</a>.
-      </p>
-    </section>
-  )}
+  {/* LA DOUBLE PAGE. À gauche ce qu'on lit dans l'ordre — situation, problème,
+      ce que tu vas faire ; en marge ce qu'on consulte — l'objectif, les mots. */}
+  <div class="double leve leve-3">
+    <div class="double-page">
+      {situation.length > 0 && (
+        <section class="situation" aria-labelledby="t-situation">
+          <h2 class="etiquette" id="t-situation">Situation</h2>
+          {situation.map(l => <p>{l}</p>)}
+        </section>
+      )}
 
-  {(mots.length > 0 || notions.length > 0) && (
-    <section class="mots-cles" aria-labelledby="mots-cles-titre">
-      <h2 id="mots-cles-titre">Le vocabulaire de cette activité</h2>
+      <section class="probleme" aria-labelledby="t-probleme">
+        <h2 class="etiquette" id="t-probleme">Problème</h2>
+        <p class="probleme-texte">{question}</p>
+        {laDemarche?.demarche === 'investigation' && (
+          <p class="probleme-note">Avant de commencer, écris ce que tu en penses : la fiche te laisse la place. Ça ne se note pas.</p>
+        )}
+      </section>
+
+      {aFaire.length > 0 && (
+        <section class="a-faire" aria-labelledby="t-faire">
+          <h2 class="etiquette" id="t-faire">Ce que tu vas faire</h2>
+          <ol>
+            {aFaire.map(p => (
+              <li>{p.texte}{p.facultatif && <span class="a-faire-bonus">si tu as le temps</span>}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </div>
+
+    <aside class="marge" aria-label="En marge de l'activité">
+      {objectifEleve && (
+        <section class="marge-bloc marge-objectif">
+          <h2 class="etiquette">Ton objectif</h2>
+          <p>{objectifEleve}</p>
+        </section>
+      )}
       {mots.length > 0 && (
-        <dl class="mots-liste">
-          {mots.map(m => (<><dt>{m.mot}</dt><dd>{m.def}</dd></>))}
-        </dl>
+        <section class="marge-bloc" aria-labelledby="t-mots">
+          <h2 class="etiquette" id="t-mots">Les mots de l'activité</h2>
+          <dl class="marge-mots">
+            {mots.map(m => (<><dt>{m.mot}</dt><dd>{m.def}</dd></>))}
+          </dl>
+          <p class="marge-lien"><a href={u('/ressources/lexique')}>Tout le lexique →</a></p>
+        </section>
       )}
-      {notions.length > 0 && (
-        <p class="mots-notions">
-          <span class="mots-notions-label">À maîtriser aussi</span>
-          {notions.map(n => (
-            <a class="mots-puce" href={u('/ressources/lexique#consolidation')}>
-              {n.nom}{n.symbole && <em>{n.symbole}</em>}
-            </a>
-          ))}
-        </p>
+      {d.materiel && (
+        <section class="marge-bloc">
+          <h2 class="etiquette">Matériel</h2>
+          <p>{d.materiel}</p>
+        </section>
       )}
-      {synthese && (
-        <p class="mots-synthese">
-          <strong>Ces mots reviennent tous dans la synthèse de la séquence</strong>, en blanc à compléter :
-          {' '}<a href={u(synthese.pdf)} download>télécharger la synthèse (PDF)</a> —
-          {' '}<a href={u(synthese.pdfEbep)} download>version adaptée</a>.
-        </p>
-      )}
-      <p class="mots-lien"><a href={u('/ressources/lexique')}>Tout le lexique →</a></p>
-    </section>
-  )}
+    </aside>
+  </div>
+
+  {/* « JE RÉPONDS AU PROBLÈME », comme en bas de chaque double page du manuel :
+      la question de départ revient, et la page dit où s'en vérifie la réponse. */}
+  <section class="reponse" aria-labelledby="t-reponse">
+    <h2 id="t-reponse">Je réponds au problème</h2>
+    <p class="reponse-question">{question}</p>
+    <p>
+      Le <strong>bilan</strong>, en bas de ta fiche, y répond en quelques mots.
+      {synthese
+        ? <> Tous les mots de la séquence reviennent ensuite dans la <a href={u(synthese.pdf)} download>synthèse à compléter</a> (<a href={u(synthese.pdfEbep)} download>version adaptée</a>).</>
+        : <> Relis-le avec les mots du <a href={u('/ressources/lexique')}>lexique</a>.</>}
+    </p>
+    {notions.length > 0 && (
+      <p class="mots-notions">
+        <span class="mots-notions-label">À maîtriser aussi</span>
+        {notions.map(n => (
+          <a class="mots-puce" href={u('/ressources/lexique#consolidation')}>
+            {n.nom}{n.symbole && <em>{n.symbole}</em>}
+          </a>
+        ))}
+      </p>
+    )}
+  </section>
 
   {pourAllerPlusLoin.length > 0 && (
     <section class="plus-loin" aria-labelledby="plus-loin-titre">
@@ -224,6 +304,25 @@ const donneesLd = [
         ))}
       </ul>
     </section>
+  )}
+
+  {/* Les repères du programme intéressent le professeur et les parents, pas
+      l'élève qui vient chercher sa fiche : repliés, sans JavaScript. */}
+  {(d.objectif || d.competences.length || d.prerequis) && (
+    <details class="meta">
+      <summary>Pour le professeur et les parents : objectif, compétences, prérequis</summary>
+      <dl>
+        {d.objectif && <><dt>Objectif</dt><dd>{d.objectif}</dd></>}
+        {d.competences.length > 0 && <><dt>Compétences</dt><dd><ul>{d.competences.map(c => <li>{c}</li>)}</ul></dd></>}
+        {d.prerequis && <><dt>Prérequis</dt><dd>{d.prerequis}</dd></>}
+        {crcn.length > 0 && <><dt>Compétences numériques</dt><dd><ul>{crcn.map(c => (
+          <li>{c.code} — {c.intitule} <i>({NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)})</i></li>
+        ))}</ul></dd></>}
+      </dl>
+      <p class="meta-lien">
+        Ce que veulent dire ces repères : <a href={u('/demarche')}>comment on travaille en technologie</a>.
+      </p>
+    </details>
   )}
 
   <section class="qr">
@@ -250,6 +349,7 @@ const donneesLd = [
   </nav>
 
   {citation && <Citation texte={citation.texte} auteur={citation.auteur} />}
+  </div>
 
   {/* Les données passent par des attributs plutôt que par `define:vars` : un
       script à variables injectées reste en ligne et n'est pas assemblé par

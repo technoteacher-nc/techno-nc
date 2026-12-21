@@ -198,7 +198,7 @@ body {
 
 /* ---------- accueil : cartes niveau ---------- */
 .accueil-niveaux {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;
   margin: 2.5rem 0 1rem; max-width: var(--boite);
 }
 .accueil-carte {
@@ -258,6 +258,23 @@ body {
    n'optimise que lorsqu'un objet existe. */
 [data-phase="Tester"]       { --phase: #0E7C7B;     --phase-encre: #0C6E6D; }
 [data-phase="Optimiser"]    { --phase: #8A6D1F;     --phase-encre: #7A6019; }
+
+/* ---------- page de niveau : la tête de séquence ----------
+   Le carré numéroté reprend la couleur du thème du programme, la même que le
+   bandeau des pages d'activité. Le nom du thème est écrit au-dessus du titre. */
+.seq-tete { display: flex; align-items: center; gap: 1rem; margin-bottom: .35rem; }
+.seq-chiffre {
+  flex: none; display: grid; place-items: center;
+  width: 3.1rem; height: 3.1rem; border-radius: 12px;
+  background: var(--th, var(--encre)); color: var(--papier);
+  font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.03em;
+}
+.seq-theme {
+  margin: 0 0 .15rem; color: var(--th, var(--mine));
+  font-family: var(--mono); font-size: .68rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.seq-tete .niveau-titre { margin: 0; flex-wrap: wrap; row-gap: .1rem; }
 
 /* ---------- SIGNATURE : la chaîne du processus ---------- */
 .niveau-bloc { margin: 3rem 0 0; scroll-margin-top: 4.5rem; /* ancres sous l'en-tête collant */ }
@@ -497,6 +514,215 @@ body {
 .qr--accueil img { width: 112px; height: 112px; }
 .qr--accueil p { font-size: .92rem; }
 
+/* ---------- page d'activité : la double page de manuel ----------
+   Ordre repris des manuels de collège : un bandeau de chapitre dont la couleur
+   dit le thème du programme, la situation, le problème, ce qu'on va faire,
+   et en marge l'objectif et les mots. La couleur ne porte jamais seule
+   l'information : le nom du thème est écrit dans le bandeau.
+
+   `--th`       la teinte forte : aplats sous du texte blanc (7,9:1 au moins)
+                et texte sur papier ou sur `--th-pale` (7,4:1 au moins).
+   `--th-pale`  le fond des encadrés. `--th-moyen` les filets. */
+.activite { --th: var(--encre); --th-pale: var(--calque); --th-moyen: var(--trait); }
+[data-theme="comprendre"] { --th: #0B4C92; --th-pale: #ECF4FF; --th-moyen: #BCD3F2; }
+[data-theme="usages"]     { --th: #095B41; --th-pale: #E9F8F0; --th-moyen: #B3DCC9; }
+[data-theme="numerique"]  { --th: #693375; --th-pale: #F9F0FB; --th-moyen: #E0C7E6; }
+[data-theme="concevoir"]  { --th: #763C00; --th-pale: #FDF1E7; --th-moyen: #EACAB0; }
+
+.bandeau {
+  position: relative; overflow: hidden;
+  margin: 1rem 0 0; padding: 1.35rem 1.5rem 1.3rem;
+  border-radius: 14px; background: var(--th); color: var(--papier);
+}
+/* Le numéro de séquence en très grand, comme un numéro de chapitre. Décor :
+   le même numéro est écrit en clair sous le titre. */
+.bandeau-chiffre {
+  position: absolute; right: .9rem; bottom: -.32em;
+  font-family: var(--display); font-weight: 700; font-size: clamp(6rem, 18vw, 9.5rem);
+  line-height: 1; letter-spacing: -.06em;
+  color: rgba(252, 252, 250, .13); pointer-events: none; user-select: none;
+}
+.bandeau > :not(.bandeau-chiffre) { position: relative; }
+.bandeau-theme {
+  display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap;
+  margin: 0; font-family: var(--mono); font-size: .72rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.bandeau-theme > span:first-child { display: inline-flex; align-items: center; gap: .55rem; }
+.bandeau-theme > span:first-child::before {
+  content: ''; width: 8px; height: 8px; flex: none;
+  background: var(--papier); border-radius: 1.5px; transform: rotate(45deg);
+}
+.bandeau-niveau {
+  padding: .18rem .65rem; border-radius: 100px;
+  border: 1px solid rgba(252, 252, 250, .55);
+}
+.bandeau-seq {
+  margin: .85rem 0 .15rem; max-width: 18ch;
+  font-family: var(--display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(1.75rem, 5.5vw, 2.7rem); line-height: 1; letter-spacing: -.025em;
+}
+.bandeau-rang { margin: 0; font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; opacity: .88; }
+
+/* Le plan de la séquence : une pastille par activité, reliées par un trait.
+   Celle où l'on est est pleine. Ce sont de vrais liens : on saute d'une
+   activité à l'autre sans repasser par la page du niveau. */
+.bandeau-etapes {
+  list-style: none; margin: 1.15rem 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; align-items: center; row-gap: .5rem;
+}
+.bandeau-etapes li { display: flex; align-items: center; }
+.bandeau-etapes li + li::before {
+  content: ''; width: 1.1rem; height: 2px; background: rgba(252, 252, 250, .45);
+}
+.etape {
+  display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;       /* 40 px : cible tactile */
+  border: 2px solid rgba(252, 252, 250, .6);
+  font-family: var(--display); font-weight: 700; font-size: .95rem;
+  color: var(--papier); text-decoration: none;
+  transition: background-color .15s, border-color .15s;
+}
+a.etape:hover { background: rgba(252, 252, 250, .18); border-color: var(--papier); }
+a.etape:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
+.etape--ici { background: var(--papier); border-color: var(--papier); color: var(--th); }
+
+.act-ouverture { padding: 1.75rem 0 .25rem; }
+.act-ouverture h1 {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 5vw, 2.5rem);
+  line-height: 1.08; letter-spacing: -.03em; font-weight: 700;
+  margin: .7rem 0 0; max-width: 24ch;
+}
+.act-ouverture .docs { margin-top: 1.4rem; }
+
+.double {
+  display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem;
+  gap: 2.75rem; align-items: start; margin: 2.75rem 0 0;
+}
+@media (max-width: 52rem) {
+  .double { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+.etiquette {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin: 0 0 .65rem;
+  font-family: var(--mono); font-size: .72rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--th);
+}
+.etiquette::before {
+  content: ''; width: 7px; height: 7px; flex: none;
+  background: currentColor; border-radius: 1.5px; transform: rotate(45deg);
+}
+
+.situation {
+  padding: 1.25rem 1.4rem 1.1rem; border-radius: 12px;
+  background: var(--th-pale);
+}
+.situation p { margin: 0 0 .55rem; max-width: var(--mesure); font-size: 1.02rem; }
+.situation p:last-child { margin-bottom: 0; }
+
+/* Le problème : la phrase la plus grande de la page après le titre. Le « ? »
+   dans son disque est le repère que l'élève retrouve sur chaque activité. */
+.probleme {
+  display: grid; grid-template-columns: 2.9rem 1fr; gap: 0 1rem;
+  margin: 2.1rem 0 0;
+}
+.probleme > * { grid-column: 2; }
+.probleme::before {
+  content: '?'; grid-column: 1; grid-row: 1 / span 3;
+  width: 2.9rem; height: 2.9rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--th); color: var(--papier);
+  font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1;
+}
+.probleme .etiquette { margin-bottom: .35rem; }
+.probleme-texte {
+  margin: 0; max-width: 34ch;
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.3rem, 3.4vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em;
+}
+.probleme-note { margin: .75rem 0 0; color: var(--mine); font-size: .92rem; max-width: var(--mesure); }
+
+.a-faire { margin: 2.4rem 0 0; }
+.a-faire ol { list-style: none; margin: 0; padding: 0; counter-reset: etape; }
+.a-faire li {
+  counter-increment: etape;
+  display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; align-items: center;
+  padding: .7rem 0; border-top: 1px solid var(--th-moyen);
+  font-family: var(--display); font-weight: 600; font-size: 1.05rem;
+  line-height: 1.3; letter-spacing: -.01em;
+}
+.a-faire li:first-child { border-top: none; }
+.a-faire li::before {
+  content: counter(etape);
+  width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 2px solid var(--th); color: var(--th);
+  font-size: .95rem; font-weight: 700;
+}
+.a-faire-bonus {
+  margin-left: .55rem; padding: .12rem .5rem; border-radius: 100px;
+  border: 1px solid var(--trait); vertical-align: .15em;
+  font-family: var(--mono); font-size: .62rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--mine);
+}
+
+.marge { display: grid; gap: 1rem; }
+.marge-bloc {
+  padding: 1.1rem 1.2rem; border-radius: 12px;
+  border: 1.5px solid var(--trait); background: var(--papier);
+}
+.marge-bloc p { margin: 0; font-size: .93rem; line-height: 1.5; }
+.marge-objectif { background: var(--th); border-color: var(--th); color: var(--papier); }
+.marge-objectif .etiquette { color: var(--papier); }
+.marge-objectif p {
+  font-family: var(--display); font-weight: 600; font-size: 1.06rem;
+  line-height: 1.35; letter-spacing: -.01em;
+}
+.marge-mots { margin: 0; }
+.marge-mots dt {
+  font-family: var(--display); font-weight: 700; font-size: .98rem;
+  letter-spacing: -.01em; margin-top: .85rem; color: var(--th);
+}
+.marge-mots dt:first-of-type { margin-top: 0; }
+.marge-mots dd { margin: .15rem 0 0; color: var(--encre); font-size: .9rem; line-height: 1.5; }
+.marge .marge-lien { margin-top: .9rem; font-size: .85rem; }
+.marge-lien a { color: var(--bleu); }
+
+/* « Je réponds au problème » : un cadre en tirets, la forme d'un espace à
+   compléter. La question de départ revient, la réponse est sur la fiche. */
+.reponse {
+  margin: 2.75rem 0 0; padding: 1.35rem 1.5rem 1.25rem;
+  border: 2px dashed var(--th-moyen); border-radius: 14px;
+}
+.reponse h2 {
+  margin: 0 0 .5rem; color: var(--th);
+  font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em;
+}
+.reponse p { margin: .5rem 0 0; max-width: var(--mesure); }
+.reponse-question { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+.reponse a { color: var(--bleu); }
+
+/* Le cadre s'arrête au bord de la colonne de lecture : au-delà, il ne dessinerait
+   que du vide (voir --boite). */
+@media (min-width: 52rem) { .reponse { max-width: calc(100% - 17.5rem - 2.75rem); } }
+
+details.meta { border-top: 1px solid var(--trait); }
+details.meta summary {
+  cursor: pointer; padding: 1rem 0; color: var(--mine);
+  font-family: var(--mono); font-size: .72rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+}
+details.meta summary:hover { color: var(--encre); }
+details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+@media print {
+  .bandeau { background: none; color: var(--encre); border: 1.5px solid var(--encre); }
+  .bandeau-chiffre, .bandeau-etapes { display: none; }
+  .marge-objectif { background: none; color: var(--encre); }
+}
+
 /* ---------- accueil : à quoi sert ce site ----------
    Trois usages, numérotés dans l'ordre où ils servent vraiment. Le
    remplissage en ligne vient après, en note : c'est un recours, pas le mode
@@ -697,24 +923,6 @@ body {
   .mde-num { width: 2rem; height: 2rem; font-size: .9rem; }
 }
 
-/* Le vocabulaire de l'activité : les mots dont l'élève a besoin ICI */
-.mots-cles {
-  margin: 2.25rem 0; padding: 1.15rem 1.35rem;
-  border-radius: var(--r); background: var(--calque);
-  border-left: 3px solid var(--bleu);
-}
-.mots-cles h2 {
-  font-family: var(--mono); font-size: .7rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--mine);
-  margin: 0 0 .85rem;
-}
-.mots-liste { margin: 0; }
-.mots-liste dt {
-  font-family: var(--display); font-weight: 700; font-size: .98rem;
-  letter-spacing: -.01em; margin-top: .8rem;
-}
-.mots-liste dt:first-of-type { margin-top: 0; }
-.mots-liste dd { margin: .15rem 0 0; color: var(--mine); font-size: .92rem; line-height: 1.5; max-width: var(--mesure); }
 .mots-notions {
   display: flex; align-items: center; flex-wrap: wrap; gap: .4rem;
   margin: 1.1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--trait);
@@ -733,20 +941,6 @@ body {
 .mots-puce:hover { border-color: var(--bleu); color: var(--bleu); }
 .mots-puce:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
 .mots-puce em { font-style: normal; font-family: var(--mono); font-size: .74rem; color: var(--mine); }
-.mots-lien { margin: .9rem 0 0; font-size: .85rem; }
-.mots-lien a { color: var(--bleu); }
-
-/* Le renvoi vers la synthèse de la séquence, sous le vocabulaire : c'est le
-   même vocabulaire, mais à retrouver de mémoire. */
-.mots-synthese {
-  margin: 1rem 0 0; padding: .7rem .9rem;
-  font-size: .88rem; line-height: 1.5;
-  border-left: 3px solid var(--bleu);
-  background: color-mix(in srgb, var(--bleu) 5%, transparent);
-  border-radius: 0 var(--r) var(--r) 0;
-}
-.mots-synthese a { color: var(--bleu); }
-
 /* « Pour revoir cette notion » : une ou deux animations, sur la fiche même */
 .plus-loin {
   margin: 2.25rem 0; padding: 1.15rem 1.35rem;
