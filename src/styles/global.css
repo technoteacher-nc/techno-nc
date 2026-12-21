@@ -195,6 +195,7 @@ body {
    la ligne courte ne se lisait plus comme un choix, elle se voyait comme un
    défaut. La cohérence de la colonne prime. */
 .hero p { color: var(--mine); margin: 0; max-width: var(--mesure); font-size: 1.02rem; }
+.hero .hero-note { margin-top: .7rem; }
 
 /* ---------- accueil : cartes niveau ---------- */
 .accueil-niveaux {
