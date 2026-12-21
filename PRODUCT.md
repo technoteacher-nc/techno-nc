@@ -46,3 +46,22 @@ Ton du texte (accueil, intitulés, micro-copie) : direct, jamais infantilisant, 
 - `prefers-reduced-motion` déjà respecté (transitions désactivées) — à étendre à toute nouvelle animation.
 - Lien d'évitement clavier, `aria-label` sur les navigations, focus visibles déjà en place — à maintenir strictement, ce public inclut des élèves EBEP qui naviguent parfois au clavier ou avec un lecteur d'écran.
 - Les besoins EBEP les plus spécifiques (fiches en version adaptée : police, densité, formulation) sont traités au niveau du contenu du document, pas du site — le site doit rester un vecteur neutre et accessible vers les deux versions.
+
+## Illustrations
+
+Décision du 29/10/2026 : le site reste un **carnet de plans**, pas un manuel numérisé, mais il **montre** avant de raconter. Ce qui fait qu'un élève s'y retrouve et a envie d'y revenir, c'est de reconnaître *son* robot, *sa* salle, *sa* situation, pas une image de banque d'images.
+
+- **Schémas de situation en SVG en ligne**, dessinés au trait dans les couleurs de la charte (encre, bleu de tracé, hachures et cotes de dessin technique). Quelques Ko, nets à toute taille, lisibles en 3G. Fichiers dans `src/visuels/`, déclarés dans `src/data/enrichissements.json`.
+- **Un schéma montre la question, jamais la réponse.** Une page d'activité est publique : rien de ce que la fiche demande de compléter (légendes, chaînes, constituants) n'y apparaît déjà rempli. La correction reste chiffrée dans « Remplir en ligne ».
+- **Repères numérotés dans le dessin, questions écrites en HTML dessous** : le texte reste lisible sur téléphone et par un lecteur d'écran.
+- **Photos de l'enseignant bienvenues** (objets réels, atelier 207, contexte calédonien), compressées, sans visage ni nom d'élève.
+- **Proscrit** : photos d'ambiance, illustrations « flat » génériques, mascottes, images générées décoratives, et toute image dont la licence n'est pas vérifiée.
+
+## Fiches papier
+
+Repères de mise en page, appliqués à toutes les fiches élèves (`FICHE_*`). Les 79 fiches décrites dans `src/data/fiches/` sont régénérées par `scripts/fiches-papier/mettre-en-page.py` ; les quatre fiches ajoutées en octobre 2026 (S2-A09, S6-A05, S6-A06, S5-A03 bis) ont été écrites directement dans cette mise en page. Les versions adaptées (`EBEP_*`) gardent leur format propre, y compris pour les quatre nouvelles activités : une page, texte en 20 pt gras, « 1 — Avec ton AESH » (gestes à cocher), « 2 — Entoure ta réponse », une ligne de bilan.
+
+- **Deux pages, une feuille recto verso.** Le saut de page est choisi : une partie ou un tableau ne commence jamais en bas de page pour finir au verso.
+- **Écrite pour la main, pas pour le clavier.** Lignes d'écriture espacées de 1 cm, cases de tableau à remplir d'au moins 1 cm de haut, blancs dans les phrases d'au moins 4 cm, cases à cocher en 14 pt. Version adaptée : une page, texte en 12 pt, lignes à 1,1 cm.
+- **De l'air entre les parties.** Chaque partie s'ouvre sur un numéro en pastille et un filet ; les consignes commencent par ▸. Noir et gris seulement : la fiche est photocopiée.
+- **Ce qui n'a pas besoin du papier va sur le site.** Une question de prolongement, un fichier à ouvrir dans un logiciel, une citation : bloc « Pour aller plus loin » de la page de l'activité (`plusLoin` dans `src/data/enrichissements.json`). Jamais une correction.

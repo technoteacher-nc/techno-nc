@@ -6,6 +6,8 @@ import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
 import { notionsDe } from '../../../data/consolidation';
 import demarche from '../../../data/demarche.json';
 import { THEMES, themeDe } from '../../../data/themes';
+import { objectifsDe } from '../../../data/programme';
+import enrichissements from '../../../data/enrichissements.json';
 import { statSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -28,6 +30,16 @@ const { act, prec, suiv, rang, total, etapes } = Astro.props;
 const d = act.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
+const objectifsProg = objectifsDe(act.id);
+
+// CE QUE LA PAGE AJOUTE À LA FICHE (enrichissements.json) : la situation
+// dessinée et ses repères, les coups de pouce gradués, ce qui a quitté le
+// papier. Le schéma montre la question, jamais la réponse : la correction reste
+// chiffrée dans « Remplir en ligne ». La 3ème 2027 n'en a pas encore.
+const enr = (enrichissements.activites as Record<string, any>)[act.id] ?? null;
+const visuelSvg = enr?.visuel
+  ? readFileSync(path.join(process.cwd(), 'src', 'visuels', enr.visuel), 'utf8')
+  : null;
 
 // Poids d'un document de public/, mesuré au build : affiché sur le bouton
 // pour que l'élève sache ce qu'il télécharge (connexions lentes).
@@ -58,9 +70,11 @@ const laDemarche = seqDeLActivite
 
 // LE THÈME DU PROGRAMME, qui donne sa couleur au bandeau — le bandeau de
 // chapitre d'un manuel. Une activité sans thème connu garde l'encre.
-const theme = themeDe(demarche, act.id, d.theme);
+// Une activité absente de demarche.json prend celui de sa séquence.
+const theme = [act.id, ...etapes.map(e => e.id)]
+  .map(id => themeDe(demarche, id, d.theme)).find(Boolean) ?? null;
 const infoTheme = theme ? THEMES[theme] : null;
-const objectifEleve = laDemarche?.objectif || d.objectifEleve || '';
+const objectifEleve = laDemarche?.objectif || d.objectifEleve || enr?.tuSauras || '';
 const crcn = seqDeLActivite ? seqDeLActivite.crcn : [];
 const NIVEAU_CRCN = { 1: 'découverte', 2: 'application', 3: 'autonomie', 4: 'expertise' };
 
@@ -91,10 +105,14 @@ if (aFicheEnLigne) {
 // Un titre de partie porte parfois une indication de classe entre parenthèses
 // (« robot en main + schéma ci-dessous ») : utile sur papier, bruit ici.
 // « si tu as le temps » est gardé, mais devient une mention à part.
-const aFaire = parties.map(t => {
+// Les étapes rédigées pour la page (titre + phrase) priment sur les titres de
+// partie. Les coups de pouce sont rangés par RANG de partie : on le relève avant
+// de filtrer, sinon l'aide d'une étape glisse sous la suivante.
+const aFaire = (enr?.etapes ?? parties.map(titre => ({ titre }))).map((e, i) => {
+  const t = e.titre;
   const facultatif = /si tu as le temps/i.test(t);
   const propre = t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*[—-]\s*si tu as le temps.*$/i, '').trim();
-  return { texte: propre, facultatif };
+  return { texte: propre, detail: e.texte ?? '', facultatif, pouce: enr?.coupsDePouce?.[String(i + 1)] ?? null };
 }).filter(p => p.texte && !/^ce que j.ai compris$/i.test(p.texte));
 
 // Les animations qui parlent de CETTE activité. Proposées ici plutôt que dans
@@ -113,7 +131,11 @@ const question = (d.question || '').replace(/^PROBL[ÉE]MATIQUE\s*:\s*/i, '');
 // Le vocabulaire réellement mobilisé par CETTE activité, lexique et
 // consolidation confondus. Mieux vaut trois mots au bon endroit qu'une liste
 // de dix-huit définitions à trier soi-même.
-const mots = motsDe(act.id);
+// Sauf ceux qui donneraient la réponse d'un exercice de la fiche, sur la page
+// même où l'élève doit la trouver (enrichissements.json › masquerMots). Le
+// lexique complet, lui, reste entier.
+const motsMasques = new Set(enr?.masquerMots ?? []);
+const mots = motsDe(act.id).filter(m => !motsMasques.has(m.mot));
 
 // La synthèse à trous de la séquence. Ces mots-ci y reviennent tous, en blanc :
 // dire où elle est, sur la page où l'élève les découvre, évite qu'il la cherche
@@ -209,10 +231,21 @@ const donneesLd = [
       ce que tu vas faire ; en marge ce qu'on consulte — l'objectif, les mots. */}
   <div class="double leve leve-3">
     <div class="double-page">
-      {situation.length > 0 && (
+      {(situation.length > 0 || visuelSvg) && (
         <section class="situation" aria-labelledby="t-situation">
           <h2 class="etiquette" id="t-situation">Situation</h2>
           {situation.map(l => <p>{l}</p>)}
+          {visuelSvg && (
+            <figure class="situation-figure">
+              <Fragment set:html={visuelSvg} />
+              {enr.legende && <figcaption>{enr.legende}</figcaption>}
+            </figure>
+          )}
+          {enr?.reperes?.length > 0 && (
+            <ol class="situation-reperes">
+              {enr.reperes.map(x => <li>{x}</li>)}
+            </ol>
+          )}
         </section>
       )}
 
@@ -229,7 +262,25 @@ const donneesLd = [
           <h2 class="etiquette" id="t-faire">Ce que tu vas faire</h2>
           <ol>
             {aFaire.map(p => (
-              <li>{p.texte}{p.facultatif && <span class="a-faire-bonus">si tu as le temps</span>}</li>
+              <li>
+                <div>
+                  <p class="a-faire-titre">{p.texte}{p.facultatif && <span class="a-faire-bonus">si tu as le temps</span>}</p>
+                  {p.detail && <p class="a-faire-detail">{p.detail}</p>}
+                  {/* Aide graduée, repliée : une méthode, jamais la réponse. */}
+                  {p.pouce && (
+                    <details class="pouce">
+                      <summary>Un coup de pouce</summary>
+                      <p>{p.pouce[0]}</p>
+                      {p.pouce[1] && (
+                        <details class="pouce pouce--2">
+                          <summary>Encore un coup de pouce</summary>
+                          <p>{p.pouce[1]}</p>
+                        </details>
+                      )}
+                    </details>
+                  )}
+                </div>
+              </li>
             ))}
           </ol>
         </section>
@@ -284,6 +335,21 @@ const donneesLd = [
     )}
   </section>
 
+  {/* Ce qui a quitté la fiche papier pour l'alléger : une question, un fichier. */}
+  {enr?.plusLoin?.length > 0 && (
+    <section class="plus-loin" aria-labelledby="plus-loin-suite">
+      <h2 id="plus-loin-suite">Pour aller plus loin</h2>
+      <ul>
+        {enr.plusLoin.map(x => (
+          <li>
+            {x.texte}
+            {x.fichier && <> <a class="btn" href={u(x.fichier)} download>{x.libelle}</a></>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   {pourAllerPlusLoin.length > 0 && (
     <section class="plus-loin" aria-labelledby="plus-loin-titre">
       <h2 id="plus-loin-titre">Pour revoir cette notion</h2>
@@ -308,12 +374,14 @@ const donneesLd = [
 
   {/* Les repères du programme intéressent le professeur et les parents, pas
       l'élève qui vient chercher sa fiche : repliés, sans JavaScript. */}
-  {(d.objectif || d.competences.length || d.prerequis) && (
+  {(d.objectif || d.competences.length || objectifsProg.length || d.prerequis) && (
     <details class="meta">
       <summary>Pour le professeur et les parents : objectif, compétences, prérequis</summary>
       <dl>
         {d.objectif && <><dt>Objectif</dt><dd>{d.objectif}</dd></>}
         {d.competences.length > 0 && <><dt>Compétences</dt><dd><ul>{d.competences.map(c => <li>{c}</li>)}</ul></dd></>}
+        {objectifsProg.length > 0 && <><dt>Objectifs du programme</dt><dd><ul>{objectifsProg.map(o => <li>{o}</li>)}</ul></dd></>}
+        {enr?.jeSais?.length > 0 && <><dt>Exemples de réussite</dt><dd><ul>{enr.jeSais.map(j => <li>{j}</li>)}</ul></dd></>}
         {d.prerequis && <><dt>Prérequis</dt><dd>{d.prerequis}</dd></>}
         {crcn.length > 0 && <><dt>Compétences numériques</dt><dd><ul>{crcn.map(c => (
           <li>{c.code} — {c.intitule} <i>({NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)})</i></li>
