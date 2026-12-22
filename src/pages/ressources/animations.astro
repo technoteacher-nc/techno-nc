@@ -18,7 +18,7 @@ const donneesLd = {
   name: 'Animations et logiciels de Technologie',
   url: urlPage,
   itemListElement: simulateurs.flatMap(g => g.items).map((s, i) => ({
-    '@type': 'ListItem', position: i + 1, name: s.nom, url: s.url,
+    '@type': 'ListItem', position: i + 1, name: s.nom, url: new URL(s.url, Astro.site).href,
   })),
 };
 ---

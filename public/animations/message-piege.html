@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message piégé ou non ? — animation de Technologie</title>
+<meta name="description" content="Six messages inventés : repère ceux qui sont piégés et touche les indices.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#7A4AA8;--th-pale:#F3ECFA}
+.msg{border:2px solid var(--trait);border-radius:6px;background:var(--calque);padding:12px}
+.msg button{display:block;width:100%;text-align:left;border-color:transparent;background:transparent;color:var(--encre);font:17px/1.4 system-ui,sans-serif;margin:2px 0}
+.msg button.objet{font-weight:700}
+.msg button.trouve{background:#fff;border-color:var(--th);border-style:solid}
+.msg button.rien{opacity:.6}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Message piégé ou non ?</h1></header>
+<main>
+<p>Lis le message. Décide. Puis, s'il est piégé, <strong>touche les lignes qui le trahissent</strong>. Les messages, les noms et les adresses sont inventés.</p>
+<p class="note" id="compteur"></p>
+<div class="msg" id="msg"></div>
+<div class="barre"><button id="piege">C'est un piège</button><button id="sur">Il est sûr</button><button id="suivant" class="plein" disabled>Message suivant</button></div>
+<p class="retour" id="retour" role="status"></p>
+<h2>Les cinq indices</h2>
+<ul><li>une adresse d'expéditeur étrange ;</li><li>un ton pressé ou menaçant ;</li><li>un lien qui ne mène pas où il dit ;</li><li>des fautes ;</li><li>on te demande un mot de passe, un code ou de l'argent.</li></ul>
+<div class="defi">Au moindre doute : ne clique pas, ne réponds pas, et montre le message à un adulte.</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id);
+// chaque ligne : [texte, indice ou null]
+const M = [
+  { piege: true, l: [['De : securite@col1ege-exemple.com', 'Il y a un chiffre 1 à la place de la lettre l.'], ['URGENT : ton compte ferme dans 1 heure', 'On te presse pour que tu ne réfléchisses pas.'], ['Bonjour,', null], ['Envoie ton mot de passe pour le garder.', 'Personne de sérieux ne demande ton mot de passe.']] },
+  { piege: false, l: [['De : vie-scolaire@college-exemple.nc', null], ['Réunion parents-professeurs jeudi', null], ['Elle aura lieu à 17 h en salle polyvalente.', null], ['Aucune réponse n\'est attendue.', null]], note: 'Adresse cohérente, rien à cliquer, rien à donner.' },
+  { piege: true, l: [['De : colis@livraison-express.info', 'Cette adresse ne correspond à aucun service que tu connais.'], ['Votre colis est bloqué', null], ['Vous n\'avez pas payer les frais.', 'Une faute : « pas payé ».'], ['Payez 300 F ici : bit.ly/x7k2', 'Un lien raccourci et une demande d\'argent.']] },
+  { piege: true, l: [['De : tonton_Kevin_2 (compte créé ce matin)', 'Un compte tout neuf qui se fait passer pour un proche.'], ['J\'ai perdu mon téléphone !', null], ['Envoie-moi vite le code que tu viens de recevoir.', 'Ce code ouvre ton compte : ne le donne jamais.'], ['Ne dis rien à tes parents.', 'Le secret et la précipitation sont des signaux d\'alarme.']] },
+  { piege: false, l: [['De : cdi@college-exemple.nc', null], ['Ton livre est à rendre', null], ['Le roman emprunté le 3 mars est attendu vendredi.', null], ['Passe au CDI à la récréation.', null]], note: 'On te demande de venir sur place, rien à saisir en ligne.' },
+  { piege: true, l: [['De : cadeaux@jeu-gemmes-gratuites.com', 'Une adresse qui n\'est pas celle du jeu.'], ['Tu as gagné 5 000 gemmes !!!', 'Un cadeau trop beau.'], ['Clique avant minuit.', 'On te presse.'], ['Connecte-toi avec ton mot de passe.', 'Un faux site pour voler ton mot de passe.']] },
+];
+let i = 0, score = 0, decide = false;
+function afficher() {
+  const m = M[i]; decide = false; $('msg').textContent = ''; $('retour').textContent = '';
+  $('compteur').textContent = 'Message ' + (i + 1) + ' sur ' + M.length + ' · bons verdicts : ' + score;
+  $('piege').disabled = $('sur').disabled = false; $('suivant').disabled = true;
+  m.l.forEach(([t, ind], k) => { const b = document.createElement('button'); b.textContent = t; if (k === 1) b.className = 'objet';
+    b.onclick = () => { if (!decide) { $('retour').textContent = 'Décide d\'abord : piège ou sûr ?'; return; } if (ind) { b.classList.add('trouve'); $('retour').textContent = ind; } else { b.classList.add('rien'); $('retour').textContent = 'Rien de suspect sur cette ligne.'; } };
+    $('msg').appendChild(b); });
+}
+function verdict(choix) {
+  const m = M[i]; decide = true; const juste = choix === m.piege; if (juste) score++;
+  $('retour').textContent = (juste ? 'Bien vu. ' : 'Attention. ') + (m.piege ? 'Ce message est piégé : touche les lignes qui le prouvent.' : 'Ce message est sûr. ' + m.note);
+  $('compteur').textContent = 'Message ' + (i + 1) + ' sur ' + M.length + ' · bons verdicts : ' + score;
+  $('piege').disabled = $('sur').disabled = true; $('suivant').disabled = false; $('suivant').textContent = i === M.length - 1 ? 'Recommencer' : 'Message suivant';
+}
+$('piege').onclick = () => verdict(true); $('sur').onclick = () => verdict(false);
+$('suivant').onclick = () => { if (i === M.length - 1) { i = 0; score = 0; } else i++; afficher(); };
+afficher();
+</script>
+</body>
+</html>

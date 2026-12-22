@@ -6,7 +6,7 @@ semaine: "S25"
 phase: "Produire"
 titre: "CYBERHARCÈLEMENT : RECONNAÎTRE ET RÉAGIR"
 question: "PROBLÉMATIQUE : Comment reconnaître le cyberharcèlement, et que faire — que l'on soit victime ou témoin ?"
-objectif: "Identifier les 3 critères du harcèlement, connaître les réflexes de la victime ET du témoin, mémoriser le 3018."
+objectif: "Identifier les 3 critères du harcèlement, connaître les réflexes de la victime ET du témoin, mémoriser 3018.fr (tchat)."
 competences:
   - "Thème 1 — Décrire les liens entre usages et évolutions technologiques des objets et des systèmes techniques"
 prerequis: "S4-A02."

@@ -281,7 +281,7 @@
         "v": [
          {
           "t": "texte",
-          "v": "Je ne réponds pas · je bloque · je garde des preuves (captures) · j'en parle à un adulte ou au 3018"
+          "v": "Je ne réponds pas · je bloque · je garde des preuves (captures) · j'en parle à un adulte ou j'écris sur 3018.fr"
          }
         ]
        }
@@ -362,7 +362,7 @@
   },
   {
    "type": "consigne",
-   "texte": "Par Maison, réalisez une affiche numérique « 3 réflexes contre le cyberharcèlement » (traitement de texte, modèle projeté). Elle doit contenir le 3018."
+   "texte": "Par Maison, réalisez une affiche numérique « 3 réflexes contre le cyberharcèlement » (traitement de texte, modèle projeté). Elle doit contenir 3018.fr."
   },
   {
    "type": "coches",
@@ -372,7 +372,7 @@
      "points": 0
     },
     {
-     "label": "Le 3018 est visible",
+     "label": "3018.fr est visible",
      "points": 0
     },
     {
@@ -410,7 +410,7 @@
      },
      {
       "t": "texte",
-      "v": " — j'en parle à un adulte de confiance ou au 3018."
+      "v": " — j'en parle à un adulte de confiance, ou par tchat sur 3018.fr."
      }
     ],
     [

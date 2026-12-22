@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le programme pas à pas — animation de Technologie</title>
+<meta name="description" content="Écris le programme d'un robot, prédis son arrivée, puis exécute-le instruction par instruction.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.grille{max-width:360px;margin:0 auto}
+ol{padding-left:28px;min-height:44px}li.courant{background:var(--soleil);font-weight:700}
+rect.case{fill:#fff;stroke:var(--trait);cursor:pointer}rect.mur{fill:var(--encre)}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le programme pas à pas</h1></header>
+<main>
+<p>Le robot nettoie la salle. Il doit aller jusqu'au <strong>drapeau</strong> sans toucher les tables (les carrés sombres).</p>
+<div class="barre" id="niveaux"></div>
+<div class="grille"><svg id="svg" viewBox="0 0 360 360" role="img" aria-label="Salle vue de dessus"></svg></div>
+<h2>1. Écris le programme</h2>
+<div class="barre">
+  <button data-i="A">Avancer</button><button data-i="D">Tourner à droite</button><button data-i="G">Tourner à gauche</button>
+  <button id="boucle" aria-pressed="false">Répéter 2 fois le dernier bloc</button><button id="oter">Ôter le dernier</button><button id="vider">Tout effacer</button>
+</div>
+<ol id="prog"></ol>
+<h2>2. Prédis</h2>
+<p>Avant d'exécuter, touche la case où le robot va s'arrêter. <span id="pred" class="note"></span></p>
+<h2>3. Exécute</h2>
+<div class="barre"><button id="pas" class="plein">Un pas</button><button id="tout">Tout</button><button id="rep">Revenir au départ</button></div>
+<p class="retour" id="retour" role="status"></p>
+<div class="defi">Défi : atteins le drapeau avec le programme le plus court possible. « Répéter » raccourcit la liste.</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', N = 6, T = 60;
+const NIV = [
+  { nom: 'Salle 1', dep: [0, 5, 0], but: [3, 2], murs: [] },
+  { nom: 'Salle 2', dep: [0, 5, 0], but: [5, 5], murs: [[2, 5], [2, 4], [2, 3]] },
+  { nom: 'Salle 3', dep: [0, 0, 1], but: [5, 4], murs: [[2, 0], [2, 1], [4, 3], [4, 4], [4, 5], [1, 3]] },
+];
+let n = 0, prog = [], rob, ip = 0, pred = null, minuteur = null;
+const NOM = { A: 'avancer', D: 'tourner à droite', G: 'tourner à gauche' };
+const plat = () => prog.flatMap((b, k) => Array(b.f).fill([b.i, k]));
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+function dessin() {
+  const s = $('svg'), v = NIV[n]; s.textContent = '';
+  for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
+    const mur = v.murs.some(m => m[0] === x && m[1] === y);
+    const r = el('rect', { x: x * T, y: y * T, width: T, height: T, class: 'case' + (mur ? ' mur' : '') }, s);
+    if (!mur) r.addEventListener('click', () => { pred = [x, y]; $('pred').textContent = 'Prévision notée.'; dessin(); });
+  }
+  if (pred) el('circle', { cx: pred[0] * T + 30, cy: pred[1] * T + 30, r: 22, fill: 'none', stroke: '#0B5FA8', 'stroke-width': 4, 'stroke-dasharray': '6 6' }, s);
+  const [bx, by] = v.but; el('path', { d: `M ${bx * T + 20} ${by * T + 50} v -38 l 24 9 l -24 10`, fill: '#FFC83D', stroke: '#16324A', 'stroke-width': 3 }, s);
+  const g = el('g', { transform: `translate(${rob[0] * T + 30} ${rob[1] * T + 30}) rotate(${rob[2] * 90})` }, s);
+  el('circle', { r: 20, fill: '#A8336B' }, g); el('path', { d: 'M 0 -17 L 9 -3 L -9 -3 Z', fill: '#fff' }, g);
+}
+function liste() { $('prog').textContent = ''; const p = plat()[ip - 1]; prog.forEach((b, k) => { const li = document.createElement('li'); li.textContent = b.f > 1 ? 'répéter ' + b.f + ' fois : ' + NOM[b.i] : NOM[b.i]; if (p && p[1] === k) li.className = 'courant'; $('prog').appendChild(li); }); }
+function retour(t) { $('retour').textContent = t; }
+function depart() { clearInterval(minuteur); rob = [...NIV[n].dep]; ip = 0; retour(''); dessin(); liste(); }
+function pas() {
+  const p = plat(); if (!p.length) { retour('Écris d\'abord un programme.'); return false; }
+  if (ip >= p.length) return false;
+  const [i] = p[ip++];
+  if (i === 'D') rob[2] = (rob[2] + 1) % 4; else if (i === 'G') rob[2] = (rob[2] + 3) % 4;
+  else {
+    const d = [[0, -1], [1, 0], [0, 1], [-1, 0]][rob[2]], x = rob[0] + d[0], y = rob[1] + d[1];
+    if (x < 0 || y < 0 || x >= N || y >= N || NIV[n].murs.some(m => m[0] === x && m[1] === y)) { retour('Choc à l\'instruction ' + (p[ip - 1][1] + 1) + '. Corrige-la et recommence.'); dessin(); liste(); ip = p.length; return false; }
+    rob[0] = x; rob[1] = y;
+  }
+  dessin(); liste();
+  if (ip === p.length) {
+    const arrive = rob[0] === NIV[n].but[0] && rob[1] === NIV[n].but[1];
+    let t = arrive ? 'Arrivé au drapeau avec ' + prog.length + ' bloc(s).' : 'Fin du programme, mais pas au drapeau.';
+    if (pred) t += pred[0] === rob[0] && pred[1] === rob[1] ? ' Ta prévision était juste.' : ' Ta prévision était différente.';
+    retour(t);
+  }
+  return ip < p.length;
+}
+document.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { prog.push({ i: b.dataset.i, f: 1 }); depart(); });
+$('boucle').onclick = () => { const b = prog[prog.length - 1]; if (!b) return retour('Ajoute d\'abord un bloc.'); b.f = b.f >= 5 ? 1 : b.f + 1; depart(); retour('Le dernier bloc est répété ' + b.f + ' fois.'); };
+$('oter').onclick = () => { prog.pop(); depart(); };
+$('vider').onclick = () => { prog = []; pred = null; $('pred').textContent = ''; depart(); };
+$('rep').onclick = depart;
+$('pas').onclick = () => { clearInterval(minuteur); pas(); };
+$('tout').onclick = () => { depart(); minuteur = setInterval(() => { if (!pas()) clearInterval(minuteur); }, 450); };
+NIV.forEach((v, k) => { const b = document.createElement('button'); b.textContent = v.nom; b.setAttribute('aria-pressed', k === 0); b.onclick = () => { n = k; prog = []; pred = null; $('pred').textContent = ''; [...$('niveaux').children].forEach((x, i) => x.setAttribute('aria-pressed', i === k)); depart(); }; $('niveaux').appendChild(b); });
+$('boucle').textContent = 'Répéter le dernier bloc';
+depart();
+</script>
+</body>
+</html>

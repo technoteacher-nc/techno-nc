@@ -21,6 +21,12 @@ const VUES: Record<string, Vue> = {
   'seq05-4eme': { nom: 'Concevoir un support', objet: 'telephone', frise: 'telephone' },
   'seq06-5eme': { nom: 'Programmer avec Scratch', objet: 'blocs', photo: 'code', frise: 'coder' },
   'seq06-4eme': { nom: 'Programmer un robot', objet: 'robot', photo: 'robot', frise: 'robot' },
+  'seq01-3eme': { nom: 'Choisir le bon objet', objet: 'telephone', frise: 'telephone' },
+  'seq03-3eme': { nom: 'Les réseaux', objet: 'routeur', frise: 'reseau' },
+  'seq04-3eme': { nom: 'Programmer un robot', objet: 'robot', frise: 'robot' },
+  'seq05-3eme': { nom: 'Réparer', objet: 'ampoule', frise: 'ecrire' },
+  'seq06-3eme': { nom: 'Le projet', objet: 'blocs', frise: 'coder' },
+  'seq07-3eme': { nom: 'Ce qui change tout', objet: 'montre', frise: 'montre' },
 };
 export const NIVEAUX = [
   { id: '5eme', label: '5ème', objet: 'plan', photo: 'plan' },

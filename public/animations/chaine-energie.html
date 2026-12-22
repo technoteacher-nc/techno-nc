@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La chaîne d'énergie à monter — animation de Technologie</title>
+<meta name="description" content="Place chaque constituant dans le bon bloc : alimenter, distribuer, convertir, transmettre.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.chaine{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}@media(max-width:620px){.chaine{grid-template-columns:1fr 1fr}}
+.bloc{border:2px solid var(--th);border-radius:6px;padding:0;display:flex;flex-direction:column;background:#fff;color:var(--encre);min-height:120px}
+.bloc b{background:var(--th);color:#fff;padding:6px;font-size:18px}.bloc span{padding:8px;flex:1}
+.bloc.juste{background:var(--th-pale)}.bloc.faux{border-style:dashed}
+.energie{font-size:15px;color:var(--mine)}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>La chaîne d'énergie à monter</h1></header>
+<main>
+<p>Choisis un objet. Touche un constituant, puis le bloc où il va.</p>
+<div class="barre" id="objets"></div>
+<p id="contexte"></p>
+<div class="barre" id="pieces"></div>
+<div class="chaine" id="chaine"></div>
+<p class="retour" id="retour" role="status"></p>
+<h2>Les formes d'énergie</h2>
+<div class="defi" id="formes">Place les quatre constituants pour les voir apparaître.</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const F = ['Alimenter', 'Distribuer', 'Convertir', 'Transmettre'];
+const O = [
+  { nom: 'Ventilateur à piles', c: 'En classe, il fait 33 °C. Le petit ventilateur fonctionne avec des piles.', p: ['les piles', 'l\'interrupteur', 'le moteur', 'l\'axe et l\'hélice'], e: ['chimique, dans les piles', 'électrique, après l\'interrupteur', 'mécanique, à la sortie du moteur', 'mécanique, jusqu\'aux pales qui poussent l\'air'] },
+  { nom: 'Vélo électrique', c: 'Le facteur monte la côte avec son vélo à assistance.', p: ['la batterie', 'le contrôleur', 'le moteur', 'la roue'], e: ['chimique, dans la batterie', 'électrique, dosée par le contrôleur', 'mécanique, à la sortie du moteur', 'mécanique, sur la route'] },
+  { nom: 'Portail automatique', c: 'Le portail du collège s\'ouvre quand on appuie sur la télécommande.', p: ['la prise du secteur', 'le relais de commande', 'le moteur du portail', 'le bras articulé'], e: ['électrique, fournie par le réseau', 'électrique, envoyée par le relais', 'mécanique, à la sortie du moteur', 'mécanique, jusqu\'au battant'] },
+];
+let o = 0, choisi = null, places = [];
+function melange(a) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function bouton(t, f) { const b = document.createElement('button'); b.textContent = t; b.onclick = () => f(b); return b; }
+function charger(k) {
+  o = k; choisi = null; places = [null, null, null, null];
+  [...$('objets').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  $('contexte').textContent = O[k].c; $('retour').textContent = ''; $('formes').textContent = 'Place les quatre constituants pour les voir apparaître.';
+  $('pieces').textContent = ''; melange([0, 1, 2, 3]).forEach(n => { const b = bouton(O[k].p[n], () => { choisi = n; [...$('pieces').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('retour').textContent = 'Touche maintenant son bloc.'; }); b.dataset.n = n; b.setAttribute('aria-pressed', 'false'); $('pieces').appendChild(b); });
+  $('chaine').textContent = ''; F.forEach((f, i) => { const b = bouton('', () => placer(i, b)); b.className = 'bloc'; b.innerHTML = '<b>' + f + '</b><span>?</span>'; $('chaine').appendChild(b); });
+}
+function placer(i, b) {
+  if (places[i] !== null) return;
+  if (choisi === null) { $('retour').textContent = 'Choisis d\'abord un constituant.'; return; }
+  if (choisi !== i) { b.classList.add('faux'); $('retour').textContent = 'Pas là. Demande-toi ce que fait « ' + O[o].p[choisi] + ' » avec l\'énergie.'; return; }
+  places[i] = choisi; b.classList.remove('faux'); b.classList.add('juste'); b.querySelector('span').textContent = O[o].p[i];
+  $('pieces').querySelector('[data-n="' + choisi + '"]').disabled = true; choisi = null; $('retour').textContent = 'Oui.';
+  if (places.every(x => x !== null)) { $('retour').textContent = 'La chaîne est complète.'; $('formes').innerHTML = F.map((f, k) => '<p><strong>' + f + '</strong> : énergie ' + O[o].e[k] + '.</p>').join(''); }
+}
+O.forEach((x, k) => $('objets').appendChild(bouton(x.nom, () => charger(k))));
+charger(0);
+</script>
+</body>
+</html>

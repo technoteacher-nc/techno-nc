@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le paquet qui voyage — animation de Technologie</title>
+<meta name="description" content="De Nouméa à Paris : découpe un message en paquets, coupe un câble sous-marin, regarde par où ils passent.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#3F5BB5;--th-pale:#EAEEFB}
+.n{cursor:default}.cable{stroke:#8A94A3;stroke-width:3}.cable.coupe{stroke:#B0452B;stroke-dasharray:4 8}
+.recu{display:flex;gap:8px;min-height:52px;flex-wrap:wrap}.case{border:2px dashed var(--trait);border-radius:6px;padding:8px 12px;min-width:90px;text-align:center}.case.pleine{border-style:solid;border-color:var(--th);background:var(--th-pale);font-weight:600}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le paquet qui voyage</h1></header>
+<main>
+<p>Malia envoie un message de Nouméa à sa cousine à Paris. Le réseau le découpe en <strong>paquets numérotés</strong>. Chaque paquet cherche son chemin.</p>
+<svg viewBox="0 0 660 340" role="img" aria-labelledby="carte"><title id="carte">Carte simplifiée des câbles entre Nouméa et Paris</title><g id="cables"></g><g id="villes"></g><g id="paquets"></g></svg>
+<div class="barre">
+  <button id="envoyer" class="plein">Envoyer le message</button>
+  <button id="g1" aria-pressed="false">Couper Gondwana-1</button>
+  <button id="g2" aria-pressed="false">Couper Gondwana-2</button>
+</div>
+<p class="retour" id="etat" role="status"></p>
+<h2>Chez la cousine, à Paris</h2>
+<div class="recu" id="recu"></div>
+<h2>À toi</h2>
+<div class="defi"><p>1. Envoie le message avec tous les câbles. Les paquets arrivent-ils dans l'ordre ?<br>2. Coupe Gondwana-1 et renvoie. Par où passent-ils ?<br>3. Coupe les deux. Que se passe-t-il, et pourquoi a-t-on posé un deuxième câble ?</p></div>
+<p class="note">Gondwana-1 relie Nouméa à Sydney depuis 2008 ; Gondwana-2 relie Nouméa à Suva (Fidji), 1 515 km, depuis 2022 (source : OPT-NC). La suite du trajet jusqu'à Paris est très simplifiée. La coupure est imaginée.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const V = { N: [140, 250, 'Nouméa'], S: [60, 130, 'Sydney'], F: [320, 260, 'Suva'], A: [210, 45, 'Asie'], U: [500, 180, 'Amérique'], P: [560, 50, 'Paris'] };
+const C = [['N', 'S', 'g1'], ['N', 'F', 'g2'], ['S', 'A'], ['S', 'U'], ['F', 'U'], ['A', 'P'], ['U', 'P']];
+const MOTS = ['Coucou', 'j\'ai vu', 'une raie', 'au récif !'];
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+C.forEach(([a, b, id]) => { const l = el('line', { x1: V[a][0], y1: V[a][1], x2: V[b][0], y2: V[b][1], class: 'cable' }, $('cables')); l.dataset.a = a; l.dataset.b = b; if (id) { l.id = 'l' + id; el('text', { x: (V[a][0] + V[b][0]) / 2 + 6, y: (V[a][1] + V[b][1]) / 2 + (id === 'g2' ? -14 : 4), 'font-size': 22, fill: '#16324A' }, $('cables')).textContent = id === 'g1' ? 'Gondwana-1' : 'Gondwana-2'; } });
+for (const k in V) { const [x, y, nom] = V[k]; el('circle', { cx: x, cy: y, r: k === 'N' || k === 'P' ? 12 : 8, fill: k === 'N' || k === 'P' ? '#3F5BB5' : '#16324A' }, $('villes')); el('text', { x, y: y + 36, 'text-anchor': 'middle', 'font-size': 27, 'font-weight': 700, fill: '#16324A' }, $('villes')).textContent = nom; }
+const coupes = new Set();
+function chemins() {
+  const res = [];
+  (function aller(v, vus) { if (v === 'P') { res.push(vus); return; } C.forEach(([a, b, id]) => { if (id && coupes.has(id)) return; const w = a === v ? b : b === v ? a : null; if (w && !vus.includes(w) && w !== 'N') aller(w, [...vus, w]); }); })('N', ['N']);
+  return res.filter(c => c.length <= 4).sort((x, y) => x.length - y.length);
+}
+function cases() { $('recu').textContent = ''; MOTS.forEach((_, i) => { const d = document.createElement('div'); d.className = 'case'; d.textContent = 'paquet ' + (i + 1) + ' ?'; $('recu').appendChild(d); }); }
+let timers = [];
+function arret() { timers.forEach(cancelAnimationFrame); timers = []; $('paquets').textContent = ''; }
+function envoyer() {
+  arret(); cases(); const ch = chemins();
+  if (!ch.length) { $('etat').textContent = 'Aucun chemin : les paquets ne partent pas. Plus de câble, plus d\'Internet.'; return; }
+  $('envoyer').disabled = true; let arrives = 0; const ordre = [], reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('etat').textContent = 'Les quatre paquets partent…';
+  MOTS.forEach((mot, i) => {
+    const route = ch[Math.floor(Math.random() * ch.length)], g = el('g', {}, $('paquets'));
+    el('rect', { x: -13, y: -13, width: 26, height: 26, rx: 5, fill: '#FFC83D', stroke: '#16324A', 'stroke-width': 2 }, g);
+    el('text', { x: 0, y: 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#16324A' }, g).textContent = i + 1;
+    const duree = reduit ? 1 : (route.length - 1) * (650 + Math.random() * 500), depart = performance.now() + (reduit ? 0 : i * 350);
+    const pas = t => {
+      const p = Math.min(1, Math.max(0, (t - depart) / duree)), s = p * (route.length - 1), k = Math.min(route.length - 2, Math.floor(s)), f = s - k, a = V[route[k]], b = V[route[k + 1]];
+      g.setAttribute('transform', `translate(${a[0] + (b[0] - a[0]) * f} ${a[1] + (b[1] - a[1]) * f})`);
+      if (p < 1) { timers[i] = requestAnimationFrame(pas); return; }
+      g.remove(); ordre.push(i + 1); const c = $('recu').children[i]; c.textContent = (i + 1) + '. ' + mot; c.classList.add('pleine'); c.title = route.map(x => V[x][2]).join(' → ');
+      const li = document.createElement('small'); li.style.display = 'block'; li.textContent = route.slice(1, -1).map(x => V[x][2]).join(' → '); c.appendChild(li);
+      if (++arrives === MOTS.length) { $('envoyer').disabled = false; $('etat').textContent = 'Arrivés dans l\'ordre ' + ordre.join(', ') + '. Les numéros permettent de remettre le message dans le bon ordre.'; }
+    };
+    timers[i] = requestAnimationFrame(pas);
+  });
+}
+['g1', 'g2'].forEach(id => $(id).onclick = () => { coupes.has(id) ? coupes.delete(id) : coupes.add(id); const c = coupes.has(id); $(id).setAttribute('aria-pressed', c); $('l' + id).classList.toggle('coupe', c); arret(); cases(); $('envoyer').disabled = false; $('etat').textContent = c ? 'Câble coupé. Renvoie le message.' : 'Câble réparé.'; });
+$('envoyer').onclick = envoyer; cases();
+</script>
+</body>
+</html>

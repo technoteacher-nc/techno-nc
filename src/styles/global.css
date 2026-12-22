@@ -1582,6 +1582,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 [data-couleur="4"] { --th: #7A4AA8; --th-pale: #F3ECFA; --th-moyen: #D3BBE9; }
 [data-couleur="5"] { --th: #2F7D32; --th-pale: #E9F5E9; --th-moyen: #AFD8B1; }
 [data-couleur="6"] { --th: #A8336B; --th-pale: #FBEAF2; --th-moyen: #EDB4CF; }
+[data-couleur="7"] { --th: #6B5B1E; --th-pale: #F5F1E0; --th-moyen: #D8CC96; }
 .objet { display: block; width: 100%; height: auto; }
 
 /* ---------- en-tête ---------- */

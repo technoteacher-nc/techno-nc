@@ -4,6 +4,10 @@
 // rien ne le signale : 82 mots en ligne, 18 dans le PDF que les élèves
 // impriment. Modifier un terme se fait donc dans le JSON.
 import donneesLexique from './lexique.json';
+import activites2027 from './activites-2027.json';
+
+// Les animations maison vivent dans public/animations/ : adresse avec la base du site.
+const ICI = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/animations`;
 
 // Données des ressources, partagées entre les pages qui les affichent.
 //
@@ -23,6 +27,9 @@ export type Simulateur = {
   desc: string;
   url: string;
   activites?: string[];   // slugs des activités où proposer ce lien
+  // Une activité refaite en 2027 garde son adresse mais change parfois de sujet :
+  // quand elle est publiée en 2027, cette liste remplace la précédente.
+  activites2027?: string[];
 };
 
 export type GroupeSimulateurs = {
@@ -121,7 +128,8 @@ export const simulateurs: GroupeSimulateurs[] = [
         // Rattachée à S1-A03, où la notion se CONSTRUIT — elle était jusqu'ici
         // accrochée à S2-A07 seulement, qui ne fait que la réutiliser pour
         // comparer deux ordinateurs. S2-A07 la garde à ce titre.
-        activites: ['s1-a03-5eme', 's1-a03-4eme', 's2-a07-5eme', 's2-a07-4eme'] },
+        activites: ['s1-a03-5eme', 's1-a03-4eme', 's2-a07-5eme', 's2-a07-4eme'],
+        activites2027: ['s1-a03-5eme', 's1-a03-4eme'] },
       { nom: 'Les périphériques', source: 'Techno-Flash', navigateur: true,
         desc: "Entrée, sortie, entrée-sortie : le sens dans lequel l'information circule.",
         url: 'https://techno-flash.com/animations/les_peripheriques/les_peripheriques.html',
@@ -135,6 +143,10 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq02', titre: 'Usages des objets techniques', repere: 'SÉQUENCE 02',
     items: [
+      { nom: 'La chaîne d’énergie à monter', source: 'Notre animation', navigateur: true,
+        desc: 'Alimenter, distribuer, convertir, transmettre : place chaque constituant d’un ventilateur, d’un vélo électrique ou d’un portail.',
+        url: `${ICI}/chaine-energie.html`,
+        activites: ['s6-a01-4eme', 's2-a01-3eme', 's2-a02-3eme'] },
       { nom: 'Evolutech', source: 'Techno-Flash', navigateur: true,
         desc: "L'évolution des objets techniques dans le temps : même besoin, solutions successives.",
         url: 'https://techno-flash.com/animations/Evoulutech-dgka75bx/Evolutech.html',
@@ -148,6 +160,10 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq03', titre: 'Réseaux et données', repere: 'SÉQUENCE 03',
     items: [
+      { nom: 'Le paquet qui voyage', source: 'Notre animation', navigateur: true,
+        desc: 'De Nouméa à Paris : coupe un câble sous-marin et regarde par où passent les paquets.',
+        url: `${ICI}/paquet-qui-voyage.html`,
+        activites: ['s3-a02-5eme', 's3-a01-3eme'] },
       { nom: 'Le réseau du collège', source: 'Techno-Flash', navigateur: true,
         desc: "L'animation reprend exactement le schéma de la fiche : poste, switch, serveur.",
         url: 'https://techno-flash.com/animations/reseau_college/reseau_college.html',
@@ -159,12 +175,16 @@ export const simulateurs: GroupeSimulateurs[] = [
       { nom: 'Filius', source: 'Logiciel libre', navigateur: false,
         desc: 'Le simulateur de réseau utilisé en classe. Gratuit, à installer.',
         url: 'https://www.lernsoftware-filius.de/',
-        activites: ['s3-a02-4eme', 's3-a03-4eme', 's3-a04-5eme'] },
+        activites: ['s3-a02-4eme', 's3-a03-4eme', 's3-a04-5eme', 's3-a04-3eme'] },
     ],
   },
   {
     seq: 'seq04', titre: 'Sécurité et citoyenneté numérique', repere: 'SÉQUENCE 04',
     items: [
+      { nom: 'Message piégé ou non ?', source: 'Notre animation', navigateur: true,
+        desc: 'Six messages inventés : décide, puis touche les indices qui trahissent le piège.',
+        url: `${ICI}/message-piege.html`,
+        activites: ['s4-a01-4eme', 's4-a01-5eme'] },
       { nom: 'Cybertech', source: 'Techno-Flash', navigateur: true,
         desc: 'Mots de passe, hameçonnage, traces : le jeu-parcours de la cybersécurité.',
         url: 'https://techno-flash.com/animations/Cybertech-45ejsu78f/cybertech.html',
@@ -185,6 +205,16 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq05', titre: 'Concevoir, représenter, modéliser', repere: 'SÉQUENCE 05',
     items: [
+      { nom: 'Choisir avec des critères', source: 'Notre animation', navigateur: true,
+        desc: 'Change les coefficients et regarde si le meilleur choix change.',
+        url: `${ICI}/choisir-avec-des-criteres.html`,
+        activites: ['s1-a03-3eme'],
+        activites2027: ['s5-a02-4eme'] },
+      { nom: 'La règle qui plie', source: 'Notre animation', navigateur: true,
+        desc: 'Matériau, épaisseur, portée, masse : prédis la flèche, puis vérifie.',
+        url: `${ICI}/regle-qui-plie.html`,
+        activites: ['s6-a07-3eme'],
+        activites2027: ['s5-a04-5eme', 's5-a06-4eme'] },
       { nom: 'Le cahier des charges fonctionnel', source: 'Techno-Flash', navigateur: true,
         desc: 'Besoin, fonctions, contraintes : exactement la démarche de la fiche.',
         url: 'https://techno-flash.com/animations/cahier_des_charges/cahier_des_charges_fonctionnel.html',
@@ -196,11 +226,12 @@ export const simulateurs: GroupeSimulateurs[] = [
       { nom: 'Sweet Home 3D', source: 'Logiciel libre', navigateur: false,
         desc: 'La maquette numérique de la maison. Gratuit, version en ligne possible.',
         url: 'https://www.sweethome3d.com/fr/',
-        activites: ['s5-a03-5eme', 's5-a04-5eme'] },
+        activites: ['s5-a03-5eme', 's5-a04-5eme'],
+        activites2027: ['s5-a03-5eme'] },
       { nom: 'Tinkercad', source: 'Autodesk', navigateur: true,
         desc: 'Modélisation 3D directement dans le navigateur (compte gratuit).',
         url: 'https://www.tinkercad.com/',
-        activites: ['s5-a03-4eme'] },
+        activites: ['s5-a03-4eme', 's6-a06-3eme'] },
       { nom: 'SketchUp', source: 'Trimble', navigateur: true,
         desc: 'La modélisation 3D utilisée en 4ème, version web gratuite.',
         url: 'https://www.sketchup.com/fr',
@@ -210,6 +241,18 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq06', titre: 'Programmer et piloter', repere: 'SÉQUENCE 06',
     items: [
+      { nom: 'Le programme pas à pas', source: 'Notre animation', navigateur: true,
+        desc: 'Écris les ordres d’un robot, prédis son arrivée, puis exécute instruction par instruction.',
+        url: `${ICI}/programme-pas-a-pas.html`,
+        activites: ['s6-a01-5eme', 's6-a02-5eme'] },
+      { nom: 'MakeCode (micro:bit)', source: 'Microsoft', navigateur: true,
+        desc: 'Programmer en blocs et voir le même programme en Python, avec un simulateur.',
+        url: 'https://makecode.microbit.org/',
+        activites: ['s4-a01-3eme', 's4-a02-3eme', 's4-a03-3eme', 's4-a04-3eme', 's6-a05-3eme'] },
+      { nom: 'Teachable Machine', source: 'Google', navigateur: true,
+        desc: 'Entraîner un petit modèle qui reconnaît des images, et découvrir ses erreurs.',
+        url: 'https://teachablemachine.withgoogle.com/',
+        activites: ['s4-a05-3eme'] },
       { nom: "Chaîne d'énergie · Chaîne d'information", source: 'Techno-Flash', navigateur: true,
         desc: 'Les deux chaînes en animation — le cœur de la synthèse à réviser.',
         url: 'https://techno-flash.com/animations/chaine_information/chaine_information.html',
@@ -233,17 +276,20 @@ export const simulateurs: GroupeSimulateurs[] = [
     items: [
       { nom: 'Les familles de matériaux', source: 'Techno-Flash', navigateur: true,
         desc: 'Métalliques, organiques, minéraux, composites — à croiser avec la synthèse.',
-        url: 'https://techno-flash.com/animations/familles_materiaux2/familles_materiaux.html' },
+        url: 'https://techno-flash.com/animations/familles_materiaux2/familles_materiaux.html',
+        activites2027: ['s5-a04-5eme'] },
       { nom: 'La résistance des matériaux', source: 'Techno-Flash', navigateur: true,
         desc: 'Flexion, traction, compression : pourquoi une feuille pliée devient rigide.',
-        url: 'https://techno-flash.com/animations/resistance_materiaux/resistance_materiaux.html' },
+        url: 'https://techno-flash.com/animations/resistance_materiaux/resistance_materiaux.html',
+        activites2027: ['s5-a04-5eme', 's5-a06-4eme'] },
     ],
   },
 ];
 
 /** Les simulateurs à proposer sur la page d'une activité donnée. */
 export const simulateursDe = (slug: string): Simulateur[] =>
-  simulateurs.flatMap(g => g.items).filter(s => s.activites?.includes(slug));
+  simulateurs.flatMap(g => g.items).filter(s =>
+    (slug in activites2027 ? s.activites2027 ?? s.activites : s.activites)?.includes(slug));
 
 export const nbSimulateurs = simulateurs.reduce((n, g) => n + g.items.length, 0);
 export const nbTermes = lexique.reduce((n, s) => n + s.termes.length, 0);

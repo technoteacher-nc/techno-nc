@@ -1,6 +1,127 @@
 {
  "quiz": [
   {
+   "id": "seq01-3eme",
+   "seq": "seq01",
+   "seqTitre": "Séquence 01 — Choisir un objet",
+   "niveau": "3eme",
+   "niveauLabel": "3ème",
+   "titre": "Choisir un objet — 3ème",
+   "sous": "Expérience utilisateur, réparabilité et choix argumenté.",
+   "questions": [
+    {
+     "q": "L'expérience utilisateur, c'est…",
+     "r": [
+      "le prix affiché de l'objet",
+      "ce que vit la personne qui s'en sert",
+      "la date de sa fabrication"
+     ],
+     "bonne": 2,
+     "expli": "On la mesure par un test ou un sondage, pas par le prix.",
+     "act": null
+    },
+    {
+     "q": "Pour montrer les réponses d'un sondage, on trace…",
+     "r": [
+      "un plan à l'échelle",
+      "un schéma électrique",
+      "un diagramme en bâtons"
+     ],
+     "bonne": 3,
+     "expli": "Chaque bâton montre combien de personnes ont donné la même réponse.",
+     "act": null
+    },
+    {
+     "q": "L'indice de réparabilité est une note sur…",
+     "r": [
+      "10",
+      "100",
+      "5"
+     ],
+     "bonne": 1,
+     "expli": "Il va de 0 à 10 : plus il est haut, plus l'objet se répare facilement.",
+     "act": null
+    },
+    {
+     "q": "Quel critère aide à réparer un appareil ?",
+     "r": [
+      "une couleur à la mode",
+      "des pièces de rechange disponibles",
+      "un emballage solide"
+     ],
+     "bonne": 2,
+     "expli": "Sans pièce de rechange, même un objet démontable finit à la poubelle.",
+     "act": null
+    },
+    {
+     "q": "Dans une analyse multicritère, le coefficient dit…",
+     "r": [
+      "le prix d'un critère",
+      "le nombre d'objets",
+      "l'importance d'un critère"
+     ],
+     "bonne": 3,
+     "expli": "Un critère avec un gros coefficient pèse plus dans le total.",
+     "act": null
+    },
+    {
+     "q": "Une note de 3 avec un coefficient 4 compte pour…",
+     "r": [
+      "7 points",
+      "12 points",
+      "4 points"
+     ],
+     "bonne": 2,
+     "expli": "On multiplie la note par le coefficient, puis on additionne les critères.",
+     "act": null
+    },
+    {
+     "q": "Les trois piliers du développement durable sont…",
+     "r": [
+      "rapide, solide, joli",
+      "social, économique, environnement",
+      "neuf, réparé, jeté"
+     ],
+     "bonne": 2,
+     "expli": "Un choix durable regarde les personnes, l'argent et la planète.",
+     "act": null
+    },
+    {
+     "q": "Une exigence qu'on peut vérifier est…",
+     "r": [
+      "pèse moins de 2 kg",
+      "est très pratique",
+      "plaît à tout le monde"
+     ],
+     "bonne": 1,
+     "expli": "Une valeur et une unité se mesurent ; une impression ne se vérifie pas.",
+     "act": null
+    },
+    {
+     "q": "Si on change les coefficients, le meilleur choix…",
+     "r": [
+      "peut changer",
+      "reste toujours le même",
+      "ne se calcule plus"
+     ],
+     "bonne": 1,
+     "expli": "Le choix dépend de ce qui compte le plus pour le besoin.",
+     "act": null
+    },
+    {
+     "q": "Avant de jeter un appareil en panne, on vérifie d'abord…",
+     "r": [
+      "sa couleur",
+      "son ancien prix",
+      "s'il peut être réparé"
+     ],
+     "bonne": 3,
+     "expli": "Réparer évite de fabriquer un objet de plus.",
+     "act": null
+    }
+   ]
+  },
+  {
    "id": "seq01-4eme",
    "seq": "seq01",
    "seqTitre": "Séquence 01 — L'ordinateur",
@@ -239,6 +360,127 @@
      "bonne": 3,
      "expli": "Le CDC dit ce qu'il faut OBTENIR, jamais comment le faire : c'est ce qui laisse plusieurs solutions possibles.",
      "act": "s1-a06-5eme"
+    }
+   ]
+  },
+  {
+   "id": "seq02-3eme",
+   "seq": "seq02",
+   "seqTitre": "Séquence 02 — Drone et chaînes",
+   "niveau": "3eme",
+   "niveauLabel": "3ème",
+   "titre": "Drone et chaînes — 3ème",
+   "sous": "Chaîne d'énergie, capteurs et données.",
+   "questions": [
+    {
+     "q": "Dans un drone, la batterie réalise la fonction…",
+     "r": [
+      "convertir",
+      "transmettre",
+      "alimenter"
+     ],
+     "bonne": 3,
+     "expli": "Elle fournit l'énergie au reste de la chaîne.",
+     "act": null
+    },
+    {
+     "q": "Un moteur électrique convertit l'énergie électrique en énergie…",
+     "r": [
+      "chimique",
+      "lumineuse",
+      "mécanique"
+     ],
+     "bonne": 3,
+     "expli": "Il fait tourner son axe, et l'axe fait tourner l'hélice.",
+     "act": null
+    },
+    {
+     "q": "Les hélices réalisent surtout la fonction…",
+     "r": [
+      "alimenter",
+      "transmettre",
+      "distribuer"
+     ],
+     "bonne": 2,
+     "expli": "Elles transmettent le mouvement du moteur à l'air.",
+     "act": null
+    },
+    {
+     "q": "Une information logique a…",
+     "r": [
+      "dix états",
+      "deux états seulement",
+      "une infinité de valeurs"
+     ],
+     "bonne": 2,
+     "expli": "Appuyé ou relâché, vrai ou faux : il n'y a que deux possibilités.",
+     "act": null
+    },
+    {
+     "q": "La température de l'air est une grandeur…",
+     "r": [
+      "logique",
+      "mécanique",
+      "analogique"
+     ],
+     "bonne": 3,
+     "expli": "Elle peut prendre une infinité de valeurs, et le programme la range dans un nombre.",
+     "act": null
+    },
+    {
+     "q": "Dans un programme, une réponse vrai ou faux est un…",
+     "r": [
+      "booléen",
+      "nombre décimal",
+      "texte long"
+     ],
+     "bonne": 1,
+     "expli": "Le booléen n'a que deux valeurs possibles.",
+     "act": null
+    },
+    {
+     "q": "Une commande donnée par le pilote passe par…",
+     "r": [
+      "l'hélice",
+      "le châssis",
+      "l'interface homme-machine"
+     ],
+     "bonne": 3,
+     "expli": "L'IHM permet à la personne de donner un ordre et de recevoir une information.",
+     "act": null
+    },
+    {
+     "q": "Un capteur à ultrasons sert à mesurer…",
+     "r": [
+      "une masse",
+      "une distance",
+      "une tension"
+     ],
+     "bonne": 2,
+     "expli": "Il envoie un son et mesure le temps que met son écho à revenir.",
+     "act": null
+    },
+    {
+     "q": "Sur un schéma bloc, on écrit sur les flèches…",
+     "r": [
+      "la forme d'énergie et son unité",
+      "le prix de la pièce",
+      "le nom du fabricant"
+     ],
+     "bonne": 1,
+     "expli": "Chaque flèche dit ce qui passe d'un bloc à l'autre.",
+     "act": null
+    },
+    {
+     "q": "La chaîne qui transporte les mesures jusqu'à la carte est la chaîne…",
+     "r": [
+      "d'information",
+      "d'énergie",
+      "de montage"
+     ],
+     "bonne": 1,
+     "expli": "Acquérir, traiter, communiquer : c'est la chaîne d'information.",
+     "act": null
     }
    ]
   },
@@ -485,6 +727,127 @@
    ]
   },
   {
+   "id": "seq03-3eme",
+   "seq": "seq03",
+   "seqTitre": "Séquence 03 — De Nouméa à Paris",
+   "niveau": "3eme",
+   "niveauLabel": "3ème",
+   "titre": "De Nouméa à Paris — 3ème",
+   "sous": "Paquets, routage, chiffrement et objets communicants.",
+   "questions": [
+    {
+     "q": "Un fichier envoyé sur Internet voyage en…",
+     "r": [
+      "un seul bloc",
+      "paquets",
+      "feuilles imprimées"
+     ],
+     "bonne": 2,
+     "expli": "Il est découpé en morceaux numérotés, puis remis dans l'ordre à l'arrivée.",
+     "act": null
+    },
+    {
+     "q": "L'appareil qui passe d'un réseau à un autre est…",
+     "r": [
+      "le clavier",
+      "l'écran",
+      "le routeur"
+     ],
+     "bonne": 3,
+     "expli": "Il lit l'adresse de destination et choisit par où faire passer le paquet.",
+     "act": null
+    },
+    {
+     "q": "Une table de routage dit…",
+     "r": [
+      "le mot de passe du réseau",
+      "la taille du fichier",
+      "à quel voisin passer le message"
+     ],
+     "bonne": 3,
+     "expli": "Chaque routeur connaît la prochaine étape, pas tout le trajet.",
+     "act": null
+    },
+    {
+     "q": "Si un routeur tombe en panne, le message peut…",
+     "r": [
+      "prendre un autre chemin",
+      "disparaître à coup sûr",
+      "revenir en papier"
+     ],
+     "bonne": 1,
+     "expli": "Un réseau bien conçu a plusieurs chemins possibles.",
+     "act": null
+    },
+    {
+     "q": "Chiffrer un message sert à…",
+     "r": [
+      "le rendre plus court",
+      "le rendre illisible aux autres",
+      "le faire arriver plus vite"
+     ],
+     "bonne": 2,
+     "expli": "Seul celui qui a la clé peut le lire.",
+     "act": null
+    },
+    {
+     "q": "La confidentialité veut dire que…",
+     "r": [
+      "seul le destinataire peut lire",
+      "tout le monde peut lire",
+      "personne ne peut écrire"
+     ],
+     "bonne": 1,
+     "expli": "C'est l'un des buts de la sécurité, avec l'intégrité et la disponibilité.",
+     "act": null
+    },
+    {
+     "q": "L'intégrité d'un message, c'est qu'il…",
+     "r": [
+      "n'a pas été envoyé",
+      "n'a pas de titre",
+      "n'a pas été modifié"
+     ],
+     "bonne": 3,
+     "expli": "Un message changé en route peut tromper celui qui le reçoit.",
+     "act": null
+    },
+    {
+     "q": "Deux machines d'un même réseau local doivent avoir…",
+     "r": [
+      "des adresses différentes",
+      "la même adresse",
+      "aucune adresse"
+     ],
+     "bonne": 1,
+     "expli": "Sinon on ne sait pas à laquelle envoyer les données.",
+     "act": null
+    },
+    {
+     "q": "Pour tester la liaison entre deux ordinateurs, on utilise…",
+     "r": [
+      "la calculatrice",
+      "la commande ping",
+      "le traitement de texte"
+     ],
+     "bonne": 2,
+     "expli": "La réponse montre que l'autre machine est bien joignable.",
+     "act": null
+    },
+    {
+     "q": "Pour qu'un objet en commande un autre, il faut d'abord qu'ils…",
+     "r": [
+      "communiquent sur un réseau",
+      "aient la même couleur",
+      "soient de la même marque"
+     ],
+     "bonne": 1,
+     "expli": "Sans liaison, la donnée ne peut pas arriver.",
+     "act": null
+    }
+   ]
+  },
+  {
    "id": "seq03-4eme",
    "seq": "seq03",
    "seqTitre": "Séquence 03 — Données et réseaux",
@@ -727,6 +1090,127 @@
    ]
   },
   {
+   "id": "seq04-3eme",
+   "seq": "seq04",
+   "seqTitre": "Séquence 04 — Programmer un robot",
+   "niveau": "3eme",
+   "niveauLabel": "3ème",
+   "titre": "Programmer un robot — 3ème",
+   "sous": "Données, fonctions, interface et modèle d'IA.",
+   "questions": [
+    {
+     "q": "Dans « si distance < 15 alors », la distance est une donnée…",
+     "r": [
+      "produite par le moteur",
+      "sans aucun type",
+      "utilisée par le programme"
+     ],
+     "bonne": 3,
+     "expli": "Le capteur la fournit, et le programme s'en sert pour décider.",
+     "act": null
+    },
+    {
+     "q": "Une fonction dans un programme, c'est…",
+     "r": [
+      "un capteur de plus",
+      "un groupe d'instructions nommé",
+      "une erreur à corriger"
+     ],
+     "bonne": 2,
+     "expli": "On l'écrit une fois et on l'appelle autant qu'on veut.",
+     "act": null
+    },
+    {
+     "q": "Tester une fonction seule permet de…",
+     "r": [
+      "trouver plus vite l'erreur",
+      "utiliser plus de piles",
+      "écrire plus de lignes"
+     ],
+     "bonne": 1,
+     "expli": "Dans un petit morceau, une erreur se repère mieux.",
+     "act": null
+    },
+    {
+     "q": "En Python, les lignes décalées sous « if »…",
+     "r": [
+      "sont toujours ignorées",
+      "sont des commentaires",
+      "dépendent de la condition"
+     ],
+     "bonne": 3,
+     "expli": "Le décalage dit quelles lignes font partie du « si ».",
+     "act": null
+    },
+    {
+     "q": "Un bouton sur la carte est une…",
+     "r": [
+      "sortie",
+      "entrée",
+      "conversion"
+     ],
+     "bonne": 2,
+     "expli": "Il permet à la personne de donner un ordre au système.",
+     "act": null
+    },
+    {
+     "q": "Un son joué par le robot est une…",
+     "r": [
+      "sortie",
+      "entrée",
+      "alimentation"
+     ],
+     "bonne": 1,
+     "expli": "Il informe la personne de ce que fait le système.",
+     "act": null
+    },
+    {
+     "q": "Une boucle « répéter toujours » sert à…",
+     "r": [
+      "arrêter le programme",
+      "recommencer les mesures",
+      "effacer la carte"
+     ],
+     "bonne": 2,
+     "expli": "Le robot doit surveiller sans cesse ce qui l'entoure.",
+     "act": null
+    },
+    {
+     "q": "Pour entraîner un modèle d'IA d'images, il faut…",
+     "r": [
+      "une seule photo",
+      "un écran plus grand",
+      "des exemples variés"
+     ],
+     "bonne": 3,
+     "expli": "Des exemples trop semblables créent un biais.",
+     "act": null
+    },
+    {
+     "q": "Un biais d'un modèle d'IA, c'est…",
+     "r": [
+      "une erreur due aux exemples",
+      "une panne de la prise",
+      "un fil débranché"
+     ],
+     "bonne": 1,
+     "expli": "Le modèle a appris un détail trompeur, comme la couleur du fond.",
+     "act": null
+    },
+    {
+     "q": "Pour vérifier un programme sur un robot, on…",
+     "r": [
+      "le teste dans plusieurs cas",
+      "le regarde sans le lancer",
+      "change de robot"
+     ],
+     "bonne": 1,
+     "expli": "Chaque condition doit être essayée au moins une fois.",
+     "act": null
+    }
+   ]
+  },
+  {
    "id": "seq04-4eme",
    "seq": "seq04",
    "seqTitre": "Séquence 04 — Cybersécurité",
@@ -897,7 +1381,7 @@
       "3018"
      ],
      "bonne": 3,
-     "expli": "Le 3018 est le numéro national contre les violences numériques : gratuit, confidentiel, sept jours sur sept.",
+     "expli": "Le 3018 aide contre les violences numériques. Depuis la Nouvelle-Calédonie, on le joint par tchat sur 3018.fr.",
      "act": "s4-a03-5eme"
     },
     {
@@ -965,6 +1449,127 @@
      "bonne": 3,
      "expli": "Avant 15 ans, l'accord d'un parent est exigé pour que tes données soient traitées.",
      "act": "s4-a02-5eme"
+    }
+   ]
+  },
+  {
+   "id": "seq05-3eme",
+   "seq": "seq05",
+   "seqTitre": "Séquence 05 — Réparer",
+   "niveau": "3eme",
+   "niveauLabel": "3ème",
+   "titre": "Réparer — 3ème",
+   "sous": "Hypothèses, protocole de dépannage et pièce sur mesure.",
+   "questions": [
+    {
+     "q": "Devant une panne, on commence par…",
+     "r": [
+      "changer tout l'appareil",
+      "peindre le boîtier",
+      "faire des hypothèses"
+     ],
+     "bonne": 3,
+     "expli": "Une hypothèse est une cause possible, qu'on va tester.",
+     "act": null
+    },
+    {
+     "q": "Pour trouver la cause, on teste…",
+     "r": [
+      "tout en même temps",
+      "une chose à la fois",
+      "au hasard"
+     ],
+     "bonne": 2,
+     "expli": "Sinon on ne sait pas quel changement a réparé.",
+     "act": null
+    },
+    {
+     "q": "Le premier test à faire est…",
+     "r": [
+      "le plus simple",
+      "le plus long",
+      "le plus coûteux"
+     ],
+     "bonne": 1,
+     "expli": "Vérifier les piles prend une minute et évite de démonter.",
+     "act": null
+    },
+    {
+     "q": "Un multimètre peut vérifier…",
+     "r": [
+      "la couleur d'un fil",
+      "le poids d'une vis",
+      "la tension d'une pile"
+     ],
+     "bonne": 3,
+     "expli": "Il mesure aussi la continuité : le courant passe-t-il ?",
+     "act": null
+    },
+    {
+     "q": "Avant d'ouvrir un appareil branché au secteur, on…",
+     "r": [
+      "l'allume",
+      "le débranche",
+      "le mouille"
+     ],
+     "bonne": 2,
+     "expli": "Le courant du secteur est dangereux, même appareil éteint.",
+     "act": null
+    },
+    {
+     "q": "Réparer, c'est…",
+     "r": [
+      "régler le problème durablement",
+      "cacher le défaut",
+      "le remettre à plus tard"
+     ],
+     "bonne": 1,
+     "expli": "Dépanner remet en marche vite ; réparer règle la cause.",
+     "act": null
+    },
+    {
+     "q": "Le jeu d'une pièce, c'est…",
+     "r": [
+      "son temps de fabrication",
+      "sa couleur d'origine",
+      "un petit espace pour l'emboîter"
+     ],
+     "bonne": 3,
+     "expli": "Sans jeu, une pièce imprimée ne rentre souvent pas.",
+     "act": null
+    },
+    {
+     "q": "Pour mesurer une petite pièce avec précision, on prend…",
+     "r": [
+      "un pied à coulisse",
+      "un mètre ruban",
+      "une balance"
+     ],
+     "bonne": 1,
+     "expli": "Il mesure les longueurs au dixième de millimètre près.",
+     "act": null
+    },
+    {
+     "q": "Avant de poser une pièce neuve, on…",
+     "r": [
+      "la colle sans regarder",
+      "contrôle ses dimensions",
+      "la jette"
+     ],
+     "bonne": 2,
+     "expli": "Une pièce hors tolérance peut casser ou bloquer.",
+     "act": null
+    },
+    {
+     "q": "Réparer au lieu de jeter permet surtout…",
+     "r": [
+      "d'augmenter le bruit",
+      "de consommer plus",
+      "de réduire les déchets"
+     ],
+     "bonne": 3,
+     "expli": "Un objet réparé évite d'en fabriquer un nouveau.",
+     "act": null
     }
    ]
   },
@@ -1211,6 +1816,127 @@
    ]
   },
   {
+   "id": "seq06-3eme",
+   "seq": "seq06",
+   "seqTitre": "Séquence 06 — Le projet",
+   "niveau": "3eme",
+   "niveauLabel": "3ème",
+   "titre": "Le projet — 3ème",
+   "sous": "Cahier des charges, choix, tests et revue de projet.",
+   "questions": [
+    {
+     "q": "Un projet commence par…",
+     "r": [
+      "le besoin",
+      "la peinture",
+      "la vente"
+     ],
+     "bonne": 1,
+     "expli": "On dit d'abord à quoi l'objet doit servir, et à qui.",
+     "act": null
+    },
+    {
+     "q": "Un cahier des charges contient…",
+     "r": [
+      "la liste des élèves",
+      "le prix de la salle",
+      "des exigences à vérifier"
+     ],
+     "bonne": 3,
+     "expli": "Chaque critère a un niveau qu'on pourra mesurer.",
+     "act": null
+    },
+    {
+     "q": "Une revue de projet sert à…",
+     "r": [
+      "recopier la notice",
+      "faire le point et décider",
+      "choisir les couleurs seulement"
+     ],
+     "bonne": 2,
+     "expli": "On y montre ce qui est fait, ce qui bloque et ce qu'on change.",
+     "act": null
+    },
+    {
+     "q": "Une batterie de 3 000 mAh alimente 30 mA pendant environ…",
+     "r": [
+      "10 heures",
+      "100 heures",
+      "1 000 heures"
+     ],
+     "bonne": 2,
+     "expli": "On divise la capacité par le courant : 3 000 ÷ 30 = 100.",
+     "act": null
+    },
+    {
+     "q": "Pour choisir un matériau, on regarde aussi…",
+     "r": [
+      "son nom le plus long",
+      "sa date de vente",
+      "son empreinte carbone"
+     ],
+     "bonne": 3,
+     "expli": "Les contraintes environnementales font partie du choix.",
+     "act": null
+    },
+    {
+     "q": "Un modèle 3D coté sert à…",
+     "r": [
+      "remplacer les tests",
+      "mesurer la température",
+      "piloter la fabrication"
+     ],
+     "bonne": 3,
+     "expli": "Les dimensions du modèle sont celles de la pièce fabriquée.",
+     "act": null
+    },
+    {
+     "q": "Une simulation de flexion permet de…",
+     "r": [
+      "fabriquer la pièce",
+      "peser l'élève",
+      "prévoir la déformation"
+     ],
+     "bonne": 3,
+     "expli": "On compare ensuite avec un essai réel.",
+     "act": null
+    },
+    {
+     "q": "Un bon protocole de test précise…",
+     "r": [
+      "le geste, le nombre d'essais, la réussite",
+      "seulement le nom de l'équipe",
+      "la couleur du boîtier"
+     ],
+     "bonne": 1,
+     "expli": "Une autre personne doit pouvoir refaire le même test.",
+     "act": null
+    },
+    {
+     "q": "Si le réel diffère de la simulation, on…",
+     "r": [
+      "efface la mesure",
+      "cherche la cause de l'écart",
+      "change l'exigence sans le dire"
+     ],
+     "bonne": 2,
+     "expli": "La simulation est un modèle simplifié de la réalité.",
+     "act": null
+    },
+    {
+     "q": "On valide un prototype quand…",
+     "r": [
+      "les exigences sont respectées",
+      "il est joli",
+      "il est terminé vite"
+     ],
+     "bonne": 1,
+     "expli": "Valider, c'est mesurer puis comparer au cahier des charges.",
+     "act": null
+    }
+   ]
+  },
+  {
    "id": "seq06-4eme",
    "seq": "seq06",
    "seqTitre": "Séquence 06 — MEI",
@@ -1449,6 +2175,127 @@
      "bonne": 1,
      "expli": "La boucle raccourcit le programme sans changer ce qu'il fait, donc sans changer le résultat.",
      "act": "s6-a02-5eme"
+    }
+   ]
+  },
+  {
+   "id": "seq07-3eme",
+   "seq": "seq07",
+   "seqTitre": "Séquence 07 — Innovation et IA",
+   "niveau": "3eme",
+   "niveauLabel": "3ème",
+   "titre": "Innovation et IA — 3ème",
+   "sous": "Découverte, innovation, IA générative et société.",
+   "questions": [
+    {
+     "q": "Une innovation de rupture…",
+     "r": [
+      "change la façon de faire",
+      "change seulement la couleur",
+      "ne change rien aux habitudes"
+     ],
+     "bonne": 1,
+     "expli": "Passer du disque à la musique en ligne a changé les achats et les métiers.",
+     "act": null
+    },
+    {
+     "q": "Le laser est une découverte qui a permis…",
+     "r": [
+      "l'invention de la roue",
+      "la fabrication du papier",
+      "la lecture des CD"
+     ],
+     "bonne": 3,
+     "expli": "Une découverte scientifique peut donner des objets nouveaux.",
+     "act": null
+    },
+    {
+     "q": "Un billet de bus sur téléphone est un exemple de…",
+     "r": [
+      "réparation",
+      "dématérialisation",
+      "conversion d'énergie"
+     ],
+     "bonne": 2,
+     "expli": "Le support en papier disparaît, l'information reste.",
+     "act": null
+    },
+    {
+     "q": "Un bon prompt précise le rôle, la tâche, le contexte et…",
+     "r": [
+      "la couleur",
+      "la météo",
+      "le format"
+     ],
+     "bonne": 3,
+     "expli": "Dire la forme attendue évite une réponse inutilisable.",
+     "act": null
+    },
+    {
+     "q": "Deux IA répondent différemment à la même question. On…",
+     "r": [
+      "vérifie avec une source fiable",
+      "croit la plus longue",
+      "tire au sort"
+     ],
+     "bonne": 1,
+     "expli": "Une IA peut se tromper avec beaucoup d'assurance.",
+     "act": null
+    },
+    {
+     "q": "Dans une demande à une IA, on évite de donner…",
+     "r": [
+      "son nom et son adresse",
+      "le format voulu",
+      "le sujet"
+     ],
+     "bonne": 1,
+     "expli": "Ce qu'on écrit peut être conservé par le service.",
+     "act": null
+    },
+    {
+     "q": "Une IA fonctionne sur des serveurs qui…",
+     "r": [
+      "ne consomment rien",
+      "consomment de l'énergie",
+      "produisent de l'eau"
+     ],
+     "bonne": 2,
+     "expli": "Des demandes précises évitent des essais inutiles.",
+     "act": null
+    },
+    {
+     "q": "Une voiture autonome reconnaît mal les piétons la nuit. Cause possible :",
+     "r": [
+      "des roues trop petites",
+      "trop peu d'images de nuit",
+      "un volant trop grand"
+     ],
+     "bonne": 2,
+     "expli": "Le modèle apprend ce qu'on lui montre : c'est un biais.",
+     "act": null
+    },
+    {
+     "q": "Une contrainte sociétale imposée à un objet peut être…",
+     "r": [
+      "des essais de sécurité obligatoires",
+      "une couleur préférée",
+      "un slogan publicitaire"
+     ],
+     "bonne": 1,
+     "expli": "La société fixe des règles pour protéger les personnes.",
+     "act": null
+    },
+    {
+     "q": "Un argumentaire court équilibré présente…",
+     "r": [
+      "seulement la publicité",
+      "seulement le prix",
+      "un avantage et un risque"
+     ],
+     "bonne": 3,
+     "expli": "Il aide à décider en regardant les deux côtés.",
+     "act": null
     }
    ]
   },

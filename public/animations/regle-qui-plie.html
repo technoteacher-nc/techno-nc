@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La règle qui plie — animation de Technologie</title>
+<meta name="description" content="Change le matériau, la largeur, l'épaisseur, la portée et la masse : regarde la règle plier.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+label{display:block;margin:10px 0 2px;font-weight:600}input[type=range]{width:100%;height:36px;accent-color:var(--th)}
+.gros{font:700 40px Rajdhani,system-ui,sans-serif}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>La règle qui plie</h1></header>
+<main>
+<p>Chez Tom, les planches de la terrasse s'enfoncent quand on marche dessus. Pour choisir les nouvelles, on essaie d'abord en petit, avec une règle.</p>
+<p>La règle est posée sur deux appuis. On met un poids au milieu. Elle descend : cette descente s'appelle la <strong>flèche</strong>.</p>
+<svg viewBox="0 0 600 230" role="img" aria-labelledby="titre-dessin">
+  <title id="titre-dessin">Dessin de la règle sur ses deux appuis</title>
+  <line id="repos" x1="60" y1="80" x2="540" y2="80" stroke="#8A94A3" stroke-width="2" stroke-dasharray="7 6"/>
+  <path id="regle" d="" fill="none" stroke="#2F7D32" stroke-linecap="round"/>
+  <path id="appui1" fill="#16324A"/><path id="appui2" fill="#16324A"/>
+  <rect id="poids" x="276" y="44" width="48" height="34" rx="4" fill="#16324A"/>
+  <text id="masse-txt" x="300" y="66" fill="#fff" font-size="14" text-anchor="middle"></text>
+  <text x="300" y="220" fill="#48607A" font-size="14" text-anchor="middle">Le dessin exagère la descente pour qu'on la voie.</text>
+</svg>
+<p>Flèche : <span class="gros" id="fleche" aria-live="polite"></span></p>
+
+<label for="mat">Matériau</label>
+<select id="mat"><option value="210000">acier</option><option value="70000">aluminium</option><option value="10000" selected>bois (pin)</option><option value="3000">plastique PLA</option></select>
+<label for="b">Largeur : <span id="vb"></span> mm</label><input type="range" id="b" min="10" max="80" step="5" value="30">
+<label for="h">Épaisseur : <span id="vh"></span> mm</label><input type="range" id="h" min="1" max="10" step="1" value="3">
+<label for="L">Distance entre les appuis : <span id="vL"></span> mm</label><input type="range" id="L" min="100" max="600" step="50" value="400">
+<label for="m">Masse posée : <span id="vm"></span> g</label><input type="range" id="m" min="50" max="1000" step="50" value="200">
+
+<h2>Prédis, puis vérifie</h2>
+<div class="defi">
+  <p id="question"></p>
+  <div class="barre" id="choix"></div>
+  <p class="retour" id="retour" role="status"></p>
+  <button id="suivant">Autre question</button>
+</div>
+
+<h2>Le défi de la terrasse</h2>
+<div class="defi"><p>Règle la distance sur <strong>400 mm</strong> et la masse sur <strong>500 g</strong>. Trouve un réglage où la flèche est <strong>inférieure à 1 mm</strong>. Puis trouve-en un autre, avec un autre matériau.</p><p class="retour" id="defi" role="status"></p></div>
+<p class="note">Modèle simplifié : deux appuis, charge au milieu, petite descente. Une vraie planche de bois ne donne pas exactement la même valeur.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const fleche = (E, b, h, L, m) => (m / 1000 * 9.81) * L ** 3 / (48 * E * b * h ** 3 / 12);
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: x < 10 ? 2 : x < 100 ? 1 : 0 });
+function dessiner() {
+  const E = +$('mat').value, b = +$('b').value, h = +$('h').value, L = +$('L').value, m = +$('m').value;
+  ['b', 'h', 'L', 'm'].forEach(k => $('v' + k).textContent = $(k).value);
+  const f = fleche(E, b, h, L, m);
+  const vu = Math.min(110, 34 * Math.log10(1 + f * 3));
+  const demi = 90 + (L - 100) / 500 * 170, g = 300 - demi, d = 300 + demi, y = 80;
+  $('regle').setAttribute('d', `M ${g - 25} ${y} L ${g} ${y} Q 300 ${y + 2 * vu} ${d} ${y} L ${d + 25} ${y}`);
+  $('regle').setAttribute('stroke-width', 3 + h * 1.6);
+  $('repos').setAttribute('x1', g); $('repos').setAttribute('x2', d);
+  [['appui1', g], ['appui2', d]].forEach(([id, x]) => $(id).setAttribute('d', `M ${x} ${y + 8} l -16 30 h 32 z`));
+  $('poids').setAttribute('y', y + vu - 38 - h); $('masse-txt').setAttribute('y', y + vu - 16 - h);
+  $('masse-txt').textContent = m + ' g';
+  $('fleche').textContent = f > L / 5 ? 'la règle casserait ou glisserait' : fr(f) + ' mm';
+  $('defi').textContent = (L === 400 && m === 500 && f < 1) ? 'Réussi : ' + fr(f) + ' mm avec ce réglage.' : '';
+}
+document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', dessiner));
+const Q = [
+  ['Tu doubles l\'épaisseur. La flèche est…', ['divisée par 2', 'divisée par 8', 'la même'], 1, 'Divisée par 8 : l\'épaisseur compte énormément. Essaie avec le curseur.'],
+  ['Tu doubles la largeur. La flèche est…', ['divisée par 8', 'doublée', 'divisée par 2'], 2, 'Divisée par 2 : deux règles côte à côte se partagent le poids.'],
+  ['Tu doubles la distance entre les appuis. La flèche est…', ['multipliée par 8', 'multipliée par 2', 'la même'], 0, 'Multipliée par 8 : c\'est pour cela qu\'on ajoute un appui au milieu d\'une étagère.'],
+  ['Tu doubles la masse. La flèche est…', ['la même', 'doublée', 'multipliée par 8'], 1, 'Doublée : deux fois plus de poids, deux fois plus de descente.'],
+  ['Même règle, même poids. Laquelle descend le moins ?', ['plastique PLA', 'bois', 'acier'], 2, 'L\'acier : à dimensions égales, il se déforme beaucoup moins.'],
+];
+let q = Math.floor(Math.random() * Q.length);
+function poser() {
+  const [t, ch, bon, pourquoi] = Q[q];
+  $('question').textContent = t; $('retour').textContent = ''; $('choix').textContent = '';
+  ch.forEach((c, i) => { const bt = document.createElement('button'); bt.textContent = c; bt.setAttribute('aria-pressed', 'false');
+    bt.onclick = () => { [...$('choix').children].forEach(x => x.setAttribute('aria-pressed', 'false')); bt.setAttribute('aria-pressed', 'true'); $('retour').textContent = (i === bon ? 'Oui. ' : 'Pas tout à fait. ') + pourquoi; };
+    $('choix').appendChild(bt); });
+}
+$('suivant').onclick = () => { q = (q + 1) % Q.length; poser(); };
+poser(); dessiner();
+</script>
+</body>
+</html>

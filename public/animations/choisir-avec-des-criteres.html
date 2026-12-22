@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choisir avec des critères — animation de Technologie</title>
+<meta name="description" content="Change l'importance de chaque critère et regarde si le meilleur choix change.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+input[type=range]{width:100%;height:36px;accent-color:var(--th)}
+.res{margin:8px 0}.res div{height:18px;background:var(--th);border-radius:4px}.res.gagnant div{background:var(--soleil)}
+td,th{text-align:center}td:first-child,th:first-child{text-align:left}.tableau{overflow-x:auto}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Choisir avec des critères</h1></header>
+<main>
+<div class="barre" id="cas"></div>
+<p id="contexte"></p>
+<div class="tableau"><table id="notes"></table></div>
+<p class="note">Notes d'exercice, de 1 à 4 : 4 est la meilleure.</p>
+<h2>Qu'est-ce qui compte le plus ?</h2>
+<div id="coefs"></div>
+<h2>Résultat</h2>
+<div id="res" role="status"></div>
+<div class="defi">1. Avant de bouger les curseurs, dis quelle solution va gagner.<br>2. Trouve des réglages qui font gagner une autre solution.<br>3. Explique à ton voisin pourquoi le « meilleur choix » dépend du besoin.</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const CAS = [
+  { nom: 'Lampe d\'un local à vélos', c: 'Le local n\'a pas de prise. La lampe doit marcher chaque soir.', s: ['Piles', 'Panneau solaire', 'Dynamo'], k: ['petit prix à l\'achat', 'aucun geste à faire', 'peu de déchets'], n: [[4, 2, 1], [1, 4, 4], [2, 1, 4]] },
+  { nom: 'Support de téléphone', c: 'La classe de sciences filme ses expériences.', s: ['Carton', 'Bois découpé', 'Plastique imprimé'], k: ['solide', 'rapide à fabriquer', 'facile à recycler'], n: [[1, 4, 4], [4, 3, 3], [3, 1, 2]] },
+  { nom: 'Gourde pour le camping', c: 'Une nuit sous la tente, il fait chaud le jour.', s: ['Plastique', 'Métal simple', 'Isotherme'], k: ['légère', 'garde l\'eau fraîche', 'petit prix'], n: [[4, 1, 4], [2, 2, 3], [1, 4, 1]] },
+];
+// n[solution][critère]
+let cas = 0, coef = [1, 1, 1];
+function charger(i) {
+  cas = i; coef = [1, 1, 1]; const c = CAS[i];
+  [...$('cas').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('contexte').textContent = c.c;
+  $('notes').innerHTML = '<tr><th>Critère</th>' + c.s.map(s => '<th>' + s + '</th>').join('') + '</tr>' + c.k.map((k, j) => '<tr><td>' + k + '</td>' + c.s.map((_, x) => '<td>' + c.n[x][j] + '</td>').join('') + '</tr>').join('');
+  $('coefs').textContent = '';
+  c.k.forEach((k, j) => { const l = document.createElement('label'); l.textContent = k + ' : coefficient 1'; const r = document.createElement('input'); r.type = 'range'; r.min = 1; r.max = 5; r.value = 1; r.oninput = () => { coef[j] = +r.value; l.firstChild.textContent = k + ' : coefficient ' + r.value; calc(); }; l.appendChild(r); l.style.display = 'block'; $('coefs').appendChild(l); });
+  calc();
+}
+function calc() {
+  const c = CAS[cas], t = c.s.map((_, x) => c.n[x].reduce((a, v, j) => a + v * coef[j], 0)), max = Math.max(...t), gagnants = t.filter(v => v === max).length;
+  $('res').innerHTML = c.s.map((s, x) => '<div class="res' + (t[x] === max ? ' gagnant' : '') + '"><strong>' + s + '</strong> : ' + c.n[x].map((v, j) => v + ' × ' + coef[j]).join(' + ') + ' = ' + t[x] + '<div style="width:' + Math.round(t[x] / 60 * 100) + '%"></div></div>').join('') + '<p class="retour">' + (gagnants > 1 ? 'Égalité : il faut préciser le besoin.' : 'En tête : ' + c.s[t.indexOf(max)] + '.') + '</p>';
+}
+CAS.forEach((c, i) => { const b = document.createElement('button'); b.textContent = c.nom; b.onclick = () => charger(i); $('cas').appendChild(b); });
+charger(0);
+</script>
+</body>
+</html>
