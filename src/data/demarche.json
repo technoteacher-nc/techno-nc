@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-21",
+  "genere": "2026-12-22",
   "programme": {
     "reference": "Programme de technologie du cycle 4 — BO n°9 du 29 février 2024",
     "url": "https://www.education.gouv.fr/bo/2024/Hebdo9/MENE2402580A",
@@ -47,7 +47,72 @@
         "libelle": "Thème 3 — Concevoir, écrire, tester et mettre au point un programme"
       }
     ],
-    "reperes": 38
+    "couverture": [
+      {
+        "niveau": "5eme",
+        "label": "5ème",
+        "total": 38,
+        "travailles": 35,
+        "manques": [
+          {
+            "texte": "Choisir un matériau parmi plusieurs proposés en fonction de leurs caractéristiques.",
+            "raison": "Les élèves découvrent les machines de l'atelier, mais ne choisissent pas encore un matériau."
+          },
+          {
+            "texte": "Choisir une source d'énergie parmi plusieurs proposées et une forme d'énergie possible.",
+            "raison": "Les énergies sont nommées et comparées dans le temps, sans qu'il y ait à en choisir une."
+          },
+          {
+            "texte": "Utiliser une simulation fournie pour valider la tenue mécanique d'un matériau.",
+            "raison": "Aucune simulation n'est utilisée : le pont est testé pour de vrai, au banc d'essai."
+          }
+        ]
+      },
+      {
+        "niveau": "4eme",
+        "label": "4ème",
+        "total": 38,
+        "travailles": 29,
+        "manques": [
+          {
+            "texte": "Choisir les appareils de mesure à utiliser pour mesurer une performance d'un OST à partir d'un protocole donné.",
+            "raison": "L'appareil de mesure est donné avec le protocole."
+          },
+          {
+            "texte": "Proposer un protocole permettant de vérifier l'origine d'un dysfonctionnement.",
+            "raison": "Les tests qui servent à trouver la panne sont donnés."
+          },
+          {
+            "texte": "Remplacer une pièce défectueuse sans protocole fourni (la pièce de remplacement étant fournie).",
+            "raison": "La souris se répare en suivant un protocole fourni, sans remplacer de pièce."
+          },
+          {
+            "texte": "Organiser un processus de conception et de réalisation dans une durée, avec des tâches identifiées.",
+            "raison": "Les étapes sont données : les élèves n'organisent pas encore le planning eux-mêmes."
+          },
+          {
+            "texte": "Comparer différents matériaux pour choisir le plus adapté.",
+            "raison": "La comparaison du carton et du plastique est facultative, à la fin du projet."
+          },
+          {
+            "texte": "Interfacer un objet technique avec un réseau.",
+            "raison": "Le réseau est simulé sur ordinateur ; aucun objet réel n'y est relié."
+          },
+          {
+            "texte": "Paramétrer une simulation fournie pour valider la tenue mécanique d'un matériau.",
+            "raison": "Aucune simulation n'est utilisée : les prototypes sont testés pour de vrai."
+          },
+          {
+            "texte": "Proposer un protocole de test pour valider la tenue mécanique d'un matériau.",
+            "raison": "Le protocole de test est donné, il n'est pas proposé par l'élève."
+          },
+          {
+            "texte": "Proposer un protocole de test pour valider le comportement et les performances d'un objet technique.",
+            "raison": "Le protocole du défi robot est donné, pour que tous soient jugés pareil."
+          }
+        ]
+      }
+    ]
   },
   "demarches": [
     {

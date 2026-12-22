@@ -241,11 +241,22 @@ const donneesLd = {
     <h2>Le programme suivi</h2>
     <p class="chapo">
       Ce site suit le <b>{d.programme.reference}</b>. Ce n'est pas une collection
-      d'idées : chaque activité est rattachée à un repère de progressivité du
-      programme, et les {d.programme.reperes} repères du cycle sont pointés un
-      par un — y compris les trois qui ne sont pas travaillés cette année, avec
-      la raison écrite.
+      d'idées : les activités s'appuient sur les repères de progressivité du
+      programme, 38 par niveau. Les fiches en ligne en travaillent{' '}
+      {d.programme.couverture.map((c, i) => <>{i > 0 && ' et '}<b>{c.travailles} en {c.label}</b></>)}.
+      Ce qui manque encore est écrit ici, avec la raison.
     </p>
+    {d.programme.couverture.map(c => (
+      <details class="seq">
+        <summary>
+          <span class="seq-nom">Ce qui n'est pas encore travaillé en {c.label}</span>
+          <span class="seq-meta">{c.manques.length} repères sur {c.total}</span>
+        </summary>
+        <ul class="competences">
+          {c.manques.map(m => <li><b>{m.texte}</b> {m.raison}</li>)}
+        </ul>
+      </details>
+    ))}
     <details class="seq">
       <summary><span class="seq-nom">Les {d.programme.competences.length} compétences de fin de cycle</span></summary>
       <ul class="competences">
