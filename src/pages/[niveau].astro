@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Citation from '../components/Citation.astro';
-import { getCollection } from 'astro:content';
+import { getActivites } from '../data/activites';
 import donneesQuiz from '../data/quiz.json';
 import demarche from '../data/demarche.json';
 import { THEMES, themeDe } from '../data/themes';
@@ -19,7 +19,7 @@ const { niveau } = Astro.params;
 const { label } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const acts = (await getCollection('activites')).filter(a => a.data.niveau === niveau);
+const acts = (await getActivites()).filter(a => a.data.niveau === niveau);
 
 // une section par séquence (triée par code de séquence), chaque séquence
 // garde sa propre chaîne numérotée 1 → N — les séquences ne se mélangent pas.

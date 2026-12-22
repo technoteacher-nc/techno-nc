@@ -1,5 +1,5 @@
 {
-  "genere": "2026-09-01",
+  "genere": "2026-12-21",
   "programme": {
     "reference": "Programme de technologie du cycle 4 — BO n°9 du 29 février 2024",
     "url": "https://www.education.gouv.fr/bo/2024/Hebdo9/MENE2402580A",
@@ -53,17 +53,17 @@
     {
       "cle": "investigation",
       "label": "Démarche d'investigation",
-      "nombre": 34
+      "nombre": 36
     },
     {
       "cle": "dirige",
       "label": "Travail dirigé",
-      "nombre": 14
+      "nombre": 15
     },
     {
       "cle": "tp",
       "label": "Travaux pratiques",
-      "nombre": 19
+      "nombre": 20
     },
     {
       "cle": "projet",
@@ -72,10 +72,10 @@
     }
   ],
   "chiffres": {
-    "activites": 79,
+    "activites": 83,
     "sequences": 6,
     "projets": 3,
-    "ebep": 79,
+    "ebep": 83,
     "termesLexique": 117,
     "quizSeries": 15,
     "quizQuestions": 150,
@@ -302,6 +302,18 @@
               "demarcheLabel": "Travaux pratiques",
               "objectif": "Tu sauras trouver la panne d'une souris et la réparer en suivant un protocole.",
               "projete": true,
+              "ebep": true
+            },
+            {
+              "slug": "s2-a09-5eme",
+              "code": "S2-A09",
+              "titre": "LE MINI-VENTILATEUR — LE CHEMIN DE L'ÉNERGIE",
+              "semaine": "BONUS",
+              "phase": "Analyser",
+              "demarche": "investigation",
+              "demarcheLabel": "Démarche d'investigation",
+              "objectif": "Tu sauras suivre l'énergie dans un ventilateur, des piles jusqu'à l'hélice.",
+              "projete": false,
               "ebep": true
             }
           ]
@@ -661,6 +673,18 @@
               "demarche": "tp",
               "demarcheLabel": "Travaux pratiques",
               "objectif": "Tu sauras implanter l'ouvrage sur ton plan et convertir la portée à l'échelle.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "pont-a4-planifier",
+              "code": "S5-A03 bis",
+              "titre": "50 minutes pour fabriquer le pont : planifier le travail",
+              "semaine": "BONUS",
+              "phase": "Fabriquer",
+              "demarche": "dirige",
+              "demarcheLabel": "Travail dirigé",
+              "objectif": "Tu sauras ranger des tâches et lire un diagramme de planification.",
               "projete": false,
               "ebep": true
             },
@@ -1212,6 +1236,30 @@
               "demarche": "projet",
               "demarcheLabel": "Démarche de projet",
               "objectif": "Tu sauras mesurer une performance et l'améliorer par essais successifs.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a05-4eme",
+              "code": "S6-A05",
+              "titre": "UNE LUMIÈRE SANS PRISE — CHOISIR SA SOURCE D'ÉNERGIE",
+              "semaine": "BONUS",
+              "phase": "Analyser",
+              "demarche": "investigation",
+              "demarcheLabel": "Démarche d'investigation",
+              "objectif": "Tu sauras comparer des sources d'énergie avec des chiffres et choisir la bonne.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a06-4eme",
+              "code": "S6-A06",
+              "titre": "LES MESURES DU DÉFI ROBOT — EXPLOITER UN TABLEUR",
+              "semaine": "BONUS",
+              "phase": "Analyser",
+              "demarche": "tp",
+              "demarcheLabel": "Travaux pratiques",
+              "objectif": "Tu sauras trier, filtrer et calculer dans un tableur pour tirer une conclusion.",
               "projete": false,
               "ebep": true
             }

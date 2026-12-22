@@ -8,7 +8,7 @@
 // l'élève voit est exactement ce qu'il doit obtenir. Aucun corrigé ici.
 import Base from '../../../layouts/Base.astro';
 import donnees from '../../../data/tutos.json';
-import { getCollection } from 'astro:content';
+import { getActivites } from '../../../data/activites';
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -25,7 +25,7 @@ const visuel = i => {
   return existsSync(f) ? readFileSync(f, 'utf8') : null;
 };
 
-const acts = await getCollection('activites');
+const acts = await getActivites();
 const activites = (tuto.lienActivites || [])
   .map(id => acts.find(a => a.id === id))
   .filter(Boolean);

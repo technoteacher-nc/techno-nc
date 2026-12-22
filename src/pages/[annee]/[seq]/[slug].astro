@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Citation from '../../../components/Citation.astro';
-import { getCollection } from 'astro:content';
+import { getActivites, estRefaite } from '../../../data/activites';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
 import { notionsDe } from '../../../data/consolidation';
 import demarche from '../../../data/demarche.json';
@@ -12,7 +12,7 @@ import { statSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 export async function getStaticPaths() {
-  const acts = await getCollection('activites');
+  const acts = await getActivites();
   return acts.map(a => {
     const freres = acts
       .filter(x => x.data.niveau === a.data.niveau && x.data.seq === a.data.seq)
@@ -36,7 +36,11 @@ const objectifsProg = objectifsDe(act.id);
 // dessinée et ses repères, les coups de pouce gradués, ce qui a quitté le
 // papier. Le schéma montre la question, jamais la réponse : la correction reste
 // chiffrée dans « Remplir en ligne ». La 3ème 2027 n'en a pas encore.
-const enr = (enrichissements.activites as Record<string, any>)[act.id] ?? null;
+// Une activité refaite en 2027 ne garde que les mots à masquer : schéma, étapes et
+// coups de pouce parlaient de l'ancienne fiche.
+const refaite = estRefaite(act.id);
+const enrFiche = (enrichissements.activites as Record<string, any>)[act.id] ?? null;
+const enr = refaite && enrFiche ? { masquerMots: enrFiche.masquerMots, tuSauras: enrFiche.tuSauras } as any : enrFiche;
 const visuelSvg = enr?.visuel
   ? readFileSync(path.join(process.cwd(), 'src', 'visuels', enr.visuel), 'utf8')
   : null;
@@ -81,7 +85,7 @@ const NIVEAU_CRCN = { 1: 'découverte', 2: 'application', 3: 'autonomie', 4: 'ex
 // Une version remplissable en ligne n'existe que si l'extraction du DOCX a
 // abouti (tools/extraire-fiches.cjs) : le bouton ne s'affiche que dans ce cas.
 const cheminFiche = path.join(process.cwd(), 'src', 'data', 'fiches', act.id + '.json');
-const aFicheEnLigne = existsSync(cheminFiche);
+const aFicheEnLigne = !refaite && existsSync(cheminFiche);
 
 // La citation de la fiche. Elle est imprimée en bas du PDF depuis le début, et
 // l'extraction la conserve — mais aucune page du site ne la montrait, sauf
@@ -253,7 +257,7 @@ const donneesLd = [
         <h2 class="etiquette" id="t-probleme">Problème</h2>
         <p class="probleme-texte">{question}</p>
         {laDemarche?.demarche === 'investigation' && (
-          <p class="probleme-note">Avant de commencer, écris ce que tu en penses : la fiche te laisse la place. Ça ne se note pas.</p>
+          <p class="probleme-note">{refaite ? 'Avant de commencer, vote sur ta fiche.' : 'Avant de commencer, écris ce que tu en penses : la fiche te laisse la place.'} Ça ne se note pas.</p>
         )}
       </section>
 

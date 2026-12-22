@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Citation from '../components/Citation.astro';
 import CetteSemaine from '../components/CetteSemaine.astro';
-import { getCollection } from 'astro:content';
+import { getActivites } from '../data/activites';
 
-const acts = await getCollection('activites');
+const acts = await getActivites();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const niveaux = [

@@ -5,11 +5,11 @@
 // navigateur, à partir du calendrier (src/data/calendrier.json) et de la
 // semaine de chaque activité. Sans JavaScript, ou hors année scolaire, le bloc
 // reste caché : il n'affiche jamais une semaine fausse.
-import { getCollection } from 'astro:content';
+import { getActivites } from '../data/activites';
 import calendrier from '../data/calendrier.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const acts = await getCollection('activites');
+const acts = await getActivites();
 const niveaux = [{ id: '5eme', label: '5ème' }, { id: '4eme', label: '4ème' }];
 const donnees = {
   ...calendrier,

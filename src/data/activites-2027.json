@@ -1,0 +1,195 @@
+{
+  "s1-a01-4eme": {
+    "titre": "Où est mon fichier ?",
+    "question": "Comment retrouver son fichier en quelques secondes ?",
+    "situation": [
+      "Trois élèves ont fait leur page de garde lundi. Jeudi, ils rouvrent le dossier de la classe.",
+      "Tom : « J'ai pourtant enregistré ! » Sia : « Moi aussi, mais lequel est le mien ? » Lina, elle, a déjà ouvert son fichier."
+    ],
+    "etapes": [
+      "Quel nom de fichier choisir ?",
+      "À quoi ressemble ma page de garde ?",
+      "Mon voisin retrouve-t-il mon fichier ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A01_PageDeGarde_4eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A01_PageDeGarde_4eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A01_PageDeGarde_4eme.pdf"
+  },
+  "s1-a01-5eme": {
+    "titre": "Où est mon fichier ?",
+    "question": "Comment retrouver son fichier en quelques secondes ?",
+    "situation": [
+      "Trois élèves ont fait leur page de garde lundi. Jeudi, ils rouvrent le dossier de la classe.",
+      "Tom : « J'ai pourtant enregistré ! » Sia : « Moi aussi, mais lequel est le mien ? » Lina, elle, a déjà ouvert son fichier."
+    ],
+    "etapes": [
+      "Quel nom de fichier choisir ?",
+      "À quoi ressemble ma page de garde ?",
+      "Mon voisin retrouve-t-il mon fichier ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A01_PageDeGarde_5eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A01_PageDeGarde_5eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A01_PageDeGarde_5eme.pdf"
+  },
+  "s1-a02-4eme": {
+    "titre": "Retrouve-la en dix secondes !",
+    "question": "Comment retrouver une fiche en dix secondes ?",
+    "situation": [
+      "Dans quatre mois, tu auras une vingtaine de fiches dans ton classeur.",
+      "Le professeur dit : « Prenez la fiche sur les périphériques. » Certains l'ont tout de suite. D'autres tournent les pages pendant trois minutes."
+    ],
+    "etapes": [
+      "Texte ou tableau : lequel est le plus rapide ?",
+      "À toi de fabriquer ton sommaire",
+      "Mon sommaire marche-t-il ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A02_Sommaire_4eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A02_Sommaire_4eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A02_Sommaire_4eme.pdf"
+  },
+  "s1-a02-5eme": {
+    "titre": "Retrouve-la en dix secondes !",
+    "question": "Comment retrouver une fiche en dix secondes ?",
+    "situation": [
+      "Dans quatre mois, tu auras une vingtaine de fiches dans ton classeur.",
+      "Le professeur dit : « Prenez la fiche sur les périphériques. » Certains l'ont tout de suite. D'autres tournent les pages pendant trois minutes."
+    ],
+    "etapes": [
+      "Texte ou tableau : lequel est le plus rapide ?",
+      "À toi de fabriquer ton sommaire",
+      "Mon sommaire marche-t-il ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A02_Sommaire_5eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A02_Sommaire_5eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A02_Sommaire_5eme.pdf"
+  },
+  "s1-a03-4eme": {
+    "titre": "Le poste 7 rame : on le jette, ou on le répare ?",
+    "question": "Faut-il racheter un ordinateur, ou changer une seule pièce ?",
+    "situation": [
+      "Lundi matin, salle informatique. Tout le monde travaille, sauf Téa : le poste 7 n'a pas fini de démarrer.",
+      "Le poste 8, acheté le même jour, est prêt depuis longtemps. Il est passé à l'atelier l'an dernier."
+    ],
+    "etapes": [
+      "Qu'y a-t-il dans la tour ?",
+      "Quelle pièce ralentit le poste 7 ?",
+      "Que décides-tu ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A03_UniteCentrale_4eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A03_UniteCentrale_4eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A03_UniteCentrale_4eme.pdf"
+  },
+  "s1-a03-5eme": {
+    "titre": "Coupure de courant : où est passé mon texte ?",
+    "question": "Pourquoi l'ordinateur a-t-il perdu le texte, mais pas la photo ?",
+    "situation": [
+      "Malo tape son exposé depuis vingt minutes. Clac ! Plus de courant dans tout le collège.",
+      "Il rallume. Son texte a disparu. Mais la photo qu'il a enregistrée hier est toujours là."
+    ],
+    "etapes": [
+      "Qu'y a-t-il dans la tour ?",
+      "Où va ce que tu tapes ?",
+      "Que conseilles-tu à Malo ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A03_UniteCentrale_5eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A03_UniteCentrale_5eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A03_UniteCentrale_5eme.pdf"
+  },
+  "s1-a04-4eme": {
+    "titre": "En direct dans dix minutes : que branches-tu ?",
+    "question": "Que faut-il brancher pour que les auditeurs entendent l'émission ?",
+    "situation": [
+      "Webradio du collège, 9 h 50. L'émission part en direct sur internet à 10 h.",
+      "L'ordinateur est sur la table. Quelqu'un a tout débranché pour faire le ménage."
+    ],
+    "etapes": [
+      "Où se branche chaque câble ?",
+      "Dans quel sens va l'information ?",
+      "9 h 58 : personne ne nous entend !"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A04_Peripheriques_4eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A04_Peripheriques_4eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A04_Peripheriques_4eme.pdf"
+  },
+  "s1-a04-5eme": {
+    "titre": "Mamie nous voit, mais elle ne nous entend pas !",
+    "question": "Quel appareil faut-il vérifier ?",
+    "situation": [
+      "Dimanche soir, appel vidéo avec mamie, qui habite à Lifou.",
+      "Elle sourit : elle nous voit. Mais on a beau crier, elle fait non de la tête. Elle n'entend rien.",
+      "Chez nous, tout va bien : on la voit et on l'entend."
+    ],
+    "etapes": [
+      "Dans quel sens va l'information ?",
+      "Quel chemin suit la voix ?",
+      "Où est la panne ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A04_Peripheriques_5eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A04_Peripheriques_5eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A04_Peripheriques_5eme.pdf"
+  },
+  "s1-a05-4eme": {
+    "titre": "La citerne est pleine, le robinet est à sec !",
+    "question": "Pourquoi l'eau n'arrive-t-elle pas au robinet ?",
+    "situation": [
+      "À Ouvéa, beaucoup de familles récupèrent l'eau de pluie. Il a plu toute la nuit : la citerne déborde.",
+      "Pourtant, ce matin, Joseph ouvre le robinet. Pas une goutte."
+    ],
+    "etapes": [
+      "Quel chemin suit l'eau ?",
+      "Qu'est-ce qui circule dans l'installation ?",
+      "Où est la panne ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A05_OST_4eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A05_OST_4eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A05_OST_4eme.pdf"
+  },
+  "s1-a05-5eme": {
+    "titre": "Préavis de cyclone : quelle lampe dans la caisse ?",
+    "question": "Quelle lampe Naïa doit-elle mettre dans la caisse ?",
+    "situation": [
+      "La radio annonce le préavis. À Houaïlou, la famille de Naïa prépare la caisse : eau, riz, radio, pansements.",
+      "Il reste la lumière. Le courant sera peut-être coupé trois soirs, et l'eau peut entrer dans la maison."
+    ],
+    "etapes": [
+      "Fabriqué par l'humain, ou donné par la nature ?",
+      "Que doit faire la lampe ?",
+      "Quelle lampe respecte tout ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A05_OST_5eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A05_OST_5eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A05_OST_5eme.pdf"
+  },
+  "s1-a06-4eme": {
+    "titre": "« Des casques légers et pas trop chers »",
+    "question": "Comment écrire la commande pour qu'on puisse la vérifier ?",
+    "situation": [
+      "Le collège commande 30 casques pour la salle informatique. Trois vendeurs répondent. Chacun jure que le sien est léger et pas trop cher.",
+      "La gestionnaire ne peut pas trancher."
+    ],
+    "etapes": [
+      "Quels mots peut-on vérifier ?",
+      "Comment remplacer « léger » ?",
+      "Quel casque respecte tout ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_4eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_4eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A06_CahierDesCharges_4eme.pdf"
+  },
+  "s1-a06-5eme": {
+    "titre": "« Ce n'est pas ce que j'ai demandé ! »",
+    "question": "Comment écrire la commande pour recevoir le bon bureau ?",
+    "situation": [
+      "Le CDI attend un bureau pour son nouvel ordinateur. La documentaliste a écrit une seule ligne au magasin.",
+      "Le camion arrive. Il y a trois livraisons, toutes différentes. Aucune ne convient. Et le magasin répond : « On a respecté votre commande. »"
+    ],
+    "etapes": [
+      "Le magasin a-t-il raison ?",
+      "Que faut-il préciser ?",
+      "À toi de passer la commande"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_5eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_5eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A06_CahierDesCharges_5eme.pdf"
+  }
+}

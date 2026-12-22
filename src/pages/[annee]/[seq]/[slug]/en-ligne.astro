@@ -12,15 +12,15 @@
 
 import Base from '../../../../layouts/Base.astro';
 import FicheEnLigne from '../../../../components/FicheEnLigne.astro';
-import { getCollection } from 'astro:content';
+import { getActivites, estRefaite } from '../../../../data/activites';
 import fs from 'node:fs';
 import path from 'node:path';
 
 export async function getStaticPaths() {
-  const acts = await getCollection('activites');
+  const acts = await getActivites();
   const dossier = path.join(process.cwd(), 'src', 'data', 'fiches');
   return acts
-    .filter(a => fs.existsSync(path.join(dossier, a.id + '.json')))
+    .filter(a => !estRefaite(a.id) && fs.existsSync(path.join(dossier, a.id + '.json')))
     .map(a => {
       // Le corrigé voyage CHIFFRÉ dans la page (tools/gen-corriges-eleves.cjs).
       // Inline plutôt qu'en requête séparée : il reste disponible une fois la

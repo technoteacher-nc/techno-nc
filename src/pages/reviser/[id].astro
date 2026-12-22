@@ -14,7 +14,7 @@ import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
 import donnees from '../../data/quiz.json';
 import projets from '../../data/projets.json';
-import { getCollection } from 'astro:content';
+import { getActivites } from '../../data/activites';
 
 export function getStaticPaths() {
   return donnees.quiz.map(q => ({ params: { id: q.id }, props: { quiz: q } }));
@@ -27,7 +27,7 @@ const u = p => base + p;
 // Où renvoyer l'élève quand il a raté une question. Le lien est résolu ICI, au
 // build, et non dans le script : l'année et la séquence sont connues du site,
 // elles n'ont pas à être devinées côté navigateur.
-const activites = await getCollection('activites');
+const activites = await getActivites();
 const parSlug = new Map(activites.map(a => [a.id, a]));
 
 const projetDuNiveau = projets.projets.find(p => p.niveau === quiz.niveau);
