@@ -13,7 +13,11 @@
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A01_PageDeGarde_4eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A01_PageDeGarde_4eme.docx",
-    "ebepPdf": "/2027/seq01/EBEP_S1-A01_PageDeGarde_4eme.pdf"
+    "ebepPdf": "/2027/seq01/EBEP_S1-A01_PageDeGarde_4eme.pdf",
+    "aide": {
+      "nom": "Aide étape par étape",
+      "fichier": "/2027/seq01/RESSOURCE_S1-A01_PageDeGarde_4eme.pdf"
+    }
   },
   "s1-a01-5eme": {
     "titre": "Où est mon fichier ?",
@@ -29,7 +33,11 @@
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A01_PageDeGarde_5eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A01_PageDeGarde_5eme.docx",
-    "ebepPdf": "/2027/seq01/EBEP_S1-A01_PageDeGarde_5eme.pdf"
+    "ebepPdf": "/2027/seq01/EBEP_S1-A01_PageDeGarde_5eme.pdf",
+    "aide": {
+      "nom": "Aide étape par étape",
+      "fichier": "/2027/seq01/RESSOURCE_S1-A01_PageDeGarde_5eme.pdf"
+    }
   },
   "s1-a02-4eme": {
     "titre": "Retrouve-la en dix secondes !",

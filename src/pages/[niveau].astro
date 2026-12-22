@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Citation from '../components/Citation.astro';
+import Objet from '../components/Objet.astro';
+import Photo from '../components/Photo.astro';
+import Frise from '../components/Frise.astro';
 import { getActivites } from '../data/activites';
+import { vueSequence, deuxTemps } from '../data/sequences';
 import donneesQuiz from '../data/quiz.json';
-import demarche from '../data/demarche.json';
-import { THEMES, themeDe } from '../data/themes';
 import calendrier from '../data/calendrier.json';
 
 export async function getStaticPaths() {
@@ -39,9 +41,8 @@ const sequences = [...parSeq.entries()]
   .map(([code, v]) => ({
     code,
     titre: v.titre,
-    // La couleur du thème du programme, la même que le bandeau des pages
-    // d'activité : la séquence se reconnaît d'une page à l'autre.
-    theme: themeDe(demarche, v.items[0].id, v.items[0].data.theme),
+    // La couleur de la fiche papier, un objet, un nom d'élève (data/sequences.ts).
+    vue: vueSequence(code, niveau),
     quiz: quizExistants.has(`${code}-${niveau}`) ? `${code}-${niveau}` : null,
     items: v.items.sort((x, y) => x.data.code.localeCompare(y.data.code)),
   }));
@@ -50,15 +51,11 @@ const sequences = [...parSeq.entries()]
   titre={`${label} — Technologie, Académie Technologique`}
   description={`Activités de Technologie ${label}, toutes séquences, Collège d'Auteuil.`}>
 
-  <section class="hero leve">
-    <span class="eyebrow leve leve-1">{label}</span>
-    <h1 class="leve leve-1">Tes séquences de <em>Technologie</em></h1>
-    <p class="leve leve-2">
-      Choisis ta séquence ci-dessous. Dans chacune, les étapes sont dans l'ordre :
-      chaque activité part de ce que tu as produit à la précédente.
-    </p>
+  <section class="hero">
+    <h1>Technologie en {label}</h1>
+    <p>Choisis ta séquence. Le numéro est le même que sur ta fiche.</p>
     {niveau === '3eme' && (
-      <p class="hero-note leve leve-2">
+      <p class="hero-note">
         La 3ème se construit pour la rentrée 2027 : la séquence 02 est prête,
         les autres arrivent au fil de l'année.
       </p>
@@ -67,28 +64,29 @@ const sequences = [...parSeq.entries()]
 
   {/* Le sommaire : sur téléphone, la page fait cinq écrans de haut. Un élève
       qui cherche sa séquence y saute directement. */}
+  {sequences.length > 1 && (
   <nav class="seq-sommaire" aria-label="Séquences de l'année">
     {sequences.map(seq => (
-      <a href={`#${seq.code}`} data-sommaire={seq.code}>
-        <span class="seq-sommaire-num">{seq.code.replace('seq', '')}</span>
-        {seq.titre.split(' — ')[1] ?? seq.titre}
+      <a href={`#${seq.code}`} data-sommaire={seq.code} data-couleur={seq.vue.couleur}>
+        <Objet nom={seq.vue.objet} />
+        <span><span class="seq-sommaire-num">Séquence {seq.vue.numero}</span>{seq.vue.nom}</span>
       </a>
     ))}
   </nav>
+  )}
 
   {sequences.map(seq => (
     <section class="niveau-bloc" id={seq.code} aria-labelledby={`titre-${seq.code}`}
-             data-seq={seq.code} data-total={seq.items.length} data-theme={seq.theme || undefined}>
-      <div class="seq-tete">
-        <span class="seq-chiffre" aria-hidden="true">{seq.code.replace(/\D/g, '')}</span>
-        <div>
-          {seq.theme && <p class="seq-theme">{THEMES[seq.theme].court}</p>}
-          <h2 class="niveau-titre" id={`titre-${seq.code}`}>
-            {seq.titre}
-            <span>{seq.items.length} activité{seq.items.length > 1 ? 's' : ''}</span>
-          </h2>
+             data-seq={seq.code} data-total={seq.items.length} data-couleur={seq.vue.couleur}>
+      {/* L'ouverture : numéro, titre, photo, puis la frise. */}
+      <div class="ouverture">
+        <div class="ouverture-titre">
+          <p><span>Séquence </span>{seq.vue.numero}</p>
+          <h2 id={`titre-${seq.code}`}>{seq.vue.nom}</h2>
         </div>
+        <Photo nom={seq.vue.photo} objet={seq.vue.objet} />
       </div>
+      <Frise cle={seq.vue.frise} />
       {/* Avancement de la séquence, rempli par le navigateur. Il dit
           « ouvertes », jamais « réussies » : le site ne sait pas si l'élève a
           compris, et lui faire croire le contraire serait malhonnête. Caché
@@ -99,18 +97,14 @@ const sequences = [...parSeq.entries()]
         <span class="seq-avance-texte" data-avance-texte></span>
       </p>
       <ol class="chaine">
-        {seq.items.map((a, i) => (
+        {seq.items.map(a => (
           <li>
             <a class="maillon" data-phase={a.data.phase} data-slug={a.id} data-semaine={a.data.annee === calendrier.annee ? a.data.semaine : undefined} data-sequence={seq.code} href={`${base}/${a.data.annee}/${a.data.seq}/${a.id}`}>
-              <span class="num">{i + 1}</span>
+              <span class="num"><span class="hors-ecran">Activité </span>{Number(a.data.code.split('-A')[1])}</span>
               <span class="corps">
-                {/* le code est celui de l'en-tête de la fiche papier : c'est lui
-                    que l'élève a sous les yeux quand il cherche sa fiche */}
-                <span class="maillon-code">{a.data.code}</span>
-                {a.data.phase && <span class="phase">{a.data.phase}</span>}
-                <span class="titre">{a.data.titre}</span>
+                <span class="titre">{deuxTemps(a.data.titre)[0]}</span>
+                {deuxTemps(a.data.titre)[1] && <span class="maillon-suite">{deuxTemps(a.data.titre)[1]}</span>}
               </span>
-              <span class="aller" aria-hidden="true">→</span>
             </a>
           </li>
         ))}
@@ -118,7 +112,7 @@ const sequences = [...parSeq.entries()]
       {seq.quiz && (
         <p class="seq-quiz">
           <a href={`${base}/reviser/${seq.quiz}`}>
-            Réviser cette séquence en quiz
+            Faire le quiz de la séquence
             <span aria-hidden="true">→</span>
           </a>
           <span class="seq-quiz-note">Correction immédiate, aucune note.</span>

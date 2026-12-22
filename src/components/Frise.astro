@@ -1,0 +1,16 @@
+---
+// La frise « Au cours du temps ». Les dates sont régulièrement espacées : ce n'est
+// pas une échelle, donc pas de graduations. Sur téléphone, elle se fait glisser.
+import { FRISES } from '../data/frises';
+const { cle } = Astro.props;
+const f = FRISES[cle];
+if (!f) throw new Error(`Frise.astro : pas de frise « ${cle} » dans frises.ts`);
+---
+<div class="frise">
+  <p class="frise-titre"><span>Au cours du temps</span> {f.titre}</p>
+  <div class="frise-piste" tabindex="0" role="group" aria-label={`Frise : ${f.titre}`}>
+    <ol>
+      {f.dates.map(([quand, quoi]) => <li><b>{quand}</b><span>{quoi}</span></li>)}
+    </ol>
+  </div>
+</div>

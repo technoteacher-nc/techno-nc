@@ -36,12 +36,12 @@ const activites = (tuto.lienActivites || [])
     <a href={u('/')}>Accueil</a> / <a href={u('/ressources')}>Ressources</a> / <a href={u('/ressources/tutos')}>Tutos</a> / {tuto.logiciel}
   </nav>
 
-  <header class="act-tete leve">
-    <div class="act-repere leve leve-1">
+  <header class="act-tete">
+    <div class="act-repere">
       <span class="eyebrow-mini">Tuto · {tuto.logiciel} · {tuto.etapes.length} étapes</span>
     </div>
-    <h1 class="leve leve-1">{tuto.titre}</h1>
-    <p class="question leve leve-2">{tuto.question}</p>
+    <h1>{tuto.titre}</h1>
+    <p class="question">{tuto.question}</p>
   </header>
 
   <section class="tuto-intro">

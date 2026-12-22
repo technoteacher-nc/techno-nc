@@ -7,11 +7,14 @@
 // Toute page lit getActivites(), jamais getCollection('activites').
 import { getCollection } from 'astro:content';
 import refaites from './activites-2027.json';
+import { casse } from './sequences';
 
 const R = refaites as Record<string, any>;
 export const estRefaite = (id: string) => id in R;
 
 export async function getActivites() {
-  return (await getCollection('activites')).map(a =>
-    estRefaite(a.id) ? { ...a, data: { ...a.data, ...R[a.id] } } : a);
+  return (await getCollection('activites')).map(a => {
+    const data = estRefaite(a.id) ? { ...a.data, ...R[a.id] } : a.data;
+    return { ...a, data: { ...data, titre: casse(data.titre) } };
+  });
 }

@@ -61,17 +61,17 @@ const donneesLd = {
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
-  <section class="hero leve">
-    <span class="eyebrow leve leve-1">La méthode, pas les fiches</span>
-    <h1 class="leve leve-1">Comment on <em>travaille</em> en technologie</h1>
-    <p class="leve leve-2">
+  <section class="hero">
+    <span class="eyebrow">La méthode, pas les fiches</span>
+    <h1>Comment on <em>travaille</em> en technologie</h1>
+    <p>
       Cette page dit ce qu'on fait pendant l'année, dans quel ordre, et pourquoi.
       Elle sert à l'élève qui reprend après une absence, à la famille qui veut
       comprendre, et à tout collègue qui voudrait réutiliser ce travail.
     </p>
   </section>
 
-  <section class="chiffres leve leve-3" aria-label="Le travail de l'année en chiffres">
+  <section class="chiffres" aria-label="Le travail de l'année en chiffres">
     <p><b>{d.chiffres.activites}</b><span>activités</span></p>
     <p><b>{d.chiffres.sequences}</b><span>séquences</span></p>
     <p><b>{d.chiffres.projets}</b><span>projets de fabrication</span></p>
@@ -268,7 +268,7 @@ const donneesLd = {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
     gap: .8rem;
-    margin: 0 0 2.6rem;
+    margin: 1.8rem 0 2.6rem;
   }
   .chiffres p {
     margin: 0;
@@ -287,7 +287,7 @@ const donneesLd = {
 
   .demarches { list-style: none; padding: 0; margin: 0; display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .9rem; }
-  .dem { border: 1px solid var(--trait, #d5d9de); border-left-width: 6px; border-radius: 0 10px 10px 0;
+  .dem { border: 2px solid var(--trait); border-radius: 14px;
     padding: .9rem 1.1rem; }
   .dem h3 { margin: 0 0 .15rem; font-size: 1.02rem; }
   .dem p { margin: .35rem 0 0; font-size: .93rem; }
@@ -295,10 +295,10 @@ const donneesLd = {
 
   /* Les quatre teintes sont distinguables aussi en niveaux de gris : la fiche
      est photocopiée en noir et blanc, et le tableau se lit sur papier. */
-  .dem--inv  { border-left-color: #1E7A5F; }
-  .dem--dir  { border-left-color: #8A5A00; }
-  .dem--tp   { border-left-color: #0A3D8F; }
-  .dem--proj { border-left-color: #7A2E86; }
+  .dem--inv  { border-color: #1E7A5F; }
+  .dem--dir  { border-color: #8A5A00; }
+  .dem--tp   { border-color: #0A3D8F; }
+  .dem--proj { border-color: #7A2E86; }
 
   .puce { display: inline-block; font-size: .8rem; padding: .12rem .5rem; border-radius: 999px;
     border: 1px solid currentColor; white-space: nowrap; }
@@ -316,7 +316,7 @@ const donneesLd = {
 
   .niveau { margin: 0 0 1.6rem; }
   .non-enseigne { margin: 0 0 .7rem; padding: .55rem .8rem; font-size: .9rem;
-    border-left: 4px solid var(--mine, #5b6572); background: var(--calque, #f2f4f7);
+    border-radius: 14px; background: var(--calque, #f2f4f7);
     border-radius: 0 6px 6px 0; max-width: 68ch; }
   .niveau-titre { margin: 1.4rem 0 .5rem; font-size: 1.15rem; }
 

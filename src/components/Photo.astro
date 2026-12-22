@@ -1,0 +1,16 @@
+---
+// Une photo d'ouverture (tools/gen-photos-site.cjs) avec son crédit. Sans photo
+// pour une séquence, l'objet dessiné prend sa place.
+import photos from '../data/photos.json';
+import Objet from './Objet.astro';
+const { nom, objet, presse = false } = Astro.props;
+const p = nom ? photos[nom] : null;
+if (nom && !p) throw new Error(`Photo.astro : « ${nom} » absente de photos.json`);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+{p ? (
+  <figure class="photo">
+    <img src={`${base}/photos/${nom}.webp`} alt={p.alt} width="900" height="520" loading={presse ? 'eager' : 'lazy'} decoding="async" />
+    <figcaption>Photo : {p.auteur}, {p.licence}</figcaption>
+  </figure>
+) : <div class="photo photo--objet"><Objet nom={objet} /></div>}

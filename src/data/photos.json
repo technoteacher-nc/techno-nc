@@ -1,0 +1,62 @@
+{
+ "ordinateur": {
+  "alt": "La carte mère d’un ordinateur, avec son processeur",
+  "auteur": "Mike Babcock",
+  "licence": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:GA-MA790XT-UD4P_Rev1.0_20090604.jpg"
+ },
+ "stylo": {
+  "alt": "Des stylos à quatre couleurs",
+  "auteur": "Almanaque Lusofonista",
+  "licence": "CC BY 3.0 br",
+  "source": "https://commons.wikimedia.org/wiki/File:BIC_portico_palace_art.JPG"
+ },
+ "montre": {
+  "alt": "Une montre connectée tenue dans une main",
+  "auteur": "Orangeboxes2",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:HOT_Watch_Smart_Watch_from_Kickstarter_01.JPG"
+ },
+ "drone": {
+  "alt": "Un drone à quatre hélices en vol, avec sa caméra",
+  "auteur": "Josh Sorenson",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg"
+ },
+ "reseau": {
+  "alt": "Des dizaines de câbles réseau branchés sur un commutateur",
+  "auteur": "Raysonho @ Open Grid Scheduler / Grid Engine",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg"
+ },
+ "cadenas": {
+  "alt": "Un cadenas à code",
+  "auteur": "Huskyherz",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Combination-lock-254923_1920.jpg"
+ },
+ "plan": {
+  "alt": "Le plan d’une maison dessiné à la main",
+  "auteur": "Ernest Geldart",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bungalow_drawing_--_Floor_Plan_MET_DP804276.jpg"
+ },
+ "code": {
+  "alt": "Des lignes de programme sur l’écran d’un ordinateur portable",
+  "auteur": "Marc Mueller seven11nash",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Macro_laptop_coding_(Unsplash).jpg"
+ },
+ "robot": {
+  "alt": "Sojourner, un robot à six roues, sur le sol de Mars en 1997",
+  "auteur": "NASA",
+  "licence": "domaine public",
+  "source": "https://commons.wikimedia.org/wiki/File:Sojourner_on_Mars_PIA01122.jpg"
+ },
+ "ampoule": {
+  "alt": "Une ampoule à LED dans sa douille",
+  "auteur": "Beendy234",
+  "licence": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Led_light_bulb.jpg"
+ }
+}

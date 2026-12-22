@@ -1,0 +1,8 @@
+---
+// Un objet dessiné (src/data/objets.ts). Décoratif : le nom de la séquence ou du
+// projet est toujours écrit à côté, un lecteur d'écran n'a donc rien à en dire.
+import { OBJETS } from '../data/objets';
+const { nom } = Astro.props;
+if (!OBJETS[nom]) throw new Error(`Objet.astro : « ${nom} » n'est pas dessiné dans objets.ts`);
+---
+<svg class="objet" viewBox="-4 -6 128 112" width="128" height="112" aria-hidden="true" focusable="false" set:html={OBJETS[nom].svg} />

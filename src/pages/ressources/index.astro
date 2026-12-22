@@ -9,6 +9,7 @@
 
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
+import Objet from '../../components/Objet.astro';
 import { syntheses, nbTermes, nbSimulateurs } from '../../data/ressources';
 import { nbNotions } from '../../data/consolidation';
 import tutos from '../../data/tutos.json';
@@ -19,6 +20,7 @@ const u = p => base + p;
 const entrees = [
   {
     titre: 'Fiches de synthèse',
+    objet: 'synthese', couleur: '2',
     quand: 'Avant une évaluation',
     resume: `Les ${syntheses.length} notions du cycle 4 résumées en une page chacune, avec schémas et quiz : les deux chaînes, le cycle de vie, les matériaux, le diagnostic de panne.`,
     compte: `${syntheses.length} fiches`,
@@ -26,6 +28,7 @@ const entrees = [
   },
   {
     titre: 'Lexique & consolidation',
+    objet: 'livre', couleur: '3',
     quand: 'Quand un mot bloque',
     resume: `Le vocabulaire de Technologie attendu au Brevet, et les notions de maths et de physique-chimie qui servent dans les activités : unités, conversions, échelles, pourcentages.`,
     compte: `${nbTermes} mots + ${nbNotions} notions`,
@@ -33,6 +36,7 @@ const entrees = [
   },
   {
     titre: 'Animations & logiciels',
+    objet: 'animation', couleur: '1',
     quand: 'Pour revoir en manipulant',
     resume: `Des animations et des logiciels gratuits, rangés par séquence. La plupart s'ouvrent directement dans le navigateur, sans rien installer.`,
     compte: `${nbSimulateurs} ressources`,
@@ -40,6 +44,7 @@ const entrees = [
   },
   {
     titre: 'Tutos logiciels',
+    objet: 'blocs', couleur: '4',
     quand: 'Pour apprendre un logiciel',
     resume: `Des tutos pas à pas : une action par étape, la valeur à taper au clavier et une vérification à chaque fois. Premier tuto : la cabane dans SketchUp.`,
     compte: `${tutos.tutos.length} tuto${tutos.tutos.length > 1 ? 's' : ''}`,
@@ -63,26 +68,21 @@ const donneesLd = {
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
-  <section class="hero leve">
-    <span class="eyebrow leve leve-1">Documents à conserver</span>
-    <h1 class="leve leve-1">Tes <em>ressources</em> de l'année</h1>
-    <p class="leve leve-2">
-      Ici, pas d'activité à rendre : ce qui sert toute l'année, en 5ème comme en
-      4ème. Choisis selon ce que tu cherches.
-    </p>
+  <section class="hero">
+    <h1>Qu'est-ce qui te bloque ?</h1>
+    <p>Un mot, une notion, un logiciel : choisis ce qui t'aide.</p>
   </section>
 
-  <div class="res-hub leve leve-3">
+  <div class="res-hub">
     {entrees.map(e => (
-      <a class="res-carte" href={u(e.href)}>
-        <span class="res-quand">{e.quand}</span>
-        <span class="res-titre">{e.titre}</span>
-        <p>{e.resume}</p>
-        <span class="cote">
-          <svg width="18" height="8" viewBox="0 0 18 8" aria-hidden="true"><path d="M0 4h18M0 4l3-2.5M0 4l3 2.5M18 4l-3-2.5M18 4l-3 2.5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
-          {e.compte}
+      <a class="res-carte carte-objet" href={u(e.href)} data-couleur={e.couleur}>
+        <Objet nom={e.objet} />
+        <span>
+          <span class="res-quand">{e.quand}</span>
+          <span class="res-titre">{e.titre}</span>
+          <span class="res-texte">{e.resume}</span>
+          <span class="res-compte">{e.compte}</span>
         </span>
-        <span class="aller" aria-hidden="true">→</span>
       </a>
     ))}
   </div>

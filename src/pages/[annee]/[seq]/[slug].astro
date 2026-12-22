@@ -1,6 +1,8 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Citation from '../../../components/Citation.astro';
+import Photo from '../../../components/Photo.astro';
+import { vueSequence, objetActivite, photoActivite, deuxTemps } from '../../../data/sequences';
 import { getActivites, estRefaite } from '../../../data/activites';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
 import { notionsDe } from '../../../data/consolidation';
@@ -28,6 +30,8 @@ export async function getStaticPaths() {
 
 const { act, prec, suiv, rang, total, etapes } = Astro.props;
 const d = act.data;
+const vue = vueSequence(d.seq, d.niveau);
+const [titre, sousTitre] = deuxTemps(d.titre);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
 const objectifsProg = objectifsDe(act.id);
@@ -178,24 +182,22 @@ const donneesLd = [
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
-  <div class="activite" data-theme={theme || undefined}>
+  <div class="activite" data-couleur={vue.couleur}>
   <nav class="fil" aria-label="Fil d'Ariane">
-    <a href={u('/')}>Accueil</a> / <a href={u('/' + d.niveau)}>{d.niveauLabel}</a> / <a href={u('/' + d.niveau) + '#' + d.seq}>{d.seqTitre}</a>
+    <a href={u('/')}>Accueil</a> / <a href={u('/' + d.niveau)}>{d.niveauLabel}</a> / <a href={u('/' + d.niveau) + '#' + d.seq}>Séquence {vue.numero}</a>
   </nav>
 
-  {/* LE BANDEAU DE CHAPITRE. Comme dans un manuel, la couleur dit le thème du
-      programme avant tout mot ; le nom du thème est écrit à côté (double
-      codage). En dessous, la séquence entière, étape par étape : l'élève voit
-      où il est, et peut sauter à une autre activité d'un geste. */}
-  <header class="bandeau leve">
-    <span class="bandeau-chiffre" aria-hidden="true">{d.seq.replace(/\D/g, '')}</span>
-    <p class="bandeau-theme">
-      {infoTheme && <span title={infoTheme.libelle}><span class="hors-ecran">Thème du programme : </span>{infoTheme.court}</span>}
-      <span class="bandeau-niveau">{d.niveauLabel}</span>
-    </p>
-    <p class="bandeau-seq">{d.seqTitre.replace(/^S[ée]quence\s*\d+\s*[—-]\s*/i, '')}</p>
-    <p class="bandeau-rang">Séquence {d.seq.replace(/\D/g, '').replace(/^0/, '') || d.seq} · activité {rang} sur {total}</p>
+  {/* LE BANDEAU a la couleur de la fiche papier (data/sequences.ts). En dessous du
+      titre, la séquence entière : l'élève voit où il est et saute d'un geste. */}
+  <header class="bandeau">
+    <div>
+      <p class="bandeau-seq">{d.niveauLabel} · Séquence {vue.numero} · {vue.nom}</p>
+      <h1>{titre}</h1>
+      {sousTitre && <p class="bandeau-sous">{sousTitre}</p>}
+    </div>
+    <Photo nom={photoActivite(act.id, d.seq, d.niveau)} objet={objetActivite(act.id, d.seq, d.niveau)} presse />
     <ol class="bandeau-etapes" aria-label="Les activités de la séquence">
+      <li aria-hidden="true">Activité</li>
       {etapes.map((e, i) => (
         <li>
           {e.id === act.id
@@ -206,34 +208,26 @@ const donneesLd = [
     </ol>
   </header>
 
-  <div class="act-ouverture">
-    <div class="act-repere leve leve-1">
-      {d.phase && <span class="phase" data-phase={d.phase}>{d.phase}</span>}
-      {laDemarche && <span class="demarche" data-demarche={laDemarche.demarche}>{laDemarche.demarcheLabel}</span>}
-    </div>
-    <h1 class="leve leve-1">{d.titre}</h1>
-
-    {/* La fiche papier passe en premier : c'est elle qu'on vient chercher, en
-        quelques secondes, depuis le QR code. Le reste de la page se lit après. */}
-    <div class="docs leve leve-2">
-      <a class="btn btn--fort" href={u(d.fichePdf)} download>
-        Télécharger la fiche{pFiche && <span class="btn-meta">PDF · {pFiche}</span>}
-      </a>
-      {d.ebepPdf && <a class="btn" href={u(d.ebepPdf)} download>
-        Version adaptée{pEbep && <span class="btn-meta">PDF · {pEbep}</span>}
-      </a>}
-      {aFicheEnLigne && <a class="btn" href={u(`/${d.annee}/${d.seq}/${act.id}/en-ligne`)}>
-        Remplir en ligne<span class="btn-meta">rattrapage · correction</span>
-      </a>}
-      <a class="btn" href={u(d.ficheDocx)} download>
-        Fiche modifiable{pDocx && <span class="btn-meta">DOCX · {pDocx}</span>}
-      </a>
-    </div>
+  {/* La fiche papier passe en premier : c'est elle qu'on vient chercher, en
+      quelques secondes, depuis le QR code. Le reste de la page se lit après. */}
+  <div class="docs act-docs">
+    <a class="btn btn--fort" href={u(d.fichePdf)} download>
+      Télécharger ma fiche{pFiche && <span class="btn-meta">PDF · {pFiche}</span>}
+    </a>
+    {aFicheEnLigne && <a class="btn" href={u(`/${d.annee}/${d.seq}/${act.id}/en-ligne`)}>
+      Remplir en ligne<span class="btn-meta">rattrapage · correction</span>
+    </a>}
+    {d.ebepPdf && <a class="btn" href={u(d.ebepPdf)} download>
+      Version adaptée{pEbep && <span class="btn-meta">PDF · {pEbep}</span>}
+    </a>}
+    {d.aide && <a class="btn" href={u(d.aide.fichier)} download>
+      {d.aide.nom}{poids(d.aide.fichier) && <span class="btn-meta">PDF · {poids(d.aide.fichier)}</span>}
+    </a>}
   </div>
 
   {/* LA DOUBLE PAGE. À gauche ce qu'on lit dans l'ordre — situation, problème,
       ce que tu vas faire ; en marge ce qu'on consulte — l'objectif, les mots. */}
-  <div class="double leve leve-3">
+  <div class="double">
     <div class="double-page">
       {(situation.length > 0 || visuelSvg) && (
         <section class="situation" aria-labelledby="t-situation">
@@ -298,15 +292,6 @@ const donneesLd = [
           <p>{objectifEleve}</p>
         </section>
       )}
-      {mots.length > 0 && (
-        <section class="marge-bloc" aria-labelledby="t-mots">
-          <h2 class="etiquette" id="t-mots">Les mots de l'activité</h2>
-          <dl class="marge-mots">
-            {mots.map(m => (<><dt>{m.mot}</dt><dd>{m.def}</dd></>))}
-          </dl>
-          <p class="marge-lien"><a href={u('/ressources/lexique')}>Tout le lexique →</a></p>
-        </section>
-      )}
       {d.materiel && (
         <section class="marge-bloc">
           <h2 class="etiquette">Matériel</h2>
@@ -315,6 +300,16 @@ const donneesLd = [
       )}
     </aside>
   </div>
+
+  {mots.length > 0 && (
+    <section class="mots" aria-labelledby="t-mots">
+      <h2 class="etiquette" id="t-mots">Les mots de l'activité</h2>
+      <dl>
+        {mots.map(m => (<div><dt>{m.mot}</dt><dd>{m.def}</dd></div>))}
+      </dl>
+      <p class="mots-lien"><a href={u('/ressources/lexique')}>Tout le lexique →</a></p>
+    </section>
+  )}
 
   {/* « JE RÉPONDS AU PROBLÈME », comme en bas de chaque double page du manuel :
       la question de départ revient, et la page dit où s'en vérifie la réponse. */}
@@ -378,7 +373,7 @@ const donneesLd = [
 
   {/* Les repères du programme intéressent le professeur et les parents, pas
       l'élève qui vient chercher sa fiche : repliés, sans JavaScript. */}
-  {(d.objectif || d.competences.length || objectifsProg.length || d.prerequis) && (
+  {(d.ficheDocx || d.objectif || d.competences.length) && (
     <details class="meta">
       <summary>Pour le professeur et les parents : objectif, compétences, prérequis</summary>
       <dl>
@@ -387,11 +382,14 @@ const donneesLd = [
         {objectifsProg.length > 0 && <><dt>Objectifs du programme</dt><dd><ul>{objectifsProg.map(o => <li>{o}</li>)}</ul></dd></>}
         {enr?.jeSais?.length > 0 && <><dt>Exemples de réussite</dt><dd><ul>{enr.jeSais.map(j => <li>{j}</li>)}</ul></dd></>}
         {d.prerequis && <><dt>Prérequis</dt><dd>{d.prerequis}</dd></>}
+        {infoTheme && <><dt>Thème du programme</dt><dd>{infoTheme.libelle}</dd></>}
+        {(d.phase || laDemarche) && <><dt>Démarche</dt><dd>{[laDemarche?.demarcheLabel, d.phase].filter(Boolean).join(', ')}</dd></>}
         {crcn.length > 0 && <><dt>Compétences numériques</dt><dd><ul>{crcn.map(c => (
           <li>{c.code} — {c.intitule} <i>({NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)})</i></li>
         ))}</ul></dd></>}
       </dl>
       <p class="meta-lien">
+        <a href={u(d.ficheDocx)} download>Fiche modifiable (Word{pDocx && `, ${pDocx}`})</a><br />
         Ce que veulent dire ces repères : <a href={u('/demarche')}>comment on travaille en technologie</a>.
       </p>
     </details>
@@ -408,13 +406,13 @@ const donneesLd = [
   <nav class="suite" aria-label="Activités voisines dans la séquence">
     {prec
       ? <a class="suite-lien" rel="prev" href={u(`/${prec.data.annee}/${prec.data.seq}/${prec.id}`)}>
-          <span class="suite-dir">← Étape {rang - 1} · {prec.data.phase}</span>
+          <span class="suite-dir">← Activité {rang - 1}</span>
           <span class="suite-titre">{prec.data.titre}</span>
         </a>
       : <span></span>}
     {suiv
       ? <a class="suite-lien suite-lien--droite" rel="next" href={u(`/${suiv.data.annee}/${suiv.data.seq}/${suiv.id}`)}>
-          <span class="suite-dir">Étape {rang + 1} · {suiv.data.phase} →</span>
+          <span class="suite-dir">Activité {rang + 1} →</span>
           <span class="suite-titre">{suiv.data.titre}</span>
         </a>
       : <span></span>}

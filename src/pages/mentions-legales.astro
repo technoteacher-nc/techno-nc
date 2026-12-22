@@ -35,16 +35,17 @@ const u = p => base + p;
 const RESPONSABLE = '';
 
 const DEPOT = 'https://github.com/technoteacher-nc/techno-nc';
+import photos from '../data/photos.json';
 ---
 <Base
   titre="Mentions légales"
   description="Éditeur, hébergement, données personnelles, accessibilité et conditions de réutilisation du site."
   robots="index,nofollow">
 
-  <section class="hero leve">
-    <span class="eyebrow leve leve-1">Informations obligatoires</span>
-    <h1 class="leve leve-1">Mentions <em>légales</em></h1>
-    <p class="leve leve-2">
+  <section class="hero">
+    <span class="eyebrow">Informations obligatoires</span>
+    <h1>Mentions <em>légales</em></h1>
+    <p>
       Qui publie ce site, où il est hébergé, ce qu'il fait de tes données, et ce
       que tu as le droit d'en faire.
     </p>
@@ -137,6 +138,14 @@ const DEPOT = 'https://github.com/technoteacher-nc/techno-nc';
       appareil comme le reste de tes réponses.
     </p>
 
+    <h2>Photographies</h2>
+    <p>Les photos du site sont libres de droits. Elles ont été recadrées.</p>
+    <ul>
+      {Object.values(photos).map(p => (
+        <li><a href={p.source} rel="noopener">{p.alt}</a> : {p.auteur}, {p.licence}, Wikimedia Commons</li>
+      ))}
+    </ul>
+
     <h2>Propriété intellectuelle et réutilisation</h2>
     <p>
       Les documents produits pour ce site — fiches d'activité, lexique, synthèses,
@@ -196,6 +205,6 @@ const DEPOT = 'https://github.com/technoteacher-nc/techno-nc';
   .ml ul { padding-left: 1.2rem; }
   .ml li { margin: .3rem 0; }
   .note { font-size: .92rem; color: var(--mine, #5b6572); }
-  .adresse { border-left: 3px solid var(--trait, #d5d9de); padding-left: .9rem;
+  .adresse { background: var(--calque); border-radius: 14px; padding: .8rem 1rem;
     font-style: normal; line-height: 1.5; }
 </style>

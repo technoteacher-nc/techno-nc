@@ -1,34 +1,37 @@
-/* techno-nc — « le processus, dessiné »
-   Sujet : concevoir un objet, du besoin à la fabrication.
-   La séquence EST une chaîne : A01 -> A06. Le site la rend visible. */
+/* techno-nc — le site de Technologie. Public : 11 à 14 ans.
+   Une couleur par séquence, la même que la fiche papier ; un objet technique
+   dessiné ; des numéros dans des carrés ; la bande graduée d'un mètre ruban,
+   parce qu'en Technologie on mesure. Titres droits, coins presque droits : la
+   première version, toute ronde et toute jaune, faisait « bébé » (user, 22/12/2026).
+   Pas de quadrillage ni de police « code » décorative : tics de production IA. */
 
 @font-face {
-  font-family: 'Space Grotesk';
+  font-family: 'Rajdhani';             /* libre (OFL), 16 Ko */
   font-style: normal;
   font-weight: 500 700;
   font-display: swap;                 /* le texte s'affiche avant la police : 3G */
-  src: url('/techno-nc/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2192, U+20AC;
+  size-adjust: 114%;                  /* dessinée petite : ramenée à la taille du texte courant */
+  src: url('/techno-nc/fonts/rajdhani-latin-700-normal.woff2') format('woff2');
 }
 
 :root {
-  --encre:    #11223D;   /* bleu de plan, texte */
-  --bleu:     #1C5FBF;   /* trait de construction, liens */
-  --vif:      #00B3A4;   /* accent vivant : la progression — ORNEMENT SEULEMENT.
-                            2,56:1 sur papier : jamais pour du texte qui informe. */
-  --vif-lisible: #0B7A70; /* le même turquoise, assombri jusqu'à 5,07:1 : c'est
-                            lui qu'on emploie dès que la couleur porte un mot. */
-  --papier:   #FCFCFA;
-  --calque:   #EDF1F6;   /* aplats froids */
-  --trait:    #C3CEDC;
-  --mine:     #5B6B80;
+  --encre:    #16324A;   /* texte, en-tête */
+  --bleu:     #0B5FA8;   /* liens */
+  --vif:      #178898;   /* ce qui avance : jauges, repères */
+  --vif-lisible: #0B6B78;
+  --nuit:     #0F2538;   /* en-tête et pied */
+  --soleil:   #FFC83D;   /* le mètre ruban, le « ? » du problème — jamais de texte blanc dessus */
+  --papier:   #FFFFFF;
+  --calque:   #EDF4F8;   /* aplats clairs */
+  --trait:    #C6D5E0;
+  --mine:     #48607A;
 
-  --display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --display: 'Rajdhani', 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;   /* ce qui se tape au clavier, seulement */
 
   --col: 64rem;
-  --r: 10px;
+  --r: 6px;
 
   /* LA JUSTIFICATION — la largeur des colonnes de texte.
 
@@ -81,36 +84,6 @@ body {
   line-height: 1.6;
 }
 
-/* papier millimétré : réservé à l'en-tête et au pied — jamais derrière le
-   texte courant, où il nuisait à la lisibilité. CSS pur, 0 requête, 0 poids. */
-.grille {
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--trait) 55%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--trait) 55%, transparent) 1px, transparent 1px);
-  background-size: 28px 28px;
-}
-
-/* apparition douce : jamais de rebond, jamais de propriété de layout animée */
-@keyframes leve {
-  from { opacity: 0; transform: translateY(10px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-.leve {
-  animation: leve .5s cubic-bezier(.16,1,.3,1) both;
-}
-.leve-1 { animation-delay: .04s; }
-.leve-2 { animation-delay: .11s; }
-.leve-3 { animation-delay: .18s; }
-
-/* ligne de cote : le motif de mesure du dessin technique, réutilisé comme
-   repère chiffré (nombre de séquences, d'activités...) plutôt qu'un simple texte */
-.cote {
-  display: inline-flex; align-items: center; gap: .4rem;
-  font-family: var(--mono); font-size: .74rem; color: var(--mine);
-  letter-spacing: .02em;
-}
-.cote svg { flex: none; color: var(--trait); }
-
 .wrap { max-width: var(--col); margin: 0 auto; padding: 0 1.25rem; }
 
 /* lien d'évitement : invisible jusqu'au focus clavier */
@@ -122,120 +95,6 @@ body {
   text-decoration: none; transition: top .15s;
 }
 .acces:focus-visible { top: 0; outline: 2px solid var(--vif); outline-offset: 2px; }
-
-/* ---------- en-tête ---------- */
-.site-head {
-  border-bottom: 1px solid var(--trait);
-  background-color: rgba(252, 252, 250, 0.92);
-  backdrop-filter: blur(8px);
-  position: sticky; top: 0; z-index: 10;
-}
-.site-head .wrap {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 1rem; padding-top: .85rem; padding-bottom: .85rem; flex-wrap: wrap;
-}
-.marque {
-  font-family: var(--display);
-  font-weight: 700; font-size: .95rem; letter-spacing: -.01em;
-  color: var(--encre); text-decoration: none;
-  display: inline-flex; align-items: center; gap: .5rem;
-}
-.marque::before {
-  content: ''; width: 10px; height: 10px; flex: none;
-  background: var(--vif); border-radius: 2px;
-  transform: rotate(45deg);
-}
-/* Sans le retour à la ligne, les cinq onglets font 419 px de large : sur un
-   téléphone de 375 px, TOUTE page du site débordait horizontalement — et
-   c'est par QR code, donc au téléphone, que les élèves arrivent. */
-.site-head nav { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
-.site-head nav a {
-  font-family: var(--display); font-weight: 600; font-size: .85rem;
-  color: var(--mine); text-decoration: none;
-  padding: .35rem .8rem; border-radius: 100px;
-  border: 1px solid transparent;
-}
-.site-head nav a:hover { color: var(--encre); background: var(--calque); }
-.site-head nav a[aria-current='page'] {
-  color: var(--papier); background: var(--encre); border-color: var(--encre);
-}
-.site-head nav a[aria-current='true'] { color: var(--encre); border-color: var(--encre); }
-/* Sur un écran de téléphone, la marque prend sa ligne et les cinq onglets
-   tiennent sur UNE ligne en dessous, répartis sur toute la largeur : un seul
-   onglet seul sur une deuxième ligne coûtait 30 px de hauteur sur chaque
-   écran. Le repli (flex-wrap) reste le filet sous 340 px. */
-@media (max-width: 30rem) {
-  .site-head .wrap { gap: .5rem; padding-top: .65rem; padding-bottom: .55rem; }
-  .site-head nav { width: 100%; justify-content: space-between; gap: .1rem; row-gap: .3rem; }
-  /* Six onglets depuis la 3ème : resserrés pour tenir encore sur une ligne. */
-  .site-head nav { flex-wrap: nowrap; gap: 0; }
-  .site-head nav a { padding: .3rem .34rem; font-size: .76rem; }
-}
-
-/* ---------- hero ---------- */
-.hero { padding: 3.5rem 0 1.5rem; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: .55rem;
-  font-family: var(--mono); font-size: .72rem; font-weight: 600;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--bleu);
-  margin-bottom: 1rem;
-}
-.eyebrow::before {
-  content: ''; width: 26px; height: 1px; background: var(--bleu);
-}
-.hero h1 {
-  font-family: var(--display);
-  font-size: clamp(2rem, 6.5vw, 3.4rem);
-  line-height: 1.02; letter-spacing: -.035em; font-weight: 700;
-  margin: 0 0 1rem; max-width: 16ch;
-}
-.hero h1 em {
-  font-style: normal; color: var(--bleu);
-  /* le trait de cote sous le mot-clé */
-  box-shadow: inset 0 -.14em 0 var(--vif);
-}
-/* Le chapeau reprend la mesure du texte courant. Il avait d'abord été posé
-   plus étroit — un chapeau se lit d'un coup d'œil —, mais au-dessus de blocs
-   larges de 696 px il se repliait sur trois lignes là où deux suffisaient :
-   la ligne courte ne se lisait plus comme un choix, elle se voyait comme un
-   défaut. La cohérence de la colonne prime. */
-.hero p { color: var(--mine); margin: 0; max-width: var(--mesure); font-size: 1.02rem; }
-.hero .hero-note { margin-top: .7rem; }
-
-/* ---------- accueil : cartes niveau ---------- */
-.accueil-niveaux {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem;
-  margin: 2.5rem 0 1rem; max-width: var(--boite);
-}
-.accueil-carte {
-  display: flex; flex-direction: column; gap: .6rem;
-  padding: 1.5rem 1.5rem 1.35rem;
-  border-radius: var(--r); border: 1.5px solid var(--trait);
-  background: var(--papier);
-  text-decoration: none; color: inherit; position: relative;
-  transition: border-color .15s, transform .15s;
-}
-.accueil-carte:hover { border-color: var(--encre); background: var(--calque); transform: translateY(-3px); }
-.accueil-carte:hover .aller { transform: translateX(3px); opacity: 1; }
-.accueil-carte:hover .accueil-icone { color: var(--vif); }
-.accueil-carte:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
-.accueil-icone {
-  color: var(--trait); transition: color .15s;
-}
-.accueil-carte-titre {
-  font-family: var(--display); font-weight: 700; font-size: 1.6rem;
-  letter-spacing: -.02em;
-}
-.accueil-carte-resume {
-  font-family: var(--mono); font-size: .74rem; color: var(--mine);
-  letter-spacing: .02em;
-}
-.accueil-carte .aller {
-  position: absolute; top: 1.4rem; right: 1.4rem;
-}
-@media (max-width: 32rem) {
-  .accueil-niveaux { grid-template-columns: 1fr; }
-}
 
 /* ---------- code couleur des phases (identité, jamais la seule porteuse
    de sens : le texte de la phase reste toujours visible à côté) ----------
@@ -265,36 +124,6 @@ body {
 [data-phase="Tester"]       { --phase: #0E7C7B;     --phase-encre: #0C6E6D; }
 [data-phase="Optimiser"]    { --phase: #8A6D1F;     --phase-encre: #7A6019; }
 
-/* ---------- page de niveau : la tête de séquence ----------
-   Le carré numéroté reprend la couleur du thème du programme, la même que le
-   bandeau des pages d'activité. Le nom du thème est écrit au-dessus du titre. */
-.seq-tete { display: flex; align-items: center; gap: 1rem; margin-bottom: .35rem; }
-.seq-chiffre {
-  flex: none; display: grid; place-items: center;
-  width: 3.1rem; height: 3.1rem; border-radius: 12px;
-  background: var(--th, var(--encre)); color: var(--papier);
-  font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.03em;
-}
-.seq-theme {
-  margin: 0 0 .15rem; color: var(--th, var(--mine));
-  font-family: var(--mono); font-size: .68rem; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase;
-}
-.seq-tete .niveau-titre { margin: 0; flex-wrap: wrap; row-gap: .1rem; }
-
-/* ---------- SIGNATURE : la chaîne du processus ---------- */
-.niveau-bloc { margin: 3rem 0 0; scroll-margin-top: 4.5rem; /* ancres sous l'en-tête collant */ }
-.niveau-titre {
-  font-family: var(--display); font-weight: 700;
-  font-size: 1.35rem; letter-spacing: -.02em;
-  margin: 0 0 .25rem;
-  display: flex; align-items: baseline; gap: .7rem;
-}
-.niveau-titre span {
-  font-family: var(--mono); font-size: .7rem; font-weight: 500;
-  color: var(--mine); letter-spacing: .08em;
-}
-
 /* Avancement d'une séquence. Discret par construction : une barre de 4 px et
    une ligne de texte, sous le titre. Ce n'est pas une récompense — le site ne
    sait pas si l'élève a compris —, c'est un repère : où j'en étais. */
@@ -311,7 +140,7 @@ body {
   background: var(--vif); border-radius: 2px;
 }
 .seq-avance-texte {
-  font-family: var(--mono); font-size: .68rem; letter-spacing: .06em;
+  font-family: var(--sans); font-size: .86rem;
   color: var(--mine);
 }
 /* Une séquence terminée se dit en toutes lettres, pas seulement en couleur :
@@ -335,81 +164,15 @@ body {
 .seq-quiz a span { transition: transform .15s ease; }
 .seq-quiz a:hover span { transform: translateX(3px); }
 .seq-quiz-note {
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .06em;
+  font-family: var(--sans); font-size: .86rem;
   color: var(--mine);
 }
 @media (prefers-reduced-motion: reduce) { .seq-quiz a span { transition: none; } }
 @media print { .seq-quiz { display: none; } }
-
-.chaine { list-style: none; margin: 1.25rem 0 0; padding: 0; position: relative; }
-
-.chaine li { position: relative; }
-
-/* le trait qui relie les maillons = la dépendance entre activités */
-.chaine li:not(:last-child)::before {
-  content: ''; position: absolute;
-  left: 19px; top: 44px; bottom: -6px; width: 2px;
-  background: linear-gradient(var(--trait) 60%, transparent 0);
-  background-size: 2px 7px;
-}
-
-.maillon {
-  display: grid;
-  grid-template-columns: 40px 1fr auto;
-  gap: 0 1rem; align-items: center;
-  padding: .6rem .75rem .6rem 0;
-  text-decoration: none; color: inherit;
-  border-radius: var(--r);
-}
-.maillon:hover { background: var(--calque); }
-.maillon:hover .num { border-color: var(--phase-encre, var(--vif)); color: var(--encre); }
-.maillon:hover .aller { transform: translateX(3px); opacity: 1; }
-.maillon:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
-
-.num {
-  grid-row: 1 / 3;
-  width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--papier);
-  /* la teinte lisible, jamais la teinte d'identité : ce numéro est du texte */
-  border: 2px solid var(--phase-encre, var(--trait));
-  font-family: var(--display); font-weight: 700; font-size: .95rem;
-  color: var(--phase-encre, var(--mine));
-  transition: border-color .15s, color .15s;
-}
-
-.corps { min-width: 0; }
-.maillon-code {
-  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .06em;
-  color: var(--mine); margin-right: .45rem;
-}
-.maillon-maintenant {
-  display: inline-block; margin-right: .45rem; padding: .12rem .5rem; border-radius: 100px;
-  font-family: var(--mono); font-size: .64rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  background: var(--encre); color: var(--papier);
-}
-.maillon--maintenant { background: var(--calque); }
-/* sommaire des séquences, en tête de la page de niveau */
-.seq-sommaire { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.5rem 0 0; max-width: var(--boite); }
-.seq-sommaire a {
-  display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: .3rem .8rem .3rem .35rem;
-  border: 1px solid var(--trait); border-radius: 100px; background: var(--papier);
-  font-family: var(--display); font-weight: 600; font-size: .85rem; color: var(--encre); text-decoration: none;
-}
-.seq-sommaire a:hover { background: var(--calque); }
-.seq-sommaire a:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
-.seq-sommaire-num {
-  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--calque); font-family: var(--mono); font-size: .72rem;
-}
-.seq-sommaire--maintenant { border-color: var(--encre) !important; }
-.seq-sommaire--maintenant .seq-sommaire-num { background: var(--encre); color: var(--papier); }
-.niveau-bloc { scroll-margin-top: 1rem; }
 .phase {
   display: inline-flex; align-items: center; gap: .35rem;
-  font-family: var(--mono); font-size: .64rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--encre);
-  padding: .18rem .55rem .18rem .45rem; border-radius: 100px;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--encre);
+  padding: .18rem .55rem .18rem .45rem; border-radius: 4px;
   background: color-mix(in srgb, var(--phase, var(--mine)) 15%, transparent);
 }
 .phase::before {
@@ -424,9 +187,8 @@ body {
    D'où une forme distincte : contour plutôt qu'aplat, pas de pastille ronde. */
 .demarche {
   display: inline-flex; align-items: center;
-  font-family: var(--mono); font-size: .64rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
-  padding: .16rem .55rem; border-radius: 100px;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600;
+  padding: .16rem .55rem; border-radius: 4px;
   border: 1px solid currentColor;
   color: var(--demarche-encre, var(--mine));
 }
@@ -438,47 +200,19 @@ body {
 .meta-lien { margin: .8rem 0 0; font-size: .85rem; color: var(--mine); }
 .titre {
   font-family: var(--display); font-weight: 600; font-size: 1.02rem;
-  line-height: 1.25; letter-spacing: -.01em;
+  line-height: 1.25;
   display: block; margin-top: .1rem;
-}
-.aller {
-  font-family: var(--mono); font-size: 1.1rem; color: var(--bleu);
-  opacity: .35; transition: transform .15s, opacity .15s;
-}
-
-@media (max-width: 32rem) {
-  .maillon { grid-template-columns: 34px 1fr; gap: 0 .8rem; }
-  .num { width: 34px; height: 34px; font-size: .85rem; }
-  .chaine li:not(:last-child)::before { left: 16px; top: 38px; }
-  .aller { display: none; }
 }
 
 /* ---------- page activité ---------- */
 .fil {
-  font-family: var(--mono); font-size: .74rem; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; color: var(--mine);
   padding: 1.5rem 0 0;
 }
 .fil a { color: var(--mine); }
 .fil a:hover { color: var(--bleu); }
-
-.act-tete { padding: .5rem 0 1.75rem; }
-.act-repere { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
 .eyebrow-mini {
-  font-family: var(--mono); font-size: .7rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--mine);
-}
-.act-tete h1 {
-  font-family: var(--display);
-  font-size: clamp(1.6rem, 5vw, 2.5rem);
-  line-height: 1.08; letter-spacing: -.03em; font-weight: 700;
-  margin: .6rem 0 .75rem;
-}
-.question {
-  font-size: 1.05rem; color: var(--mine); margin: 0; max-width: var(--mesure);
-}
-.question::before {
-  content: '?'; font-family: var(--display); font-weight: 700;
-  color: var(--vif); margin-right: .4rem;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
 }
 
 /* boutons */
@@ -486,7 +220,7 @@ body {
 .btn {
   font-family: var(--display); font-weight: 600; font-size: .88rem;
   text-decoration: none; padding: .7rem 1.15rem;
-  border-radius: 100px; border: 1.5px solid var(--trait);
+  border-radius: 4px; border: 1.5px solid var(--trait);
   color: var(--encre); background: var(--papier);
   display: inline-flex; align-items: center; gap: .45rem;
 }
@@ -497,8 +231,7 @@ body {
 }
 .btn--fort:hover { background: var(--bleu); border-color: var(--bleu); }
 .btn-meta {
-  font-family: var(--mono); font-weight: 500; font-size: .68rem;
-  letter-spacing: .04em; color: var(--mine);
+  font-family: var(--sans); font-weight: 500; font-size: .86rem; color: var(--mine);
   padding-left: .55rem; margin-left: .1rem;
   border-left: 1px solid var(--trait);
 }
@@ -511,8 +244,7 @@ body {
    charte. Ses repères numérotés renvoient aux questions écrites dessous en HTML
    (lisibles sur téléphone et par un lecteur d'écran). */
 .bloc-titre {
-  font-family: var(--display); font-weight: 700; font-size: 1.15rem;
-  letter-spacing: -.015em; margin: 0 0 .9rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin: 0 0 .9rem;
 }
 .parcours { margin: 2.25rem 0 0; max-width: var(--boite); }
 .situation-figure {
@@ -528,14 +260,14 @@ body {
 }
 .situation-reperes li::before {
   content: counter(repere); width: 1.75rem; height: 1.75rem; border-radius: 50%;
-  display: grid; place-items: center; background: var(--bleu); color: var(--papier);
+  display: grid; place-items: center; background: var(--th); color: var(--papier);
   font-family: var(--display); font-weight: 700; font-size: .9rem;
 }
 /* Coups de pouce : aide graduée sous chaque étape */
 .pouce { margin: .5rem 0 0; }
 .pouce summary {
   cursor: pointer; display: inline-flex; align-items: center; min-height: 24px; padding: .15rem 0;
-  font-family: var(--mono); font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--bleu);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--bleu);
 }
 .pouce summary:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; border-radius: 3px; }
 .pouce > p { margin: .35rem 0 0; padding: .6rem .8rem; background: var(--calque); border-radius: var(--r); max-width: var(--mesure); line-height: 1.5; }
@@ -569,15 +301,14 @@ body {
 .tuto-corps { display: grid; gap: .55rem; min-width: 0; }
 .tuto-corps h3 {
   display: flex; align-items: center; gap: .6rem; margin: 0;
-  font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em;
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem;
 }
 .tuto-num {
   flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center;
   background: var(--bleu); color: var(--papier); font-size: .9rem;
 }
 .tuto-etiquette {
-  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--mine); margin-right: .35rem;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine); margin-right: .35rem;
 }
 .tuto-outil { margin: 0; font-family: var(--display); font-weight: 600; }
 kbd {
@@ -605,7 +336,7 @@ kbd {
 .tuto-table { border-collapse: collapse; width: 100%; min-width: 20rem; font-size: .92rem; }
 .tuto-table th, .tuto-table td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--trait); vertical-align: top; }
 .tuto-table thead th {
-  font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; color: var(--mine);
 }
 .tuto-table tbody th { font-family: var(--display); font-weight: 600; white-space: nowrap; }
 .tuto-suite ul { margin: 0; padding-left: 1.1rem; line-height: 1.7; }
@@ -619,8 +350,7 @@ kbd {
   margin: 0; display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 1.5rem;
 }
 .meta dt {
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; color: var(--mine);
   padding: .75rem 0; border-top: 1px solid var(--trait);
 }
 /* La colonne de droite héritait de toute la largeur restante : 97 caractères
@@ -655,96 +385,6 @@ kbd {
 .qr--accueil img { width: 112px; height: 112px; }
 .qr--accueil p { font-size: .92rem; }
 
-/* ---------- page d'activité : la double page de manuel ----------
-   Ordre repris des manuels de collège : un bandeau de chapitre dont la couleur
-   dit le thème du programme, la situation, le problème, ce qu'on va faire,
-   et en marge l'objectif et les mots. La couleur ne porte jamais seule
-   l'information : le nom du thème est écrit dans le bandeau.
-
-   `--th`       la teinte forte : aplats sous du texte blanc (7,9:1 au moins)
-                et texte sur papier ou sur `--th-pale` (7,4:1 au moins).
-   `--th-pale`  le fond des encadrés. `--th-moyen` les filets. */
-.activite { --th: var(--encre); --th-pale: var(--calque); --th-moyen: var(--trait); }
-[data-theme="comprendre"] { --th: #0B4C92; --th-pale: #ECF4FF; --th-moyen: #BCD3F2; }
-[data-theme="usages"]     { --th: #095B41; --th-pale: #E9F8F0; --th-moyen: #B3DCC9; }
-[data-theme="numerique"]  { --th: #693375; --th-pale: #F9F0FB; --th-moyen: #E0C7E6; }
-[data-theme="concevoir"]  { --th: #763C00; --th-pale: #FDF1E7; --th-moyen: #EACAB0; }
-
-.bandeau {
-  position: relative; overflow: hidden;
-  margin: 1rem 0 0; padding: 1.35rem 1.5rem 1.3rem;
-  border-radius: 14px; background: var(--th); color: var(--papier);
-}
-/* Le numéro de séquence en très grand, comme un numéro de chapitre. Décor :
-   le même numéro est écrit en clair sous le titre. */
-.bandeau-chiffre {
-  position: absolute; right: .9rem; bottom: -.32em;
-  font-family: var(--display); font-weight: 700; font-size: clamp(6rem, 18vw, 9.5rem);
-  line-height: 1; letter-spacing: -.06em;
-  color: rgba(252, 252, 250, .13); pointer-events: none; user-select: none;
-}
-.bandeau > :not(.bandeau-chiffre) { position: relative; }
-.bandeau-theme {
-  display: flex; justify-content: space-between; align-items: center; gap: .8rem; flex-wrap: wrap;
-  margin: 0; font-family: var(--mono); font-size: .72rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase;
-}
-.bandeau-theme > span:first-child { display: inline-flex; align-items: center; gap: .55rem; }
-.bandeau-theme > span:first-child::before {
-  content: ''; width: 8px; height: 8px; flex: none;
-  background: var(--papier); border-radius: 1.5px; transform: rotate(45deg);
-}
-.bandeau-niveau {
-  padding: .18rem .65rem; border-radius: 100px;
-  border: 1px solid rgba(252, 252, 250, .55);
-}
-.bandeau-seq {
-  margin: .85rem 0 .15rem; max-width: 18ch;
-  font-family: var(--display); font-weight: 700; text-transform: uppercase;
-  font-size: clamp(1.75rem, 5.5vw, 2.7rem); line-height: 1; letter-spacing: -.025em;
-}
-.bandeau-rang { margin: 0; font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; opacity: .88; }
-
-/* Le plan de la séquence : une pastille par activité, reliées par un trait.
-   Celle où l'on est est pleine. Ce sont de vrais liens : on saute d'une
-   activité à l'autre sans repasser par la page du niveau. */
-.bandeau-etapes {
-  list-style: none; margin: 1.15rem 0 0; padding: 0;
-  display: flex; flex-wrap: wrap; align-items: center; row-gap: .5rem;
-}
-.bandeau-etapes li { display: flex; align-items: center; }
-.bandeau-etapes li + li::before {
-  content: ''; width: 1.1rem; height: 2px; background: rgba(252, 252, 250, .45);
-}
-.etape {
-  display: grid; place-items: center;
-  width: 2.5rem; height: 2.5rem; border-radius: 50%;       /* 40 px : cible tactile */
-  border: 2px solid rgba(252, 252, 250, .6);
-  font-family: var(--display); font-weight: 700; font-size: .95rem;
-  color: var(--papier); text-decoration: none;
-  transition: background-color .15s, border-color .15s;
-}
-a.etape:hover { background: rgba(252, 252, 250, .18); border-color: var(--papier); }
-a.etape:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
-.etape--ici { background: var(--papier); border-color: var(--papier); color: var(--th); }
-
-/* Sur téléphone, le trait entre deux pastilles raccourcit : six étapes tiennent
-   sur une ligne, au lieu d'en laisser une seule en dessous. */
-@media (max-width: 40rem) {
-  .bandeau { padding-left: 1.1rem; padding-right: 1.1rem; }
-  .bandeau-etapes li + li::before { width: .5rem; }
-}
-@media (max-width: 21rem) { .site-head nav { flex-wrap: wrap; } }
-
-.act-ouverture { padding: 1.75rem 0 .25rem; }
-.act-ouverture h1 {
-  font-family: var(--display);
-  font-size: clamp(1.6rem, 5vw, 2.5rem);
-  line-height: 1.08; letter-spacing: -.03em; font-weight: 700;
-  margin: .7rem 0 0; max-width: 24ch;
-}
-.act-ouverture .docs { margin-top: 1.4rem; }
-
 .double {
   display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem;
   gap: 2.75rem; align-items: start; margin: 2.75rem 0 0;
@@ -753,57 +393,16 @@ a.etape:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
   .double { grid-template-columns: 1fr; gap: 2rem; }
 }
 
-.etiquette {
-  display: inline-flex; align-items: center; gap: .5rem;
-  margin: 0 0 .65rem;
-  font-family: var(--mono); font-size: .72rem; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--th);
-}
-.etiquette::before {
-  content: ''; width: 7px; height: 7px; flex: none;
-  background: currentColor; border-radius: 1.5px; transform: rotate(45deg);
-}
-
 .situation {
-  padding: 1.25rem 1.4rem 1.1rem; border-radius: 12px;
+  padding: 1.25rem 1.4rem 1.1rem; border-radius: 6px;
   background: var(--th-pale);
 }
 .situation p { margin: 0 0 .55rem; max-width: var(--mesure); font-size: 1.02rem; }
 .situation p:last-child { margin-bottom: 0; }
 .situation p + .situation-figure { margin-top: 1rem; }
 
-/* Le problème : la phrase la plus grande de la page après le titre. Le « ? »
-   dans son disque est le repère que l'élève retrouve sur chaque activité. */
-.probleme {
-  display: grid; grid-template-columns: 2.9rem 1fr; gap: 0 1rem;
-  margin: 2.1rem 0 0;
-}
-.probleme > * { grid-column: 2; }
-.probleme::before {
-  content: '?'; grid-column: 1; grid-row: 1 / span 3;
-  width: 2.9rem; height: 2.9rem; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--th); color: var(--papier);
-  font-family: var(--display); font-weight: 700; font-size: 1.6rem; line-height: 1;
-}
-.probleme .etiquette { margin-bottom: .35rem; }
-.probleme-texte {
-  margin: 0; max-width: 34ch;
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.3rem, 3.4vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em;
-}
-.probleme-note { margin: .75rem 0 0; color: var(--mine); font-size: .92rem; max-width: var(--mesure); }
-
 .a-faire { margin: 2.4rem 0 0; }
 .a-faire ol { list-style: none; margin: 0; padding: 0; counter-reset: etape; }
-.a-faire li {
-  counter-increment: etape;
-  display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; align-items: center;
-  padding: .7rem 0; border-top: 1px solid var(--th-moyen);
-  font-family: var(--display); font-weight: 600; font-size: 1.05rem;
-  line-height: 1.3; letter-spacing: -.01em;
-}
-.a-faire li:first-child { border-top: none; }
 .a-faire li:has(.a-faire-detail, .pouce) { align-items: start; }
 .a-faire li:has(.a-faire-detail, .pouce) .a-faire-titre { padding-top: .45rem; }
 .a-faire-titre { margin: 0; }
@@ -813,36 +412,21 @@ a.etape:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
 .a-faire-detail { margin: .2rem 0 0; color: var(--mine); line-height: 1.5; max-width: var(--mesure); }
 .a-faire .pouce { margin-top: .25rem; }
 .a-faire .pouce summary { color: var(--th); }
-.a-faire li::before {
-  content: counter(etape);
-  width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  display: grid; place-items: center;
-  border: 2px solid var(--th); color: var(--th);
-  font-size: .95rem; font-weight: 700;
-}
 .a-faire-bonus {
-  margin-left: .55rem; padding: .12rem .5rem; border-radius: 100px;
+  margin-left: .55rem; padding: .12rem .5rem; border-radius: 4px;
   border: 1px solid var(--trait); vertical-align: .15em;
-  font-family: var(--mono); font-size: .62rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
 }
 
 .marge { display: grid; gap: 1rem; }
 .marge-bloc {
-  padding: 1.1rem 1.2rem; border-radius: 12px;
+  padding: 1.1rem 1.2rem; border-radius: 6px;
   border: 1.5px solid var(--trait); background: var(--papier);
 }
 .marge-bloc p { margin: 0; font-size: .93rem; line-height: 1.5; }
-.marge-objectif { background: var(--th); border-color: var(--th); color: var(--papier); }
-.marge-objectif .etiquette { color: var(--papier); }
-.marge-objectif p {
-  font-family: var(--display); font-weight: 600; font-size: 1.06rem;
-  line-height: 1.35; letter-spacing: -.01em;
-}
 .marge-mots { margin: 0; }
 .marge-mots dt {
-  font-family: var(--display); font-weight: 700; font-size: .98rem;
-  letter-spacing: -.01em; margin-top: .85rem; color: var(--th);
+  font-family: var(--display); font-weight: 700; font-size: .98rem; margin-top: .85rem; color: var(--th);
 }
 .marge-mots dt:first-of-type { margin-top: 0; }
 .marge-mots dd { margin: .15rem 0 0; color: var(--encre); font-size: .9rem; line-height: 1.5; }
@@ -853,11 +437,11 @@ a.etape:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
    compléter. La question de départ revient, la réponse est sur la fiche. */
 .reponse {
   margin: 2.75rem 0 0; padding: 1.35rem 1.5rem 1.25rem;
-  border: 2px dashed var(--th-moyen); border-radius: 14px;
+  border: 2px dashed var(--th-moyen); border-radius: 4px;
 }
 .reponse h2 {
   margin: 0 0 .5rem; color: var(--th);
-  font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em;
+  font-family: var(--display); font-weight: 700; font-size: 1.25rem;
 }
 .reponse p { margin: .5rem 0 0; max-width: var(--mesure); }
 .reponse-question { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
@@ -870,8 +454,7 @@ a.etape:focus-visible { outline: 2px solid var(--papier); outline-offset: 2px; }
 details.meta { border-top: 1px solid var(--trait); }
 details.meta summary {
   cursor: pointer; padding: 1rem 0; color: var(--mine);
-  font-family: var(--mono); font-size: .72rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600;
 }
 details.meta summary:hover { color: var(--encre); }
 details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
@@ -880,32 +463,6 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   .bandeau { background: none; color: var(--encre); border: 1.5px solid var(--encre); }
   .bandeau-chiffre, .bandeau-etapes { display: none; }
   .marge-objectif { background: none; color: var(--encre); }
-}
-
-/* ---------- accueil : à quoi sert ce site ----------
-   Trois usages, numérotés dans l'ordre où ils servent vraiment. Le
-   remplissage en ligne vient après, en note : c'est un recours, pas le mode
-   de travail — en classe on écrit à la main. */
-.accueil-roles { margin: 3rem 0 0; max-width: var(--boite); }
-.accueil-roles > h2 {
-  font-family: var(--display); font-weight: 700; font-size: 1.15rem;
-  letter-spacing: -.02em; margin: 0 0 1.25rem;
-}
-.roles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.roles li { display: grid; grid-template-columns: 2rem 1fr; gap: 0 .9rem; align-items: start; }
-.roles-num {
-  font-family: var(--mono); font-size: .8rem; font-weight: 600;
-  width: 2rem; height: 2rem; display: grid; place-items: center;
-  border: 1.5px solid var(--trait); border-radius: 50%; color: var(--bleu);
-}
-.roles h3 {
-  font-family: var(--display); font-weight: 700; font-size: 1rem;
-  margin: .25rem 0 .2rem; letter-spacing: -.01em;
-}
-.roles p { margin: 0; color: var(--mine); font-size: .93rem; line-height: 1.55; max-width: var(--mesure); }
-.roles-note {
-  margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--trait);
-  font-size: .9rem; color: var(--mine); line-height: 1.6; max-width: var(--mesure);
 }
 
 /* suite : étape précédente / suivante */
@@ -923,12 +480,11 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .suite-lien:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
 .suite-lien--droite { text-align: right; margin-left: auto; }
 .suite-dir {
-  font-family: var(--mono); font-size: .68rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
 }
 .suite-titre {
   font-family: var(--display); font-weight: 600; font-size: .95rem;
-  line-height: 1.3; color: var(--encre); letter-spacing: -.01em;
+  line-height: 1.3; color: var(--encre);
   /* un titre d'un seul mot long (« CYBERHARCÈLEMENT ») dépassait la demi-largeur
      d'un téléphone : on autorise la césure plutôt que le débordement. */
   hyphens: auto; overflow-wrap: anywhere;
@@ -939,20 +495,19 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .ressource-titre {
   font-family: var(--display);
   font-size: clamp(1.45rem, 4.5vw, 2.1rem);
-  line-height: 1.1; letter-spacing: -.025em; font-weight: 700;
+  line-height: 1.1; font-weight: 700;
   margin: .6rem 0 .75rem;
 }
 .lexique-section { margin: 2.75rem 0 0; }
 .lexique { margin: 1rem 0 0; }
 .lexique dt {
   font-family: var(--display); font-weight: 600; font-size: 1rem;
-  letter-spacing: -.01em;
   padding-top: .8rem; border-top: 1px solid var(--trait);
 }
 .lexique dt::before {
   content: ''; display: inline-block; width: 7px; height: 7px;
   margin-right: .55rem; border-radius: 2px;
-  background: var(--vif); transform: rotate(45deg) translateY(-1px);
+  background: var(--vif);
 }
 .lexique dd {
   margin: .3rem 0 .95rem; color: var(--mine); max-width: var(--mesure);
@@ -962,8 +517,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
    a quinze, et ce qu'on y cherche est une ligne précise — « ma séquence, mon
    niveau » — pas une vitrine à parcourir. */
 .synth-titre {
-  font-family: var(--display); font-weight: 700; font-size: 1.28rem;
-  letter-spacing: -.015em; margin: 2.4rem 0 .2rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.28rem; margin: 2.4rem 0 .2rem;
 }
 .synth-chapo {
   margin: .35rem 0 0; color: var(--mine); max-width: var(--mesure);
@@ -972,8 +526,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .synth-bloc { margin: 0; }
 .synth-groupe { margin: 1.4rem 0 0; }
 .synth-niveau {
-  font-family: var(--mono); font-size: .76rem; letter-spacing: .09em;
-  text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; color: var(--mine);
   margin: 0 0 .5rem; padding-bottom: .35rem;
   border-bottom: 1px solid var(--trait);
 }
@@ -985,7 +538,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .synth-quoi { display: flex; flex-direction: column; gap: .15rem; min-width: 16rem; flex: 1 1 20rem; }
 .synth-quoi strong { font-size: 1rem; line-height: 1.35; }
-.synth-compte { font-family: var(--mono); font-size: .74rem; color: var(--mine); }
+.synth-compte { font-family: var(--sans); font-size: .86rem; color: var(--mine); }
 .synth-ligne .docs { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
 @media (max-width: 40rem) {
   .synth-ligne { align-items: flex-start; }
@@ -1004,28 +557,13 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .synth-carte:hover { border-color: var(--encre); transform: translateY(-3px); }
 .synth-carte h3 {
-  font-family: var(--display); font-weight: 700; font-size: 1.15rem;
-  letter-spacing: -.015em; margin: 0;
+  font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin: 0;
 }
 .synth-carte p { margin: 0; color: var(--mine); font-size: .92rem; line-height: 1.5; }
 .synth-carte .docs { margin-top: .85rem; }
 @media (max-width: 40rem) {
   .synth-grille { grid-template-columns: 1fr; }
 }
-
-/* encart d'accueil vers le mode d'emploi */
-.accueil-mde {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1rem 1.5rem; margin: 2rem 0 0; padding: 1.35rem 1.5rem;
-  border-radius: var(--r); border: 1.5px solid var(--trait);
-  background: var(--calque);
-}
-.accueil-mde h2 {
-  font-family: var(--display); font-weight: 700; font-size: 1.15rem;
-  letter-spacing: -.02em; margin: 0 0 .35rem;
-}
-.accueil-mde p { margin: 0; color: var(--mine); max-width: var(--mesure); font-size: .95rem; line-height: 1.55; }
-.accueil-mde .btn { flex: none; }
 
 /* ---------- mode d'emploi élève ----------
    La numérotation n'est pas décorative : ces six étapes se font dans l'ordre,
@@ -1047,15 +585,14 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   color: var(--papier); background: var(--encre);
 }
 .mde-corps h2 {
-  font-family: var(--display); font-weight: 700; font-size: 1.2rem;
-  letter-spacing: -.02em; line-height: 1.25; margin: .35rem 0 .5rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.25; margin: .35rem 0 .5rem;
   text-wrap: balance;
 }
 .mde-corps p { margin: 0 0 .5rem; max-width: var(--mesure); line-height: 1.6; }
 .mde-corps p:last-child { margin-bottom: 0; }
 
 .mde-attention, .mde-astuce {
-  padding: .6rem .85rem; border-radius: 8px; font-size: .92rem;
+  padding: .6rem .85rem; border-radius: 4px; font-size: .92rem;
 }
 .mde-attention {
   background: color-mix(in srgb, #D9791E 14%, transparent);
@@ -1088,19 +625,18 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   margin: 1.1rem 0 0; padding-top: .9rem; border-top: 1px solid var(--trait);
 }
 .mots-notions-label {
-  font-family: var(--mono); font-size: .66rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
   margin-right: .3rem;
 }
 .mots-puce {
   display: inline-flex; align-items: baseline; gap: .3rem;
-  padding: .2rem .6rem; border-radius: 100px;
+  padding: .2rem .6rem; border-radius: 4px;
   background: var(--papier); border: 1px solid var(--trait);
   font-size: .84rem; color: var(--encre); text-decoration: none;
 }
 .mots-puce:hover { border-color: var(--bleu); color: var(--bleu); }
 .mots-puce:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
-.mots-puce em { font-style: normal; font-family: var(--mono); font-size: .74rem; color: var(--mine); }
+.mots-puce em { font-style: normal; font-family: var(--sans); font-size: .86rem; color: var(--mine); }
 /* « Pour revoir cette notion » : une ou deux animations, sur la fiche même */
 .plus-loin {
   margin: 2.25rem 0; padding: 1.15rem 1.35rem;
@@ -1108,27 +644,17 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   background: var(--papier);
 }
 .plus-loin h2 {
-  font-family: var(--mono); font-size: .7rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
   margin: 0 0 .85rem;
 }
 .plus-loin ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
 .plus-loin a {
-  font-family: var(--display); font-weight: 600; font-size: 1rem;
-  letter-spacing: -.01em; color: var(--encre); text-decoration: none;
+  font-family: var(--display); font-weight: 600; font-size: 1rem; color: var(--encre); text-decoration: none;
   display: inline-flex; align-items: baseline; gap: .3rem;
 }
 .plus-loin a:hover { color: var(--bleu); text-decoration: underline; text-underline-offset: 3px; }
 .plus-loin a:focus-visible { outline: 2px solid var(--bleu); outline-offset: 3px; border-radius: 3px; }
 .plus-loin p { margin: .15rem 0 0; color: var(--mine); font-size: .9rem; line-height: 1.5; }
-
-/* ---------- ressources : aiguillage et thèmes du lexique ----------
-   Une intention = une page. Les trois cartes affichent un décompte parce que
-   « 17 définitions » aide à décider de cliquer, là où « Lexique » seul ne dit
-   rien de ce qu'on va trouver. */
-
-.hero--court { padding-bottom: .5rem; }
-.hero--court h1 { max-width: 20ch; }
 
 .res-hub { display: grid; gap: 1rem; margin: 2.5rem 0 1rem; }
 .res-carte {
@@ -1143,12 +669,10 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .res-carte:hover .aller { transform: translateX(3px); opacity: 1; }
 .res-carte:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
 .res-quand {
-  font-family: var(--mono); font-size: .68rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--bleu);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--bleu);
 }
 .res-titre {
-  font-family: var(--display); font-weight: 700; font-size: 1.45rem;
-  letter-spacing: -.02em; line-height: 1.15;
+  font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.15;
 }
 .res-carte p { margin: .1rem 0 .35rem; color: var(--mine); max-width: var(--mesure); line-height: 1.55; }
 .res-carte .aller { position: absolute; top: 1.5rem; right: 1.5rem; }
@@ -1179,12 +703,10 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .lex-theme summary:hover { background: var(--calque); }
 .lex-theme summary:focus-visible { outline: 2px solid var(--bleu); outline-offset: -2px; }
 .lex-theme-titre {
-  font-family: var(--display); font-weight: 700; font-size: 1.02rem;
-  letter-spacing: -.015em; flex: 1 1 auto;
+  font-family: var(--display); font-weight: 700; font-size: 1.02rem; flex: 1 1 auto;
 }
 .lex-theme-meta {
-  font-family: var(--mono); font-size: .68rem; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; color: var(--mine);
 }
 .lex-theme .lexique { margin: 0; padding: 0 1.15rem 1rem; }
 .lex-theme .lexique dt:first-of-type { border-top: none; padding-top: 0; }
@@ -1192,14 +714,12 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 /* bandeaux de section du lexique */
 .lex-bandeau {
   display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .8rem;
-  font-family: var(--display); font-weight: 700; font-size: 1.3rem;
-  letter-spacing: -.025em; margin: 3rem 0 1rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 3rem 0 1rem;
   padding-bottom: .5rem; border-bottom: 2px solid var(--encre);
   scroll-margin-top: 4.5rem;
 }
 .lex-bandeau span {
-  font-family: var(--mono); font-size: .68rem; font-weight: 500;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 500; color: var(--mine);
 }
 .lex-bandeau--conso { border-bottom-color: #6B4FCC; }
 .lex-bandeau--conso span { color: #6B4FCC; }
@@ -1217,12 +737,12 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .conso-liste li { break-inside: avoid; }
 .conso-nom {
   display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; margin: 0 0 .2rem;
-  font-family: var(--display); font-weight: 700; font-size: 1rem; letter-spacing: -.01em;
+  font-family: var(--display); font-weight: 700; font-size: 1rem;
 }
 .conso-nom code {
-  font-family: var(--mono); font-size: .78rem; font-weight: 600; color: #4B35A0;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: #4B35A0;
   background: color-mix(in srgb, #6B4FCC 12%, transparent);
-  padding: .1rem .45rem; border-radius: 100px;
+  padding: .1rem .45rem; border-radius: 4px;
 }
 .conso-def { margin: 0; color: var(--mine); line-height: 1.55; max-width: var(--mesure); }
 .conso-repere, .conso-piege {
@@ -1233,8 +753,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .conso-repere { background: color-mix(in srgb, var(--vif) 10%, transparent); }
 .conso-piege { background: color-mix(in srgb, #D9791E 13%, transparent); }
 .conso-repere span, .conso-piege span {
-  font-family: var(--mono); font-size: .62rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; flex: none;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; flex: none;
 }
 .conso-repere span { color: #0B7A70; }
 .conso-piege span { color: #9A5410; }
@@ -1252,8 +771,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .simu-groupe { margin: 2rem 0 0; }
 .simu-groupe-titre {
   display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap;
-  font-family: var(--display); font-weight: 700; font-size: 1.05rem;
-  letter-spacing: -.015em; margin: 0 0 .6rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem; margin: 0 0 .6rem;
   padding-bottom: .5rem; border-bottom: 1px solid var(--trait);
 }
 .simu-liste {
@@ -1262,24 +780,22 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .simu-liste li { padding: .7rem 0; }
 .simu-liste a {
-  font-family: var(--display); font-weight: 600; font-size: .97rem;
-  letter-spacing: -.01em; color: var(--encre); text-decoration: none;
+  font-family: var(--display); font-weight: 600; font-size: .97rem; color: var(--encre); text-decoration: none;
   display: inline-flex; align-items: baseline; gap: .3rem;
 }
 .simu-liste a:hover { color: var(--bleu); text-decoration: underline; text-underline-offset: 3px; }
 .simu-liste a:focus-visible { outline: 2px solid var(--bleu); outline-offset: 3px; border-radius: 3px; }
-.simu-fleche { font-size: .78rem; color: var(--vif); }
+.simu-fleche { font-size: .9rem; color: var(--vif-lisible); }
 .simu-liste p { margin: .15rem 0 0; color: var(--mine); font-size: .87rem; line-height: 1.45; }
 .simu-meta {
   display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
   margin-top: .35rem !important;
-  font-family: var(--mono); font-size: .68rem; letter-spacing: .04em;
+  font-family: var(--sans); font-size: .86rem;
 }
 .simu-tag {
   display: inline-block;
-  font-family: var(--mono); font-size: .62rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase;
-  padding: .12rem .45rem; border-radius: 100px;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600;
+  padding: .12rem .45rem; border-radius: 4px;
   color: var(--encre); background: color-mix(in srgb, var(--vif) 22%, transparent);
 }
 .simu-tag--install { background: color-mix(in srgb, #D9791E 22%, transparent); }
@@ -1313,7 +829,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .fl-btn-danger:hover { border-color: #9B2226; }
 .fl-progres {
   flex: 1 0 100%; margin: 0;
-  font-family: var(--mono); font-size: .72rem; color: var(--mine); letter-spacing: .02em;
+  font-family: var(--sans); font-size: .86rem; color: var(--mine);
 }
 .fl-pastille {
   width: 9px; height: 9px; flex: none; border-radius: 50%;
@@ -1329,8 +845,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   border-bottom: 1px solid var(--trait);
 }
 .fl-identite label {
-  font-family: var(--mono); font-size: .7rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
 }
 .fl-identite label span { text-transform: none; letter-spacing: .02em; font-weight: 500; }
 .fl-identite input {
@@ -1348,7 +863,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 
 .fl-titre {
   font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.15rem, 3.4vw, 1.5rem); letter-spacing: -.02em;
+  font-size: clamp(1.15rem, 3.4vw, 1.5rem);
   line-height: 1.2; margin: 0 0 1.25rem;
   padding-bottom: .7rem; border-bottom: 2px solid var(--encre);
 }
@@ -1360,8 +875,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .fl-situation p { margin: 0 0 .6rem; font-size: .97rem; line-height: 1.6; }
 .fl-probleme {
   margin: .8rem 0 0 !important;
-  font-family: var(--display); font-weight: 600; font-size: 1rem !important;
-  letter-spacing: -.01em; color: var(--encre);
+  font-family: var(--display); font-weight: 600; font-size: 1rem !important; color: var(--encre);
 }
 .fl-probleme::before {
   content: '?'; font-family: var(--display); font-weight: 700;
@@ -1370,17 +884,15 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 
 .fl-partie {
   display: flex; align-items: baseline; flex-wrap: wrap; gap: .3rem .75rem;
-  font-family: var(--display); font-weight: 700; font-size: 1.2rem;
-  letter-spacing: -.02em; line-height: 1.25;
+  font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.25;
   margin: 2.75rem 0 .85rem; padding-top: 1.1rem;
   border-top: 1px solid var(--trait);
   break-after: avoid; page-break-after: avoid;   /* jamais seul en bas de page */
 }
 .fl-partie:first-child { margin-top: 0; padding-top: 0; border-top: none; }
 .fl-partie span {
-  font-family: var(--mono); font-size: .66rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--papier);
-  background: var(--encre); padding: .22rem .6rem; border-radius: 100px;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--papier);
+  background: var(--encre); padding: .22rem .6rem; border-radius: 4px;
 }
 
 .fl-consigne {
@@ -1458,8 +970,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   margin: -.4rem 0 1.1rem;
 }
 .fl-justif label {
-  font-family: var(--mono); font-size: .68rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
 }
 .fl-champ--justif { flex: 1 1 16rem; min-width: 10rem; }
 .fl-coche-inline label { font-size: .9rem; cursor: pointer; }
@@ -1469,8 +980,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   border: 1.5px solid var(--encre); border-radius: var(--r);
 }
 .fl-definition h4, .fl-bilan h4 {
-  font-family: var(--mono); font-size: .7rem; font-weight: 600;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
   margin: 0 0 .7rem;
 }
 .fl-definition .fl-zone { margin-bottom: 0; }
@@ -1482,7 +992,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .fl-dessin-note {
   margin: 0 0 .7rem; font-size: .85rem; color: var(--mine);
-  font-family: var(--mono); letter-spacing: .01em;
+  font-family: var(--sans);
 }
 .fl-dessin .fl-zone { margin-bottom: 0; background-color: var(--papier); }
 
@@ -1499,7 +1009,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .fl-tableau th {
   font-family: var(--display); font-weight: 600; font-size: .82rem;
-  background: var(--calque); letter-spacing: -.005em;
+  background: var(--calque);
 }
 .fl-tableau tr { break-inside: avoid; page-break-inside: avoid; }
 .fl-td-fort { background: var(--calque); font-weight: 600; }
@@ -1521,7 +1031,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .fl-citation::after { content: ' »'; }
 .fl-citation cite {
   display: block; margin-top: .3rem; font-style: normal;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em;
+  font-family: var(--sans); font-size: .86rem;
 }
 .fl-citation cite::before { content: '— '; }
 
@@ -1574,7 +1084,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .fl-attendu {
   font-size: .9rem; line-height: 1.5;
   color: #4B35A0; background: color-mix(in srgb, #6B4FCC 11%, transparent);
-  border-left: 3px solid #6B4FCC; border-radius: 0 5px 5px 0;
+  border-radius: 4px;
   padding: .12rem .5rem; margin-left: .4rem;
 }
 .fl-attendu::before { content: '→ '; opacity: .7; }
@@ -1587,8 +1097,8 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 
 .fl-note-prof {
   margin: -.2rem 0 1.1rem; padding: .7rem .9rem;
-  border-radius: 8px; font-size: .89rem; line-height: 1.55;
-  background: #FFF8E7; border-left: 3px solid #B45309; color: var(--encre);
+  border-radius: 4px; font-size: .89rem; line-height: 1.55;
+  background: #FFF5D6; border-radius: 6px; color: var(--encre);
   break-inside: avoid;
 }
 .fl-note-prof strong { color: #B45309; }
@@ -1609,31 +1119,26 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .proj-niveau {
   font-family: var(--display); font-weight: 700; font-size: .8rem;
   letter-spacing: .02em; color: var(--papier); background: var(--encre);
-  padding: .2rem .7rem; border-radius: 100px;
+  padding: .2rem .7rem; border-radius: 4px;
 }
 .proj-etat {
-  font-family: var(--mono); font-size: .64rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: #9A5410;
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: #9A5410;
   background: color-mix(in srgb, #D9791E 18%, transparent);
-  padding: .2rem .6rem; border-radius: 100px;
+  padding: .2rem .6rem; border-radius: 4px;
 }
-.proj-carte h2 { font-family: var(--display); font-weight: 700; font-size: 1.5rem;
-  letter-spacing: -.025em; line-height: 1.1; margin: 0 0 .2rem; }
+.proj-carte h2 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.1; margin: 0 0 .2rem; }
 .proj-carte h2 a { color: inherit; text-decoration: none; }
 .proj-carte h2 a:hover { color: var(--bleu); }
 .proj-carte h2 a:focus-visible { outline: 2px solid var(--bleu); outline-offset: 3px; border-radius: 3px; }
-.proj-sous { margin: 0 0 .7rem; font-family: var(--mono); font-size: .74rem;
-  letter-spacing: .04em; color: var(--bleu); }
+.proj-sous { margin: 0 0 .7rem; font-family: var(--sans); font-size: .86rem; color: var(--bleu); }
 .proj-resume { margin: 0 0 1rem; color: var(--mine); line-height: 1.55; max-width: var(--mesure); }
 .proj-chiffres { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 0 0 1rem; }
-.proj-chiffres dt { font-family: var(--mono); font-size: .64rem; font-weight: 600;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--mine); }
+.proj-chiffres dt { font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine); }
 .proj-chiffres dd { margin: .15rem 0 0; font-family: var(--display); font-weight: 600; font-size: .98rem; }
 .proj-phases { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 1.1rem; }
 
 .proj-note { margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--trait); max-width: var(--boite); }
-.proj-note h2 { font-family: var(--display); font-weight: 700; font-size: 1.15rem;
-  letter-spacing: -.02em; margin: 0 0 .6rem; }
+.proj-note h2 { font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin: 0 0 .6rem; }
 .proj-note p { color: var(--mine); max-width: var(--mesure); line-height: 1.6; margin: 0 0 .8rem; }
 
 .proj-avis {
@@ -1651,19 +1156,16 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   border-left: 2px solid var(--trait); padding: 0 0 .3rem 1.1rem; margin-left: -.4rem;
 }
 .proj-seance-repere { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: 0 0 .3rem; }
-.proj-seance h3 { font-family: var(--display); font-weight: 700; font-size: 1.08rem;
-  letter-spacing: -.015em; line-height: 1.25; margin: 0 0 .25rem; text-wrap: balance; }
+.proj-seance h3 { font-family: var(--display); font-weight: 700; font-size: 1.08rem; line-height: 1.25; margin: 0 0 .25rem; text-wrap: balance; }
 .proj-question { margin: 0; color: var(--mine); font-size: .93rem; line-height: 1.5; max-width: var(--mesure); }
 .proj-detail { margin: .6rem 0 0; }
 .proj-detail summary {
-  cursor: pointer; font-family: var(--mono); font-size: .68rem; font-weight: 600;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--bleu);
+  cursor: pointer; font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--bleu);
   padding: .45rem 0; /* cible tactile ≥ 24 px */
 }
 .proj-detail summary:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; border-radius: 3px; }
 .proj-detail dl { margin: .7rem 0 0; display: grid; grid-template-columns: 9rem 1fr; gap: 0 1.2rem; }
-.proj-detail dt { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--mine); padding: .5rem 0; border-top: 1px solid var(--trait); }
+.proj-detail dt { font-family: var(--sans); font-size: .86rem; color: var(--mine); padding: .5rem 0; border-top: 1px solid var(--trait); }
 .proj-detail dd { margin: 0; padding: .5rem 0; border-top: 1px solid var(--trait);
   font-size: .92rem; line-height: 1.55; max-width: var(--mesure-large); }
 .proj-detail ul { margin: 0; padding-left: 1.1rem; }
@@ -1706,16 +1208,6 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   .proj-detail dd { border-top: none; padding-top: 0; }
   .proj-chaine > li { grid-template-columns: 32px 1fr; gap: 0 .7rem; }
 }
-
-/* ---------- pied ---------- */
-.site-pied { margin-top: 4rem; border-top: 1px solid var(--trait); }
-.site-pied .wrap { padding-top: 1.5rem; padding-bottom: 2.5rem; }
-.site-pied p {
-  font-family: var(--mono); font-size: .74rem; color: var(--mine);
-  margin: 0 0 .4rem; line-height: 1.6;
-}
-.site-pied a { color: var(--mine); }
-.site-pied a:hover { color: var(--bleu); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -1812,22 +1304,21 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .quiz-compteur {
   margin: 0; flex: none;
-  font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; color: var(--mine);
 }
 .quiz-carte-q {
   border: 1.5px solid var(--trait); border-radius: var(--r);
   padding: 1.5rem 1.6rem; background: var(--papier);
 }
 .quiz-question {
-  font-family: var(--display); font-weight: 700; font-size: 1.2rem;
-  letter-spacing: -.015em; line-height: 1.35; margin: 0 0 1.2rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.35; margin: 0 0 1.2rem;
   max-width: var(--mesure); text-wrap: balance;
 }
 .quiz-reponses { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .quiz-choix {
   width: 100%; text-align: left; cursor: pointer;
   font: inherit; font-size: .98rem; line-height: 1.45;
-  padding: .8rem 1rem; border-radius: 8px;
+  padding: .8rem 1rem; border-radius: 4px;
   border: 1.5px solid var(--trait); background: var(--papier); color: inherit;
   transition: border-color .12s, background .12s;
 }
@@ -1871,12 +1362,10 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .quiz-carte:hover .aller { transform: translateX(3px); opacity: 1; }
 .quiz-carte:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
 .quiz-seq {
-  font-family: var(--mono); font-size: .68rem; letter-spacing: .09em;
-  text-transform: uppercase; color: var(--bleu);
+  font-family: var(--sans); font-size: .86rem; color: var(--bleu);
 }
 .quiz-carte h3 {
-  font-family: var(--display); font-weight: 700; font-size: 1.05rem;
-  letter-spacing: -.015em; margin: 0; text-wrap: balance;
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem; margin: 0; text-wrap: balance;
 }
 .quiz-carte p { margin: 0; color: var(--mine); font-size: .9rem; line-height: 1.5; max-width: 48ch; }
 .quiz-carte .aller { position: absolute; top: 1.2rem; right: 1.3rem; }
@@ -1903,7 +1392,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .conv h3 {
   font-family: var(--display); font-weight: 700; font-size: 1.05rem;
-  margin: 0 0 .7rem; letter-spacing: -.015em;
+  margin: 0 0 .7rem;
 }
 .conv-boite { overflow-x: auto; }
 .conv-boite:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
@@ -1912,7 +1401,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   border: 1px solid var(--trait); text-align: center; padding: .4rem .3rem;
 }
 .conv-table th {
-  background: var(--calque); font-family: var(--mono);
+  background: var(--calque); font-family: var(--sans);
   font-size: .8rem; font-weight: 600; color: var(--encre); white-space: nowrap;
 }
 .conv-table td { height: 2.1rem; background: var(--papier); }
@@ -1922,8 +1411,8 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .conv-egalites {
   margin: 0; padding: .7rem .9rem; list-style: none;
-  background: var(--calque); border-radius: 8px;
-  font-family: var(--mono); font-size: .84rem; line-height: 1.9;
+  background: var(--calque); border-radius: 4px;
+  font-family: var(--sans); font-size: .84rem; line-height: 1.9;
 }
 .conv-egalites li { border-bottom: 1px dotted var(--trait); }
 .conv-egalites li:last-child { border-bottom: none; }
@@ -1933,26 +1422,6 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   .conv { break-inside: avoid; border-color: #999; }
   .conv-table th { background: none !important; }
 }
-
-/* ---------- accueil : à quoi sert la Technologie ----------
-   Le texte le plus long de la page, donc le seul où la mesure de ligne compte
-   vraiment. La chute est détachée : c'est la phrase qu'on veut voir rester. */
-.accueil-histoire { margin: 3.5rem 0 0; padding: 1.6rem 1.8rem; max-width: var(--boite);
-  border-radius: var(--r); background: var(--calque); }
-.accueil-histoire > h2 {
-  font-family: var(--display); font-weight: 700; font-size: 1.25rem;
-  letter-spacing: -.02em; margin: 0 0 .9rem; text-wrap: balance;
-}
-.accueil-histoire p { margin: 0 0 .85rem; line-height: 1.65; max-width: var(--mesure); }
-.accueil-histoire p:last-child { margin-bottom: 0; }
-.accueil-histoire-annee {
-  padding: .9rem 1.1rem; border-radius: 8px; background: var(--papier);
-}
-.accueil-histoire-chute {
-  font-family: var(--display); font-size: 1.08rem; font-weight: 500;
-  color: var(--bleu); margin-top: 1.1rem !important;
-}
-@media (max-width: 34rem) { .accueil-histoire { padding: 1.2rem 1.1rem; } }
 
 /* ---------- lexique : l'index alphabétique ----------
    Les thèmes servent à apprendre, l'index à retrouver. Il est replié par
@@ -2013,78 +1482,6 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
    retrouve quand on le cherche. */
 .pied-liens { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 .pied-liens a { color: inherit; display: inline-flex; align-items: center; min-height: 2rem; }
-/* 2rem : au moins 24 px de cible tactile (WCAG 2.2, critère 2.5.8) — ces
-   liens sont empilés sur téléphone et tapés au doigt. */
-
-/* Sur un téléphone, l'en-tête cesse d'être collante : deux lignes d'onglets
-   figées en haut coûtent plus qu'elles ne rapportent. Elle reste accessible
-   d'une remontée de pouce. */
-@media (max-width: 30rem) {
-  .site-head { position: static; }
-}
-
-/* ---------- LES CITATIONS ----------
-   Les fiches en portent une depuis le début, en bas de page. Elles n'apparaissaient
-   nulle part sur le site : la page d'activité, celle que l'élève ouvre en scannant
-   son QR, s'arrêtait sur la navigation « activité suivante ». Elles reviennent ici,
-   en dernier — après le contenu, avant le pied de site.
-
-   Deux tailles seulement. La normale est une respiration : discrète, on peut ne
-   pas la lire. La forte (--fort) est réservée à l'accueil, une seule page du
-   site : c'est la phrase qui guide tout le reste, et elle ne guide plus rien si
-   elle est partout. */
-.citation {
-  margin: 3.5rem 0 0;
-  padding: 1.75rem 1.25rem 0;
-  border-top: 1px solid var(--trait);
-  text-align: center; max-width: var(--boite);
-}
-.citation blockquote {
-  margin: 0;
-  font-family: var(--display); font-weight: 500; font-style: italic;
-  font-size: 1.05rem; line-height: 1.5; letter-spacing: -.01em;
-  color: var(--mine);
-  text-wrap: balance;
-}
-.citation blockquote::before { content: '« '; }
-.citation blockquote::after  { content: ' »'; }
-.citation figcaption {
-  margin-top: .5rem;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .08em;
-  color: var(--mine);
-}
-.citation figcaption::before { content: '— '; }
-
-/* L'accueil. Pas de trait de séparation : un aplat, parce que c'est un moment
-   de la page et non sa fin. Le guillemet ouvrant sert de repère visuel — c'est
-   le seul ornement du site, et il n'apparaît qu'ici. */
-.citation--fort {
-  margin: 3.5rem 0 0;
-  padding: 2.25rem 1.5rem;
-  border: 0; border-radius: var(--r);
-  background: var(--calque);
-  position: relative;
-}
-.citation--fort::before {
-  content: '“';
-  position: absolute; top: -.15em; left: .35rem;
-  font-family: var(--display); font-size: 4.5rem; line-height: 1;
-  color: var(--trait); pointer-events: none;
-}
-.citation--fort blockquote {
-  position: relative;
-  font-size: 1.32rem; font-weight: 600; font-style: normal;
-  color: var(--encre);
-}
-.citation--fort blockquote::before,
-.citation--fort blockquote::after { content: none; }
-
-@media (max-width: 34rem) {
-  .citation { margin-top: 2.5rem; padding-top: 1.4rem; }
-  .citation blockquote { font-size: .98rem; }
-  .citation--fort { padding: 1.75rem 1.15rem; }
-  .citation--fort blockquote { font-size: 1.12rem; }
-}
 
 /* À l'impression, la citation n'apporte rien : l'élève imprime pour écrire. */
 @media print { .citation { display: none; } }
@@ -2125,7 +1522,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .quiz-revoir li {
   padding: .9rem 1rem;
   border: 1px solid var(--trait);
-  border-radius: 8px;
+  border-radius: 4px;
   background: var(--papier);
 }
 .quiz-revoir-q {
@@ -2149,49 +1546,12 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .quiz-revoir-lien:hover { text-decoration: underline; }
 
-/* ---------- LA MÉMOIRE LOCALE ----------
-   Trois marques discrètes, remplies par le navigateur : l'activité déjà
-   ouverte, le record d'un quiz, la reprise sur l'accueil. Rien n'est envoyé
-   nulle part — voir src/scripts/memoire.js. */
-
-/* « Reprendre » sur l'accueil */
-/* « Cette semaine en classe » (accueil) */
-.semaine { margin: 2rem 0 0; padding: 1.1rem 1.3rem; background: var(--calque); border-radius: var(--r); max-width: var(--boite); }
-.semaine .bloc-titre { margin-bottom: .35rem; }
-.semaine-quand { margin: 0 0 .9rem; color: var(--mine); }
-.semaine-niveaux { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
-.semaine-niveau h3 { margin: 0 0 .4rem; font-family: var(--display); font-size: 1rem; }
-.semaine-niveau ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
-.semaine-niveau li { display: grid; gap: .1rem; line-height: 1.4; overflow-wrap: anywhere; }
-.semaine-etiquette { font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mine); }
-.reprendre {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem;
-  margin: 1.5rem 0 0; padding: .9rem 1.1rem; max-width: var(--boite);
-  border: 1px dashed var(--trait); border-radius: var(--r);
-}
-/* Ce bloc déclare `display: flex` : sans la règle `[hidden]` posée en tête de
-   cette feuille, il resterait affiché même une fois `hidden` mis par le script. */
-.reprendre-label {
-  font-family: var(--mono); font-size: .68rem; letter-spacing: .1em;
-  text-transform: uppercase; color: var(--mine);
-}
-
-/* L'activité déjà ouverte, dans la chaîne d'une séquence */
-.maillon--vu .num { background: var(--calque); }
-.maillon-vu {
-  display: inline-block; margin-top: .2rem;
-  font-family: var(--mono); font-size: .6rem; letter-spacing: .09em;
-  text-transform: uppercase; color: var(--mine);
-}
-.maillon-vu::before { content: '✓ '; color: var(--vif-lisible); font-weight: 700; }
-
 /* Le record d'un quiz, sur sa carte */
 .quiz-record {
   display: inline-flex; align-items: center; align-self: flex-start;
-  margin-top: .5rem; padding: .2rem .55rem; border-radius: 100px;
+  margin-top: .5rem; padding: .2rem .55rem; border-radius: 4px;
   background: var(--calque);
-  font-family: var(--mono); font-size: .64rem; font-weight: 600;
-  letter-spacing: .06em; color: var(--mine);
+  font-family: var(--sans); font-size: .86rem; font-weight: 600; color: var(--mine);
   font-variant-numeric: tabular-nums;
 }
 .quiz-record--plein {
@@ -2204,6 +1564,382 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 
 .mde-efface {
   align-self: center;
-  font-family: var(--mono); font-size: .7rem; letter-spacing: .06em;
+  font-family: var(--sans); font-size: .86rem;
   color: var(--vif-lisible);
 }
+
+/* ==========================================================================
+   LE STYLE 2027
+   ========================================================================== */
+
+/* ---------- une couleur par séquence ----------
+   Les mêmes que tools/activites-2027/rond.cjs : la page a la couleur de la
+   fiche que l'élève a dans la main. Blanc à 5:1 au moins sur chaque `--th`. */
+.activite, [data-couleur] { --th: var(--encre); --th-pale: var(--calque); --th-moyen: var(--trait); }
+[data-couleur="1"] { --th: #00728A; --th-pale: #E3F4F7; --th-moyen: #9CD3DE; }
+[data-couleur="2"] { --th: #B0452B; --th-pale: #FCEDE8; --th-moyen: #F0BBAA; }
+[data-couleur="3"] { --th: #3F5BB5; --th-pale: #EAEEFB; --th-moyen: #B5C3EE; }
+[data-couleur="4"] { --th: #7A4AA8; --th-pale: #F3ECFA; --th-moyen: #D3BBE9; }
+[data-couleur="5"] { --th: #2F7D32; --th-pale: #E9F5E9; --th-moyen: #AFD8B1; }
+[data-couleur="6"] { --th: #A8336B; --th-pale: #FBEAF2; --th-moyen: #EDB4CF; }
+.objet { display: block; width: 100%; height: auto; }
+
+/* ---------- en-tête ---------- */
+.site-head { background: var(--nuit); position: sticky; top: 0; z-index: 10; }
+.site-head .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: .6rem 1.5rem; flex-wrap: wrap; padding-top: .7rem; }
+.marque {
+  display: inline-flex; align-items: center; gap: .6rem; padding-bottom: .7rem;
+  font-family: var(--display); font-weight: 700; font-size: 1.08rem; color: #fff; text-decoration: none;
+}
+.marque svg { width: 1.9rem; height: 1.9rem; flex: none; }
+.marque:focus-visible { outline: 3px solid var(--soleil); outline-offset: 3px; border-radius: 6px; }
+/* Les onglets sont les intercalaires du classeur : celui où l'on est se fond dans la page. */
+.site-head nav { display: flex; gap: .2rem; }
+.site-head nav a {
+  font-family: var(--display); font-weight: 700; font-size: 1rem; color: #fff; text-decoration: none;
+  padding: .5rem .95rem .6rem; border-radius: 0;
+}
+.site-head nav a:hover { background: rgba(255, 255, 255, .16); }
+.site-head nav a:focus-visible { outline: 3px solid var(--soleil); outline-offset: -3px; }
+.site-head nav a[aria-current] { color: var(--soleil); box-shadow: inset 0 -4px var(--soleil); }
+@media (max-width: 46rem) {
+  .site-head { position: static; }
+  .marque { padding-bottom: .1rem; }
+  .site-head nav { width: 100%; justify-content: space-between; gap: 0; }
+  .site-head nav a { padding: .55rem .5rem .6rem; font-size: .92rem; }
+}
+@media (max-width: 24.5rem) { .site-head nav a { padding: .55rem .32rem .6rem; font-size: .84rem; } }
+
+/* ---------- le mètre ruban : la tête des pages ----------
+   Un aplat bleu nuit, bordé en bas par la bande jaune graduée. */
+.hero {
+  position: relative; padding: 2.4rem 0 3.4rem;
+  background: var(--encre); color: #fff; box-shadow: 0 0 0 100vmax var(--encre); clip-path: inset(0 -100vmax);
+}
+.hero::after {
+  content: ''; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: 18px;
+  background:
+    repeating-linear-gradient(90deg, var(--nuit) 0 2px, transparent 2px 120px) center top / auto 14px repeat-x,
+    repeating-linear-gradient(90deg, var(--nuit) 0 1.5px, transparent 1.5px 12px) center top / auto 7px repeat-x,
+    var(--soleil);
+}
+.hero > p a:not(.btn) { color: #fff; }
+.eyebrow { display: block; margin: 0 0 .3rem; font-weight: 600; font-size: 1rem; }
+.hero h1 {
+  margin: 0 0 .7rem; max-width: 20ch; text-wrap: balance;
+  font-family: var(--display); font-weight: 700; font-size: clamp(2.1rem, 6.5vw, 3.3rem); line-height: 1.08;
+}
+.hero h1 em { font-style: normal; }
+.hero p { margin: 0; max-width: var(--mesure); font-size: 1.08rem; }
+.hero .hero-note { margin-top: .7rem; }
+
+/* ---------- accueil : choisir sa classe ---------- */
+.accueil-niveaux { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin: 1.7rem 0 0; }
+.accueil-carte {
+  display: grid; justify-items: center; gap: .1rem; padding: 1.2rem 1rem 1.1rem; text-align: center;
+  background: #fff; color: var(--encre); border-radius: 6px; text-decoration: none;
+  transition: transform .18s cubic-bezier(.16, 1, .3, 1);
+}
+.accueil-carte .objet { max-width: 8.6rem; }
+.accueil-carte:hover { box-shadow: inset 0 -6px var(--soleil); }
+.accueil-carte:hover .accueil-carte-titre { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.accueil-carte:focus-visible { outline: 4px solid var(--soleil); outline-offset: 3px; }
+.accueil-carte-titre { font-family: var(--display); font-weight: 700; font-size: 2rem; line-height: 1.2; }
+.accueil-carte-resume { color: var(--mine); font-size: .98rem; }
+@media (max-width: 36rem) {
+  .accueil-niveaux { gap: .6rem; }
+  .accueil-carte { padding: .8rem .4rem .7rem; border-radius: 4px; }
+  .accueil-carte-titre { font-size: 1.45rem; }
+  .accueil-carte-resume { font-size: .84rem; line-height: 1.3; }
+}
+
+/* « Retrouve ta fiche » : on recopie ce qui est écrit en haut du papier. */
+.trouve { margin: 2.2rem 0 0; padding: 1.3rem 1.4rem 1.4rem; background: var(--calque); border-radius: 6px; }
+.trouve h2, .semaine h2, .accueil-bloc h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.2; }
+.trouve p { margin: .25rem 0 0; }
+.trouve-champs { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin-top: 1rem; }
+.trouve label { display: grid; gap: .25rem; font-weight: 600; font-size: .95rem; }
+.trouve select {
+  min-height: 3rem; min-width: 6.5rem; padding: 0 .8rem; font: inherit; font-size: 1.1rem; color: var(--encre);
+  background: #fff; border: 2px solid var(--encre); border-radius: 6px;
+}
+.trouve select:focus-visible, .trouve button:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.trouve button { min-height: 3rem; font-size: 1.05rem; padding: 0 1.4rem; cursor: pointer; }
+.trouve output { flex: 1 1 100%; font-weight: 600; }
+@media (max-width: 36rem) {
+  .trouve-champs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+  .trouve select { min-width: 0; width: 100%; padding: 0 .4rem; }
+  .trouve button, .trouve output { grid-column: 1 / -1; justify-content: center; }
+}
+
+.reprendre { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 1.6rem 0 0; }
+.reprendre-label { font-weight: 600; }
+.semaine { margin: 2.6rem 0 0; }
+.semaine-quand { margin: .2rem 0 1rem; color: var(--mine); }
+.semaine-niveaux { display: grid; gap: 1.2rem 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.semaine-niveau h3 { margin: 0 0 .4rem; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+.semaine-niveau ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.semaine-etiquette { display: block; font-size: .9rem; color: var(--mine); }
+.semaine a { color: var(--bleu); font-weight: 600; }
+
+.accueil-bloc { margin: 3.4rem 0 0; }
+.accueil-bloc > p { margin: .5rem 0 0; max-width: var(--mesure); font-size: 1.05rem; }
+.accueil-annee { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.6rem 2rem; }
+.accueil-annee li { display: grid; grid-template-columns: 6rem 1fr; gap: 0 1rem; align-items: center; }
+.accueil-annee strong { display: block; font-family: var(--display); font-size: 1.25rem; }
+.accueil-annee span { line-height: 1.45; }
+.roles { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem 2rem; }
+.roles li { display: grid; grid-template-columns: auto 1fr; gap: 0 .85rem; align-items: start; }
+.roles h3 { margin: .3rem 0 .2rem; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.roles p { margin: 0; line-height: 1.5; }
+.roles-note { margin: 1.3rem 0 0; }
+
+/* Le numéro dans son carré : le même que sur la fiche papier. */
+.num, .roles-num, .seq-chiffre {
+  flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 4px;
+  background: var(--th, var(--encre)); color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1;
+}
+
+/* ---------- page de niveau ---------- */
+.seq-sommaire { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr)); gap: .9rem; margin: 2rem 0 0; }
+.seq-sommaire a {
+  position: relative; display: grid; grid-template-rows: auto 1fr; justify-items: center; gap: .5rem;
+  padding: 1rem .7rem .9rem; border-radius: 6px; background: var(--th); color: #fff; text-decoration: none; text-align: center;
+  font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.2;
+  transition: transform .18s cubic-bezier(.16, 1, .3, 1);
+}
+.seq-sommaire a:hover { box-shadow: inset 0 -5px var(--soleil); }
+.seq-sommaire a:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.seq-sommaire .objet { width: 5.8rem; }
+.seq-sommaire-num { display: block; font-family: var(--sans); font-weight: 600; font-size: .92rem; }
+.seq-sommaire--maintenant::after {
+  content: 'en ce moment'; position: absolute; top: -.6rem; right: .5rem; padding: .15rem .6rem; border-radius: 4px;
+  background: var(--soleil); color: var(--encre); font-family: var(--sans); font-weight: 700; font-size: .8rem;
+}
+@media (max-width: 36rem) { .seq-sommaire { grid-template-columns: repeat(2, 1fr); } }
+
+.niveau-bloc { margin: 3rem 0 0; scroll-margin-top: 4.5rem; }
+.seq-tete { display: flex; align-items: center; gap: 1.1rem; padding: .7rem 1.2rem .7rem 1rem; border-radius: 6px; background: var(--th); color: #fff; }
+.seq-tete .objet { width: 5.6rem; flex: none; }
+.seq-tete p { margin: 0; font-weight: 600; }
+.niveau-titre { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.15; }
+.seq-avance { margin: .9rem 0 0; }
+.seq-avance-barre { height: 8px; border-radius: 4px; }
+.seq-avance-barre > span { background: var(--th); border-radius: 4px; }
+.seq-quiz { margin-top: .8rem; }
+.chaine { list-style: none; margin: .7rem 0 0; padding: 0; }
+.chaine li + li { border-top: 1px solid var(--trait); }
+.maillon {
+  display: flex; align-items: center; gap: 1rem; min-height: 3.9rem; padding: .6rem .8rem; border-radius: 6px;
+  color: inherit; text-decoration: none;
+}
+.maillon:hover { background: var(--th-pale); }
+.maillon:hover .titre { text-decoration: underline; text-underline-offset: 4px; }
+.maillon:focus-visible { outline: 3px solid var(--th); outline-offset: -2px; }
+.maillon .titre { margin: 0; font-size: 1.15rem; }
+.corps { min-width: 0; }
+.maillon-vu { font-size: .88rem; color: var(--mine); }
+.maillon--vu .num { background: var(--th-pale); color: var(--th); box-shadow: inset 0 0 0 2px var(--th); }
+.maillon--maintenant { background: var(--th-pale); }
+.maillon-maintenant { display: inline-block; margin: 0 0 .2rem; padding: .1rem .6rem; border-radius: 4px; background: var(--soleil); font-weight: 700; font-size: .84rem; }
+
+/* ---------- page d'activité ----------
+   Le bandeau a la couleur de la fiche papier : séquence, titre, étapes, objet. */
+.bandeau {
+  display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 0 1.5rem; align-items: center;
+  margin: .9rem 0 0; padding: 1.5rem 1.7rem; border-radius: 6px; background: var(--th); color: #fff;
+}
+.bandeau-seq { margin: 0; font-weight: 600; font-size: 1.05rem; }
+.bandeau h1 { margin: .35rem 0 0; max-width: 20ch; text-wrap: balance; font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 5.2vw, 2.7rem); line-height: 1.12; }
+.bandeau-objet { grid-column: 2; grid-row: 1; }
+.bandeau-etapes { grid-column: 1 / -1; list-style: none; margin: 1.3rem 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.bandeau-etapes li:first-child { margin-right: .3rem; font-weight: 600; }
+.etape {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 4px;
+  background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55); color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.15rem; text-decoration: none;
+}
+a.etape:hover { background: #fff; color: var(--th); }
+a.etape:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.etape--ici { box-shadow: none; background: #fff; color: var(--th); }
+@media (max-width: 40rem) {
+  .bandeau { grid-template-columns: minmax(0, 1fr) 5.6rem; gap: 0 .7rem; padding: 1.1rem 1.1rem 1.2rem; border-radius: 6px; }
+  .bandeau-etapes { gap: .4rem; }
+  .bandeau-etapes li:first-child { flex: 1 0 100%; }
+}
+.act-docs { margin: 1.2rem 0 0; }
+.activite .btn--fort { background: var(--th); border-color: var(--th); }
+.activite .btn--fort:hover { background: var(--encre); border-color: var(--encre); }
+.etiquette { display: block; margin: 0 0 .5rem; font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--th); }
+.probleme { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0 1rem; margin: 2rem 0 0; }
+.probleme > * { grid-column: 2; }
+.probleme::before {
+  content: '?'; grid-column: 1; grid-row: 1 / span 3; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%;
+  background: var(--soleil); color: var(--encre); font-family: var(--display); font-weight: 700; font-size: 2.1rem; line-height: 1;
+}
+.probleme .etiquette { margin: 0 0 .15rem; font-size: 1.05rem; }
+.probleme-texte { margin: 0; max-width: 32ch; font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 3.6vw, 1.9rem); line-height: 1.2; }
+.probleme-note { margin: .6rem 0 0; max-width: var(--mesure); }
+.a-faire li { counter-increment: etape; display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; align-items: center; padding: .65rem 0; font-family: var(--display); font-weight: 700; font-size: 1.12rem; line-height: 1.3; }
+.a-faire li:has(.a-faire-detail, .pouce) { align-items: start; }
+.a-faire li:has(.a-faire-detail, .pouce) .a-faire-titre { padding-top: .5rem; }
+.a-faire li::before { content: counter(etape); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 4px; background: var(--th); color: #fff; font-size: 1.2rem; }
+.marge-objectif { background: var(--th-pale); border-color: var(--th-pale); }
+.marge-objectif p { font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
+
+/* ---------- objets sur les cartes de ressources, de quiz et de projets ---------- */
+.carte-objet { display: grid; grid-template-columns: 7rem 1fr; gap: 0 1.2rem; align-items: center; }
+.carte-objet > .objet { background: var(--th-pale, var(--calque)); border-radius: 4px; padding: .5rem; }
+@media (max-width: 30rem) { .carte-objet { grid-template-columns: 5rem 1fr; gap: 0 .9rem; align-items: start; } }
+
+/* ---------- citations ---------- */
+.citation { margin: 3.4rem 0 0; padding: 0; }
+.citation blockquote { margin: 0; max-width: 30ch; font-family: var(--display); font-weight: 700; font-size: clamp(1.3rem, 3.6vw, 1.8rem); line-height: 1.25; text-wrap: balance; }
+.citation figcaption { margin: .4rem 0 0; color: var(--mine); }
+
+/* ---------- pied ---------- */
+.site-pied { position: relative; margin-top: 4.5rem; padding: 2.2rem 0 1.8rem; background: var(--nuit); color: #E4EDF4; }
+.site-pied::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px;
+  background: repeating-linear-gradient(90deg, var(--soleil) 0 2px, transparent 2px 12px) center / auto 9px;
+}
+.site-pied p { margin: 0 0 .6rem; font-size: .95rem; }
+.site-pied a { color: #fff; }
+.site-pied a:focus-visible { outline: 3px solid var(--soleil); outline-offset: 2px; }
+.site-pied .pied-liens { margin-bottom: 1.1rem; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .accueil-carte, .seq-sommaire a { transition: none; } }
+@media print {
+  .hero { background: none; box-shadow: none; padding-bottom: 1rem; }
+  .hero::after, .bandeau-objet, .bandeau-etapes, .seq-tete .objet { display: none; }
+  .bandeau, .seq-tete { background: none; color: var(--encre); border: 1.5px solid var(--encre); }
+}
+
+/* ---------- compléments ---------- */
+.niveau-titre span { display: block; margin-top: .1rem; font-family: var(--sans); font-weight: 400; font-size: 1rem; color: var(--mine); }
+.maillon-suite { display: block; color: var(--mine); font-size: .96rem; }
+.bandeau-sous { margin: .45rem 0 0; font-size: 1.15rem; max-width: 40ch; }
+.act-repere { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
+.act-tete { padding: .5rem 0 1.5rem; }
+.act-tete h1 { margin: .4rem 0 0; font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1.12; }
+.question { margin: .7rem 0 0; max-width: var(--mesure); font-size: 1.1rem; }
+.proj-chapeau { margin: 1.4rem 0 0; max-width: var(--mesure); font-size: 1.1rem; }
+
+.res-hub { grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.6rem 2rem; margin: 2.4rem 0 1rem; }
+.res-carte, .quiz-carte, .proj-carte { position: static; padding: 0; border: 0; background: none; color: inherit; text-decoration: none; transition: none; }
+.res-carte:hover, .quiz-carte:hover { background: none; transform: none; }
+.res-carte > span > span, .quiz-carte > span > span { display: block; }
+.res-carte > .objet, .quiz-carte > .objet { align-self: start; transition: transform .18s cubic-bezier(.16, 1, .3, 1); }
+.res-carte:hover > .objet, .quiz-carte:hover > .objet { transform: scale(1.06); }
+.res-carte:hover .res-titre, .quiz-carte:hover .quiz-nom { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.res-carte:focus-visible, .quiz-carte:focus-visible { outline: 3px solid var(--th); outline-offset: 6px; border-radius: 4px; }
+.res-quand, .quiz-seq, .res-compte, .quiz-nb { margin: 0; font-size: .95rem; color: var(--mine); font-weight: 400; }
+.res-titre, .quiz-nom { font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.2; color: var(--th); }
+.res-texte { margin: .3rem 0 .35rem; line-height: 1.5; }
+.quiz-liste { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1.4rem 1.6rem; }
+.quiz-carte { grid-template-columns: 6rem 1fr; }
+.quiz-record { display: inline-block; margin-top: .3rem; }
+
+.proj-liste { gap: 2.6rem; }
+.proj-carte { display: grid; grid-template-columns: 15rem 1fr; gap: 0 1.8rem; align-items: start; }
+.proj-carte > .objet { background: var(--th); border-radius: 6px; padding: .8rem; }
+.proj-carte .btn { background: var(--th); border-color: var(--th); color: #fff; }
+@media (max-width: 40rem) { .proj-carte { grid-template-columns: 1fr; gap: .9rem; } .proj-carte > .objet { max-width: 12rem; } }
+/* Le mètre ruban sort de la colonne : la page ne doit pas défiler pour autant. */
+html { overflow-x: clip; }
+@media (min-width: 52rem) { .trouve { display: flex; justify-content: space-between; align-items: center; gap: 1rem 3rem; } .trouve[hidden] { display: none; } .trouve > div:first-child { flex: 0 1 17rem; } .trouve-champs { margin: 0; flex: 1; } }
+.mots { margin: 2.6rem 0 0; }
+.mots dl { margin: .4rem 0 0; columns: 17rem auto; column-gap: 2.4rem; }
+.mots dl div { break-inside: avoid; padding: 0 0 1rem; }
+.mots dt { font-family: var(--display); font-weight: 700; font-size: 1.08rem; }
+.mots dd { margin: .1rem 0 0; line-height: 1.5; }
+.mots-lien { margin: 0; font-weight: 600; }
+.seq-quiz a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 2px solid var(--th); border-radius: 4px; font-family: var(--display); font-weight: 700; color: var(--th); text-decoration: none; }
+.seq-quiz a:hover { background: var(--th); color: #fff; }
+.btn { font-size: 1rem; }
+main h2, main h3 { font-family: var(--display); font-weight: 700; }
+main .synth-niveau { font-size: 1.35rem; color: var(--encre); }
+/* Le fil d'Ariane qui précède une tête jaune en fait partie. */
+.fil:has(+ .hero) { background: var(--encre); box-shadow: 0 0 0 100vmax var(--encre); clip-path: inset(0 -100vmax -1px); padding-top: .9rem; }
+.fil:has(+ .hero) a, .fil:has(+ .hero) { color: #fff; }
+.fil + .hero { padding-top: 1rem; }
+.situation-reperes li::before { background: var(--th); }
+.quiz-fin .quiz-revoir { text-align: left; }
+.quiz-revoir h3 { text-align: center; }
+/* Sans ce pixel, un filet blanc apparaît sous l'en-tête quand sa hauteur n'est pas entière. */
+main > .hero:first-child, .fil:has(+ .hero) { margin-top: -1px; }
+.hero .btn--fort { background: var(--soleil); border-color: var(--soleil); color: var(--encre); }
+.hero .btn--fort .btn-meta { color: var(--encre); opacity: 1; border-left-color: rgba(22, 50, 74, .35); }
+.hero .btn:not(.btn--fort) { color: var(--encre); }
+
+/* ---------- l'ouverture de séquence ----------
+   La forme d'une ouverture de chapitre : un grand numéro, un titre, une vraie
+   photo coupée en biais, puis la frise « Au cours du temps ». */
+.photo { position: relative; margin: 0; overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo figcaption { position: absolute; right: 0; bottom: 0; max-width: 100%; padding: .1rem .5rem; background: rgba(15, 37, 56, .82); color: #fff; font-size: .72rem; line-height: 1.5; }
+.photo--objet { display: grid; place-items: center; background: var(--th-pale); }
+.photo--objet .objet { width: min(70%, 13rem); }
+.ouverture { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 17rem; background: var(--th); color: #fff; border-radius: 6px 6px 0 0; overflow: hidden; }
+.ouverture-titre { align-self: center; padding: 1.4rem 0 1.4rem 1.7rem; }
+.ouverture-titre p { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(4.5rem, 11vw, 7rem); line-height: .82; color: var(--soleil); }
+.ouverture-titre h2 { margin: .7rem 0 0; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.08; text-wrap: balance; }
+.ouverture .photo { height: 100%; clip-path: polygon(3.6rem 0, 100% 0, 100% 100%, 0 100%); }
+.ouverture .photo img { position: absolute; inset: 0; }
+@media (max-width: 40rem) {
+  .ouverture { grid-template-columns: 1fr; }
+  .ouverture-titre { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem .4rem; }
+  .ouverture-titre p { font-size: 4.2rem; }
+  .ouverture-titre h2 { margin: 0; }
+  .ouverture .photo { height: 11.5rem; clip-path: polygon(0 1.6rem, 100% 0, 100% 100%, 0 100%); }
+}
+.frise { padding: 1rem 0 1.1rem; background: var(--th-pale); border-radius: 0 0 6px 6px; }
+.frise-titre { margin: 0 1.2rem .8rem; font-weight: 600; color: var(--encre); }
+.frise-titre span { display: inline-block; margin-right: .5rem; padding: .15rem .65rem .2rem; border-radius: 4px; background: var(--th); color: #fff; font-family: var(--display); font-weight: 700; }
+.frise-piste { overflow-x: auto; padding: 0 1.2rem .3rem; }
+.frise-piste:focus-visible { outline: 3px solid var(--th); outline-offset: -3px; border-radius: 4px; }
+.frise ol { position: relative; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(9.2rem, 1fr)); gap: 0 1.1rem; min-width: 49rem; margin: 0; padding: 0; }
+.frise ol::before { content: ''; position: absolute; left: 0; right: .7rem; top: 2.25rem; height: 8px; background: var(--th); }
+.frise ol::after { content: ''; position: absolute; right: 0; top: calc(2.25rem - 6px); border-left: 14px solid var(--th); border-block: 10px solid transparent; }
+.frise li { position: relative; padding-top: 3.35rem; color: var(--encre); font-size: .95rem; line-height: 1.4; }
+.frise b { position: absolute; top: 0; left: 0; font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.3; color: var(--th); white-space: nowrap; }
+.frise li::before { content: ''; position: absolute; z-index: 1; left: 0; top: calc(2.25rem - 5px); width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 4px var(--th); }
+
+/* Les activités se suivent sur un fil, comme sur une frise verticale. */
+.chaine li { position: relative; }
+.chaine li + li { border-top: 0; }
+.chaine li + li::before { content: ''; position: absolute; left: calc(.8rem + 1.25rem - 2px); top: -50%; bottom: 50%; width: 4px; background: var(--th); }
+.chaine .num { position: relative; z-index: 1; }
+.maillon:hover, .maillon--maintenant { background: none; }
+.chaine li:hover .titre { color: var(--th); }
+
+/* Le bandeau d'activité reprend la photo de sa séquence. */
+.bandeau { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0; padding: 0; min-height: 15rem; overflow: hidden; align-items: stretch; }
+.bandeau > div:first-child { align-self: end; padding: 1.5rem 0 0 1.7rem; }
+.bandeau .bandeau-etapes { grid-column: 1; margin: 1.2rem 0 1.5rem 1.7rem; }
+.bandeau .photo { grid-column: 2; grid-row: 1 / span 2; min-height: 100%; clip-path: polygon(3.2rem 0, 100% 0, 100% 100%, 0 100%); }
+.bandeau .photo img { position: absolute; inset: 0; }
+@media (max-width: 40rem) {
+  .bandeau { grid-template-columns: 1fr; }
+  .bandeau > div:first-child { padding: 1.1rem 1.1rem 0; }
+  .bandeau .bandeau-etapes { margin: 1rem 1.1rem 1rem; }
+  .bandeau .photo { grid-column: 1; grid-row: auto; min-height: 0; height: 9.5rem; clip-path: polygon(0 1.4rem, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* Les encadrés à onglet : le titre dépasse du cadre, comme dans un manuel. */
+.situation, .marge-objectif { position: relative; border: 2px solid var(--th); border-radius: 0 6px 6px 6px; margin-top: 2.2rem; }
+.situation { background: #fff; padding-top: 1.2rem; }
+.situation > .etiquette, .marge-objectif > .etiquette { position: absolute; left: -2px; bottom: 100%; margin: 0; padding: .2rem .8rem .25rem; border-radius: 4px 4px 0 0; background: var(--th); color: #fff; font-size: 1.1rem; }
+@media print { .ouverture .photo, .bandeau .photo, .frise { display: none; } .ouverture { min-height: 0; background: none; color: var(--encre); } }
+.ouverture-titre p span { display: block; margin-bottom: .55rem; font-family: var(--sans); font-weight: 600; font-size: 1.05rem; line-height: 1; color: #fff; }
+.accueil-carte { padding: 0 0 .9rem; overflow: hidden; align-content: start; }
+.accueil-carte .photo { width: 100%; aspect-ratio: 16 / 9; margin-bottom: .6rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.1rem), 0 100%); }
+.accueil-carte .photo figcaption { display: none; }  /* crédits : mentions légales */
+@media (max-width: 40rem) {
+  .ouverture-titre p span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .frise-titre span { display: table; margin: 0 0 .35rem; }
+  .accueil-carte .photo { aspect-ratio: 5 / 4; }
+}
+@media (max-width: 36rem) { .accueil-carte { padding: 0 0 .6rem; } }
+.simu-tag { color: var(--encre); }
+.simu-tag:not(.simu-tag--install) { background: var(--calque); }
+.etape:not(.etape--ici) { background: rgba(15, 37, 56, .18); }

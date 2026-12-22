@@ -37,7 +37,7 @@ const etapes = [
   {
     titre: 'Clique sur « Remplir en ligne »',
     corps: [
-      'C\'est le premier bouton, en haut de la page de l\'activité.',
+      'C\'est à côté de « Télécharger ma fiche », en haut de la page de l\'activité.',
       'Tu retrouves exactement la même fiche que sur papier : mêmes parties, mêmes questions, mêmes schémas. Tu écris directement dans les cases.',
     ],
     astuce: 'Les cadres de réponse s\'agrandissent tout seuls quand tu écris : tu ne manqueras jamais de place.',
@@ -141,10 +141,10 @@ const donneesLd = [
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
-  <section class="hero leve">
-    <span class="eyebrow leve leve-1">À lire une fois, en début d'année</span>
-    <h1 class="leve leve-1">À quoi sert ce <em>site</em></h1>
-    <p class="leve leve-2">
+  <section class="hero">
+    <span class="eyebrow">À lire une fois, en début d'année</span>
+    <h1>À quoi sert ce <em>site</em></h1>
+    <p>
       Ce site garde tout ce qu'on fait en classe : les fiches, les corrections
       et les ressources. Tu viens y chercher ce qui te manque, quand il te
       manque. Aucun compte à créer.
@@ -219,7 +219,7 @@ const donneesLd = [
   </ol>
 
   <section class="mde-bloc">
-    <h2 class="niveau-titre">Si ça coince <span>LES QUESTIONS QUI REVIENNENT</span></h2>
+    <h2 class="niveau-titre">Si ça coince <span>les questions qui reviennent</span></h2>
     <dl class="mde-faq">
       {soucis.map(s => (
         <>
@@ -231,7 +231,7 @@ const donneesLd = [
   </section>
 
   <section class="mde-bloc">
-    <h2 class="niveau-titre">Pour réviser <span>TOUTE L'ANNÉE</span></h2>
+    <h2 class="niveau-titre">Pour réviser <span>toute l'année</span></h2>
     <p class="mde-intro">
       La page <a href={u('/ressources')}>Ressources</a> rassemble ce qui sert
       hors des activités : le lexique du Brevet, les fiches de synthèse à relire
@@ -251,7 +251,7 @@ const donneesLd = [
       trahirait sa promesse, même si ce quelque chose ne quitte jamais
       l'appareil. */}
   <section class="mde-bloc">
-    <h2 class="niveau-titre">Ce que le site retient <span>SUR TON APPAREIL</span></h2>
+    <h2 class="niveau-titre">Ce que le site retient <span>sur ton appareil</span></h2>
     <p class="mde-intro">
       Pour te retrouver d'une visite à l'autre, le site garde trois choses :
       les activités que tu as <strong>déjà ouvertes</strong>, ton

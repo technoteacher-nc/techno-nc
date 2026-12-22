@@ -12,6 +12,8 @@
 
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
+import Objet from '../../components/Objet.astro';
+import { vueSequence } from '../../data/sequences';
 import donnees from '../../data/quiz.json';
 import projets from '../../data/projets.json';
 import { getActivites } from '../../data/activites';
@@ -21,6 +23,7 @@ export function getStaticPaths() {
 }
 
 const { quiz } = Astro.props;
+const vue = vueSequence(quiz.seq, quiz.niveau);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
 
@@ -54,13 +57,14 @@ const questions = quiz.questions.map(q => ({ ...q, renvoi: renvoi(q.act) }));
     <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / {quiz.niveauLabel}
   </nav>
 
-  <header class="act-tete leve">
-    <div class="act-repere leve leve-1">
-      <span class="proj-niveau">{quiz.niveauLabel}</span>
-      <span class="eyebrow-mini">{quiz.seqTitre} · {quiz.questions.length} questions</span>
+  <div class="activite" data-couleur={vue.couleur}>
+  <header class="bandeau">
+    <div>
+      <p class="bandeau-seq">Quiz · {quiz.niveauLabel}{vue.numero && ` · Séquence ${vue.numero}`}</p>
+      <h1>{quiz.seq === 'projets' ? quiz.titre.split(' — ')[0] : vue.nom}</h1>
+      <p class="bandeau-sous">{quiz.sous}</p>
     </div>
-    <h1 class="leve leve-1">{quiz.titre}</h1>
-    <p class="question leve leve-2">{quiz.sous}</p>
+    <div class="bandeau-objet"><Objet nom={vue.objet} /></div>
   </header>
 
   <div class="quiz" data-quiz data-quiz-id={quiz.id}>
@@ -98,6 +102,8 @@ const questions = quiz.questions.map(q => ({ ...q, renvoi: renvoi(q.act) }));
         <a class="btn" href={u('/reviser')}>Les autres quiz</a>
       </div>
     </section>
+  </div>
+
   </div>
 
   <Citation cle="reviser" />

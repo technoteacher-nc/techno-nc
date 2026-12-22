@@ -16,17 +16,14 @@ Donner accès, sans compte ni friction, aux fiches d'activité de Technologie (s
 
 ## Brand Personality
 
-**Atelier d'ingénieur, pas salle de classe.** Le site prolonge visuellement le contenu : la Technologie s'apprend en dessinant, mesurant, construisant — le site doit avoir l'air d'un carnet de plans, pas d'un manuel scolaire numérisé. Trois mots : **précis, vivant, artisanal.**
-
-- Précis : traits de construction, cotes, grilles, typographie technique (Space Grotesk) — le sérieux d'un vrai outil de conception, pas d'un gadget.
-- Vivant : la couleur d'accent (turquoise) et les micro-détails marquent la progression réelle de l'élève dans sa séquence — jamais décoratifs sans porter une information.
-- Artisanal : les élèves doivent sentir qu'un prof a dessiné ça pour eux, pas qu'un gabarit générique a été rempli. Annotations à la main, textures de grille, détails de carnet d'ingénieur bienvenus s'ils restent lisibles et légers en poids.
+**Le prolongement de la fiche papier.** Le site a les couleurs et les numéros des fiches 2027, avec de vrais objets techniques dessinés. Trois mots : **clair, concret, technique.** Les élèves ont 11 à 14 ans : ni « bébé », ni austère. Détail et règles : `DESIGN.md` (refonte du 22/12/2026, qui remplace le « carnet de plans »).
 
 Ton du texte (accueil, intitulés, micro-copie) : direct, jamais infantilisant, jamais jargonneux côté marketing — des phrases qu'un collégien lit sans effort, au niveau adulte du contenu technique.
 
 ## Anti-references
 
-- **Application pour enfants** : pas de mascotte, pas de couleurs bonbon, pas de formes arrondies façon jeu pour primaire. Ce sont des collégiens, pas des élèves de CP — un ton trop enfantin serait perçu comme condescendant.
+- **Application pour enfants** : pas de mascotte, pas de personnages, pas de ton de primaire. Ce sont des collégiens, pas des élèves de CP — un ton trop enfantin serait perçu comme condescendant.
+- **Production IA reconnaissable** : quadrillage de fond, losanges, libellés en police « code », cartes au trait fin, icônes grises.
 - **SaaS générique** : pas de dégradés violets, pas d'illustrations flat-design interchangeables, pas de "hero section" avec gros chiffre + petit label.
 - **Portail administratif terne** : le site ne doit jamais donner l'impression d'un ENT ou d'un CDI numérique austère — c'est tout l'inverse de ce qu'on veut prouver.
 - **Lourdeur** : tout effet visuel qui dégraderait l'usage en 3G (images non optimisées, polices multiples, animations lourdes, dépendances JS front) est un anti-pattern ici, pas un compromis acceptable.
@@ -35,7 +32,7 @@ Ton du texte (accueil, intitulés, micro-copie) : direct, jamais infantilisant, 
 
 1. **La 3G est la ligne de base, pas le cas dégradé.** Chaque choix visuel (police, image, animation) est d'abord jugé à son coût réseau ; le confort sur bonne connexion est un bonus, jamais la cible de conception.
 2. **La couleur et la forme portent toujours une information réelle** (progression dans la séquence, phase du processus, priorité de l'action) — jamais de décoration gratuite qui n'aide pas l'élève à se repérer.
-3. **Zéro JavaScript côté client par défaut.** Le site reste 100 % statique ; toute interactivité visuelle (survols, transitions) passe par CSS pur, jamais par une dépendance runtime qui ralentit ou casse hors-ligne.
+3. **Très peu de JavaScript.** Le site reste 100 % statique et utilisable sans lui ; toute interactivité visuelle (survols, transitions) passe par CSS pur, jamais par une dépendance runtime qui ralentit ou casse hors-ligne.
 4. **Montrer, pas raconter.** La chaîne d'activités d'une séquence doit se lire d'un coup d'œil comme un vrai schéma de processus, pas comme une liste à puces déguisée.
 5. **Un ton d'adulte technique, jamais un ton d'appli pour enfants.** Le respect du niveau des élèves passe aussi par le refus de l'infantilisation visuelle et textuelle.
 
@@ -49,7 +46,7 @@ Ton du texte (accueil, intitulés, micro-copie) : direct, jamais infantilisant, 
 
 ## Illustrations
 
-Décision du 29/10/2026 : le site reste un **carnet de plans**, pas un manuel numérisé, mais il **montre** avant de raconter. Ce qui fait qu'un élève s'y retrouve et a envie d'y revenir, c'est de reconnaître *son* robot, *sa* salle, *sa* situation, pas une image de banque d'images.
+Le site **montre** avant de raconter. Ce qui fait qu'un élève s'y retrouve et a envie d'y revenir, c'est de reconnaître *son* robot, *sa* salle, *sa* situation, pas une image de banque d'images.
 
 - **Schémas de situation en SVG en ligne**, dessinés au trait dans les couleurs de la charte (encre, bleu de tracé, hachures et cotes de dessin technique). Quelques Ko, nets à toute taille, lisibles en 3G. Fichiers dans `src/visuels/`, déclarés dans `src/data/enrichissements.json`.
 - **Un schéma montre la question, jamais la réponse.** Une page d'activité est publique : rien de ce que la fiche demande de compléter (légendes, chaînes, constituants) n'y apparaît déjà rempli. La correction reste chiffrée dans « Remplir en ligne ».

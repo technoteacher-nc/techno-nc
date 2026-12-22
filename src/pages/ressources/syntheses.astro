@@ -46,17 +46,17 @@ const donneesLd = {
     <a href={u('/')}>Accueil</a> / <a href={u('/ressources')}>Ressources</a> / Fiches de synthèse
   </nav>
 
-  <section class="hero hero--court leve">
-    <span class="eyebrow leve leve-1">À relire avant une éval</span>
-    <h1 class="leve leve-1">Fiches de <em>synthèse</em></h1>
-    <p class="leve leve-2">
+  <section class="hero hero--court">
+    <span class="eyebrow">À relire avant une éval</span>
+    <h1>Fiches de <em>synthèse</em></h1>
+    <p>
       Deux familles : la <strong>synthèse de ta séquence</strong>, à compléter
       avec les mots du lexique, et les <strong>fiches par notion</strong>, à
       lire. Prends-les en PDF pour travailler hors connexion.
     </p>
   </section>
 
-  <section class="synth-bloc leve leve-3">
+  <section class="synth-bloc">
     <h2 class="synth-titre">La synthèse de ta séquence</h2>
     <p class="synth-chapo">
       Une feuille par séquence : tout ce qu'il fallait retenir, avec les
@@ -98,7 +98,7 @@ const donneesLd = {
     fiche, avec son schéma et son quiz.
   </p>
 
-  <div class="synth-grille leve leve-3">
+  <div class="synth-grille">
     {syntheses.map(s => {
       const sp = poids(s.pdf), sd = poids(s.docx);
       return (
