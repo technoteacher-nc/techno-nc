@@ -195,6 +195,8 @@ import photos from '../data/photos.json';
 </Base>
 
 <style>
+  .ml:first-of-type, .hero + .ml { margin-top: 2rem; }
+  .ml a { color: var(--bleu); text-underline-offset: 3px; }
   .ml { max-width: 72ch; }
   .ml h2 { margin: 2.2rem 0 .5rem; font-size: 1.1rem; }
   .ml h2:first-child { margin-top: 0; }
@@ -202,6 +204,6 @@ import photos from '../data/photos.json';
   .ml ul { padding-left: 1.2rem; }
   .ml li { margin: .3rem 0; }
   .note { font-size: .92rem; color: var(--mine, #5b6572); }
-  .adresse { background: var(--calque); border-radius: 14px; padding: .8rem 1rem;
+  .adresse { background: var(--calque); border-radius: var(--r); padding: .8rem 1rem;
     font-style: normal; line-height: 1.5; }
 </style>

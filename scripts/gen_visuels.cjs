@@ -11,7 +11,7 @@ const ENCRE = '#16324A', NUIT = '#0F2538', SOLEIL = '#FFC83D';
 // du masque rond qu'Android pose sur les icônes d'application.
 const marque = (marge = 0) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-marge} ${-marge} ${40 + 2 * marge} ${40 + 2 * marge}" width="512" height="512">` +
   `<rect x="${-marge}" y="${-marge}" width="${40 + 2 * marge}" height="${40 + 2 * marge}" rx="${marge ? 0 : 5}" fill="${SOLEIL}"/>` +
-  `<path d="M8 9h24v7h-8v16h-8V16H8z" fill="${ENCRE}"/><path d="M12 9v3M16 9v4M20 9v3M24 9v4M28 9v3" stroke="${SOLEIL}" stroke-width="1.6"/></svg>`;
+  `<path d="M5 7h30v10H25v17H15V17H5z" fill="${ENCRE}"/><path d="M12.5 7v4M20 7v5.5M27.5 7v4" stroke="${SOLEIL}" stroke-width="2.4"/></svg>`;
 
 (async () => {
   const { OBJETS } = await import('../src/data/objets.ts');

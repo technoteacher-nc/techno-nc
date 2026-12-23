@@ -16,21 +16,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </p>
   </section>
 
-  <div class="accueil-niveaux">
-    <a class="accueil-carte" href={base + '/5eme'}>
-      <span class="accueil-carte-titre">5ème</span>
-      <span class="accueil-carte-resume">toutes les séquences</span>
-      <span class="aller" aria-hidden="true">→</span>
-    </a>
-    <a class="accueil-carte" href={base + '/4eme'}>
-      <span class="accueil-carte-titre">4ème</span>
-      <span class="accueil-carte-resume">toutes les séquences</span>
-      <span class="aller" aria-hidden="true">→</span>
-    </a>
-    <a class="accueil-carte" href={base + '/3eme'}>
-      <span class="accueil-carte-titre">3ème</span>
-      <span class="accueil-carte-resume">toutes les séquences</span>
-      <span class="aller" aria-hidden="true">→</span>
-    </a>
-  </div>
+  <nav class="res-suite" aria-label="Reprendre depuis ta classe">
+    <a class="btn" href={base + '/5eme'}>Je suis en 5ème</a>
+    <a class="btn" href={base + '/4eme'}>Je suis en 4ème</a>
+    <a class="btn" href={base + '/3eme'}>Je suis en 3ème</a>
+    <a class="btn" href={base + '/ressources/lexique'}>Je cherche un mot</a>
+  </nav>
 </Base>

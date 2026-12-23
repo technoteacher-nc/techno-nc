@@ -40,10 +40,11 @@ const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'pag
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={imageOg} />
 
-  <link rel="icon" href={base + '/favicon.svg'} type="image/svg+xml" />
-  <link rel="icon" href={base + '/favicon-32.png'} type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href={base + '/apple-touch-icon.png'} />
-  <link rel="manifest" href={base + '/site.webmanifest'} />
+  {/* ?v= : un navigateur garde une icône des semaines. Changer ce numéro à chaque nouveau dessin. */}
+  <link rel="icon" href={base + '/favicon.svg?v=3'} type="image/svg+xml" />
+  <link rel="icon" href={base + '/favicon-32.png?v=3'} type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href={base + '/apple-touch-icon.png?v=3'} />
+  <link rel="manifest" href={base + '/site.webmanifest?v=3'} />
   <link rel="sitemap" href={base + '/sitemap-index.xml'} />
   <link rel="preload" href={base + '/fonts/rajdhani-latin-700-normal.woff2'}
         as="font" type="font/woff2" crossorigin />
@@ -55,7 +56,7 @@ const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'pag
   <header class="site-head">
     <div class="wrap">
       <a class="marque" href={base + '/'}>
-        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5" fill="#FFC83D"/><path d="M8 9h24v7h-8v16h-8V16H8z" fill="#16324A"/><path d="M12 9v3M16 9v4M20 9v3M24 9v4M28 9v3" stroke="#FFC83D" stroke-width="1.6"/></svg>
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5" fill="#FFC83D"/><path d="M5 7h30v10H25v17H15V17H5z" fill="#16324A"/><path d="M12.5 7v4M20 7v5.5M27.5 7v4" stroke="#FFC83D" stroke-width="2.4"/></svg>
         Académie Technologique
       </a>
       <nav aria-label="Navigation principale">
