@@ -4,106 +4,109 @@
    "slug": "pont-a4",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Le pont en une feuille A4",
-   "sousTitre": "Franchir un creek avec une feuille de papier",
-   "resume": "Une seule feuille A4 et 300 mm de ruban pour franchir une portée imposée. On découvre qu'une forme, pas une quantité de matière, fait la résistance : la même feuille roulée porte cent fois ce qu'elle porte à plat.",
-   "defi": "Masse supportée ÷ masse de la structure",
+   "titre": "La passerelle en une feuille A4",
+   "sousTitre": "Franchir un fossé avec une feuille de papier",
+   "resume": "Une seule feuille A4 et 300 mm de ruban pour franchir un vide de 200 mm. À quantité de papier égale, c'est la forme qui porte. Le groupe compare trois formes, fabrique, essaie jusqu'à la rupture, puis améliore une seule chose.",
+   "defi": "La plus grande charge tenue, avec une seule feuille",
    "etat": "pret",
    "activites": [
     {
      "id": "pont-a4-a01",
-     "code": "S5-A01",
-     "semaine": "S26",
+     "code": "A01",
+     "semaine": null,
      "phase": "Analyser",
-     "titre": "Franchir le creek : le cahier des charges de la passerelle",
-     "question": "Pourquoi une feuille posée à plat s'effondre-t-elle, alors que la même feuille roulée porte cent fois plus ?",
-     "objectif": "S'approprier un CDC imposé (1 feuille A4, 300 mm de ruban, portée imposée, aucun appui intermédiaire) ; nommer structure, appui, portée, charge ; repérer zone comprimée et zone tendue sur une poutre fléchie.",
+     "titre": "Une planche qui plie au-dessus du fossé",
+     "question": "Comment une simple feuille de papier peut-elle porter une charge ?",
+     "objectif": "Tu sauras compléter les exigences d'une commande et nommer la flexion.",
+     "duree": "1 h",
      "competences": [
       "Thème 2 — Décrire et caractériser l'organisation interne d'un objet ou d'un système technique et ses échanges avec son environnement (énergies, données)",
-      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
+      "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests"
      ],
      "codesCompetences": [
       "T2a",
-      "T3a"
+      "T3b"
      ],
-     "prerequis": "Projet « Ma maison en NC » en cours (plan Sweet Home 3D existant).",
-     "materiel": "Fiche S5-A01 · feuille A4 · éponge ou mousse · réglet",
-     "transversal": "Physique-chimie : action mécanique de contact, notion de charge.",
-     "fichePdf": "/2026/projets/FICHE_S5-A01_PontCDC_5eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A01_PontCDC_5eme.pdf"
+     "prerequis": null,
+     "materiel": "feuille A4, gomme, livres, éponge, feutre",
+     "transversal": "Physique-chimie : action mécanique de contact.",
+     "fichePdf": "/2027/projets/FICHE_PROJET_pont-a4-A01_BesoinForme_5eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_pont-a4-A01_BesoinForme_5eme.pdf"
     },
     {
      "id": "pont-a4-a02",
-     "code": "S5-A02",
-     "semaine": "S27",
-     "phase": "Représenter",
-     "titre": "Trois profils imposés : tube, U, accordéon",
-     "question": "À quantité de matière égale, quelle forme résiste le mieux — et pourquoi ?",
-     "objectif": "Produire le croquis coté du profil attribué au groupe et rédiger une prévision argumentée à confronter aux essais ; constater qu'à matière égale, la forme change la résistance.",
+     "code": "A02",
+     "semaine": null,
+     "phase": "Tester",
+     "titre": "Trois formes, une seule feuille",
+     "question": "Quelle forme porte le plus, avec une seule feuille A4 ?",
+     "objectif": "Tu sauras comparer trois formes avec le même protocole.",
+     "duree": "1 h",
      "competences": [
       "Thème 1 — Caractériser et choisir un objet ou un système technique selon différents critères",
-      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
+      "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests"
      ],
      "codesCompetences": [
       "T1c",
-      "T3a"
+      "T3b"
      ],
-     "prerequis": "S5-A01 (CDC lu, vocabulaire des sollicitations).",
-     "materiel": "Fiche S5-A02 · réglet · équerre · règle plate pour la manipulation",
-     "transversal": "Mathématiques : proportionnalité, rapport.",
-     "fichePdf": "/2026/projets/FICHE_S5-A02_TroisProfils_5eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A02_TroisProfils_5eme.pdf"
+     "prerequis": "L'activité 1 du projet.",
+     "materiel": "trois feuilles A4, ruban, livres, gobelet, sachets de 50 g, chronomètre",
+     "transversal": "Mathématiques : diagramme en barres.",
+     "fichePdf": "/2027/projets/FICHE_PROJET_pont-a4-A02_TroisFormes_5eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_pont-a4-A02_TroisFormes_5eme.pdf"
     },
     {
      "id": "pont-a4-a03",
-     "code": "S5-A03",
-     "semaine": "S28",
-     "phase": "Modéliser",
-     "titre": "Sweet Home 3D : implanter et coter l'ouvrage dans le plan",
-     "question": "Quelle portée mon ouvrage doit-il réellement franchir, et comment la lire sur mon plan ?",
-     "objectif": "Rouvrir le plan de la maison, implanter l'ouvrage de franchissement, relever la portée réelle à l'outil de cote, la convertir à l'échelle de la maquette et produire une vue 3D cotée.",
-     "competences": [
-      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin",
-      "Thème 1 — Caractériser et choisir un objet ou un système technique selon différents critères"
-     ],
-     "codesCompetences": [
-      "T3a",
-      "T1c"
-     ],
-     "prerequis": "S5-A02 (profil attribué) et plan Sweet Home 3D de la maison.",
-     "materiel": "Sweet Home 3D · plan de la maison · fiche S5-A03",
-     "transversal": "Mathématiques : échelles, conversion d'unités.",
-     "fichePdf": "/2026/projets/FICHE_S5-A03_SweetHomeOuvrage_5eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A03_SweetHomeOuvrage_5eme.pdf"
-    },
-    {
-     "id": "pont-a4-planifier",
-     "code": "S5-A03 bis",
-     "semaine": "BONUS",
+     "code": "A03",
+     "semaine": null,
      "phase": "Fabriquer",
-     "titre": "50 minutes pour fabriquer le pont : planifier le travail",
-     "question": "Comment organiser le travail du groupe pour finir le pont à temps ?",
-     "objectif": "Ranger les tâches de fabrication dans l'ordre, repérer celles qui peuvent avoir lieu en même temps, tracer et lire un diagramme de planification avant la séance de fabrication.",
+     "titre": "Une feuille, et pas de deuxième essai",
+     "question": "Comment fabriquer la maquette sans se tromper ?",
+     "objectif": "Tu sauras fabriquer une maquette en suivant une gamme, puis la contrôler.",
+     "duree": "2 h",
      "competences": [
       "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
      ],
      "codesCompetences": [
       "T3a"
      ],
-     "prerequis": "S5-A03 (portée relevée) ; à faire juste avant S5-A04 (fabrication v1).",
-     "materiel": "Fiche S5-A03 bis (+ EBEP) · crayons de couleur",
-     "transversal": "Mathématiques : durées, addition de temps.",
-     "fichePdf": "/2026/projets/FICHE_S5-A03bis_Planifier_5eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A03bis_Planifier_5eme.pdf"
+     "prerequis": "L'activité 2 du projet.",
+     "materiel": "une feuille A4, 300 mm de ruban, règle, crayon, ciseaux",
+     "transversal": null,
+     "fichePdf": "/2027/projets/FICHE_PROJET_pont-a4-A03_Fabriquer_5eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_pont-a4-A03_Fabriquer_5eme.pdf"
     },
     {
      "id": "pont-a4-a04",
-     "code": "S5-A04",
-     "semaine": "S29",
-     "phase": "Fabriquer",
-     "titre": "Fabrication du pont v1 et contrôle de conformité",
-     "question": "Comment fabriquer proprement, et prouver que mon pont respecte les quatre contraintes ?",
-     "objectif": "Plier, rouler et assembler avec une quantité de ruban imposée ; peser la structure au gramme, contrôler la portée à ±3 mm, remplir la fiche de conformité avant tout essai.",
+     "code": "A04",
+     "semaine": null,
+     "phase": "Tester",
+     "titre": "Dix camions sur un pont neuf",
+     "question": "La maquette respecte-t-elle la commande, et où est son point faible ?",
+     "objectif": "Tu sauras charger ta maquette jusqu'à la rupture et trouver son point faible.",
+     "duree": "1 h",
+     "competences": [
+      "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests"
+     ],
+     "codesCompetences": [
+      "T3b"
+     ],
+     "prerequis": "L'activité 3 du projet.",
+     "materiel": "la maquette, livres, gobelet, sachets de 50 g, règle, chronomètre",
+     "transversal": "Mathématiques : lire et compléter un tableau de mesures.",
+     "fichePdf": "/2027/projets/FICHE_PROJET_pont-a4-A04_EssaiFinal_5eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_pont-a4-A04_EssaiFinal_5eme.pdf"
+    },
+    {
+     "id": "pont-a4-a05",
+     "code": "A05",
+     "semaine": null,
+     "phase": "Optimiser",
+     "titre": "Tout changer, ou presque rien ?",
+     "question": "Comment améliorer la maquette, et prouver qu'elle est meilleure ?",
+     "objectif": "Tu sauras améliorer une seule chose et prouver que la maquette est meilleure.",
+     "duree": "2 h",
      "competences": [
       "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin",
       "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests"
@@ -112,57 +115,14 @@
       "T3a",
       "T3b"
      ],
-     "prerequis": "S5-A03 (portée de la maquette établie).",
-     "materiel": "Feuille A4 80 g · 300 mm de ruban prédécoupé · balance 1 g · réglet · fiche S5-A04",
+     "prerequis": "L'activité 4 du projet.",
+     "materiel": "une feuille A4 neuve, 300 mm de ruban, le matériel d'essai",
      "transversal": null,
-     "fichePdf": "/2026/projets/FICHE_S5-A04_FabricationV1_5eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A04_FabricationV1_5eme.pdf"
-    },
-    {
-     "id": "pont-a4-a05",
-     "code": "S5-A05",
-     "semaine": "S30",
-     "phase": "Tester",
-     "titre": "L'essai destructif : charge de rupture et ratio",
-     "question": "Comment mesurer une performance de façon identique pour tous les groupes ?",
-     "objectif": "Appliquer le protocole d'essai (gobelet au centre, paliers de 50 g / 10 s, critère de rupture unique) ; calculer le ratio charge de rupture ÷ masse de structure ; confronter au pronostic écrit en A02.",
-     "competences": [
-      "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests",
-      "Thème 1 — Caractériser et choisir un objet ou un système technique selon différents critères"
-     ],
-     "codesCompetences": [
-      "T3b",
-      "T1c"
-     ],
-     "prerequis": "S5-A04 (pont v1 conforme et pesé).",
-     "materiel": "Banc d'essai (2 appuis) · gobelets · eau · balance 1 g · chronomètre · fiche S5-A05",
-     "transversal": "Physique-chimie : masse et poids, P = m × g (g ≈ 9,8 N/kg), modélisation par une force.",
-     "fichePdf": "/2026/projets/FICHE_S5-A05_EssaiRupture_5eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A05_EssaiRupture_5eme.pdf"
-    },
-    {
-     "id": "pont-a4-a06",
-     "code": "S5-A06",
-     "semaine": "S31",
-     "phase": "Optimiser",
-     "titre": "La v2 et l'exploitation des données de la classe",
-     "question": "Que changer, et comment prouver que ce choix vient des mesures et non d'une impression ?",
-     "objectif": "Appliquer UNE modification justifiée par le tableau de classe, refabriquer et retester ; saisir les résultats au tableur, tracer le nuage de points v1/v2 et rédiger la synthèse sur la résistance des structures.",
-     "competences": [
-      "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests",
-      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
-     ],
-     "codesCompetences": [
-      "T3b",
-      "T3a"
-     ],
-     "prerequis": "S5-A05 (tableau de classe complété).",
-     "materiel": "Feuille A4 · ruban · banc d'essai · tableur · vidéoprojecteur · fiche S5-A06",
-     "transversal": "Mathématiques : lecture et construction d'un nuage de points.",
-     "fichePdf": "/2026/projets/FICHE_S5-A06_OptimisationExploitation_5eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A06_OptimisationExploitation_5eme.pdf"
+     "fichePdf": "/2027/projets/FICHE_PROJET_pont-a4-A05_Ameliorer_5eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_pont-a4-A05_Ameliorer_5eme.pdf"
     }
-   ]
+   ],
+   "annee": "2027"
   },
   {
    "slug": "abat-jour",

@@ -2547,8 +2547,8 @@
    "seqTitre": "Projets de fabrication",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Le pont en une feuille A4, 5ème",
-   "sous": "Structure, portée, flexion, protocole d'essai et ratio.",
+   "titre": "La passerelle en une feuille A4, 5ème",
+   "sous": "Portée, flexion, fabrication, essai et amélioration.",
    "questions": [
     {
      "q": "Qu'appelle-t-on la PORTÉE d'un pont ?",
@@ -2595,25 +2595,25 @@
      "act": null
     },
     {
-     "q": "Comment calcule-t-on le ratio du projet ?",
+     "q": "Pendant l'essai, que mesure la FLÈCHE ?",
      "r": [
-      "Masse ÷ charge de rupture",
-      "Charge de rupture × masse",
-      "Charge de rupture ÷ masse de la structure"
+      "La longueur du ruban",
+      "La charge posée",
+      "La descente du milieu"
      ],
      "bonne": 3,
-     "expli": "On rapporte ce que le pont porte à ce qu'il pèse : c'est ce qui rend les groupes comparables.",
+     "expli": "La flèche se lit à la règle, en millimètres. Plus elle est petite, plus la forme est rigide.",
      "act": null
     },
     {
-     "q": "Un ratio de 40 signifie que le pont porte…",
+     "q": "À quoi sert une gamme de montage ?",
      "r": [
-      "40 grammes",
-      "40 fois sa propre masse",
-      "40 % de sa masse"
+      "À ranger les outils après le travail",
+      "À donner les opérations dans l'ordre",
+      "À noter les résultats des essais"
      ],
      "bonne": 2,
-     "expli": "Le ratio n'a pas d'unité : c'est un nombre de fois.",
+     "expli": "On trace, on plie, on colle, puis on contrôle. Coller avant de plier, c'est perdre la feuille.",
      "act": null
     },
     {
@@ -2650,14 +2650,14 @@
      "act": null
     },
     {
-     "q": "La fibre neutre d'une poutre…",
+     "q": "CONTRÔLER une maquette, c'est…",
      "r": [
-      "ne change pas de longueur",
-      "casse en premier",
-      "est toujours en bas"
+      "la mesurer et comparer aux valeurs demandées",
+      "la refaire avec une autre feuille de papier",
+      "la montrer aux autres groupes de la classe"
      ],
      "bonne": 1,
-     "expli": "La fibre neutre est la ligne du milieu : ni comprimée, ni tendue.",
+     "expli": "Une mesure seule ne dit rien : on la compare à la valeur de la commande.",
      "act": null
     }
    ]

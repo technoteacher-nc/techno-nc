@@ -88,17 +88,17 @@
     {
       "cle": "investigation",
       "label": "Démarche d'investigation",
-      "nombre": 52
+      "nombre": 53
     },
     {
       "cle": "dirige",
       "label": "Travail dirigé",
-      "nombre": 22
+      "nombre": 20
     },
     {
       "cle": "tp",
       "label": "Travaux pratiques",
-      "nombre": 25
+      "nombre": 24
     },
     {
       "cle": "projet",
@@ -107,10 +107,10 @@
     }
   ],
   "chiffres": {
-    "activites": 119,
+    "activites": 117,
     "sequences": 19,
     "projets": 3,
-    "ebep": 119,
+    "ebep": 117,
     "termesLexique": 174,
     "quizSeries": 22,
     "quizQuestions": 220,
@@ -624,10 +624,10 @@
         },
         {
           "seq": "projet-5eme",
-          "titre": "Projet 5ème — Le pont en une feuille A4",
+          "titre": "Projet 5ème : La passerelle en une feuille A4",
           "semaines": "",
           "heures": null,
-          "presentation": "Franchir un creek avec une seule feuille A4 et 300 mm de ruban. Les élèves découvrent qu'à matière égale, c'est la FORME qui porte : la même feuille roulée soutient cent fois ce qu'elle soutient à plat. Chaque groupe reçoit un profil imposé, écrit sa prévision AVANT l'essai, fabrique, puis charge la structure par paliers jusqu'à la rupture. Les résultats de la classe sont mis en commun, et chaque groupe fabrique une v2 justifiée par ces données.",
+          "presentation": "Le club jardin a besoin d'une passerelle au-dessus d'un fossé. Les élèves lisent la commande, comparent trois formes pliées dans la même feuille A4, fabriquent leur maquette en suivant une gamme, puis la chargent jusqu'à la rupture. Ils changent ensuite une seule chose, refont le même essai et répondent à la commande.",
           "theme": "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire",
           "attendu": "Imaginer, concevoir et programmer des objets et des systèmes techniques répondant à un besoin, en respectant un cahier des charges.",
           "crcn": [
@@ -645,85 +645,61 @@
           "activites": [
             {
               "slug": "pont-a4-a01",
-              "code": "S5-A01",
-              "titre": "Franchir le creek : le cahier des charges de la passerelle",
-              "semaine": "S26",
+              "code": "A01",
+              "titre": "Une planche qui plie au-dessus du fossé",
+              "semaine": "",
               "phase": "Analyser",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras lire le cahier des charges du pont et repérer où la poutre est comprimée.",
+              "objectif": "Tu sauras compléter les exigences d'une commande et nommer la flexion.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "pont-a4-a02",
-              "code": "S5-A02",
-              "titre": "Trois profils imposés : tube, U, accordéon",
-              "semaine": "S27",
-              "phase": "Représenter",
-              "demarche": "dirige",
-              "demarcheLabel": "Travail dirigé",
-              "objectif": "Tu sauras dessiner le profil de ton groupe et écrire ce que tu prévois avant l'essai.",
+              "code": "A02",
+              "titre": "Trois formes, une seule feuille",
+              "semaine": "",
+              "phase": "Tester",
+              "demarche": "investigation",
+              "demarcheLabel": "Démarche d'investigation",
+              "objectif": "Tu sauras comparer trois formes avec le même protocole.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "pont-a4-a03",
-              "code": "S5-A03",
-              "titre": "Sweet Home 3D : implanter et coter l'ouvrage dans le plan",
-              "semaine": "S28",
-              "phase": "Modéliser",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras implanter l'ouvrage sur ton plan et convertir la portée à l'échelle.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "pont-a4-planifier",
-              "code": "S5-A03 bis",
-              "titre": "50 minutes pour fabriquer le pont : planifier le travail",
-              "semaine": "BONUS",
+              "code": "A03",
+              "titre": "Une feuille, et pas de deuxième essai",
+              "semaine": "",
               "phase": "Fabriquer",
-              "demarche": "dirige",
-              "demarcheLabel": "Travail dirigé",
-              "objectif": "Tu sauras ranger des tâches et lire un diagramme de planification.",
+              "demarche": "projet",
+              "demarcheLabel": "Démarche de projet",
+              "objectif": "Tu sauras fabriquer une maquette en suivant une gamme, puis la contrôler.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "pont-a4-a04",
-              "code": "S5-A04",
-              "titre": "Fabrication du pont v1 et contrôle de conformité",
-              "semaine": "S29",
-              "phase": "Fabriquer",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras fabriquer ta structure avec le ruban imposé et contrôler sa conformité.",
+              "code": "A04",
+              "titre": "Dix camions sur un pont neuf",
+              "semaine": "",
+              "phase": "Tester",
+              "demarche": "tp",
+              "demarcheLabel": "Travaux pratiques",
+              "objectif": "Tu sauras charger ta maquette jusqu'à la rupture et trouver son point faible.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "pont-a4-a05",
-              "code": "S5-A05",
-              "titre": "L'essai destructif : charge de rupture et ratio",
-              "semaine": "S30",
-              "phase": "Tester",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras appliquer le protocole d'essai et calculer le rapport charge sur masse.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "pont-a4-a06",
-              "code": "S5-A06",
-              "titre": "La v2 et l'exploitation des données de la classe",
-              "semaine": "S31",
+              "code": "A05",
+              "titre": "Tout changer, ou presque rien ?",
+              "semaine": "",
               "phase": "Optimiser",
               "demarche": "projet",
               "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras améliorer ta structure, la retester, et tracer les résultats de la classe.",
+              "objectif": "Tu sauras améliorer une seule chose et prouver que la maquette est meilleure.",
               "projete": false,
               "ebep": true
             }

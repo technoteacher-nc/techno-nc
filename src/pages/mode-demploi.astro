@@ -7,8 +7,8 @@
 //   - les étapes sont numérotées parce qu'elles sont réellement séquentielles,
 //     et chacune tient en une action ;
 //   - les boutons sont nommés EXACTEMENT comme ils apparaissent à l'écran ;
-//   - le point qui fait perdre du travail (le poste partagé) n'est pas relégué
-//     dans une note de bas de page, il est une étape à part entière.
+//   - rien n'y est promis que le site ne fait pas (le remplissage en ligne en a
+//     été retiré le 23/12/2026 : aucune activité ne le propose plus).
 // La page s'imprime en A4 pour être collée dans le cahier.
 
 import Base from '../layouts/Base.astro';
@@ -20,91 +20,63 @@ const site = 'technoteacher-nc.github.io/techno-nc';
 
 const etapes = [
   {
-    titre: 'Ouvre le site',
+    titre: 'Trouve l\'activité',
     corps: [
-      'Scanne le QR code imprimé sur ta fiche papier. Il ouvre directement la bonne activité.',
-      `Sans fiche sous la main, tape l'adresse : ${site}`,
+      'Scanne le QR code imprimé en haut de ta fiche : il ouvre la bonne page.',
+      `Tu n'as pas la fiche ? Tape l'adresse ${site}, clique sur ta classe, puis cherche la séquence et le titre de l'activité.`,
     ],
-    astuce: 'Mets le site en favori la première fois : tu ne retaperas plus jamais l\'adresse.',
+    astuce: 'Mets le site en favori la première fois, tu n\'auras plus à taper l\'adresse.',
   },
   {
-    titre: 'Trouve ton activité',
+    titre: 'Lis la situation et le problème',
     corps: [
-      'Clique sur « Projets », puis sur le projet de ta classe.',
-      'Les activités y sont dans l\'ordre. Leur numéro est écrit en haut de chaque fiche papier.',
-    ],
-  },
-  {
-    titre: 'Clique sur « Remplir en ligne »',
-    corps: [
-      'C\'est à côté de « Télécharger ma fiche », en haut de la page de l\'activité.',
-      'Tu retrouves exactement la même fiche que sur papier : mêmes parties, mêmes questions, mêmes schémas. Tu écris directement dans les cases.',
-    ],
-    astuce: 'Les cadres de réponse s\'agrandissent tout seuls quand tu écris : tu ne manqueras jamais de place.',
-  },
-  {
-    titre: 'Écris : tout s\'enregistre automatiquement',
-    corps: [
-      'Aucun bouton « enregistrer » à cliquer : dès que tu écris, c\'est gardé.',
-      'En haut de la fiche, la pastille devient verte et compte tes réponses. Tu peux fermer la page et revenir plus tard : tout est encore là.',
-    ],
-    attention: 'Tes réponses restent sur CET ordinateur et dans CE navigateur. Rien n\'est envoyé sur Internet : personne d\'autre ne les voit, mais tu ne les retrouveras pas sur un autre poste. D\'où l\'étape 5.',
-  },
-  {
-    titre: 'Avant de partir : « Enregistrer dans un fichier »',
-    corps: [
-      'Si tu risques de changer d\'ordinateur la prochaine fois (et au collège, c\'est presque sûr), clique sur « Enregistrer dans un fichier ».',
-      'Range le fichier dans ton espace personnel, dossier TECHNO. Tu le retrouves sur tous les postes du collège.',
-      'La fois suivante, ouvre la même activité et clique sur « Reprendre un fichier » : tout revient.',
-    ],
-    astuce: 'Écris ton nom en haut de la fiche avant d\'enregistrer : le fichier portera ton nom, tu le retrouveras plus vite.',
-  },
-  {
-    titre: 'Rends ton travail',
-    corps: [
-      '« Imprimer / PDF » produit une fiche propre, avec tes réponses, prête à rendre. Aucun bloc n\'est coupé entre deux pages.',
-      '« Copier mes réponses » copie tout ton texte : tu peux le coller dans un document ou un message si le professeur demande un rendu numérique.',
+      'La page raconte la situation, pose le problème et liste ce que la classe a fait.',
+      'À côté, tu trouves ton objectif, les mots de l\'activité et le matériel.',
     ],
   },
   {
-    titre: 'Compare avec la correction',
+    titre: 'Prends la fiche',
     corps: [
-      "En fin de séance, le professeur écrit un mot de passe au tableau. Clique sur « Voir la correction », saisis ce mot, et la réponse attendue apparaît à côté de chacune des tiennes.",
-      "Le but n'est pas d'avoir écrit exactement les mêmes mots, mais d'avoir dit la même chose. Relis les deux, repère où tu t'es écarté, et corrige.",
+      'Télécharge le PDF et imprime-le. Pour taper tes réponses, prends la version Word, en bas de la page.',
+      'Une version adaptée existe pour chaque activité : l\'essentiel sur une page, en gros caractères.',
     ],
-    attention: "Remplis la fiche AVANT de demander le mot de passe. Sans tes réponses à côté, la correction ne sert à rien : tu ne verras pas où tu t'es trompé.",
-    astuce: "Une fois ouverte, la correction reste disponible sur cet appareil. « Masquer la correction » la cache pour te re-tester, et « Imprimer / PDF » l'imprime avec la fiche : ça fait une excellente fiche de révision.",
+  },
+  {
+    titre: 'Fais ce que tu peux faire seul',
+    corps: [
+      'Réponds aux questions qui s\'appuient sur les documents de la fiche. Laisse vide ce qui demande le matériel de la classe.',
+      'Note ce que tu n\'as pas compris : tu poseras la question au cours suivant.',
+    ],
+  },
+  {
+    titre: 'Vérifie que tu as compris',
+    corps: [
+      'Fais le quiz de la séquence. Chaque question ratée t\'explique la réponse et te renvoie à l\'activité.',
+      'La correction de la fiche se fait en classe, avec le professeur.',
+    ],
   },
 ];
 
 const soucis = [
   {
-    q: 'Mes réponses ont disparu',
-    r: 'Tu es sûrement sur un autre ordinateur, ou dans un autre navigateur (Chrome / Firefox / Edge ne partagent rien entre eux). Ouvre l\'activité et clique sur « Reprendre un fichier » si tu en avais enregistré un.',
+    q: 'J\'ai perdu ma fiche',
+    r: 'Chaque activité reste sur le site toute l\'année. Télécharge le PDF et imprime-le : c\'est la fiche distribuée en classe.',
   },
   {
-    q: 'La pastille reste grise et rien ne s\'enregistre',
-    r: 'Tu navigues probablement en navigation privée : dans ce mode, le navigateur oublie tout à la fermeture. Sors de la navigation privée, ou termine par « Imprimer / PDF » avant de fermer.',
-  },
-  {
-    q: 'J\'ai perdu ma fiche papier / j\'étais absent',
-    r: 'Rien n\'est perdu : chaque activité reste en ligne toute l\'année. Télécharge le PDF et imprime-le : c\'est la fiche distribuée en classe. La version Word, en bas de la page, se remplit au clavier.',
+    q: 'Je n\'ai pas d\'imprimante',
+    r: 'Télécharge la version Word et complète-la au clavier. Tu peux aussi recopier les réponses sur une feuille, avec le numéro des questions.',
   },
   {
     q: 'Je n\'ai pas Internet à la maison',
-    r: 'Ouvre la page une fois au collège : une fois chargée, elle continue de fonctionner et d\'enregistrer tes réponses même sans connexion. Sinon, télécharge le PDF pendant que tu es connecté.',
+    r: 'Télécharge le PDF au collège, puis range-le sur ta clé USB ou sur ton téléphone. Il s\'ouvre ensuite sans connexion.',
   },
   {
     q: 'Le site est lent',
-    r: 'Chaque bouton de téléchargement indique le poids du document (par exemple « PDF · 241 Ko ») : tu sais avant de cliquer ce que ça va coûter à ta connexion.',
+    r: 'Le poids du document est écrit sur le bouton (par exemple « PDF · 241 Ko »). Tu sais donc avant de cliquer si le téléchargement sera long.',
   },
   {
-    q: 'Le mot de passe de la correction ne marche pas',
-    r: "Vérifie les tirets et l'orthographe : le mot ressemble à lagon-204-banian, tout en minuscules. Vérifie aussi que c'est bien le mot de CETTE activité : chaque fiche a le sien. Si tu étais absent, redemande-le au professeur.",
-  },
-  {
-    q: 'J\'ai fait n\'importe quoi, je veux recommencer',
-    r: '« Tout effacer » remet la fiche à zéro. Attention, c\'est définitif : enregistre d\'abord un fichier si tu veux garder une trace.',
+    q: 'Mon meilleur score au quiz a disparu',
+    r: 'Il est gardé dans le navigateur de l\'appareil où tu as joué. Sur un autre ordinateur, ou en navigation privée, tu ne le retrouves pas.',
   },
 ];
 
@@ -114,7 +86,7 @@ const donneesLd = [
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: 'Utiliser le site de Technologie',
-    description: 'Récupérer une fiche, rattraper une séance, réviser, et remplir une activité en ligne si on le souhaite.',
+    description: 'Récupérer une fiche, rattraper une séance et réviser.',
     inLanguage: 'fr',
     url: urlPage,
     step: etapes.map((e, i) => ({
@@ -137,7 +109,7 @@ const donneesLd = [
 ---
 <Base
   titre="Mode d'emploi du site"
-  description="Récupérer une fiche, rattraper une séance, réviser et, si tu veux, remplir une activité en ligne. Sans compte.">
+  description="Récupérer une fiche, rattraper une séance et réviser. Sans compte.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
@@ -151,10 +123,6 @@ const donneesLd = [
     </p>
   </section>
 
-  <!-- La page décrivait le remplissage en ligne comme le chemin normal. Ce
-       n'est pas ce que le site est : il sert d'abord à récupérer une fiche, à
-       rattraper et à réviser. Les trois usages sont donc annoncés AVANT le
-       mode d'emploi de la saisie, qui n'en est qu'un parmi d'autres. -->
   <section class="mde-usages">
     <h2>Trois façons de t'en servir</h2>
     <ol class="roles">
@@ -196,12 +164,11 @@ const donneesLd = [
     <p class="mde-cadre">
       <strong>En classe, on travaille sur la fiche papier.</strong> Si tu préfères
       taper, télécharge la fiche en version Word, en bas de la page de
-      l'activité. Les activités des <a href={u('/projets')}>projets de fabrication</a>
-      se remplissent aussi directement sur le site : la suite explique comment.
+      l'activité.
     </p>
   </section>
 
-  <h2 class="mde-titre-etapes">Remplir une fiche de projet en ligne, étape par étape</h2>
+  <h2 class="mde-titre-etapes">Rattraper une séance, étape par étape</h2>
 
   <ol class="mde-etapes">
     {etapes.map((e, i) => (

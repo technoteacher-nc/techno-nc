@@ -221,9 +221,9 @@
           "mot": "Cahier des charges (CDC)",
           "def": "La liste écrite de ce que l'objet doit faire et des limites à respecter : les fonctions attendues, les contraintes et les critères mesurables. Il dit ce qu'il faut obtenir, jamais comment s'y prendre.",
           "activites": [
-            "pont-a4-a01",
             "abat-jour-a01",
             "amplificateur-passif-a01",
+            "pont-a4-a01",
             "s1-a06-5eme",
             "s1-a06-4eme",
             "s5-a01-5eme",
@@ -455,6 +455,7 @@
           "mot": "Croquis",
           "def": "Un dessin rapide à main levée, avec des légendes et les cotes utiles. Il montre une idée avant de la fabriquer.",
           "activites": [
+            "pont-a4-a03",
             "s1-a01-3eme",
             "s6-a02-3eme"
           ]
@@ -957,8 +958,9 @@
           "mot": "Prototypage",
           "def": "Fabriquer un modèle simplifié pour tester une solution avant la fabrication finale.",
           "activites": [
-            "pont-a4-a04",
             "abat-jour-a05",
+            "pont-a4-a03",
+            "pont-a4-a05",
             "s5-a05-5eme",
             "s5-a05-4eme",
             "s6-a05-3eme",
@@ -1065,6 +1067,7 @@
           "mot": "Gamme de montage",
           "def": "La liste des étapes d'assemblage, dans l'ordre, avec les outils et les contrôles.",
           "activites": [
+            "pont-a4-a03",
             "s5-a05-5eme",
             "s6-a05-3eme"
           ]
@@ -1238,9 +1241,7 @@
         {
           "mot": "Structure",
           "def": "La partie d'un objet qui supporte les efforts sans se déformer : la charpente d'une maison, le tablier d'un pont, le cadre d'un vélo.",
-          "activites": [
-            "pont-a4-a01"
-          ]
+          "activites": []
         },
         {
           "mot": "Appui",
@@ -1253,8 +1254,7 @@
           "mot": "Portée",
           "def": "La distance entre les deux appuis. Ce n'est pas la longueur totale du pont, qui dépasse souvent de ses appuis.",
           "activites": [
-            "pont-a4-a01",
-            "pont-a4-a03",
+            "pont-a4-a04",
             "s5-a04-5eme"
           ]
         },
@@ -1263,7 +1263,8 @@
           "def": "Le poids que la structure doit supporter, en plus du sien.",
           "activites": [
             "pont-a4-a01",
-            "pont-a4-a05"
+            "pont-a4-a02",
+            "pont-a4-a04"
           ]
         },
         {
@@ -1291,23 +1292,18 @@
         {
           "mot": "Fibre neutre",
           "def": "La ligne du milieu de la poutre, qui ne se raccourcit ni ne s'allonge. Plus la matière en est éloignée, plus la structure résiste.",
-          "activites": [
-            "pont-a4-a01",
-            "pont-a4-a02"
-          ]
+          "activites": []
         },
         {
           "mot": "Ratio",
           "def": "Le résultat d'une division qui compare deux grandeurs. Ici : la charge de rupture divisée par la masse de la structure. Un ratio n'a pas d'unité : c'est un nombre de fois.",
-          "activites": [
-            "pont-a4-a05",
-            "pont-a4-a06"
-          ]
+          "activites": []
         },
         {
           "mot": "Flèche",
           "def": "La distance dont le milieu d'une planche descend quand on la charge. Plus elle est petite, plus la planche est rigide.",
           "activites": [
+            "pont-a4-a04",
             "s5-a04-5eme",
             "s6-a07-3eme"
           ]
@@ -1322,8 +1318,10 @@
           "mot": "Protocole",
           "def": "La liste précise des gestes à faire pour une mesure, écrite avant de mesurer. Deux résultats ne se comparent que s'ils viennent du même protocole.",
           "activites": [
-            "pont-a4-a05",
             "amplificateur-passif-a05",
+            "pont-a4-a02",
+            "pont-a4-a04",
+            "pont-a4-a05",
             "s5-a05-4eme",
             "s6-a04-4eme",
             "s6-a07-3eme"
