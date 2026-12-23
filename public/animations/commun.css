@@ -26,3 +26,10 @@ input[type=range]{width:100%;height:36px;accent-color:var(--th)}
 input[type=text]{font:inherit;font-size:20px;width:7em;min-height:44px;padding:6px 10px;border:2px solid var(--th);border-radius:6px;color:var(--encre)}
 .gros{font:700 34px Rajdhani,system-ui,sans-serif}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}@media(max-width:620px){.duo{grid-template-columns:1fr}}
+
+/* Lecture facilitée : le réglage choisi sur le site (bouton Dys) vaut aussi ici. */
+[data-dys] body{font-family:Verdana,'DejaVu Sans',system-ui,sans-serif;font-size:18px;line-height:1.75;letter-spacing:.035em;word-spacing:.12em}
+[data-dys] :is(h1,h2,button,.gros){font-family:Verdana,'DejaVu Sans',system-ui,sans-serif}
+[data-dys] :is(button,input,select){letter-spacing:inherit;word-spacing:inherit}
+[data-dys] h1{font-size:26px}[data-dys] h2{font-size:20px}[data-dys] .note{font-size:16px}
+[data-dys] svg{letter-spacing:normal;word-spacing:normal;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}

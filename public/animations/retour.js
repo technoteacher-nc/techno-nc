@@ -1,3 +1,4 @@
+try { if (localStorage.getItem('techno-nc:dys')) document.documentElement.dataset.dys = ''; } catch (e) {}
 // Une animation ouverte depuis une activité ramène à cette activité, pas à la liste.
 (function () {
   var a = document.querySelector('header a'), d = document.referrer;

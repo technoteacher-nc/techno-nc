@@ -1575,7 +1575,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   background: var(--encre); color: #fff; box-shadow: 0 0 0 100vmax var(--encre); clip-path: inset(0 -100vmax);
 }
 .hero::after {
-  content: ''; position: absolute; left: calc(50% - 50vw); width: 100vw; bottom: 0; height: 18px;
+  content: ''; position: absolute; left: calc(50% - (50vw / var(--loupe, 1))); width: calc(100vw / var(--loupe, 1)); bottom: 0; height: 18px;
   background:
     repeating-linear-gradient(90deg, var(--nuit) 0 2px, transparent 2px 120px) center top / auto 14px repeat-x,
     repeating-linear-gradient(90deg, var(--nuit) 0 1.5px, transparent 1.5px 12px) center top / auto 7px repeat-x,
@@ -2120,3 +2120,46 @@ main:has(.simu-tri [value="3eme"]:checked) .simu-groupe:not(:has([data-niveaux~=
 .niveau-bloc .seq-avance-texte { color: var(--th); }
 .cherche-groupe li a { text-decoration: none; }
 .cherche-titre { text-decoration: underline; }
+
+/* ---------- bouton Dys : lecture facilitée ----------
+   Ce qui aide est surtout l'espacement, entre les lettres ET entre les mots. La police change
+   aussi : lettres larges, sans décor, déjà présentes sur l'appareil, donc rien à télécharger.
+   L'en-tête garde sa forme ; les dessins aussi, leur texte étant calé au millimètre. */
+.tete-dys { order: 4; align-self: center; min-height: 2.2rem; padding: .2rem .7rem; border: 2px solid #fff; border-radius: 4px; background: none; color: #fff; font-family: var(--display); font-weight: 700; font-size: 1rem; cursor: pointer; }
+.tete-dys:hover { background: rgba(255, 255, 255, .16); }
+.tete-dys:focus-visible { outline: 3px solid var(--soleil); outline-offset: 2px; }
+.tete-dys[aria-pressed="true"] { border-color: var(--soleil); background: var(--soleil); color: var(--encre); }
+@media (min-width: 46.01rem) { .site-head .wrap { gap: .6rem .9rem; } .site-head nav a { padding-inline: .8rem; } }
+/* Tablette : les onglets passent sous le nom du site, au lieu de se casser au hasard. */
+@media (min-width: 46.01rem) and (max-width: 62rem) {
+  .site-head { position: static; }
+  .marque { flex: 1; }
+  .site-head nav { order: 5; width: 100%; margin-left: 0; }
+}
+@media (max-width: 21.5rem) { .site-head nav a { padding-inline: .2rem; font-size: .74rem; } }
+@media (max-width: 46rem) {
+  .marque { flex: 1; }
+  .tete-dys { order: 0; min-width: 2.75rem; min-height: 2.5rem; padding: 0 .4rem; }
+}
+@media (max-width: 24.5rem) { .marque { font-size: 1rem; line-height: 1.1; gap: .5rem; } }
+[data-dys] main, [data-dys] .site-pied {
+  --display: Verdana, 'DejaVu Sans', system-ui, sans-serif;
+  --sans: Verdana, 'DejaVu Sans', system-ui, sans-serif;
+  font-family: var(--sans); letter-spacing: .035em; word-spacing: .12em;
+}
+[data-dys] main { --loupe: 1.12; zoom: 1.12; }
+[data-dys] main :is(p, li, dd, td, summary, label) { line-height: 1.8; }
+[data-dys] main :is(h1, h2, h3) { line-height: 1.35; }
+[data-dys] main :is(p, li, dd, dt, td, th) { text-align: left; hyphens: none; }
+[data-dys] main :is(em, i, cite, blockquote) { font-style: normal; }
+[data-dys] main :is(button, input, select, textarea) { letter-spacing: inherit; word-spacing: inherit; }
+[data-dys] main :is(svg, .projo) {
+  --display: 'Rajdhani', 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: normal; word-spacing: normal;
+}
+[data-dys] .projo { zoom: calc(1 / 1.12); }
+[data-dys] .seq-sommaire a { font-size: .86rem; overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 36rem) { [data-dys] .seq-sommaire { grid-template-columns: 1fr; } }
+[data-dys] main.wrap { max-width: calc(var(--col) / var(--loupe)); }
+[data-dys] main [class*="probleme"] p { line-height: 1.4; }

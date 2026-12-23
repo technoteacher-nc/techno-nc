@@ -48,6 +48,8 @@ const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'pag
   <link rel="sitemap" href={base + '/sitemap-index.xml'} />
   <link rel="preload" href={base + '/fonts/rajdhani-latin-700-normal.woff2'}
         as="font" type="font/woff2" crossorigin />
+  {/* La lecture facilitée se pose avant l'affichage : sinon la page saute à chaque lien. */}
+  <script is:inline>try { if (localStorage.getItem('techno-nc:dys')) document.documentElement.dataset.dys = ''; } catch (e) {}</script>
   <slot name="tete" />
 </head>
 <body>
@@ -59,6 +61,7 @@ const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'pag
         <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5" fill="#FFC83D"/><path d="M5 7h30v10H25v17H15V17H5z" fill="#16324A"/><path d="M12.5 7v4M20 7v5.5M27.5 7v4" stroke="#FFC83D" stroke-width="2.4"/></svg>
         Académie Technologique
       </a>
+      <button type="button" class="tete-dys" data-dys-bouton aria-pressed="false" aria-label="Dys : lecture facilitée" title="Lecture facilitée : lettres simples, texte plus grand et plus espacé" hidden>Dys</button>
       <a class="tete-cherche" href={base + '/chercher'} aria-current={path.includes('/chercher') ? 'page' : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6" /><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" /></svg>
         <span>Chercher</span>
@@ -115,6 +118,18 @@ const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'pag
 
   <script>
     import { toutEffacer } from '../scripts/memoire.js';
+    const dys = document.querySelector<HTMLButtonElement>('[data-dys-bouton]');
+    if (dys) {
+      const r = document.documentElement;
+      const dire = () => dys.setAttribute('aria-pressed', String('dys' in r.dataset));
+      dys.hidden = false; dire();
+      dys.addEventListener('click', () => {
+        const actif = r.toggleAttribute('data-dys');
+        try { actif ? localStorage.setItem('techno-nc:dys', '1') : localStorage.removeItem('techno-nc:dys'); } catch { /* le réglage vaut pour cette page */ }
+        dire();
+      });
+    }
+
     const bouton = document.querySelector<HTMLButtonElement>('[data-tout-effacer]');
     if (bouton) {
       bouton.hidden = false;
