@@ -194,6 +194,338 @@
       "lienActivites": [
         "s5-a03-4eme",
         "s5-a04-4eme"
+      ],
+      "objet": "cabane",
+      "couleur": "5"
+    },
+    {
+      "slug": "makecode-afficheur",
+      "titre": "Mon premier programme micro:bit : l’afficheur",
+      "logiciel": "MakeCode",
+      "objet": "afficheur",
+      "couleur": "6",
+      "resume": "Lire le bruit avec le micro de la carte, le comparer à deux seuils et montrer un dessin. Onze étapes, à essayer sans carte dans le simulateur.",
+      "question": "Comment faire réagir une carte au bruit de la classe ?",
+      "pourquoi": "Un programme qui commande un objet fait toujours la même chose : il lit un capteur, il compare, il agit. Ici, on l'apprend avec un seul capteur et trois dessins.",
+      "titreRepere": "Le niveau sonore.",
+      "unite": "La carte donne un nombre de 0 (silence) à 255 (très fort). Ce ne sont pas des décibels.",
+      "dossierVisuels": "tuto-makecode",
+      "titreRegle": "La règle d’or.",
+      "preparer": [
+        "Ouvre makecode.microbit.org dans le navigateur. Aucun compte n'est nécessaire.",
+        "Si le site est en anglais, clique sur la roue dentée en haut à droite, puis sur Language, et choisis Français.",
+        "Le micro existe seulement sur la carte micro:bit V2. Son numéro est écrit au dos, en bas à droite. Le simulateur, lui, marche toujours."
+      ],
+      "regleClavier": "Un bloc bien placé s'accroche à l'autre. S'il devient gris, il n'est accroché à rien : la carte ne l'exécute pas.",
+      "etiquetteOutil": "Où",
+      "etapes": [
+        {
+          "titre": "Ouvrir un projet neuf",
+          "faire": "Clique sur Nouveau projet, donne un nom au projet, puis valide.",
+          "outil": "Page d’accueil",
+          "valeur": "afficheur",
+          "verifie": "Deux blocs sont déjà là : « au démarrage » et « toujours »."
+        },
+        {
+          "titre": "Montrer un nombre",
+          "faire": "Fais glisser le bloc « montrer nombre » à l'intérieur du bloc « toujours ».",
+          "outil": "Tiroir Base",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Sur la carte dessinée à gauche, un 0 s'affiche."
+        },
+        {
+          "titre": "Lire le micro",
+          "faire": "Fais glisser le bloc rond « niveau sonore » à la place du 0. Il est en bas du tiroir, sous « micro:bit (V2) ».",
+          "outil": "Tiroir Entrée",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Un petit curseur apparaît sur la carte dessinée. Déplace-le : le nombre change."
+        },
+        {
+          "titre": "Ajouter un choix",
+          "faire": "Fais glisser « montrer nombre » vers les tiroirs pour l'effacer. Place ensuite le bloc « si vrai alors … sinon » dans « toujours ».",
+          "outil": "Tiroir Logique",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Le bloc a deux places vides : une sous « si », une sous « sinon »."
+        },
+        {
+          "titre": "Ajouter le cas du milieu",
+          "faire": "Clique sur le petit + en bas du bloc « si ».",
+          "outil": "Le bloc « si »",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Une ligne « sinon si » est apparue. Il y a maintenant trois places vides."
+        },
+        {
+          "titre": "Poser les deux comparaisons",
+          "faire": "Fais glisser la comparaison « 0 < 0 » à la place de « vrai », puis une autre dans « sinon si ». Dans les deux, change < en ≥ avec la petite flèche.",
+          "outil": "Tiroir Logique",
+          "sansValeur": "Le signe ≥ se lit « supérieur ou égal à ».",
+          "verifie": "Tu lis « 0 ≥ 0 » deux fois."
+        },
+        {
+          "titre": "Le premier seuil",
+          "faire": "Dans la première comparaison, remplace le 0 de gauche par « niveau sonore ». Clique dans le 0 de droite et tape la valeur.",
+          "outil": "Tiroir Entrée",
+          "valeur": "140",
+          "verifie": "Tu lis : si niveau sonore ≥ 140 alors."
+        },
+        {
+          "titre": "Le deuxième seuil",
+          "faire": "Fais la même chose dans la ligne « sinon si ».",
+          "outil": "Tiroir Entrée",
+          "valeur": "80",
+          "verifie": "Tu lis : sinon si niveau sonore ≥ 80 alors. Le plus grand seuil est bien en haut."
+        },
+        {
+          "titre": "Les trois dessins",
+          "faire": "Place un bloc « montrer l'icône » dans chacune des trois places. Clique sur l'image pour choisir le dessin.",
+          "outil": "Tiroir Base",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Les trois dessins sont différents, et on les reconnaît de loin."
+        },
+        {
+          "titre": "Essayer sans la carte",
+          "faire": "Déplace le curseur du micro sur la carte dessinée. Essaie un niveau bas, un moyen et un haut.",
+          "outil": "Simulateur",
+          "valeur": "40, puis 110, puis 200",
+          "etiquetteValeur": "J’essaie",
+          "verifie": "Le dessin change quand tu passes 80, puis 140."
+        },
+        {
+          "titre": "Envoyer dans la carte",
+          "faire": "Branche la carte à l'ordinateur avec le câble USB. Clique sur Télécharger, en bas à gauche, et suis ce qui s'affiche.",
+          "outil": "Bouton Télécharger",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Un voyant clignote sur la carte pendant l'envoi. Parle doucement, puis plus fort : le dessin change."
+        }
+      ],
+      "siCaNeMarchePas": [
+        {
+          "probleme": "Le dessin « trop fort » n'apparaît jamais.",
+          "solution": "Le seuil 80 est sans doute testé en premier. La carte s'arrête à la première condition vraie : mets le plus grand seuil en haut."
+        },
+        {
+          "probleme": "Un bloc est gris.",
+          "solution": "Il n'est accroché à rien. Rapproche-le de sa place jusqu'à ce qu'elle s'éclaire."
+        },
+        {
+          "probleme": "Je ne trouve pas « niveau sonore ».",
+          "solution": "Ouvre Entrée et descends jusqu'à « micro:bit (V2) »."
+        },
+        {
+          "probleme": "La vraie carte affiche 927 et un visage triste.",
+          "solution": "C'est une carte V1 : elle n'a pas de micro. Il faut une V2, ou le simulateur."
+        },
+        {
+          "probleme": "Le dessin saute sans arrêt.",
+          "solution": "Le bruit passe et repasse un seuil. Déplace ce seuil, ou ajoute un bloc « pause (ms) » du tiroir Base."
+        },
+        {
+          "probleme": "Je me suis trompé.",
+          "solution": "La flèche qui tourne vers la gauche, en bas à droite, annule le dernier geste."
+        }
+      ],
+      "colonnes": [
+        "Tiroir",
+        "Bloc",
+        "À quoi il sert"
+      ],
+      "touchesClavier": false,
+      "outils": [
+        {
+          "outil": "Base",
+          "touche": "toujours",
+          "role": "Recommencer sans fin ce qui est à l'intérieur."
+        },
+        {
+          "outil": "Base",
+          "touche": "montrer nombre",
+          "role": "Afficher une mesure pour la lire."
+        },
+        {
+          "outil": "Base",
+          "touche": "montrer l'icône",
+          "role": "Afficher un dessin tout prêt."
+        },
+        {
+          "outil": "Base",
+          "touche": "pause (ms)",
+          "role": "Attendre. 1 000 ms font une seconde."
+        },
+        {
+          "outil": "Entrée",
+          "touche": "niveau sonore",
+          "role": "Donner la mesure du micro, de 0 à 255."
+        },
+        {
+          "outil": "Logique",
+          "touche": "si … alors … sinon",
+          "role": "Choisir entre plusieurs actions."
+        },
+        {
+          "outil": "Logique",
+          "touche": "0 < 0",
+          "role": "Comparer deux nombres."
+        }
+      ],
+      "lienActivites": [
+        "s4-a04-3eme",
+        "s6-a02-3eme",
+        "s6-a05-3eme"
+      ]
+    },
+    {
+      "slug": "filius-premier-reseau",
+      "titre": "Mon premier réseau dans Filius",
+      "logiciel": "Filius",
+      "objet": "routeur",
+      "couleur": "3",
+      "resume": "Relier deux ordinateurs, leur donner une adresse, les tester avec ping, puis en ajouter un troisième avec un switch. Dix étapes.",
+      "question": "Comment construire un petit réseau et prouver qu'il fonctionne ?",
+      "pourquoi": "Filius permet d'essayer un réseau sans acheter ni brancher de matériel. Les mêmes gestes servent dans toutes les activités sur les réseaux.",
+      "titreRepere": "Les adresses.",
+      "unite": "Une adresse IP s'écrit avec quatre nombres séparés par des points, sans espace. Dans ce réseau, seul le dernier nombre change.",
+      "dossierVisuels": "tuto-filius",
+      "titreRegle": "La règle d’or.",
+      "preparer": [
+        "Ouvre Filius. Le réseau s'affiche au centre, les appareils sont dans la marge de gauche.",
+        "Repère les deux boutons du haut : le marteau pour construire, la flèche verte pour essayer.",
+        "Ce tuto utilise des adresses en 192.168.5. Dans ton activité, prends celles de ta fiche."
+      ],
+      "regleClavier": "On construit avec le marteau, on teste avec la flèche verte. Si rien ne répond, regarde d'abord dans quel mode tu es.",
+      "etapes": [
+        {
+          "titre": "Poser deux ordinateurs",
+          "faire": "Fais glisser deux portables de la marge de gauche vers le centre.",
+          "outil": "Portable",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Deux portables sont posés, côte à côte."
+        },
+        {
+          "titre": "Tirer un câble",
+          "faire": "Clique sur le câble dans la marge, puis sur le premier portable, puis sur le second.",
+          "outil": "Câble",
+          "touche": "Alt + 1",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Un trait relie les deux portables."
+        },
+        {
+          "titre": "La première adresse",
+          "faire": "Double-clique sur le portable de gauche. Ses réglages s'ouvrent en bas. Remplace l'adresse IP.",
+          "outil": "Double-clic",
+          "valeur": "192.168.5.21",
+          "verifie": "Le masque est 255.255.255.0. Tu n'as pas à le changer."
+        },
+        {
+          "titre": "La seconde adresse",
+          "faire": "Clique sur le portable de droite et écris une adresse différente.",
+          "outil": "Clic",
+          "valeur": "192.168.5.22",
+          "verifie": "Les deux adresses ne diffèrent que par le dernier nombre."
+        },
+        {
+          "titre": "Passer en simulation",
+          "faire": "Clique sur la flèche verte, en haut.",
+          "outil": "Flèche verte",
+          "touche": "Ctrl + R",
+          "sansValeur": "Rien à taper.",
+          "verifie": "La marge des appareils a disparu : on ne construit plus, on essaie."
+        },
+        {
+          "titre": "Installer la ligne de commande",
+          "faire": "Clique sur le portable de gauche : son bureau s'ouvre. Clique sur « Installation des logiciels ». Choisis Ligne de commande dans « Disponibles », envoie-la vers « Installés » avec la flèche, puis clique sur « Appliquer les modifications ».",
+          "outil": "Bureau du portable",
+          "sansValeur": "Rien à taper.",
+          "verifie": "L'icône Ligne de commande est sur le bureau."
+        },
+        {
+          "titre": "Tester la liaison",
+          "faire": "Ouvre la ligne de commande. Tape la commande, puis la touche Entrée.",
+          "outil": "Ligne de commande",
+          "valeur": "ping 192.168.5.22",
+          "verifie": "4 paquets transmis, 4 paquets reçus : les deux ordinateurs se parlent."
+        },
+        {
+          "titre": "Ajouter un switch",
+          "faire": "Reviens au marteau. Fais un clic droit sur le câble et choisis « Supprimer le cable ». Pose un switch au milieu, puis relie-le à chaque portable.",
+          "outil": "Switch / Wi-Fi",
+          "touche": "Ctrl + D",
+          "sansValeur": "Un switch n’a pas besoin de réglage.",
+          "verifie": "Deux câbles partent du switch."
+        },
+        {
+          "titre": "Ajouter un troisième ordinateur",
+          "faire": "Pose un portable, relie-le au switch et donne-lui une adresse libre.",
+          "outil": "Portable",
+          "valeur": "192.168.5.23",
+          "verifie": "Les trois adresses sont différentes."
+        },
+        {
+          "titre": "Prouver que tout marche",
+          "faire": "Repasse en simulation. Depuis le premier portable, teste le troisième.",
+          "outil": "Ligne de commande",
+          "valeur": "ping 192.168.5.23",
+          "verifie": "4 paquets reçus. Pendant l'essai, les câbles utilisés deviennent verts."
+        }
+      ],
+      "siCaNeMarchePas": [
+        {
+          "probleme": "Le ping répond « Destination inaccessible » ou perd tous les paquets.",
+          "solution": "Vérifie dans l'ordre : le câble, l'adresse tapée, puis le masque des deux ordinateurs."
+        },
+        {
+          "probleme": "Je ne peux plus déplacer ni ajouter un appareil.",
+          "solution": "Tu es en simulation. Clique sur le marteau."
+        },
+        {
+          "probleme": "Un clic sur le portable ouvre ses réglages, pas son bureau.",
+          "solution": "Tu es en conception. Clique sur la flèche verte."
+        },
+        {
+          "probleme": "Deux ordinateurs ont la même adresse.",
+          "solution": "Le réseau ne sait plus à qui remettre le message. Change le dernier nombre de l'un des deux."
+        },
+        {
+          "probleme": "Je veux garder mon réseau pour la prochaine séance.",
+          "solution": "Enregistre avec Ctrl + S dans ton dossier Technologie, avec un nom clair."
+        }
+      ],
+      "outils": [
+        {
+          "outil": "Conception",
+          "touche": "Ctrl + D",
+          "role": "Construire et régler le réseau (le marteau)."
+        },
+        {
+          "outil": "Simulation",
+          "touche": "Ctrl + R",
+          "role": "Essayer le réseau (la flèche verte)."
+        },
+        {
+          "outil": "Câble",
+          "touche": "Alt + 1",
+          "role": "Relier deux appareils."
+        },
+        {
+          "outil": "Enregistrer",
+          "touche": "Ctrl + S",
+          "role": "Garder son travail."
+        },
+        {
+          "outil": "Tester une liaison",
+          "touche": "ping",
+          "role": "Envoyer quatre messages à une adresse et compter les réponses."
+        },
+        {
+          "outil": "Voir ses réglages",
+          "touche": "ipconfig",
+          "role": "Afficher l'adresse et le masque de l'ordinateur."
+        }
+      ],
+      "lienActivites": [
+        "s3-a04-5eme",
+        "s3-a02-4eme",
+        "s3-a03-4eme",
+        "s3-a04-3eme"
       ]
     }
   ]

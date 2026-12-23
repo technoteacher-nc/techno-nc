@@ -46,7 +46,7 @@ const activites = (tuto.lienActivites || [])
 
   <section class="tuto-intro">
     <p>{tuto.pourquoi}</p>
-    <p class="tuto-unite"><strong>Les unités.</strong> {tuto.unite}</p>
+    <p class="tuto-unite"><strong>{tuto.titreRepere || 'Les unités.'}</strong> {tuto.unite}</p>
   </section>
 
   <section class="parcours" aria-labelledby="preparer-titre">
@@ -69,7 +69,7 @@ const activites = (tuto.lienActivites || [])
             <div class="tuto-corps">
               <h3><span class="tuto-num">{i + 1}</span>{e.titre}</h3>
               <p class="tuto-outil">
-                <span class="tuto-etiquette">Outil</span> {e.outil} <kbd>{e.touche}</kbd>
+                <span class="tuto-etiquette">{tuto.etiquetteOutil || 'Outil'}</span> {e.outil} {e.touche && <kbd>{e.touche}</kbd>}
               </p>
               <p class="tuto-texte">{e.faire}</p>
               {e.valeur
@@ -100,12 +100,12 @@ const activites = (tuto.lienActivites || [])
   </section>
 
   <section class="tuto-outils-bloc" aria-labelledby="outils-titre">
-    <h2 id="outils-titre" class="bloc-titre">Les outils et leurs touches</h2>
+    <h2 id="outils-titre" class="bloc-titre">{tuto.touchesClavier === false ? 'Les blocs utilisés' : 'Les outils et leurs touches'}</h2>
     <div class="tuto-table-boite" tabindex="0" role="region" aria-label="Tableau des outils">
       <table class="tuto-table">
-        <thead><tr><th scope="col">Outil</th><th scope="col">Touche</th><th scope="col">À quoi il sert</th></tr></thead>
+        <thead><tr>{(tuto.colonnes || ['Outil', 'Touche', 'À quoi il sert']).map(c => <th scope="col">{c}</th>)}</tr></thead>
         <tbody>
-          {tuto.outils.map(o => (<tr><th scope="row">{o.outil}</th><td><kbd>{o.touche}</kbd></td><td>{o.role}</td></tr>))}
+          {tuto.outils.map(o => (<tr><th scope="row">{o.outil}</th><td>{tuto.touchesClavier === false ? o.touche : <kbd>{o.touche}</kbd>}</td><td>{o.role}</td></tr>))}
         </tbody>
       </table>
     </div>

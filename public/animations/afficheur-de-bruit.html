@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'afficheur de bruit, animation de Technologie</title>
+<meta name="description" content="Règle les deux seuils d'un afficheur de bruit, lis son programme et empêche le dessin de sauter.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+@media (max-width:400px){td,th{padding:6px 5px;font-size:15px}}
+.carte-ecran{max-width:240px;margin:0 auto}
+.carte{fill:#111}.led{fill:#3a1518}.led.on{fill:#ff4b55}
+table{margin:8px 0}td:last-child{font-weight:700}
+.prog{list-style:none;margin:0;padding:0;font-family:Consolas,monospace;font-size:16px}.prog li{border:1px solid var(--trait);border-radius:4px;padding:4px 8px;margin:3px 0}.prog .r{margin-left:24px}.prog .ici{background:var(--soleil);font-weight:700}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>L'afficheur de bruit</h1></header>
+<main>
+<p>Une carte écoute la classe. Elle compare le niveau de bruit à deux seuils, puis montre un dessin : calme, attention ou trop fort.</p>
+<div class="duo">
+<svg class="carte-ecran" viewBox="0 0 220 200" role="img" aria-labelledby="t1"><title id="t1">L'écran de la carte</title><rect class="carte" width="220" height="200" rx="16"/><g id="leds"></g></svg>
+<div>
+<p>Dessin affiché : <span class="gros" id="etat" aria-live="polite"></span></p>
+<label for="niv">Niveau de bruit : <span id="vniv"></span></label><input type="range" id="niv" min="0" max="255" value="30">
+<p class="note">Le niveau va de 0 à 255. Ce ne sont pas des décibels.</p>
+</div></div>
+
+<h2>1. Règle les deux seuils</h2>
+<p>Voici trois mesures faites dans une salle inventée. Place les seuils pour que chaque situation donne le bon dessin.</p>
+<table><thead><tr><th>Situation</th><th>Niveau mesuré</th><th>Dessin attendu</th><th>Résultat</th></tr></thead><tbody id="mesures"></tbody></table>
+<label for="s1">Seuil « attention » : <span id="vs1"></span></label><input type="range" id="s1" min="0" max="255" value="15">
+<label for="s2">Seuil « trop fort » : <span id="vs2"></span></label><input type="range" id="s2" min="0" max="255" value="40">
+<div class="barre"><button id="tester" class="plein">Tester les trois situations</button><button id="salle">Changer de salle</button></div>
+<p class="retour" id="r1" role="status"></p>
+
+<h2>2. L'ordre des tests compte-t-il ?</h2>
+<p>Une équipe a écrit ce programme. Le niveau mesuré est <strong id="nv"></strong>. Quel dessin va s'afficher ?</p>
+<ol class="prog" id="prog"></ol>
+<div class="barre" id="choix"></div>
+<div class="barre"><button id="autre">Autre programme</button></div>
+<p class="retour" id="r2" role="status"></p>
+
+<h2>3. Un dessin qui saute</h2>
+<p>En classe, le bruit change sans arrêt. Autour d'un seuil, le dessin change tout le temps et plus personne ne le regarde.</p>
+<svg viewBox="0 0 600 226" role="img" aria-labelledby="t3"><title id="t3">Le bruit mesuré pendant une minute, avec les deux seuils</title><g id="courbe"></g></svg>
+<label for="moy">La carte fait la moyenne de <span id="vmoy"></span> mesures</label><input type="range" id="moy" min="1" max="15" value="1">
+<p>Le dessin change <span class="gros" id="sauts" aria-live="polite"></span> fois en une minute.</p>
+<div class="defi">Défi : fais descendre ce nombre. Puis cherche l'inconvénient d'une moyenne trop longue quand la classe devient bruyante d'un coup.</div>
+<div class="barre"><button id="minute">Une autre minute</button></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const D = { calme: ['.....', '.#.#.', '.....', '#...#', '.###.'], attention: ['.....', '##.##', '.....', '.###.', '.....'], 'trop fort': ['#...#', '.#.#.', '..#..', '.#.#.', '#...#'] };
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const juge = (n, a, f) => n >= f ? 'trop fort' : n >= a ? 'attention' : 'calme';
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+let mes, prog, trace;
+for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) el('rect', { x: 42 + x * 30, y: 28 + y * 30, width: 16, height: 24, rx: 3, class: 'led' }, $('leds'));
+function carte() {
+  const n = +$('niv').value, a = +$('s1').value, f = +$('s2').value, e = juge(n, a, f);
+  $('vniv').textContent = n; $('vs1').textContent = a; $('vs2').textContent = f; $('etat').textContent = e;
+  const t = D[e].join(''); [...$('leds').children].forEach((l, i) => l.setAttribute('class', t[i] === '#' ? 'led on' : 'led'));
+}
+function salle() {
+  const b = alea(25, 60), m = b + alea(35, 55), f = m + alea(45, 80);
+  mes = [['voix basse', b, 'calme'], ['voix normale', m, 'attention'], ['voix forte', f, 'trop fort']];
+  $('mesures').textContent = ''; mes.forEach(l => { const tr = $('mesures').insertRow(); [...l, ''].forEach(c => tr.insertCell().textContent = c); });
+  $('r1').textContent = ''; tracer();
+}
+function tester() {
+  const a = +$('s1').value, f = +$('s2').value; let ok = 0;
+  mes.forEach((l, i) => { const e = juge(l[1], a, f), j = e === l[2]; ok += j; $('mesures').rows[i].cells[3].textContent = (j ? '✓ ' : '✗ ') + e; });
+  $('r1').textContent = a >= f ? 'Le seuil « attention » doit être plus bas que le seuil « trop fort ».' : ok === 3 ? 'Les trois dessins sont justes. Chaque seuil est entre deux mesures.' : 'Regarde les lignes ✗ : le seuil est-il au-dessus ou au-dessous de la mesure ?';
+}
+function programme() {
+  const a = alea(6, 9) * 10, f = a + alea(5, 7) * 10, bon = Math.random() < .5, n = Math.random() < .7 ? f + alea(5, 40) : a + alea(5, 40);
+  prog = { n, L: bon ? [[f, 'trop fort'], [a, 'attention']] : [[a, 'attention'], [f, 'trop fort']] };
+  $('nv').textContent = n; $('r2').textContent = '';
+  const t = [['si niveau sonore ≥ ' + prog.L[0][0] + ' alors', 0], ['montrer « ' + prog.L[0][1] + ' »', 1], ['sinon si niveau sonore ≥ ' + prog.L[1][0] + ' alors', 0], ['montrer « ' + prog.L[1][1] + ' »', 1], ['sinon', 0], ['montrer « calme »', 1]];
+  $('prog').textContent = ''; t.forEach(([x, r]) => { const li = document.createElement('li'); li.textContent = x; if (r) li.className = 'r'; $('prog').appendChild(li); });
+}
+['calme', 'attention', 'trop fort'].forEach(e => { const b = document.createElement('button'); b.textContent = e; b.onclick = () => {
+  const i = prog.L.findIndex(l => prog.n >= l[0]), v = i < 0 ? 'calme' : prog.L[i][1], li = [...$('prog').children];
+  li.forEach((x, k) => x.classList.toggle('ici', k === (i < 0 ? 5 : i * 2 + 1)));
+  const max = Math.max(prog.L[0][0], prog.L[1][0]), bug = prog.n >= max && v !== 'trop fort';
+  $('r2').textContent = (v === e ? 'Oui : « ' : 'Non : la carte montre « ') + v + ' ». La carte lit de haut en bas et s\'arrête à la première condition vraie.' + (bug ? ' Ici, elle ne montrera jamais « trop fort ». Comment corriger ce programme ?' : '');
+}; $('choix').appendChild(b); });
+function nouvelle() { let v = 0; trace = Array.from({ length: 90 }, (_, i) => { v = v * .5 + (Math.random() - .5) * 90; return [i, v]; }); tracer(); }
+function tracer() {
+  if (!trace || !mes) return;
+  const a = (mes[0][1] + mes[1][1]) / 2, f = (mes[1][1] + mes[2][1]) / 2, k = +$('moy').value, y = n => 200 - n * .72;
+  const brut = trace.map(([i, v]) => Math.max(0, Math.min(255, (a + f) / 2 + Math.sin(i / 14) * (f - a) * .7 + v)));
+  const m = brut.map((_, i) => { const s = brut.slice(Math.max(0, i - k + 1), i + 1); return s.reduce((p, c) => p + c, 0) / s.length; });
+  const g = $('courbe'); g.textContent = '';
+  el('rect', { x: 40, y: 16, width: 550, height: 184, fill: '#EDF4F8' }, g);
+  [[a, 'attention'], [f, 'trop fort']].forEach(([s, t]) => { el('line', { x1: 40, x2: 590, y1: y(s), y2: y(s), stroke: '#16324A', 'stroke-width': 2, 'stroke-dasharray': '8 5' }, g); el('text', { x: 46, y: y(s) - 7, 'font-size': 21, 'font-weight': 700, fill: '#16324A' }, g, t); });
+  const pts = L => L.map((v, i) => (40 + i * 550 / 89).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+  el('polyline', { points: pts(brut), fill: 'none', stroke: '#9DB0C0', 'stroke-width': 1.5 }, g);
+  el('polyline', { points: pts(m), fill: 'none', stroke: '#A8336B', 'stroke-width': 3 }, g);
+  el('text', { x: 590, y: 220, 'font-size': 20, fill: '#48607A', 'text-anchor': 'end' }, g, 'temps : une minute');
+  let s = 0; for (let i = 1; i < m.length; i++) if (juge(m[i], a, f) !== juge(m[i - 1], a, f)) s++;
+  $('sauts').textContent = s; $('vmoy').textContent = k;
+}
+['niv', 's1', 's2'].forEach(i => $(i).oninput = carte); $('moy').oninput = tracer;
+$('tester').onclick = tester; $('salle').onclick = salle; $('autre').onclick = programme; $('minute').onclick = nouvelle;
+salle(); carte(); programme(); nouvelle();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le bouton trop petit, animation de Technologie</title>
+<meta name="description" content="Teste deux écrans, mesure les temps et les erreurs, puis construis un écran plus facile.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#B0452B;--th-pale:#FBEDE9}
+#ecran{border:10px solid var(--encre);border-radius:14px;padding:12px;min-height:270px;max-width:440px;margin:10px auto;background:#fff;display:flex;flex-wrap:wrap;gap:8px;align-content:center;justify-content:center}
+#ecran button{min-height:0;border:1px solid var(--trait);color:var(--encre);padding:var(--p) calc(var(--p)*1.6);font:var(--t) system-ui,sans-serif}
+#ecran.net button{border:2px solid var(--encre);font-weight:700}#ecran.pale button{color:#8a97a5}
+.jauge{height:26px;background:var(--th);border-radius:4px;min-width:2px}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le bouton trop petit</h1></header>
+<main>
+<p>La médiathèque installe une borne. Deux écrans sont proposés, avec les mêmes services. Lequel est le plus facile à utiliser ? On mesure, puis on décide.</p>
+<h2>1. Le test</h2>
+<p>Appuie sur « Commencer », puis touche le plus vite possible le service demandé. Cinq essais par écran.</p>
+<div class="barre"><button data-e="0">Commencer l'écran 1</button><button data-e="1">Commencer l'écran 2</button></div>
+<p class="gros" id="ordre" aria-live="assertive">Choisis un écran.</p>
+<div id="ecran"></div>
+<table><thead><tr><th>Écran</th><th>Temps moyen</th><th>Erreurs</th><th></th></tr></thead><tbody id="res"></tbody></table>
+<p class="retour" id="r1" role="status"></p>
+<h2>2. Construis ton écran</h2>
+<p>Change un seul réglage à la fois, puis refais le test. Tu sauras ainsi lequel compte vraiment.</p>
+<label for="n">Nombre de boutons : <span id="vn"></span></label><input type="range" id="n" min="3" max="12" value="8">
+<label for="t">Taille : <span id="vt"></span></label><input type="range" id="t" min="1" max="4" value="2">
+<div class="barre"><button id="net" aria-pressed="false">Écriture bien foncée</button><button id="fixe" aria-pressed="false">Boutons toujours à la même place</button><button data-e="2" class="plein">Tester mon écran</button></div>
+<div class="defi">Défi : garde les douze services et descends le plus possible sous le temps de l'écran 1. Fais ensuite essayer ton écran à quelqu'un qui ne l'a jamais vu.</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const S = ['Rendre un livre', 'Emprunter', 'Horaires', 'Mon compte', 'Réserver', 'Nouveautés', 'Bandes dessinées', 'Films', 'Musique', 'Ateliers', 'Aide', 'Plan du lieu'];
+const E = [{ nom: 'Écran 1', n: 12, t: 1, net: false, fixe: false }, { nom: 'Écran 2', n: 12, t: 3, net: true, fixe: true }, { nom: 'Mon écran', n: 8, t: 2, net: false, fixe: false }];
+const PX = [0, 11, 14, 17, 21], PA = [0, 2, 6, 10, 14], res = [null, null, null];
+const melange = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+let k = -1, essai, temps, err, cible, debut, minuteur;
+E.forEach(e => { const r = $('res').insertRow(); [e.nom, '', '', ''].forEach(c => r.insertCell().textContent = c); });
+function poser(e, actif) {
+  const z = $('ecran'); z.textContent = ''; z.className = e.net ? 'net' : 'pale'; z.style.setProperty('--t', PX[e.t] + 'px'); z.style.setProperty('--p', PA[e.t] + 'px');
+  const L = S.slice(0, e.n); (e.fixe ? L : melange(L)).forEach(s => { const b = document.createElement('button'); b.textContent = s; b.disabled = !actif; b.onclick = () => touche(s, b); z.appendChild(b); });
+}
+function commencer(i) { clearTimeout(minuteur); k = i; essai = 0; temps = []; err = 0; $('r1').textContent = ''; suivant(); }
+function suivant() {
+  $('ordre').textContent = 'Prêt…'; $('ecran').textContent = '';
+  minuteur = setTimeout(() => { let c; do { c = S[Math.floor(Math.random() * E[k].n)]; } while (c === cible); cible = c; $('ordre').textContent = 'Touche : ' + cible; poser(E[k], true); debut = performance.now(); }, 900);
+}
+function touche(s) {
+  if (s !== cible) { err++; $('r1').textContent = 'Ce n\'était pas « ' + cible + ' ». Continue.'; return; }
+  temps.push(performance.now() - debut); $('r1').textContent = ''; if (++essai < 5) return suivant();
+  res[k] = [temps.reduce((a, b) => a + b) / 5000, err]; $('ordre').textContent = 'Terminé.'; $('ecran').textContent = ''; bilan(); k = -1;
+}
+function bilan() {
+  const max = Math.max(...res.filter(Boolean).map(r => r[0]));
+  res.forEach((r, i) => { if (!r) return; const c = $('res').rows[i].cells; c[1].textContent = r[0].toLocaleString('fr-FR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' s'; c[2].textContent = r[1]; c[3].innerHTML = '<div class="jauge"></div>'; c[3].style.width = '40%'; c[3].firstChild.style.width = r[0] / max * 100 + '%'; });
+  if (res[0] && res[1]) $('r1').textContent = 'Les deux écrans offrent les mêmes services. Compare les temps et les erreurs : qu\'est-ce qui a changé entre eux ?';
+}
+function reglages() { const e = E[2]; e.n = +$('n').value; e.t = +$('t').value; $('vn').textContent = e.n; $('vt').textContent = ['', 'très petite', 'petite', 'moyenne', 'grande'][e.t]; if (k < 0) { $('ordre').textContent = 'Aperçu de ton écran'; poser(e, false); } }
+['n', 't'].forEach(i => $(i).oninput = reglages);
+['net', 'fixe'].forEach(i => $(i).onclick = () => { E[2][i] = !E[2][i]; $(i).setAttribute('aria-pressed', E[2][i]); reglages(); });
+document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { commencer(+b.dataset.e); $('ordre').scrollIntoView({ block: 'start' }); });
+$('vn').textContent = 8; $('vt').textContent = 'petite';
+</script>
+</body>
+</html>

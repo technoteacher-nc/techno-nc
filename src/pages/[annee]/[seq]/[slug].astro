@@ -5,6 +5,7 @@ import Photo from '../../../components/Photo.astro';
 import { vueSequence, objetActivite, photoActivite, deuxTemps } from '../../../data/sequences';
 import { getActivites, estRefaite } from '../../../data/activites';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
+import tutos from '../../../data/tutos.json';
 import { notionsDe } from '../../../data/consolidation';
 import demarche from '../../../data/demarche.json';
 import { THEMES, themeDe } from '../../../data/themes';
@@ -129,6 +130,7 @@ const aFaire = (enr?.etapes ?? parties.map(titre => ({ titre }))).map((e, i) => 
 // un index : au moment où l'élève bloque, il est sur la fiche, pas sur la page
 // Ressources.
 const pourAllerPlusLoin = simulateursDe(act.id);
+const tutosActivite = tutos.tutos.filter(t => t.lienActivites?.includes(act.id));
 
 // Vingt-cinq fiches sur trente-sept portent « PROBLÉMATIQUE : » en tête de leur
 // question, les douze autres non. Affiché tel quel à côté du « ? » de la mise
@@ -363,6 +365,21 @@ const donneesLd = [
           <li>
             {x.texte}
             {x.fichier && <> <a class="btn" href={u(x.fichier)} download>{x.libelle}</a></>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {tutosActivite.length > 0 && (
+    <section class="plus-loin" aria-labelledby="tuto-titre">
+      <h2 id="tuto-titre">Le logiciel, pas à pas</h2>
+      <ul>
+        {tutosActivite.map(t => (
+          <li>
+            <a href={u(`/ressources/tutos/${t.slug}`)}>{t.titre}</a>
+            <p>{t.resume}</p>
+            <p class="simu-meta">Tuto {t.logiciel}</p>
           </li>
         ))}
       </ul>

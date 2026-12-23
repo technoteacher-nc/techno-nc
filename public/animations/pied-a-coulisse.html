@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lire un pied à coulisse, animation de Technologie</title>
+<meta name="description" content="Lis une mesure au dixième de millimètre sur un pied à coulisse, avec une loupe.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+.loupe{border:2px solid var(--trait);border-radius:6px;background:#fff}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Lire un pied à coulisse</h1></header>
+<main>
+<p>Le pied à coulisse mesure au dixième de millimètre. La pièce est serrée entre les deux becs. La réponse se lit sur la règle et sur le coulisseau, la partie qui glisse.</p>
+<div class="barre" id="modes"></div>
+<svg viewBox="0 0 640 210" role="img" aria-labelledby="t1"><title id="t1">Un pied à coulisse serré sur une pièce</title><g id="outil"></g></svg>
+<h2>À la loupe</h2>
+<svg class="loupe" viewBox="0 -24 600 224" role="img" aria-labelledby="t2"><title id="t2">Les graduations de la règle, en haut, et du coulisseau, en bas</title><g id="loupe"></g></svg>
+<h2>Que mesure cette pièce ?</h2>
+<div class="defi">
+<div class="barre"><input type="text" id="rep" inputmode="decimal" aria-label="Ta lecture en millimètres" autocomplete="off"> mm <button id="ok" class="plein">Vérifier</button><button id="voir">Montre-moi</button><button id="autre">Autre pièce</button></div>
+<p class="retour" id="retour" role="status"></p>
+</div>
+<h2>Comment lire</h2>
+<ol>
+<li>Regarde le <strong>0 du coulisseau</strong>. Lis sur la règle le dernier trait passé : ce sont les millimètres entiers.</li>
+<li>Cherche le trait du coulisseau qui tombe <strong>juste en face</strong> d'un trait de la règle. Son numéro donne les dixièmes.</li>
+</ol>
+<p class="note">Un pied à coulisse à écran affiche directement le nombre. Pense à le remettre à zéro, becs fermés, avant de mesurer.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg', TH = '#2F7D32';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x !== undefined) e.textContent = x; p.appendChild(e); return e; };
+const fr = d => (d / 10).toLocaleString('fr-FR', { minimumFractionDigits: 1 });
+let mode = 0, d = 0, suite = 0, montre = false;   // d : la mesure, en dixièmes de millimètre
+['1. Des millimètres entiers', '2. Avec les dixièmes'].forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { mode = i; suite = 0; [...$('modes').children].forEach((x, k) => x.setAttribute('aria-pressed', k === i)); neuve(); }; b.setAttribute('aria-pressed', i === 0); $('modes').appendChild(b); });
+function neuve() { const v = d; do { d = (8 + Math.floor(Math.random() * 38)) * 10 + (mode ? 1 + Math.floor(Math.random() * 9) : 0); } while (d === v); montre = false; $('rep').value = ''; $('retour').textContent = ''; dessiner(); }
+function dessiner() {
+  const g = $('outil'), z = 9, x0 = 70, c = x0 + d / 10 * z; g.textContent = '';
+  el('path', { d: `M${x0 - 46} 8 H630 V64 H${x0} V190 L${x0 - 18} 176 V64 H${x0 - 46} Z`, fill: '#DDE5EC', stroke: '#16324A', 'stroke-width': 2.5 }, g);
+  el('rect', { x: x0, y: 112, width: d / 10 * z, height: 62, fill: '#FFC83D', stroke: '#16324A', 'stroke-width': 2 }, g);
+  el('text', { x: x0 + d / 20 * z, y: 149, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#16324A' }, g, 'pièce');
+  el('path', { d: `M${c} 46 H${c + 130} V96 H${c + 18} V176 L${c} 190 Z`, fill: '#fff', stroke: TH, 'stroke-width': 2.5 }, g);
+  for (let m = 0; m <= 60; m++) { const x = x0 + m * z; el('line', { x1: x, x2: x, y1: 46, y2: m % 10 ? (m % 5 ? 38 : 34) : 30, stroke: '#16324A', 'stroke-width': 1.3 }, g); if (m % 10 === 0) el('text', { x, y: 28, 'text-anchor': 'middle', 'font-size': 14, fill: '#16324A' }, g, m); }
+  for (let k = 0; k <= 10; k++) { const x = c + k * z * .9; el('line', { x1: x, x2: x, y1: 46, y2: k % 5 ? 54 : 59, stroke: TH, 'stroke-width': 1.3 }, g); }
+  el('text', { x: c + 70, y: 86, 'text-anchor': 'middle', 'font-size': 14, fill: TH, 'font-weight': 700 }, g, 'coulisseau');
+  const L = $('loupe'), Z = 38, ent = Math.floor(d / 10), deb = ent - 2, X = m => 20 + (m - deb) * Z; L.textContent = '';
+  el('rect', { x: 0, y: -24, width: 600, height: 124, fill: '#EDF4F8' }, L); el('line', { x1: 0, x2: 600, y1: 100, y2: 100, stroke: '#16324A', 'stroke-width': 1.5 }, L);
+  for (let m = Math.max(0, deb); m <= deb + 15; m++) { const x = X(m), f = montre && m === ent; el('line', { x1: x, x2: x, y1: 100, y2: m % 10 ? (m % 5 ? 64 : 52) : 42, stroke: f ? '#B0452B' : '#16324A', 'stroke-width': f ? 6 : 2.5 }, L); if (m % 5 === 0) el('text', { x, y: 34, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700, fill: '#16324A' }, L, m); }
+  for (let k = 0; k <= 10; k++) { const x = X(d / 10 + k * .9), f = montre && k === d % 10; el('line', { x1: x, x2: x, y1: 100, y2: k % 5 ? 134 : 146, stroke: f ? '#B0452B' : TH, 'stroke-width': f ? 6 : 2.5 }, L); if (k % 5 === 0 || f) el('text', { x, y: 170, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 700, fill: f ? '#B0452B' : TH }, L, k); }
+  el('text', { x: 8, y: -2, 'font-size': 20, fill: '#48607A' }, L, 'règle, en mm'); el('text', { x: 8, y: 194, 'font-size': 20, fill: '#48607A' }, L, 'coulisseau');
+}
+$('ok').onclick = () => { const v = Math.round(parseFloat($('rep').value.replace(',', '.')) * 10);
+  if (isNaN(v)) { $('retour').textContent = 'Écris un nombre, avec une virgule si besoin.'; return; }
+  if (v === d) { if (!montre) suite++; montre = true; dessiner(); $('retour').textContent = 'Oui, ' + fr(d) + ' mm.' + (suite > 1 ? ' ' + suite + ' lectures justes de suite.' : ''); return; }
+  suite = 0; $('retour').textContent = Math.floor(v / 10) === Math.floor(d / 10) ? 'Les millimètres entiers sont justes. Cherche le trait du coulisseau qui tombe en face d\'un trait de la règle.' : 'Relis les millimètres entiers : quel est le dernier trait de la règle avant le 0 du coulisseau ?'; };
+$('rep').onkeydown = e => { if (e.key === 'Enter') $('ok').click(); };
+$('voir').onclick = () => { montre = true; suite = 0; dessiner(); $('retour').textContent = `${Math.floor(d / 10)} mm entiers, et le trait ${d % 10} du coulisseau est en face : ${fr(d)} mm.`; };
+$('autre').onclick = neuve; neuve();
+</script>
+</body>
+</html>

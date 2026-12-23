@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Où est la panne ?, animation de Technologie</title>
+<meta name="description" content="Teste une lampe et une guirlande au multimètre, trouve la pièce en panne et prouve-le.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+.fil{max-width:460px;margin:0 auto}.piece{fill:#fff;stroke:var(--encre);stroke-width:3}.piece.vu{fill:var(--th-pale);stroke:var(--th)}
+.point{fill:#fff;stroke:var(--th);stroke-width:4;cursor:pointer}.point:focus-visible{outline:3px solid var(--soleil)}.bulbe{fill:#fff;stroke:var(--encre);stroke-width:3;cursor:pointer}.bulbe.allume{fill:#FFC83D}.bulbe.grise{fill:#C6D5E0}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Où est la panne ?</h1></header>
+<main>
+<p>Une lampe ne s'allume plus. Une seule pièce est en panne. Teste les pièces, puis décide laquelle remplacer.</p>
+<h2>1. La lampe à piles</h2>
+<svg viewBox="0 0 600 270" role="img" aria-labelledby="t1"><title id="t1">Le circuit de la lampe : piles, interrupteur, ampoule et contact</title>
+<path d="M110 60 H490 V210 H110 Z" fill="none" stroke="#16324A" stroke-width="4"/>
+<g id="pieces"></g><g id="halo"></g></svg>
+<div class="barre" id="tests"></div>
+<table><thead><tr><th>Test</th><th>Résultat</th></tr></thead><tbody id="res"></tbody></table>
+<p class="note">Deux piles neuves donnent environ 3 V. Le multimètre sonne (« bip ») quand le courant peut traverser la pièce. Avant ce test, on enlève les piles et on met l'interrupteur sur « marche ». On ne teste jamais un appareil branché à une prise.</p>
+<p>Quelle pièce remplaces-tu ?</p>
+<div class="barre" id="choix"></div>
+<p class="retour" id="r1" role="status"></p>
+<div class="barre"><button id="autre">Une autre panne</button><span id="score"></span></div>
+
+<h2>2. La vieille guirlande</h2>
+<p>Huit lampes se suivent sur un seul fil. Si une lampe casse, toutes s'éteignent. La guirlande est débranchée. Touche un point : le multimètre teste le fil <strong>depuis le départ jusqu'à ce point</strong>.</p>
+<svg class="fil" viewBox="0 0 360 250" role="group" aria-label="Guirlande de huit lampes et sept points de test"><g id="guir"></g></svg>
+<p class="retour" id="r2" role="status"></p>
+<p>Quand tu es sûr, touche la lampe cassée. <span id="nb"></span></p>
+<div class="barre"><button id="autre2">Une autre guirlande</button></div>
+<div class="defi">Défi : trouve la lampe cassée en trois tests, à tous les coups. Où faut-il placer le premier ?</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const bouton = (t, f, p) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const P = [['les piles', 'Mesurer la tension des piles', 200, 60], ['l\'interrupteur', 'Tester l\'interrupteur', 400, 60], ['l\'ampoule', 'Tester l\'ampoule', 400, 210], ['le contact', 'Tester le contact', 200, 210]];
+let panne, faits, fini, trouvees = 0, total = 0;
+P.forEach(([n, , x, y]) => { el('rect', { x: x - 78, y: y - 26, width: 156, height: 52, rx: 6, class: 'piece' }, $('pieces')); el('text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#16324A' }, $('pieces'), n); });
+P.forEach(([, t], i) => bouton(t, () => { if (fini || faits.includes(i)) return; faits.push(i); $('pieces').querySelectorAll('rect')[i].classList.add('vu');
+  const ko = i === panne, r = $('res').insertRow(); r.insertCell().textContent = t; r.insertCell().textContent = i === 0 ? (ko ? '1,1 V' : '3,1 V') : ko ? 'pas de bip' : 'bip'; }, $('tests')));
+P.forEach(([n], i) => bouton(n, () => { if (fini) return;
+  if (i !== panne) { $('r1').textContent = 'Tu remplaces ' + n + ', mais la lampe reste éteinte. Relis tes résultats.'; return; }
+  fini = true; el('circle', { cx: 520, cy: 210, r: 26, fill: '#FFC83D' }, $('halo')); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; el('line', { x1: 520 + 32 * Math.cos(a), y1: 210 + 32 * Math.sin(a), x2: 520 + 44 * Math.cos(a), y2: 210 + 44 * Math.sin(a), stroke: '#FFC83D', 'stroke-width': 5 }, $('halo')); }
+  const prouve = faits.includes(panne) || faits.length === 3;
+  if (prouve) { trouvees++; total += faits.length; $('score').textContent = 'Pannes prouvées : ' + trouvees + ', en ' + (total / trouvees).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' tests en moyenne.'; }
+  $('r1').textContent = prouve ? 'La lampe s\'allume. Panne prouvée en ' + faits.length + ' test' + (faits.length > 1 ? 's.' : '.') : 'La lampe s\'allume, mais tu as eu de la chance : aucun de tes tests ne le prouvait.';
+}, $('choix')));
+function neuve() { panne = Math.floor(Math.random() * 4); faits = []; fini = false; $('res').textContent = ''; $('r1').textContent = ''; $('halo').textContent = ''; $('pieces').querySelectorAll('rect').forEach(r => r.classList.remove('vu')); }
+$('autre').onclick = neuve;
+
+let cassee, n2, vus, fini2;
+function actif(e, nom, f) { e.setAttribute('tabindex', 0); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nom); e.addEventListener('click', f); e.addEventListener('keydown', k => { if (k.key === 'Enter' || k.key === ' ') { k.preventDefault(); f(); } }); }
+// Deux rangées : quatre lampes à l'aller, quatre au retour. Rang pair : une lampe ; impair : un point de test.
+const lieu = r => r < 7 ? [30 + r * 43, 60] : r === 7 ? [340, 115] : [30 + (14 - r) * 43, 170];
+function guirlande() {
+  const g = $('guir'); g.textContent = ''; el('path', { d: 'M4 60 H340 V170 H4', fill: 'none', stroke: '#16324A', 'stroke-width': 4 }, g); el('text', { x: 2, y: 22, 'font-size': 16, fill: '#48607A' }, g, 'départ →');
+  for (let i = 0; i < 8; i++) { const [x, y] = lieu(i * 2); const b = el('circle', { cx: x, cy: y, r: 19, class: 'bulbe' + (fini2 ? ' allume' : '') }, g); el('text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#16324A', 'pointer-events': 'none' }, g, i + 1); actif(b, 'Lampe ' + (i + 1), () => lampe(i)); }
+  for (let i = 0; i < 7; i++) { const [x, y] = lieu(i * 2 + 1); const p = el('circle', { cx: x, cy: y, r: 15, class: 'point' }, g); actif(p, 'Tester jusqu\'après la lampe ' + (i + 1), () => point(i)); if (vus[i] !== undefined) el('text', { x: i === 3 ? x - 24 : x, y: i === 3 ? y + 6 : y + 38, 'text-anchor': i === 3 ? 'end' : 'middle', 'font-size': 17, 'font-weight': 700, fill: vus[i] ? '#2F7D32' : '#B0452B' }, g, vus[i] ? 'bip' : 'rien'); }
+  $('nb').textContent = 'Tests faits : ' + n2 + '.';
+}
+function point(i) { if (fini2 || vus[i] !== undefined) return; n2++; vus[i] = cassee > i; guirlande(); $('r2').textContent = vus[i] ? 'Bip : le courant passe jusqu\'ici.' : 'Pas de bip : le fil est coupé avant ce point.'; }
+function lampe(i) { if (fini2) return; if (i !== cassee) { $('r2').textContent = 'La lampe ' + (i + 1) + ' est bonne. Continue à tester.'; return; }
+  let min = 0, max = 7; Object.entries(vus).forEach(([k, v]) => { if (v) min = Math.max(min, +k + 1); else max = Math.min(max, +k); });
+  fini2 = true; guirlande(); $('r2').textContent = min === max ? 'La guirlande s\'allume. Panne prouvée en ' + n2 + ' test' + (n2 > 1 ? 's.' : '.') : 'La guirlande s\'allume, mais tes tests laissaient encore ' + (max - min + 1) + ' lampes possibles.'; }
+function neuve2() { cassee = Math.floor(Math.random() * 8); n2 = 0; vus = {}; fini2 = false; $('r2').textContent = ''; guirlande(); }
+$('autre2').onclick = neuve2; neuve(); neuve2();
+</script>
+</body>
+</html>

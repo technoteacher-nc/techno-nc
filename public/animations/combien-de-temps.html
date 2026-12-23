@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combien de temps tient la batterie ?, animation de Technologie</title>
+<meta name="description" content="Change la capacité, l'usure et la consommation : regarde à quelle heure l'appareil s'éteint.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Combien de temps tient la batterie ?</h1></header>
+<main>
+<p>Une batterie est un réservoir. Sa <strong>capacité</strong> se lit en mAh, la <strong>consommation</strong> de l'appareil en mA. L'<strong>autonomie</strong> est le temps pendant lequel il fonctionne sans recharge.</p>
+<div class="barre" id="objets"></div>
+<label for="cap">Capacité de la batterie neuve : <span id="vcap"></span> mAh</label><input type="range" id="cap" min="500" max="6000" step="100">
+<label for="etat">État de la batterie : <span id="vetat"></span> %</label><input type="range" id="etat" min="40" max="100" step="5" value="100">
+<label for="con">Consommation : <span id="vcon"></span> mA</label><input type="range" id="con" min="20" max="800" step="10">
+<svg viewBox="0 0 600 120" role="img" aria-labelledby="t1"><title id="t1">La journée, avec le moment où l'appareil s'éteint</title><g id="jour"></g></svg>
+<p>L'appareil est chargé à 6 h. Il s'éteint <span class="gros" id="fin" aria-live="polite"></span></p>
+<p class="note">Valeurs d'exercice. La consommation d'un vrai appareil change selon ce qu'on en fait.</p>
+
+<h2>Calcule, puis vérifie</h2>
+<div class="defi">
+<p id="question"></p>
+<div class="barre"><input type="text" id="rep" inputmode="decimal" aria-label="Ta réponse en heures" autocomplete="off"> h <button id="ok" class="plein">Vérifier</button><button id="autre">Autre question</button></div>
+<p class="retour" id="retour" role="status"></p>
+</div>
+
+<h2>Le défi de la journée</h2>
+<div class="defi"><p>Un téléphone de 4 000 mAh a une batterie usée : il en reste 60 %. Trouve la consommation à ne pas dépasser pour qu'il tienne de 6 h à 18 h.</p>
+<div class="barre"><button id="jeu">Régler ce téléphone</button><button id="verif" class="plein">J'ai trouvé</button></div>
+<p class="retour" id="r2" role="status"></p></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+const O = [['Téléphone, vidéos', 4000, 400], ['Téléphone, messages', 4000, 160], ['Lampe frontale', 1200, 100], ['Enceinte sans fil', 2000, 250]];
+O.forEach(([n, c, m]) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => { $('cap').value = c; $('con').value = m; $('etat').value = 100; dessiner(); }; $('objets').appendChild(b); });
+function duree() { return +$('cap').value * +$('etat').value / 100 / +$('con').value; }
+function dessiner() {
+  $('vcap').textContent = fr(+$('cap').value); $('vetat').textContent = $('etat').value; $('vcon').textContent = $('con').value;
+  const d = duree(), g = $('jour'), X = h => 20 + h * 560 / 24; g.textContent = '';
+  el('rect', { x: 20, y: 30, width: 560, height: 40, rx: 4, fill: '#EDF4F8', stroke: '#C6D5E0' }, g);
+  el('rect', { x: 20, y: 30, width: Math.min(d, 24) * 560 / 24, height: 40, rx: 4, fill: '#A8336B' }, g);
+  for (let h = 0; h <= 24; h += 3) { el('line', { x1: X(h), x2: X(h), y1: 70, y2: 78, stroke: '#16324A', 'stroke-width': 2 }, g); el('text', { x: X(h), y: 98, 'text-anchor': 'middle', 'font-size': 20, fill: '#16324A' }, g, (6 + h) % 24 + (h % 6 ? '' : ' h')); }
+  if (d >= 24) $('fin').textContent = 'après plus de 24 h';
+  else { const m = Math.round((6 + d) * 60), h = Math.floor(m / 60); $('fin').textContent = 'à\u00a0' + h % 24 + '\u00a0h\u00a0' + String(m % 60).padStart(2, '0') + (h >= 24 ? ' le lendemain' : ''); }
+}
+let bon;
+function question() {
+  const con = [50, 100, 200, 250, 400, 500][Math.floor(Math.random() * 6)], h = 3 + Math.floor(Math.random() * 14), u = Math.random() < .4; bon = h;
+  const cap = con * h * (u ? 2 : 1); $('question').textContent = u ? `Une batterie neuve donne ${fr(cap)} mAh. Elle est usée : il en reste la moitié. L'appareil consomme ${con} mA. Combien d'heures fonctionne-t-il ?` : `Une batterie donne ${fr(cap)} mAh. L'appareil consomme ${con} mA. Combien d'heures fonctionne-t-il ?`;
+  question.t = [cap, con, u]; $('rep').value = ''; $('retour').textContent = '';
+}
+$('ok').onclick = () => { const v = parseFloat($('rep').value.replace(',', '.')), [cap, con, u] = question.t;
+  if (isNaN(v)) { $('retour').textContent = 'Écris un nombre d\'heures.'; return; }
+  $('retour').textContent = Math.abs(v - bon) < .05 ? `Oui : ${fr(u ? cap / 2 : cap)} ÷ ${con} = ${bon} h.` : u && Math.abs(v - bon * 2) < .05 ? 'Tu as oublié que la batterie est usée. Calcule d\'abord ce qu\'il en reste.' : 'Pas encore. Divise la capacité qui reste par la consommation.'; };
+$('rep').onkeydown = e => { if (e.key === 'Enter') $('ok').click(); };
+$('autre').onclick = question;
+$('jeu').onclick = () => { $('cap').value = 4000; $('etat').value = 60; $('con').value = 400; $('r2').textContent = 'Change seulement la consommation, plus haut dans la page.'; dessiner(); $('con').focus(); };
+$('verif').onclick = () => { const c = +$('con').value; $('r2').textContent = +$('cap').value !== 4000 || +$('etat').value !== 60 ? 'Appuie d\'abord sur « Régler ce téléphone ».' : duree() < 12 ? 'Il s\'éteint avant 18 h : il consomme trop.' : c < 200 ? 'Il tient, mais il pourrait consommer un peu plus. Cherche la limite.' : 'Oui : 2 400 mAh ÷ 12 h = 200 mA. C\'est la limite.'; };
+['cap', 'etat', 'con'].forEach(i => $(i).oninput = dessiner); $('cap').value = 4000; $('con').value = 400; dessiner(); question();
+</script>
+</body>
+</html>

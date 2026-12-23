@@ -27,8 +27,8 @@ import Objet from '../../../components/Objet.astro';
 
   <div class="res-hub">
     {donnees.tutos.map(t => (
-      <a class="res-carte carte-objet" href={u(`/ressources/tutos/${t.slug}`)} data-couleur="5">
-        <Objet nom="cabane" />
+      <a class="res-carte carte-objet" href={u(`/ressources/tutos/${t.slug}`)} data-couleur={t.couleur}>
+        <Objet nom={t.objet} />
         <span>
           <span class="res-quand">{t.logiciel}</span>
           <span class="res-titre">{t.titre}</span>

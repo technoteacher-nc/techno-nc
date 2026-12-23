@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le fichier perdu, animation de Technologie</title>
+<meta name="description" content="Cherche un fichier dans un ordinateur en désordre, puis dans un ordinateur rangé, et compare.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+.liste{border:2px solid var(--trait);border-radius:6px;padding:8px;min-height:120px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;align-content:start}
+.liste button{text-align:left;font:16px system-ui,sans-serif;border-color:var(--trait);color:var(--encre);overflow-wrap:anywhere}.liste button.lu{background:var(--calque)}
+.chemin{font-weight:700;margin:6px 0}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le fichier perdu</h1></header>
+<main>
+<p>Sia doit rendre son exposé sur <strong>le vélo électrique</strong>. Elle l'a enregistré la semaine dernière. Retrouve-le dans deux ordinateurs.</p>
+<div class="barre" id="ordis"></div>
+<p>Chaque ouverture prend environ 10 secondes. Temps passé : <span class="gros" id="temps" aria-live="polite"></span></p>
+<p class="chemin" id="chemin"></p>
+<div class="liste" id="liste"></div>
+<p class="retour" id="r1" role="status"></p>
+<table id="bilan" hidden><thead><tr><th>Ordinateur</th><th>Ouvertures</th><th>Temps</th></tr></thead><tbody></tbody></table>
+
+<h2>Quel nom choisir ?</h2>
+<div class="defi"><p id="question"></p><div class="barre" id="choix"></div><p class="retour" id="r2" role="status"></p><button id="autre">Autre fichier</button></div>
+
+<h2>Où le ranger ?</h2>
+<div class="defi"><p>Range les six fichiers. Touche un fichier, puis son dossier.</p><div class="barre" id="afaire"></div><div class="barre" id="dossiers"></div><p class="retour" id="r3" role="status"></p></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id);
+const melange = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const bouton = (t, f, p) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => f(b); p.appendChild(b); return b; };
+const BUT = 'l\'exposé sur le vélo électrique';
+const VRAC = ['Sans titre.docx', 'Sans titre (1).docx', 'Sans titre (2).docx', 'aaaa.docx', 'truc.docx', 'exposé.docx', 'exposé final.docx', 'exposé final VRAI.docx', 'nouveau.docx', 'machin2.docx', 'IMG_2041.jpg', 'lundi.docx'];
+const AUTRES = ['une dictée', 'l\'exposé sur les volcans', 'un brouillon vide', 'une liste de courses', 'l\'exposé de son frère', 'une lettre', 'un devoir de maths', 'une page blanche', 'un poème', 'une photo de vacances', 'l\'exposé sur les abeilles'];
+const RANGE = { Technologie: ['Expose_VeloElectrique_Sia.docx', 'Fiche_Materiaux_Sia.docx', 'Plan_Chambre_Sia.sh3d'], SVT: ['Expose_Volcans_Sia.docx', 'Schema_Cellule_Sia.docx'], Français: ['Dictee_Mars_Sia.docx', 'Poeme_Sia.docx'], 'Anglais': ['Dialogue_Sia.docx'] };
+let o = 0, n, contenu, ici, score = [null, null], gagne;
+['Ordinateur A', 'Ordinateur B'].forEach((t, i) => bouton(t, () => ouvrir(i), $('ordis')));
+function ouvrir(i) { o = i; n = 0; ici = null; gagne = false; $('r1').textContent = ''; [...$('ordis').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); const L = melange(VRAC.filter(v => v !== 'IMG_2041.jpg')), A = melange(AUTRES); contenu = { 'IMG_2041.jpg': 'une photo de vacances' }; L.forEach((v, k) => contenu[v] = k ? A[k - 1] : BUT); afficher(); }
+function afficher() {
+  const z = $('liste'); z.textContent = ''; $('temps').textContent = n * 10 + ' s';
+  if (o === 0) { $('chemin').textContent = 'Bureau'; VRAC.forEach(v => bouton(v, b => lire(v, contenu[v], b), z)); return; }
+  $('chemin').textContent = ici ? 'Mes documents › ' + ici : 'Mes documents';
+  if (!ici) Object.keys(RANGE).forEach(d => bouton('Dossier ' + d, () => { ici = d; afficher(); }, z));
+  else { bouton('← Revenir', () => { ici = null; afficher(); }, z); RANGE[ici].forEach(v => bouton(v, b => lire(v, v.includes('VeloElectrique') ? BUT : 'un autre travail', b), z)); }
+}
+function lire(v, c, b) {
+  if (gagne) return; n++; b.classList.add('lu'); $('temps').textContent = n * 10 + ' s';
+  if (c !== BUT) { $('r1').textContent = '« ' + v + ' » contient ' + c + '. Ce n\'est pas lui.'; return; }
+  gagne = true; score[o] = n; $('r1').textContent = 'Trouvé après ' + n + ' ouverture' + (n > 1 ? 's.' : '.');
+  const t = $('bilan').tBodies[0]; t.textContent = ''; $('bilan').hidden = false;
+  score.forEach((s, i) => { const r = t.insertRow(); ['Ordinateur ' + 'AB'[i], s ?? 'à essayer', s ? s * 10 + ' s' : ''].forEach(x => r.insertCell().textContent = x); });
+}
+const Q = [['le compte rendu de la sortie au musée, écrit par Tom', 'CompteRendu_Musee_Tom', ['Musée', 'tom', 'CompteRendu_final_version2']], ['la photo du pont fabriqué par le groupe 3', 'Photo_Pont_Groupe3', ['IMG_0087', 'Photo_a_garder_important', 'Groupe3']], ['le tableau des mesures de la séance 4, fait par Lina', 'Mesures_Seance4_Lina', ['tableau', 'Nouveau_tableau_de_lundi', 'Mesures (3)']], ['l\'affiche contre le bruit, faite par Malik', 'Affiche_Bruit_Malik', ['Affiche_derniere_version', 'Malik', 'bruit']]];
+let q = -1;
+function nom() { q = (q + 1) % Q.length; const [c, bon, F] = Q[q]; $('question').textContent = 'Ce fichier contient ' + c + '. Quel nom lui donner\u00a0?'; $('choix').textContent = ''; $('r2').textContent = ''; melange([bon, ...F]).forEach(t => bouton(t, () => { $('r2').textContent = t === bon ? 'Oui. Sans l\'ouvrir, on sait déjà ce qu\'il contient et à qui il est.' : 'Imagine ce nom dans six mois : que te dit-il, et que manque-t-il ?'; }, $('choix'))); }
+$('autre').onclick = nom;
+const F6 = { 'Plan_Maison_Rose.sh3d': 'Technologie', 'Dictee_12_Rose.docx': 'Français', 'Schema_Fleur_Rose.docx': 'SVT', 'Expose_Drone_Rose.docx': 'Technologie', 'Verbes_Irreguliers_Rose.docx': 'Anglais', 'Resume_Roman_Rose.docx': 'Français' };
+let pris = null, reste = 6;
+melange(Object.keys(F6)).forEach(f => bouton(f, b => { pris = b; [...$('afaire').children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('r3').textContent = 'Touche maintenant un dossier.'; }, $('afaire')));
+['Technologie', 'Français', 'SVT', 'Anglais'].forEach(d => bouton('Dossier ' + d, () => { if (!pris) { $('r3').textContent = 'Choisis d\'abord un fichier.'; return; }
+  if (F6[pris.textContent] !== d) { $('r3').textContent = 'Le retrouverais-tu facilement dans ce dossier ? Relis son nom.'; return; }
+  pris.remove(); pris = null; reste--; $('r3').textContent = reste ? 'Rangé. Il en reste ' + reste + '.' : 'Tout est rangé. Un nom clair a suffi pour savoir où mettre chaque fichier.'; }, $('dossiers')));
+ouvrir(0); nom();
+</script>
+</body>
+</html>
