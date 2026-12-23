@@ -92,7 +92,25 @@ const courant = (n: string) => path.replace(/\/$/, '').endsWith('/' + n) ? 'page
         Aucun compte, aucun cookie, aucun traceur.
         <a href={base + '/mode-demploi#contenu'}>Ce que le site retient reste sur ton appareil.</a>
       </p>
+      {/* Sur un poste partagé, l'élève suivant ne doit rien retrouver. Caché
+          tant que le script ne tourne pas : un bouton muet serait un mensonge. */}
+      <button type="button" class="pied-effacer" data-tout-effacer data-accueil={base + '/'} hidden>
+        J'ai fini : tout effacer sur cet appareil
+      </button>
     </div>
   </footer>
+
+  <script>
+    import { toutEffacer } from '../scripts/memoire.js';
+    const bouton = document.querySelector<HTMLButtonElement>('[data-tout-effacer]');
+    if (bouton) {
+      bouton.hidden = false;
+      bouton.addEventListener('click', () => {
+        if (!confirm('Effacer de cet appareil les activités ouvertes, tes scores et tes réponses ? C’est définitif.')) return;
+        if (toutEffacer()) location.replace(bouton.dataset.accueil!);
+        else bouton.textContent = 'Effacement impossible : vide les données du navigateur';
+      });
+    }
+  </script>
 </body>
 </html>

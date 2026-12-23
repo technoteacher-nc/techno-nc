@@ -10,11 +10,13 @@
 //  3. chaque page HTML a lang="fr", un <title> non vide et un seul <h1> ;
 //  4. chaque <img> a un attribut alt (vide autorisé pour une image décorative) ;
 //  5. chaque lien ou ressource interne (href/src sous la base du site) existe dans dist/.
+//  6. chaque page porte la politique de sécurité (CSP), et elle correspond à ses scripts.
 //
 // Lecture seule : ce script ne modifie rien.
 
 const fs = require("fs");
 const path = require("path");
+const { META, politique } = require("./csp.cjs");
 
 const DIST = process.env.DIST || path.join(__dirname, "..", "dist");
 const BASE = "/techno-nc";
@@ -90,6 +92,11 @@ for (const f of html) {
   for (const img of src.match(/<img\b[^>]*>/g) || []) {
     if (!/\salt=/.test(img)) err(f, `image sans alt : ${img.slice(0, 80)}`);
   }
+
+  // 6. politique de sécurité : un script modifié après son calcul serait refusé
+  const csp = src.match(META);
+  if (!csp) err(f, "politique de sécurité (CSP) manquante");
+  else if (csp[1] !== politique(src)) err(f, "politique de sécurité périmée : relancer `npm run csp`");
 
   // 5. liens et ressources internes
   for (const m of src.matchAll(/\s(?:href|src)="([^"]+)"/g)) {

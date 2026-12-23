@@ -6,9 +6,10 @@
   "scripts": {
     "content": "node scripts/build_content.cjs",
     "typo": "node scripts/typographie-fr.cjs",
+    "csp": "node scripts/csp.cjs",
     "verifier": "node scripts/verifier-dist.cjs",
     "couverture": "node scripts/couverture.cjs",
-    "build": "npm run content && astro build && npm run typo",
+    "build": "npm run content && astro build && npm run typo && npm run csp",
     "dev": "astro dev",
     "preview": "astro preview"
   },

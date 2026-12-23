@@ -85,8 +85,16 @@ export function dernierePage() {
   return lire().dernier;
 }
 
+/** Efface TOUT ce que le site a écrit sur l'appareil : le suivi, mais aussi les
+ *  réponses, le nom et les mots de correction laissés par les fiches en ligne
+ *  de 2026. Le préfixe épargne les autres sites de la même adresse github.io. */
 export function toutEffacer() {
-  try { localStorage.removeItem(CLE); } catch { /* tant pis */ }
+  try {
+    for (const k of Object.keys(localStorage)) {
+      if (k.startsWith('techno-nc:')) localStorage.removeItem(k);
+    }
+    return true;
+  } catch { return false; }
 }
 
 /** Y a-t-il quelque chose en mémoire ? Sert à n'afficher les blocs de reprise
