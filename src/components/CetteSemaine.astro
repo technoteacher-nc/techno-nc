@@ -10,13 +10,13 @@ import calendrier from '../data/calendrier.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const acts = await getActivites();
-const niveaux = [{ id: '5eme', label: '5ème' }, { id: '4eme', label: '4ème' }];
+const niveaux = [{ id: '5eme', label: '5ème' }, { id: '4eme', label: '4ème' }, { id: '3eme', label: '3ème' }];
 const donnees = {
   ...calendrier,
   niveaux: niveaux.map(n => ({
     ...n,
     activites: acts
-      .filter(a => a.data.niveau === n.id && /^S\d+$/.test(a.data.semaine))
+      .filter(a => a.data.niveau === n.id && (a.data.anneeClasse ?? a.data.annee) === calendrier.annee && /^S\d+$/.test(a.data.semaine))
       .map(a => ({ s: +a.data.semaine.slice(1), code: a.data.code, titre: a.data.titre, url: `${base}/${a.data.annee}/${a.data.seq}/${a.id}` }))
       .sort((a, b) => a.s - b.s || a.code.localeCompare(b.code)),
   })),
@@ -62,7 +62,7 @@ const actif = calendrier.statut === 'valide';
       const lien = (a, etiquette) => {
         const li = document.createElement('li');
         const e = document.createElement('span'); e.className = 'semaine-etiquette'; e.textContent = etiquette;
-        const l = document.createElement('a'); l.href = a.url; l.textContent = `${a.code} — ${a.titre}`;
+        const l = document.createElement('a'); l.href = a.url; l.textContent = `${a.code} : ${a.titre}`;
         li.append(e, l); return li;
       };
       let rien = true;

@@ -1,0 +1,21 @@
+---
+code: "S1-A04"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S3"
+phase: "Représenter"
+titre: "Un ventilateur pour l'internat"
+question: "Quel ventilateur commander, et comment justifier ce choix ?"
+objectif: "La fin de la séquence 01. On retrouve les mots en jouant, puis on prouve un choix sur un objet nouveau, au format du brevet."
+competences: ["Décrire l'expérience de l'utilisateur, évaluer des objets selon des exigences (2 et 3), choisir et argumenter (4)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq01"
+seqTitre: "Séquence 01 — CHOISIR UN OBJET"
+fichePdf: "/2027/seq01/FICHE_S1-A04_SyntheseBrevet_3eme.pdf"
+ficheDocx: "/2027/seq01/FICHE_S1-A04_SyntheseBrevet_3eme.docx"
+ebepPdf: "/2027/seq01/EBEP_S1-A04_SyntheseBrevet_3eme.pdf"
+qr: "/qr/s1-a04-3eme.png"
+theme: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+---

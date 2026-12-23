@@ -1,0 +1,21 @@
+---
+code: "S4-A06"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S20"
+phase: "Représenter"
+titre: "Un chariot robot à la bibliothèque"
+question: "Que doit faire le programme pour livrer sans heurter personne ?"
+objectif: "La fin de la séquence 04. Un jeu pour retrouver les mots, puis une question type brevet sur un chariot robot."
+competences: ["Les trois compétences de la séquence : programmer une fonctionnalité (1), représenter les données (2), programmer avec une interaction (3 et 4)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq04"
+seqTitre: "Séquence 04 — PROGRAMMER UN ROBOT"
+fichePdf: "/2027/seq04/FICHE_S4-A06_SyntheseBrevet_3eme.pdf"
+ficheDocx: "/2027/seq04/FICHE_S4-A06_SyntheseBrevet_3eme.docx"
+ebepPdf: "/2027/seq04/EBEP_S4-A06_SyntheseBrevet_3eme.pdf"
+qr: "/qr/s4-a06-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

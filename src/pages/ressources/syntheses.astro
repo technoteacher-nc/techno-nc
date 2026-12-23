@@ -30,14 +30,14 @@ const urlPage = new URL(u('/ressources/syntheses/'), Astro.site).href;
 const donneesLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Fiches de synthèse — Technologie cycle 4',
+  name: 'Fiches de synthèse, Technologie cycle 4',
   url: urlPage,
   itemListElement: [...synthesesSequence.map(s => s.titre), ...syntheses.map(s => s.titre)]
     .map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })),
 };
 ---
 <Base
-  titre="Fiches de synthèse — Technologie cycle 4"
+  titre="Fiches de synthèse, Technologie cycle 4"
   description="La synthèse à trous de chaque séquence, à compléter avec les mots du lexique, et les fiches par notion : les deux chaînes, le cycle de vie, les matériaux, le diagnostic de panne.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
@@ -62,7 +62,7 @@ const donneesLd = {
       Une feuille par séquence : tout ce qu'il fallait retenir, avec les
       mots-clés laissés en blanc. Les mots à placer sont exactement ceux du
       <a href={u('/ressources/lexique')}>lexique</a> rattachés aux activités de
-      la séquence — tu peux donc t'y reporter pour chaque définition. À coller
+      la séquence : tu peux y relire chaque définition. À coller
       dans le classeur après la dernière séance.
     </p>
 

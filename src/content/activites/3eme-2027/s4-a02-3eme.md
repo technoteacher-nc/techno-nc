@@ -1,0 +1,21 @@
+---
+code: "S4-A02"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S16"
+phase: "Modéliser"
+titre: "Le robot s'arrête et ne repart plus"
+question: "Comment lui apprendre à contourner un obstacle ?"
+objectif: "Le robot bloqué apprend à contourner. L'élève joue l'algorithme, le complète, associe blocs et lignes Python, programme et teste."
+competences: ["Programmer un algorithme lié à une nouvelle fonctionnalité, le modifier et le tester."]
+prerequis: ""
+materiel: "Un ordinateur pour deux"
+annee: "2027"
+seq: "seq04"
+seqTitre: "Séquence 04 — PROGRAMMER UN ROBOT"
+fichePdf: "/2027/seq04/FICHE_S4-A02_BlocsPython_3eme.pdf"
+ficheDocx: "/2027/seq04/FICHE_S4-A02_BlocsPython_3eme.docx"
+ebepPdf: "/2027/seq04/EBEP_S4-A02_BlocsPython_3eme.pdf"
+qr: "/qr/s4-a02-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

@@ -1,0 +1,21 @@
+---
+code: "S6-A03"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S27"
+phase: "Représenter"
+titre: "Un boîtier pour le signal de chaleur"
+question: "Quel matériau choisir, avec quel procédé ?"
+objectif: "Trois matériaux notés et comparés, dont l'empreinte carbone ; choix, procédé et fiche du matériau."
+competences: ["Choisir un matériau et justifier ce choix et son procédé au regard des contraintes."]
+prerequis: ""
+materiel: "Les échantillons de matériaux"
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A03_Materiau_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A03_Materiau_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A03_Materiau_3eme.pdf"
+qr: "/qr/s6-a03-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

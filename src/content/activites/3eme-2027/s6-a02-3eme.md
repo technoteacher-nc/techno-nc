@@ -1,0 +1,21 @@
+---
+code: "S6-A02"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S27"
+phase: "Produire"
+titre: "Trois idées pour alerter la classe"
+question: "Quelle solution retenir, et comment la montrer ?"
+objectif: "Trois solutions dessinées, notées et débattues ; l'algorithme de la solution retenue est complété."
+competences: ["Proposer un ensemble de solutions pour produire un nouvel objet (croquis, algorithme)."]
+prerequis: ""
+materiel: "Feuilles blanches, feutres"
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A02_Solutions_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A02_Solutions_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A02_Solutions_3eme.pdf"
+qr: "/qr/s6-a02-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

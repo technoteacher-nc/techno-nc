@@ -1,0 +1,21 @@
+---
+code: "S6-A05"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S29"
+phase: "Produire"
+titre: "Rien ne s'allume"
+question: "Comment assembler et vérifier le prototype ?"
+objectif: "L'équipe choisit les constituants, assemble dans l'ordre, programme le seuil et vérifie chaque fonction."
+competences: ["Choisir les constituants et assembler un prototype, vérifier ses fonctions."]
+prerequis: ""
+materiel: "Une carte micro:bit, sa batterie, un câble"
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A05_Prototype_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A05_Prototype_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A05_Prototype_3eme.pdf"
+qr: "/qr/s6-a05-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

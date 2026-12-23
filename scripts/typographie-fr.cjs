@@ -35,6 +35,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { tirets } = require('./tirets.cjs');
 
 const RACINE = path.join(__dirname, '..');
 const DIST = path.resolve(process.argv[2] ? path.join(RACINE, process.argv[2]) : path.join(RACINE, 'dist'));
@@ -44,7 +45,7 @@ const INTOUCHABLES = new Set(['script', 'style', 'code', 'pre', 'kbd', 'samp', '
 
 /** Applique les règles à un fragment de texte brut (jamais à du balisage). */
 function corriger(t) {
-  return t
+  return tirets(t)
     // Apostrophe typographique, entre deux lettres seulement : « l'élève »
     // devient « l’élève », mais le ' d'un identifiant reste intact.
     //
@@ -107,7 +108,9 @@ function traiter(html) {
       else if (c === '>') break;
       j++;
     }
-    sortie += html.slice(lt, j + 1);
+    // La description lue par les moteurs et l'aperçu des liens : du texte aussi.
+    const balise = html.slice(lt, j + 1);
+    sortie += balise.replace(/\b(content|title|aria-label|alt|data-titre)="([^"]*—[^"]*)"/g, (m, a, c) => a + '="' + tirets(c) + '"');
     i = j + 1;
 
     // Élément à contenu BRUT (script, style…). Rien de ce qu'il contient n'est

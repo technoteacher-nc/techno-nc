@@ -1,0 +1,21 @@
+---
+code: "S3-A01"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S10"
+phase: "Analyser"
+titre: "Un devoir reçu deux minutes trop tard"
+question: "Où la vidéo a-t-elle perdu deux minutes ?"
+objectif: "Un devoir en retard de deux minutes. L'élève suit la vidéo de la maison au serveur, lit un relevé de trajet et trouve où le temps s'est perdu."
+competences: ["Identifier et représenter la circulation d'une information dans le réseau Internet."]
+prerequis: ""
+materiel: "Un ordinateur connecté"
+annee: "2027"
+seq: "seq03"
+seqTitre: "Séquence 03 — RÉSEAUX ET INTERNET"
+fichePdf: "/2027/seq03/FICHE_S3-A01_TrajetFichier_3eme.pdf"
+ficheDocx: "/2027/seq03/FICHE_S3-A01_TrajetFichier_3eme.docx"
+ebepPdf: "/2027/seq03/EBEP_S3-A01_TrajetFichier_3eme.pdf"
+qr: "/qr/s3-a01-3eme.png"
+theme: "Usages et impacts sociétaux du numérique"
+---

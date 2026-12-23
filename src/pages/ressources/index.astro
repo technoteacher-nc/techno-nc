@@ -56,14 +56,14 @@ const urlPage = new URL(u('/ressources/'), Astro.site).href;
 const donneesLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  name: 'Ressources de Technologie — cycle 4',
+  name: 'Ressources de Technologie, cycle 4',
   description: 'Fiches de synthèse, lexique du Brevet et animations pour réviser la Technologie au collège.',
   url: urlPage,
   inLanguage: 'fr',
 };
 ---
 <Base
-  titre="Ressources — réviser la Technologie, cycle 4"
+  titre="Ressources pour réviser la Technologie, cycle 4"
   description="Fiches de synthèse, lexique du Brevet et animations gratuites pour réviser la Technologie en 5ème et en 4ème.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />

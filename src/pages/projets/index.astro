@@ -22,15 +22,15 @@ const urlPage = new URL(u('/projets/'), Astro.site).href;
 const donneesLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Projets de fabrication — Technologie cycle 4',
+  name: 'Projets de fabrication, Technologie cycle 4',
   url: urlPage,
   itemListElement: projets.map((p, i) => ({
-    '@type': 'ListItem', position: i + 1, name: `${p.niveauLabel} — ${p.titre}`,
+    '@type': 'ListItem', position: i + 1, name: `${p.niveauLabel} : ${p.titre}`,
   })),
 };
 ---
 <Base
-  titre="Projets de fabrication — Technologie cycle 4"
+  titre="Projets de fabrication, Technologie cycle 4"
   description="Trois projets de fabrication, un par niveau : le pont en une feuille A4 (5ème), l'abat-jour paramétrique (4ème), l'amplificateur de son passif (3ème).">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
@@ -64,10 +64,10 @@ const donneesLd = {
   <section class="proj-note">
     <h2>Pourquoi ces trois objets</h2>
     <p>
-      Ils suivent une même montée en exigence. En 5ème, le cahier des charges est
+      Les projets sont de plus en plus exigeants. En 5ème, le cahier des charges est
       donné et les solutions à tester sont fournies : on découvre qu'une
       <strong>forme</strong> fait la résistance. En 4ème, les critères
-      s'opposent — plus on ajoure, moins ça tient — et il faut trouver un
+      s'opposent (plus on ajoure, moins ça tient) et il faut trouver un
       <strong>compromis</strong> chiffré. En 3ème, la classe construit son propre
       <strong>plan d'expérience</strong> et n'accepte une conclusion que si la
       mesure la soutient.

@@ -9,6 +9,7 @@ import { notionsDe } from '../../../data/consolidation';
 import demarche from '../../../data/demarche.json';
 import { THEMES, themeDe } from '../../../data/themes';
 import { objectifsDe } from '../../../data/programme';
+import methodes from '../../../data/methodes-2027.json';
 import enrichissements from '../../../data/enrichissements.json';
 import { statSync, existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -34,7 +35,8 @@ const vue = vueSequence(d.seq, d.niveau);
 const [titre, sousTitre] = deuxTemps(d.titre);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
-const objectifsProg = objectifsDe(act.id);
+// Une activité refaite a changé de contenu : la correspondance de 2026 ne vaut plus.
+const objectifsProg = estRefaite(act.id) ? [] : objectifsDe(act.id);
 
 // CE QUE LA PAGE AJOUTE À LA FICHE (enrichissements.json) : la situation
 // dessinée et ses repères, les coups de pouce gradués, ce qui a quitté le
@@ -44,7 +46,7 @@ const objectifsProg = objectifsDe(act.id);
 // coups de pouce parlaient de l'ancienne fiche.
 const refaite = estRefaite(act.id);
 const enrFiche = (enrichissements.activites as Record<string, any>)[act.id] ?? null;
-const enr = refaite && enrFiche ? { masquerMots: enrFiche.masquerMots, tuSauras: enrFiche.tuSauras } as any : enrFiche;
+const enr = refaite ? { masquerMots: d.masquerMots ?? [] } as any : enrFiche;
 const visuelSvg = enr?.visuel
   ? readFileSync(path.join(process.cwd(), 'src', 'visuels', enr.visuel), 'utf8')
   : null;
@@ -82,7 +84,7 @@ const laDemarche = seqDeLActivite
 const theme = [act.id, ...etapes.map(e => e.id)]
   .map(id => themeDe(demarche, id, d.theme)).find(Boolean) ?? null;
 const infoTheme = theme ? THEMES[theme] : null;
-const objectifEleve = laDemarche?.objectif || d.objectifEleve || enr?.tuSauras || '';
+const objectifEleve = (refaite && d.objectifEleve) || laDemarche?.objectif || d.objectifEleve || enr?.tuSauras || '';
 const crcn = seqDeLActivite ? seqDeLActivite.crcn : [];
 const NIVEAU_CRCN = { 1: 'découverte', 2: 'application', 3: 'autonomie', 4: 'expertise' };
 
@@ -151,6 +153,9 @@ const mots = motsDe(act.id).filter(m => !motsMasques.has(m.mot));
 const synthese = syntheseDe(act.id);
 const notions = notionsDe(act.id);
 
+// La page « Méthode » de la séquence : un geste montré sur un exemple, puis refait.
+const methode = (methodes as Record<string, any>)[`${d.seq}-${d.niveau}`] ?? null;
+
 const urlPage = new URL(u(`/${d.annee}/${d.seq}/${act.id}`) + '/', Astro.site).href;
 const donneesLd = [
   {
@@ -165,7 +170,7 @@ const donneesLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'LearningResource',
-    name: `${d.code} — ${d.titre}`,
+    name: `${d.code} : ${d.titre}`,
     description: question,
     url: urlPage,
     inLanguage: 'fr',
@@ -178,7 +183,7 @@ const donneesLd = [
   },
 ];
 ---
-<Base titre={`${d.code} ${d.niveauLabel} — ${d.titre}`} description={question}>
+<Base titre={`${d.code} ${d.niveauLabel} : ${d.titre}`} description={question}>
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
@@ -222,6 +227,9 @@ const donneesLd = [
     </a>}
     {d.aide && <a class="btn" href={u(d.aide.fichier)} download>
       {d.aide.nom}{poids(d.aide.fichier) && <span class="btn-meta">PDF · {poids(d.aide.fichier)}</span>}
+    </a>}
+    {d.classeur && <a class="btn" href={u(d.classeur.fichier)} download>
+      {d.classeur.nom}<span class="btn-meta">tableur · {poids(d.classeur.fichier)}</span>
     </a>}
   </div>
 
@@ -317,10 +325,12 @@ const donneesLd = [
     <h2 id="t-reponse">Je réponds au problème</h2>
     <p class="reponse-question">{question}</p>
     <p>
-      Le <strong>bilan</strong>, en bas de ta fiche, y répond en quelques mots.
+      {refaite
+        ? <>Rédige ta réponse sur ta fiche : l'amorce t'aide à commencer. L'encadré <strong>« Je retiens »</strong> garde l'essentiel.</>
+        : <>Le <strong>bilan</strong>, en bas de ta fiche, y répond en quelques mots.</>}
       {synthese
         ? <> Tous les mots de la séquence reviennent ensuite dans la <a href={u(synthese.pdf)} download>synthèse à compléter</a> (<a href={u(synthese.pdfEbep)} download>version adaptée</a>).</>
-        : <> Relis-le avec les mots du <a href={u('/ressources/lexique')}>lexique</a>.</>}
+        : <> Relis-toi avec les mots du <a href={u('/ressources/lexique')}>lexique</a>.</>}
     </p>
     {notions.length > 0 && (
       <p class="mots-notions">
@@ -333,6 +343,16 @@ const donneesLd = [
       </p>
     )}
   </section>
+
+  {/* « Apprendre à faire » : la méthode de la séquence. */}
+  {methode && (
+    <section class="methode" aria-labelledby="t-methode">
+      <h2 class="etiquette" id="t-methode">Méthode</h2>
+      <p class="methode-titre">{methode.titre}</p>
+      <p>À utiliser quand {methode.quand}</p>
+      <a class="btn" href={u(methode.pdf)} download>La page Méthode<span class="btn-meta">PDF · {poids(methode.pdf)}</span></a>
+    </section>
+  )}
 
   {/* Ce qui a quitté la fiche papier pour l'alléger : une question, un fichier. */}
   {enr?.plusLoin?.length > 0 && (
@@ -385,7 +405,7 @@ const donneesLd = [
         {infoTheme && <><dt>Thème du programme</dt><dd>{infoTheme.libelle}</dd></>}
         {(d.phase || laDemarche) && <><dt>Démarche</dt><dd>{[laDemarche?.demarcheLabel, d.phase].filter(Boolean).join(', ')}</dd></>}
         {crcn.length > 0 && <><dt>Compétences numériques</dt><dd><ul>{crcn.map(c => (
-          <li>{c.code} — {c.intitule} <i>({NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)})</i></li>
+          <li>{c.code} : {c.intitule} <i>({NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)})</i></li>
         ))}</ul></dd></>}
       </dl>
       <p class="meta-lien">

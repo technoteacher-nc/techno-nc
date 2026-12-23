@@ -1,0 +1,21 @@
+---
+code: "S4-A04"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S18"
+phase: "Modéliser"
+titre: "Un robot qui démarre sans prévenir"
+question: "Comment un humain commande-t-il le robot, et que lui répond-il ?"
+objectif: "Un robot qui part seul. L'élève distingue entrées et sorties, complète l'algorithme d'une interface, le joue, puis le programme et le teste."
+competences: ["Réaliser et mettre au point un programme commandant un système réel avec une interaction humain-machine."]
+prerequis: ""
+materiel: "Une carte micro:bit ou le simulateur"
+annee: "2027"
+seq: "seq04"
+seqTitre: "Séquence 04 — PROGRAMMER UN ROBOT"
+fichePdf: "/2027/seq04/FICHE_S4-A04_IHM_3eme.pdf"
+ficheDocx: "/2027/seq04/FICHE_S4-A04_IHM_3eme.docx"
+ebepPdf: "/2027/seq04/EBEP_S4-A04_IHM_3eme.pdf"
+qr: "/qr/s4-a04-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

@@ -1,0 +1,21 @@
+---
+code: "S6-A04"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S28"
+phase: "Représenter"
+titre: "Un signal sans câble au sol"
+question: "Quelle source d'énergie choisir pour notre signal ?"
+objectif: "L'élève calcule le besoin énergétique, compare trois sources, choisit et complète la chaîne d'énergie."
+competences: ["Choisir une source d'énergie en argumentant sur les critères."]
+prerequis: ""
+materiel: "Une calculatrice"
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A04_Energie_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A04_Energie_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A04_Energie_3eme.pdf"
+qr: "/qr/s6-a04-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

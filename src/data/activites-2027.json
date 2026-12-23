@@ -1,10 +1,50 @@
 {
+  "s1-a01-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S1",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras décrire ce que vit l’utilisateur d’un objet et proposer une amélioration.",
+    "materiel": "Une clé USB et une prise",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un petit agacement que tout le monde connaît. L'élève le mesure, le compare à d'autres gênes, puis décrit une meilleure expérience.",
+    "competences": [
+      "Décrire l'expérience de l'utilisateur d'un objet avec un mode de représentation choisi."
+    ],
+    "titre": "Une clé USB difficile à brancher",
+    "question": "Que faut-il améliorer en premier sur cette clé ?",
+    "situation": [
+      "Aïcha doit présenter son exposé, enregistré sur sa clé USB. Elle essaie de brancher la clé, mais celle-ci n'entre pas dans la prise.",
+      "Elle la retourne sans succès, puis la retourne encore une fois. Au troisième essai, la clé entre enfin."
+    ],
+    "etapes": [
+      "Quelle prise se branche du premier coup ?",
+      "Qu'est-ce qui gêne le plus les utilisateurs ?",
+      "Comment améliorer la prise ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A01_ExperienceUtilisateur_3eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A01_ExperienceUtilisateur_3eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A01_ExperienceUtilisateur_3eme.pdf"
+  },
   "s1-a01-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S1",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras nommer un fichier et l’enregistrer là où tu le retrouveras.",
+    "materiel": "Un ordinateur avec un traitement de texte",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un dossier plein de « Document1 » : personne ne retrouve le sien. L'élève choisit d'abord un nom, enregistre, puis fabrique sa page de garde. En 4ème, il vérifie aussi le droit d'utiliser l'image.",
+    "competences": [
+      "Enregistrer un fichier au bon endroit et sous un nom clair."
+    ],
     "titre": "Où est mon fichier ?",
     "question": "Comment retrouver son fichier en quelques secondes ?",
     "situation": [
-      "Trois élèves ont fait leur page de garde lundi. Jeudi, ils rouvrent le dossier de la classe.",
-      "Tom : « J'ai pourtant enregistré ! » Sia : « Moi aussi, mais lequel est le mien ? » Lina, elle, a déjà ouvert son fichier."
+      "Lundi, trois élèves ont fait leur page de garde. Jeudi, ils rouvrent le dossier de la classe pour la terminer.",
+      "Tom ne retrouve pas son fichier. Sia hésite entre plusieurs noms. Lina a déjà ouvert le sien."
     ],
     "etapes": [
       "Quel nom de fichier choisir ?",
@@ -20,11 +60,23 @@
     }
   },
   "s1-a01-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S1",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras nommer un fichier et l’enregistrer là où tu le retrouveras.",
+    "materiel": "Un ordinateur avec un traitement de texte",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un dossier plein de « Document1 » : personne ne retrouve le sien. L'élève choisit d'abord un nom, enregistre, puis fabrique sa page de garde.",
+    "competences": [
+      "Enregistrer un fichier au bon endroit et sous un nom clair."
+    ],
     "titre": "Où est mon fichier ?",
     "question": "Comment retrouver son fichier en quelques secondes ?",
     "situation": [
-      "Trois élèves ont fait leur page de garde lundi. Jeudi, ils rouvrent le dossier de la classe.",
-      "Tom : « J'ai pourtant enregistré ! » Sia : « Moi aussi, mais lequel est le mien ? » Lina, elle, a déjà ouvert son fichier."
+      "Lundi, trois élèves ont fait leur page de garde. Jeudi, ils rouvrent le dossier de la classe pour la terminer.",
+      "Tom ne retrouve pas son fichier. Sia hésite entre plusieurs noms. Lina a déjà ouvert le sien."
     ],
     "etapes": [
       "Quel nom de fichier choisir ?",
@@ -39,93 +91,249 @@
       "fichier": "/2027/seq01/RESSOURCE_S1-A01_PageDeGarde_5eme.pdf"
     }
   },
+  "s1-a02-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S1",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras évaluer des objets avec leur coût, leurs performances et leur réparabilité.",
+    "materiel": "Une souris hors d’usage, un tournevis",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un appareil jeté pour une bague en caoutchouc. L'élève juge la démontabilité d'un vrai objet, calcule deux indices de réparabilité, puis compare à des exigences.",
+    "competences": [
+      "Évaluer des objets selon des exigences ou des critères : performances, coût, indice de réparabilité."
+    ],
+    "titre": "Un appareil jeté pour un joint",
+    "question": "Quel modèle acheter, pour pouvoir le réparer à la prochaine panne ?",
+    "situation": [
+      "Le nettoyeur haute pression de Joël fuit à cause d'un joint usé, une petite bague en caoutchouc. Le magasin ne vend pas cette pièce, et Joël doit remplacer tout l'appareil.",
+      "Deux modèles sont en rayon."
+    ],
+    "etapes": [
+      "Comment reconnaître un objet facile à démonter ?",
+      "Quelle note mérite chaque modèle ?",
+      "Que doit acheter Joël ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A02_IndiceReparabilite_3eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A02_IndiceReparabilite_3eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A02_IndiceReparabilite_3eme.pdf"
+  },
   "s1-a02-4eme": {
-    "titre": "Retrouve-la en dix secondes !",
+    "anneeClasse": "2027",
+    "semaine": "S3",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras fabriquer un sommaire dans un tableau et l’utiliser pour retrouver une fiche.",
+    "materiel": "Un ordinateur, ton classeur",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Le même classeur décrit par un texte, puis par un tableau. L'élève chronomètre, constate, puis fabrique le sommaire qui lui servira toute l'année.",
+    "competences": [
+      "Organiser des informations dans un tableau : une ligne par fiche, une colonne par information."
+    ],
+    "titre": "Retrouver une fiche dans son classeur",
     "question": "Comment retrouver une fiche en dix secondes ?",
     "situation": [
-      "Dans quatre mois, tu auras une vingtaine de fiches dans ton classeur.",
-      "Le professeur dit : « Prenez la fiche sur les périphériques. » Certains l'ont tout de suite. D'autres tournent les pages pendant trois minutes."
+      "Dans quatre mois, ton classeur contiendra une vingtaine de fiches.",
+      "Quand le professeur demandera la fiche sur les périphériques, certains élèves la trouveront tout de suite. D'autres tourneront les pages pendant plusieurs minutes."
     ],
     "etapes": [
       "Texte ou tableau : lequel est le plus rapide ?",
-      "À toi de fabriquer ton sommaire",
-      "Mon sommaire marche-t-il ?"
+      "Comment fabriquer un sommaire ?",
+      "Mon sommaire est-il efficace ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A02_Sommaire_4eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A02_Sommaire_4eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A02_Sommaire_4eme.pdf"
   },
   "s1-a02-5eme": {
-    "titre": "Retrouve-la en dix secondes !",
+    "anneeClasse": "2027",
+    "semaine": "S3",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras fabriquer un sommaire dans un tableau et l’utiliser pour retrouver une fiche.",
+    "materiel": "Un ordinateur, ton classeur",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Le même classeur décrit par un texte, puis par un tableau. L'élève chronomètre, constate, puis fabrique le sommaire qui lui servira toute l'année.",
+    "competences": [
+      "Organiser des informations dans un tableau : une ligne par fiche, une colonne par information."
+    ],
+    "titre": "Retrouver une fiche dans son classeur",
     "question": "Comment retrouver une fiche en dix secondes ?",
     "situation": [
-      "Dans quatre mois, tu auras une vingtaine de fiches dans ton classeur.",
-      "Le professeur dit : « Prenez la fiche sur les périphériques. » Certains l'ont tout de suite. D'autres tournent les pages pendant trois minutes."
+      "Dans quatre mois, ton classeur contiendra une vingtaine de fiches.",
+      "Quand le professeur demandera la fiche sur les périphériques, certains élèves la trouveront tout de suite. D'autres tourneront les pages pendant plusieurs minutes."
     ],
     "etapes": [
       "Texte ou tableau : lequel est le plus rapide ?",
-      "À toi de fabriquer ton sommaire",
-      "Mon sommaire marche-t-il ?"
+      "Comment fabriquer un sommaire ?",
+      "Mon sommaire est-il efficace ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A02_Sommaire_5eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A02_Sommaire_5eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A02_Sommaire_5eme.pdf"
   },
+  "s1-a03-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S2",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras comparer des solutions sur plusieurs critères et argumenter ton choix.",
+    "materiel": "Une calculatrice",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un gîte sans réseau électrique, trois vendeurs. L'élève écarte l'objet qui ne suffit pas, compare les autres avec des coefficients, puis défend une installation.",
+    "competences": [
+      "Choisir un objet et argumenter ce choix avec son cycle de vie et les trois piliers du développement durable."
+    ],
+    "titre": "Une île sans réseau électrique",
+    "question": "Quelle installation choisir, et comment justifier ce choix ?",
+    "situation": [
+      "Un gîte ouvre sur une petite île qui n'est pas reliée au réseau électrique. Chaque jour, il faut conserver les aliments au froid, éclairer les pièces et recharger les téléphones.",
+      "Trois vendeurs proposent une installation. Les propriétaires te demandent conseil."
+    ],
+    "etapes": [
+      "Quels objets peuvent suffire ?",
+      "Comment comparer les installations ?",
+      "Quels arguments présenter au gîte ?"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A03_AnalyseMulticritere_3eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A03_AnalyseMulticritere_3eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A03_AnalyseMulticritere_3eme.pdf"
+  },
   "s1-a03-4eme": {
-    "titre": "Le poste 7 rame : on le jette, ou on le répare ?",
+    "anneeClasse": "2027",
+    "semaine": "S3",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras reconnaître les pièces d’un ordinateur et trouver celle qui le ralentit.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Nommer les pièces de l'unité centrale et leur fonction, puis trouver par comparaison celle qui ralentit le poste.",
+    "competences": [
+      "Décrire l'organisation interne d'un objet technique : associer un constituant à sa fonction."
+    ],
+    "titre": "Un ordinateur trop lent au démarrage",
     "question": "Faut-il racheter un ordinateur, ou changer une seule pièce ?",
     "situation": [
-      "Lundi matin, salle informatique. Tout le monde travaille, sauf Téa : le poste 7 n'a pas fini de démarrer.",
-      "Le poste 8, acheté le même jour, est prêt depuis longtemps. Il est passé à l'atelier l'an dernier."
+      "Lundi matin, dans la salle informatique, tous les élèves travaillent, sauf Téa. Son ordinateur, le poste 7, n'a pas fini de démarrer.",
+      "Le poste 8 a été acheté le même jour, mais il démarre vite. Il est passé à l'atelier l'an dernier."
     ],
     "etapes": [
       "Qu'y a-t-il dans la tour ?",
       "Quelle pièce ralentit le poste 7 ?",
-      "Que décides-tu ?"
+      "Que faut-il commander ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A03_UniteCentrale_4eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A03_UniteCentrale_4eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A03_UniteCentrale_4eme.pdf"
   },
   "s1-a03-5eme": {
-    "titre": "Coupure de courant : où est passé mon texte ?",
+    "anneeClasse": "2027",
+    "semaine": "S3",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras nommer les pièces d’un ordinateur et dire laquelle garde les fichiers.",
+    "materiel": "La tour ouverte de la classe",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un élève perd son texte dans une coupure, mais retrouve sa photo. La classe ouvre la tour, fait deux essais et comprend la différence entre la mémoire vive et le disque.",
+    "competences": [
+      "Décrire l'organisation interne d'un objet technique : nommer les pièces et dire laquelle garde quoi."
+    ],
+    "titre": "Un texte perdu pendant une coupure de courant",
     "question": "Pourquoi l'ordinateur a-t-il perdu le texte, mais pas la photo ?",
     "situation": [
-      "Malo tape son exposé depuis vingt minutes. Clac ! Plus de courant dans tout le collège.",
-      "Il rallume. Son texte a disparu. Mais la photo qu'il a enregistrée hier est toujours là."
+      "Malo écrit son exposé depuis vingt minutes quand le courant se coupe dans tout le collège.",
+      "Quand il rallume l'ordinateur, son texte a disparu. La photo qu'il avait enregistrée la veille est toujours là."
     ],
     "etapes": [
       "Qu'y a-t-il dans la tour ?",
-      "Où va ce que tu tapes ?",
+      "Où se trouve le texte que tu tapes ?",
       "Que conseilles-tu à Malo ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A03_UniteCentrale_5eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A03_UniteCentrale_5eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A03_UniteCentrale_5eme.pdf"
   },
+  "s1-a04-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S3",
+    "demarche": "evaluation",
+    "demarcheLabel": "Synthèse et question type brevet",
+    "objectifEleve": "Tu sauras répondre à une question type brevet sur le choix d’un objet.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "La fin de la séquence 01. On retrouve les mots en jouant, puis on prouve un choix sur un objet nouveau, au format du brevet.",
+    "competences": [
+      "Décrire l'expérience de l'utilisateur, évaluer des objets selon des exigences (2 et 3), choisir et argumenter (4)."
+    ],
+    "titre": "Un ventilateur pour l'internat",
+    "question": "Quel ventilateur commander, et comment justifier ce choix ?",
+    "situation": [
+      "En février, il fait 33 °C le soir dans les chambres de l'internat, et les élèves dorment mal.",
+      "La direction veut acheter 40 ventilateurs. Elle demande aux élèves un avis justifié."
+    ],
+    "etapes": [
+      "Que sais-tu déjà pour choisir ?",
+      "Question type brevet : justifie ton choix"
+    ],
+    "fichePdf": "/2027/seq01/FICHE_S1-A04_SyntheseBrevet_3eme.pdf",
+    "ficheDocx": "/2027/seq01/FICHE_S1-A04_SyntheseBrevet_3eme.docx",
+    "ebepPdf": "/2027/seq01/EBEP_S1-A04_SyntheseBrevet_3eme.pdf"
+  },
   "s1-a04-4eme": {
-    "titre": "En direct dans dix minutes : que branches-tu ?",
+    "anneeClasse": "2027",
+    "semaine": "S4",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras dire dans quel sens va l’information et choisir la bonne prise.",
+    "materiel": "La tour éteinte de la classe",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un studio de webradio à rebrancher avant le direct. L'élève reconnaît les prises, classe les appareils selon le sens de l'information, puis dépanne.",
+    "competences": [
+      "Décrire les échanges d'un objet technique : le sens de l'information et la prise qui la transporte."
+    ],
+    "titre": "Une émission de webradio à préparer",
     "question": "Que faut-il brancher pour que les auditeurs entendent l'émission ?",
     "situation": [
-      "Webradio du collège, 9 h 50. L'émission part en direct sur internet à 10 h.",
-      "L'ordinateur est sur la table. Quelqu'un a tout débranché pour faire le ménage."
+      "À 10 heures, l'émission de la webradio du collège sera diffusée en direct sur Internet. Il est 9 h 50.",
+      "L'ordinateur est sur la table, mais tous ses câbles ont été débranchés pour faire le ménage."
     ],
     "etapes": [
       "Où se branche chaque câble ?",
       "Dans quel sens va l'information ?",
-      "9 h 58 : personne ne nous entend !"
+      "Pourquoi les auditeurs n'entendent-ils rien ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A04_Peripheriques_4eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A04_Peripheriques_4eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A04_Peripheriques_4eme.pdf"
   },
   "s1-a04-5eme": {
-    "titre": "Mamie nous voit, mais elle ne nous entend pas !",
+    "anneeClasse": "2027",
+    "semaine": "S4",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras classer les périphériques en entrée, sortie ou entrée-sortie, et chercher une panne.",
+    "materiel": "Les appareils de la salle",
+    "prerequis": "",
+    "masquerMots": [
+      "Périphérique de sortie"
+    ],
+    "objectif": "Un appel vidéo où le son ne passe que dans un sens. Pour trouver l'appareil en panne, il faut savoir dans quel sens va l'information.",
+    "competences": [
+      "Décrire les échanges d'un objet technique : classer un périphérique en entrée, sortie ou entrée-sortie."
+    ],
+    "titre": "Un appel vidéo sans le son",
     "question": "Quel appareil faut-il vérifier ?",
     "situation": [
-      "Dimanche soir, appel vidéo avec mamie, qui habite à Lifou.",
-      "Elle sourit : elle nous voit. Mais on a beau crier, elle fait non de la tête. Elle n'entend rien.",
-      "Chez nous, tout va bien : on la voit et on l'entend."
+      "Dimanche soir, la famille d'Élie appelle sa grand-mère en vidéo. Elle les voit, mais elle ne les entend pas.",
+      "De leur côté, ils la voient et ils l'entendent bien."
     ],
     "etapes": [
       "Dans quel sens va l'information ?",
@@ -137,11 +345,23 @@
     "ebepPdf": "/2027/seq01/EBEP_S1-A04_Peripheriques_5eme.pdf"
   },
   "s1-a05-4eme": {
-    "titre": "La citerne est pleine, le robinet est à sec !",
+    "anneeClasse": "2027",
+    "semaine": "S5",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras repérer ce qui circule dans un système : matière, énergie, information.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une installation d'eau de pluie en panne. L'élève suit l'eau, joue l'installation avec une balle et une carte, puis trouve le flux qui manque.",
+    "competences": [
+      "Décrire l'organisation d'un système et ses échanges : repérer les flux de matière, d'énergie et d'information."
+    ],
+    "titre": "La citerne est pleine, mais l'eau n'arrive pas",
     "question": "Pourquoi l'eau n'arrive-t-elle pas au robinet ?",
     "situation": [
-      "À Ouvéa, beaucoup de familles récupèrent l'eau de pluie. Il a plu toute la nuit : la citerne déborde.",
-      "Pourtant, ce matin, Joseph ouvre le robinet. Pas une goutte."
+      "À Ouvéa, beaucoup de familles récupèrent l'eau de pluie. Il a plu toute la nuit et la citerne de Joseph est pleine.",
+      "Ce matin, quand il ouvre le robinet, l'eau ne coule pas."
     ],
     "etapes": [
       "Quel chemin suit l'eau ?",
@@ -153,51 +373,2453 @@
     "ebepPdf": "/2027/seq01/EBEP_S1-A05_OST_4eme.pdf"
   },
   "s1-a05-5eme": {
-    "titre": "Préavis de cyclone : quelle lampe dans la caisse ?",
+    "anneeClasse": "2027",
+    "semaine": "S5",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras écrire la fonction principale et les contraintes d’un objet.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une famille prépare sa caisse d'urgence. Pour choisir la lampe, l'élève sépare le service rendu des contraintes, puis compare trois solutions.",
+    "competences": [
+      "Décrire les liens entre l'objet, son utilisateur et son environnement : la fonction principale et les contraintes."
+    ],
+    "titre": "Quelle lampe prévoir avant un cyclone ?",
     "question": "Quelle lampe Naïa doit-elle mettre dans la caisse ?",
     "situation": [
-      "La radio annonce le préavis. À Houaïlou, la famille de Naïa prépare la caisse : eau, riz, radio, pansements.",
-      "Il reste la lumière. Le courant sera peut-être coupé trois soirs, et l'eau peut entrer dans la maison."
+      "Un cyclone approche. La famille de Naïa prépare une caisse avec de l'eau, du riz, une radio et des pansements.",
+      "Il manque une lampe. Le courant peut être coupé pendant trois soirs, et l'eau peut entrer dans la maison."
     ],
     "etapes": [
       "Fabriqué par l'humain, ou donné par la nature ?",
       "Que doit faire la lampe ?",
-      "Quelle lampe respecte tout ?"
+      "Quelle lampe respecte toutes les demandes ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A05_OST_5eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A05_OST_5eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A05_OST_5eme.pdf"
   },
   "s1-a06-4eme": {
-    "titre": "« Des casques légers et pas trop chers »",
+    "anneeClasse": "2027",
+    "semaine": "S5",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras écrire des critères qu’on peut mesurer et y comparer des objets.",
+    "materiel": "Un casque, un mètre ruban, une balance",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une commande pleine de mots vagues. L'élève les remplace par des critères et des niveaux, mesure un vrai casque, puis choisit entre trois modèles.",
+    "competences": [
+      "Exprimer un besoin par des critères et des niveaux vérifiables, et y comparer des solutions."
+    ],
+    "titre": "Trente casques à commander",
     "question": "Comment écrire la commande pour qu'on puisse la vérifier ?",
     "situation": [
-      "Le collège commande 30 casques pour la salle informatique. Trois vendeurs répondent. Chacun jure que le sien est léger et pas trop cher.",
-      "La gestionnaire ne peut pas trancher."
+      "Le collège veut acheter 30 casques « légers et pas trop chers » pour la salle informatique. Trois vendeurs répondent, et chacun affirme que son modèle convient.",
+      "La gestionnaire n'arrive pas à les départager."
     ],
     "etapes": [
       "Quels mots peut-on vérifier ?",
       "Comment remplacer « léger » ?",
-      "Quel casque respecte tout ?"
+      "Quel casque respecte le cahier des charges ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_4eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_4eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A06_CahierDesCharges_4eme.pdf"
   },
   "s1-a06-5eme": {
-    "titre": "« Ce n'est pas ce que j'ai demandé ! »",
+    "anneeClasse": "2027",
+    "semaine": "S5",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras écrire une commande assez précise pour recevoir le bon objet.",
+    "materiel": "Un mètre ruban pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une commande d'une ligne, trois livraisons absurdes et toutes conformes. L'élève mesure sa table et réécrit la commande : c'est un cahier des charges.",
+    "competences": [
+      "Exprimer un besoin : écrire une fonction principale et des contraintes."
+    ],
+    "titre": "Trois bureaux qui ne conviennent pas",
     "question": "Comment écrire la commande pour recevoir le bon bureau ?",
     "situation": [
-      "Le CDI attend un bureau pour son nouvel ordinateur. La documentaliste a écrit une seule ligne au magasin.",
-      "Le camion arrive. Il y a trois livraisons, toutes différentes. Aucune ne convient. Et le magasin répond : « On a respecté votre commande. »"
+      "Le CDI a besoin d'un bureau pour son nouvel ordinateur. La documentaliste a envoyé une commande d'une seule ligne au magasin.",
+      "Le magasin livre trois meubles différents. Aucun ne convient, et pourtant tous respectent la commande."
     ],
     "etapes": [
       "Le magasin a-t-il raison ?",
       "Que faut-il préciser ?",
-      "À toi de passer la commande"
+      "Comment écrire la nouvelle commande ?"
     ],
     "fichePdf": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_5eme.pdf",
     "ficheDocx": "/2027/seq01/FICHE_S1-A06_CahierDesCharges_5eme.docx",
     "ebepPdf": "/2027/seq01/EBEP_S1-A06_CahierDesCharges_5eme.pdf"
+  },
+  "s2-a01-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S5",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras donner la fonction de chaque constituant et trouver où l’énergie s’arrête.",
+    "materiel": "Un petit moteur, une pile, des fils",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un drone immobile malgré une batterie pleine. L'élève sépare énergie et information, donne une fonction à chaque constituant, puis suit la tension pour trouver la panne.",
+    "competences": [
+      "Élaborer la chaîne d'énergie d'un objet : associer chaque constituant à sa fonction."
+    ],
+    "titre": "Le drone ne décolle plus",
+    "question": "Où l'énergie s'arrête-t-elle dans le drone ?",
+    "situation": [
+      "Une équipe doit inspecter un pont avec un drone, avant l'ouverture de la route. Ce matin, la batterie est chargée et les voyants sont verts, mais les hélices ne tournent pas.",
+      "L'équipe a une heure pour trouver l'origine de la panne."
+    ],
+    "etapes": [
+      "Qu'est-ce qui fait voler ce drone ?",
+      "Quelle est la fonction de chaque constituant ?",
+      "Où est la panne ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A01_ChaineEnergie_3eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A01_ChaineEnergie_3eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A01_ChaineEnergie_3eme.pdf"
+  },
+  "s2-a01-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S7",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras repérer les contraintes d’un objet et les flux qui entrent et sortent.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un congélateur partagé, et du poisson fondu. L'élève trie les demandes des familles, repère les flux, puis lit la mémoire de l'appareil pour comprendre.",
+    "competences": [
+      "Décrire les interactions entre un objet, son environnement et ses utilisateurs : contraintes et flux de matière, d'énergie et d'information."
+    ],
+    "titre": "Quarante kilos de poisson perdus",
+    "question": "Le congélateur est-il en panne ?",
+    "situation": [
+      "Trois familles partagent un grand congélateur pour conserver le poisson de leur pêche. Un lundi matin, elles découvrent que tout a fondu pendant la nuit.",
+      "L'une d'elles pense que le congélateur est en panne. Pourtant, le moteur tourne, et un voyant rouge clignote depuis la veille au soir."
+    ],
+    "etapes": [
+      "Que doit respecter ce congélateur ?",
+      "Quels flux entrent et sortent ?",
+      "Que s'est-il passé cette nuit-là ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A01_SystemesAutourDeMoi_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A01_SystemesAutourDeMoi_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A01_SystemesAutourDeMoi_4eme.pdf"
+  },
+  "s2-a01-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S7",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras donner la fonction principale d’un objet et ce qui agit avec lui.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un téléphone perdu, et tout ce qu'il faisait avec lui. L'élève sépare la fonction principale des fonctions secondaires, puis nomme ce qui agit avec l'objet.",
+    "competences": [
+      "Décrire les interactions entre un objet, son environnement et ses utilisateurs : fonction principale et interacteurs."
+    ],
+    "titre": "Le téléphone est tombé à l'eau",
+    "question": "Que faut-il remplacer en premier ?",
+    "situation": [
+      "Pendant un pique-nique au bord de la mer, Tao laisse tomber son téléphone dans l'eau. Il ne s'allume plus.",
+      "Son oncle lui propose de lui prêter une lampe et un appareil photo. Tao pense que cela ne suffit pas."
+    ],
+    "etapes": [
+      "Combien d'objets dans un téléphone ?",
+      "Quel service compte le plus ?",
+      "Qu'est-ce qui agit avec le téléphone ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A01_OSTAutourDeMoi_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A01_OSTAutourDeMoi_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A01_OSTAutourDeMoi_5eme.pdf"
+  },
+  "s2-a02-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S5",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras représenter une chaîne d’énergie par un schéma bloc.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un réparateur étranger demande un schéma. L'élève lit un exemple résolu, dessine la chaîne du drone, puis trie un texte comme à la question 1 du brevet.",
+    "competences": [
+      "Élaborer, à l'aide d'un schéma bloc, la chaîne d'énergie d'un objet."
+    ],
+    "titre": "Un schéma pour réparer le drone",
+    "question": "Quel dessin montre ce que devient l'énergie, sans écrire de phrase ?",
+    "situation": [
+      "Le contrôleur du drone est hors service. Le réparateur, installé à Sydney, ne parle pas français.",
+      "Hier, l'équipe lui a envoyé une photo, mais elle ne montre pas ce que devient l'énergie dans l'appareil. Il demande un schéma."
+    ],
+    "etapes": [
+      "Comment se lit un schéma bloc ?",
+      "Et le schéma du drone ?",
+      "Comment trouver la chaîne d'énergie dans un texte ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A02_SchemaBloc_3eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A02_SchemaBloc_3eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A02_SchemaBloc_3eme.pdf"
+  },
+  "s2-a02-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S7",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras nommer les constituants d’une chaîne d’information et leur rôle.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une maison connectée qui gaspille. Les élèves jouent le système, découvrent ce que la box ignore, puis ajoutent le capteur qui manque.",
+    "competences": [
+      "Décrire l'organisation interne d'un système : identifier les constituants de la chaîne d'information et leur fonction."
+    ],
+    "titre": "La lampe s'allume en plein jour",
+    "question": "Que manque-t-il pour que la lampe reste éteinte le jour ?",
+    "situation": [
+      "Chez Léo, la lampe du couloir s'allume toute seule quand quelqu'un entre. Le téléphone de sa mère affiche alors : « Léo est rentré ».",
+      "La lampe s'allume aussi à midi, alors qu'il fait grand jour. La famille voudrait éviter ce gaspillage."
+    ],
+    "etapes": [
+      "Qui fait quoi dans cette maison ?",
+      "Dans quel ordre circule l'information ?",
+      "Comment corriger la maison ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A02_MaisonConnectee_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A02_MaisonConnectee_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A02_MaisonConnectee_4eme.pdf"
+  },
+  "s2-a02-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S7",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras associer chaque pièce d’un objet à son rôle.",
+    "materiel": "Un stylo 4 couleurs pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un stylo 4 couleurs bloqué. L'élève le fait fonctionner, l'ouvre, donne un rôle à chaque pièce, puis reproduit la panne.",
+    "competences": [
+      "Décrire l'organisation interne d'un objet technique : associer une pièce et sa fonction."
+    ],
+    "titre": "La mine rouge ne rentre plus",
+    "question": "Quelle pièce du stylo est en panne ?",
+    "situation": [
+      "Pendant un contrôle de mathématiques, Élisa souligne en rouge, puis appuie sur le bouton bleu. D'habitude, la mine rouge rentre toute seule.",
+      "Cette fois, elle reste sortie. Les deux mines se bloquent à la pointe du stylo et Élisa ne peut plus écrire."
+    ],
+    "etapes": [
+      "Que se passe-t-il quand j'appuie ?",
+      "Quel est le rôle de chaque pièce ?",
+      "Que faut-il réparer ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A02_Stylo_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A02_Stylo_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A02_Stylo_5eme.pdf"
+  },
+  "s2-a03-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S6",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras dire d’où vient une information et ce que chaque constituant en fait.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un drone s'arrête sans ordre du pilote. Les élèves jouent le drone aveugle, cherchent d'où vient chaque information, puis disent qui l'acquiert, la traite et la communique.",
+    "competences": [
+      "Décrire un objet en caractérisant sa chaîne d'information : capteurs, IHM, grandeurs mesurées."
+    ],
+    "titre": "Le drone s'arrête avant le rocher",
+    "question": "Comment le drone a-t-il détecté le rocher ?",
+    "situation": [
+      "Un drone vole à 3 m au-dessus de l'eau. Lisa le pilote en regardant l'image sur sa tablette. Elle ne remarque pas un rocher qui dépasse, juste devant.",
+      "Le drone s'arrête avant de le toucher, alors que Lisa n'a donné aucun ordre."
+    ],
+    "etapes": [
+      "Pourquoi le drone a-t-il besoin d'un capteur ?",
+      "D'où vient chaque information ?",
+      "Quel est le rôle de chaque constituant ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A03_ChaineInformation_3eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A03_ChaineInformation_3eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A03_ChaineInformation_3eme.pdf"
+  },
+  "s2-a03-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S9",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras dire ce que mesure un capteur et vérifier si on peut le tromper.",
+    "materiel": "Un appareil qui compte les pas",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un compteur de pas trompé par un tambour. L'élève découvre ce que mesurent les capteurs, essaie de tromper une montre, puis vérifie une donnée par une autre.",
+    "competences": [
+      "Décrire l'organisation interne d'un objet : identifier les capteurs et la chaîne d'information."
+    ],
+    "titre": "3 000 pas comptés sur un canapé",
+    "question": "Comment la montre a-t-elle pu se tromper ?",
+    "situation": [
+      "La classe de Kylian se lance un défi : faire 8 000 pas par jour, comptés par une montre connectée. Dimanche soir, Kylian annonce 11 000 pas.",
+      "Sa sœur ne comprend pas. Il est resté assis tout l'après-midi à jouer du tambour, et la montre a compté 3 000 pas pendant ce temps."
+    ],
+    "etapes": [
+      "Que mesure la montre ?",
+      "Peut-on tromper le compteur de pas ?",
+      "Kylian a-t-il marché cet après-midi-là ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A03_MontreConnectee_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A03_MontreConnectee_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A03_MontreConnectee_4eme.pdf"
+  },
+  "s2-a03-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S8",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras reconnaître un objet qui agit tout seul et suivre l’information qui le commande.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une porte automatique qui ne voit plus personne. Les élèves la jouent à quatre, trient des objets, puis trouvent la panne.",
+    "competences": [
+      "Décrire l'organisation interne d'un objet et ses échanges : identifier les constituants de la chaîne d'information, l'organisation étant donnée."
+    ],
+    "titre": "La porte du magasin ne s'ouvre plus",
+    "question": "Pourquoi la porte ne s'ouvre-t-elle plus toute seule ?",
+    "situation": [
+      "La porte du magasin s'ouvre toute seule quand un client arrive. Ce matin, Wassim se place devant, mais elle reste fermée.",
+      "La vendeuse réussit à l'ouvrir à la main : la porte glisse bien."
+    ],
+    "etapes": [
+      "Comment la porte sait-elle que quelqu'un arrive ?",
+      "Quels objets agissent tout seuls ?",
+      "Où est la panne ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A03_ObjetsQuiPensent_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A03_ObjetsQuiPensent_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A03_ObjetsQuiPensent_5eme.pdf"
+  },
+  "s2-a04-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S7",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras choisir le format de donnée qui convient à une mesure.",
+    "materiel": "Un mBot, un ordinateur avec mBlock",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un bouton à la place d'un capteur de distance : le robot tape le mur avant de s'arrêter. L'élève relève ce que renvoient quatre capteurs, puis distingue logique et analogique.",
+    "competences": [
+      "Associer des grandeurs analogiques à des données exploitables : type d'information et format de la donnée."
+    ],
+    "titre": "Un bouton à la place du capteur",
+    "question": "Pourquoi le bouton ne remplace-t-il pas le capteur ultrason ?",
+    "situation": [
+      "Le capteur ultrason du drone est en réparation. Marc propose de le remplacer par un bouton-poussoir fixé à l'avant, car les deux détectent un obstacle.",
+      "Il essaie d'abord sur le robot de la classe. Le robot ne s'arrête qu'après avoir touché le mur."
+    ],
+    "etapes": [
+      "Que renvoie chaque capteur ?",
+      "Deux états, ou toutes les valeurs ?",
+      "Comment le programme range-t-il la mesure ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A04_LogiqueAnalogique_3eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A04_LogiqueAnalogique_3eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A04_LogiqueAnalogique_3eme.pdf"
+  },
+  "s2-a04-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S9",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras comparer deux choix avec leur cycle de vie et leur bilan carbone.",
+    "materiel": "Une règle graduée",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une publicité qui se dit écologique. L'élève remet la vie de l'objet dans l'ordre, calcule le CO₂ de deux choix, puis cherche ce qui fait durer un téléphone.",
+    "competences": [
+      "Comparer des objets selon des critères : cycle de vie, bilan carbone, réparabilité."
+    ],
+    "titre": "Un téléphone neuf tous les deux ans",
+    "question": "Changer de téléphone, est-ce bon pour la planète ?",
+    "situation": [
+      "Un opérateur propose à ses clients un téléphone neuf tous les deux ans. Sa publicité affirme que le nouveau modèle consomme moins, et que c'est meilleur pour la planète.",
+      "Le téléphone de Noémie a deux ans et fonctionne encore bien. Elle se demande si elle doit en changer."
+    ],
+    "etapes": [
+      "Quelle étape pollue le plus ?",
+      "Un téléphone ou deux, sur quatre ans ?",
+      "Comment le faire durer ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A04_CycleDeVie_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A04_CycleDeVie_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A04_CycleDeVie_4eme.pdf"
+  },
+  "s2-a04-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S9",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras ranger les étapes de la vie d’un objet et lire un indice de réparabilité.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un téléphone qui marche encore, avec une batterie usée. L'élève remonte la vie de l'objet, juge sa réparabilité, puis décide.",
+    "competences": [
+      "Choisir selon des critères : cycle de vie et indice de réparabilité."
+    ],
+    "titre": "Un téléphone qui s'éteint à midi",
+    "question": "Faut-il jeter le téléphone de Lina ?",
+    "situation": [
+      "Le téléphone de Lina a trois ans. Il fonctionne bien, mais il s'éteint tous les jours vers midi, car sa batterie est usée.",
+      "Son cousin lui conseille de le jeter et d'en acheter un autre."
+    ],
+    "etapes": [
+      "Quelles sont les étapes de la vie d'un téléphone ?",
+      "Se répare-t-il facilement ?",
+      "Faut-il réparer ou racheter ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A04_CycleDeVie_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A04_CycleDeVie_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A04_CycleDeVie_5eme.pdf"
+  },
+  "s2-a05-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S8",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras montrer où la chaîne d’information commande la chaîne d’énergie.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un drone qui freine sans frein. Les élèves jouent les deux chaînes, trouvent le bloc qui reçoit l'ordre, puis vérifient la règle sur un volet roulant.",
+    "competences": [
+      "Caractériser la chaîne d'information et ses échanges avec la chaîne d'énergie."
+    ],
+    "titre": "Le drone ralentit tout seul",
+    "question": "Comment une information peut-elle ralentir un moteur ?",
+    "situation": [
+      "L'équipe regarde l'enregistrement d'un vol. Le drone ralentit, puis s'arrête à 2 m d'un rocher.",
+      "Le journal de vol indique que le pilote n'a donné aucun ordre à ce moment-là. Pourtant, un drone n'a pas de frein."
+    ],
+    "etapes": [
+      "Où les deux chaînes se rencontrent-elles ?",
+      "Un volet roulant fonctionne-t-il de la même façon ?",
+      "D'où viennent les données, où vont-elles ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A05_DeuxChaines_3eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A05_DeuxChaines_3eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A05_DeuxChaines_3eme.pdf"
+  },
+  "s2-a05-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S11",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras expliquer pourquoi un objet technique évolue.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une vieille guirlande fait couper la prise. L'élève range cinq objets dans le temps, calcule deux puissances, puis cherche ce qui fait évoluer un objet.",
+    "competences": [
+      "Décrire les liens entre usages et évolutions : justifier l'évolution d'un objet."
+    ],
+    "titre": "La guirlande de la kermesse",
+    "question": "Qu'est-ce qui a changé entre l'ampoule d'hier et celle d'aujourd'hui ?",
+    "situation": [
+      "À 19 heures, la kermesse commence. On branche la vieille guirlande du préau, qui compte 40 ampoules à filament. Le courant se coupe aussitôt.",
+      "L'électricienne explique que la guirlande demande trop de puissance à la prise. Elle conseille des ampoules plus récentes."
+    ],
+    "etapes": [
+      "Dans quel ordre sont-elles arrivées ?",
+      "Pourquoi la prise a-t-elle coupé ?",
+      "Qu'est-ce qui pousse un objet à évoluer ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A05_Evolution_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A05_Evolution_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A05_Evolution_4eme.pdf"
+  },
+  "s2-a05-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S10",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras distinguer le besoin, qui dure, de la solution technique, qui change.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un baladeur oublié. L'élève range cinq objets dans le temps, repère le besoin qui reste, cherche ce qui a fait évoluer la solution, puis choisit une énergie pour partir sans prise.",
+    "competences": [
+      "Décrire les liens entre usages et évolutions technologiques : distinguer le besoin de la solution technique."
+    ],
+    "titre": "Du baladeur au téléphone",
+    "question": "Qu'est-ce qui a changé, et qu'est-ce qui n'a pas changé ?",
+    "situation": [
+      "En rangeant le grenier avec son grand-père, Maé trouve un baladeur et une cassette. À l'époque, il emportait une vingtaine de chansons.",
+      "Avec son téléphone, Maé peut en écouter des millions."
+    ],
+    "etapes": [
+      "Dans quel ordre sont-ils arrivés ?",
+      "Qu'est-ce qui a changé ?",
+      "Trois jours sans prise : quelle énergie ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A05_Evolution_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A05_Evolution_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A05_Evolution_5eme.pdf"
+  },
+  "s2-a06-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S9",
+    "demarche": "evaluation",
+    "demarcheLabel": "Synthèse et question type brevet",
+    "objectifEleve": "Tu sauras répondre à une question type brevet sur les deux chaînes.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "La fin de la séquence 02. Un jeu pour retrouver les mots, puis une question type brevet sur un objet jamais vu.",
+    "competences": [
+      "Représenter la chaîne d'énergie, associer une grandeur à une donnée (3), caractériser la chaîne d'information (4)."
+    ],
+    "titre": "Le moteur de la navette s'arrête",
+    "question": "Pourquoi le moteur s'est-il arrêté tout seul ?",
+    "situation": [
+      "Une navette électrique transporte des passagers d'une rive à l'autre de la baie. Un matin, une vague passe par-dessus bord et le moteur s'arrête aussitôt.",
+      "Le pilote n'a rien commandé. Une passagère demande si la navette est en panne."
+    ],
+    "etapes": [
+      "Que sais-tu déjà des deux chaînes ?",
+      "Question type brevet : la navette électrique"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A06_SyntheseBrevet_3eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A06_SyntheseBrevet_3eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A06_SyntheseBrevet_3eme.pdf"
+  },
+  "s2-a06-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S12",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras juger une application et dessiner un écran plus facile à utiliser.",
+    "materiel": "Un chronomètre pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une application de réservation décourage une utilisatrice. L'élève chronomètre, juge avec quatre critères, puis dessine un écran.",
+    "competences": [
+      "Décrire l'expérience de l'utilisateur, du langage naturel au graphique et au croquis."
+    ],
+    "titre": "Une application difficile à utiliser",
+    "question": "Que faut-il changer dans l'application ?",
+    "situation": [
+      "Rose veut acheter un billet de bateau pour l'Île Nord. Sur l'application, elle ne trouve pas les bons boutons. Au bout de vingt minutes, elle abandonne.",
+      "Le bateau part sans elle, alors qu'il restait des places."
+    ],
+    "etapes": [
+      "Combien de temps pour trouver ?",
+      "Qu'est-ce qui rend une application facile ?",
+      "Comment améliorer l'écran suivant ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A06_UX_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A06_UX_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A06_UX_4eme.pdf"
+  },
+  "s2-a06-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S11",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras repérer ce qui gêne l’utilisateur d’un objet et proposer une amélioration.",
+    "materiel": "Un chronomètre pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Deux distributeurs, les mêmes boissons, deux panneaux. L'élève chronomètre, comprend ce qui gêne, puis redessine le mauvais panneau.",
+    "competences": [
+      "Décrire les interactions entre un objet et ses utilisateurs : repérer un choix d'ergonomie et l'améliorer."
+    ],
+    "titre": "Deux distributeurs de boissons",
+    "question": "Pourquoi les clients n'aiment-ils pas le distributeur B ?",
+    "situation": [
+      "Deux distributeurs vendent les mêmes boissons, au même prix. Devant le A, chaque client se sert en cinq secondes environ.",
+      "Devant le B, les clients se trompent et doivent recommencer. Certains repartent sans rien."
+    ],
+    "etapes": [
+      "Lequel est le plus rapide ?",
+      "Qu'est-ce qui gêne l'utilisateur ?",
+      "Comment réparer l'expérience ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A06_UX_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A06_UX_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A06_UX_5eme.pdf"
+  },
+  "s2-a07-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S13",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras comparer des devis et justifier une commande.",
+    "materiel": "Un ordinateur pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un vendeur pressé, trois devis, un budget. L'élève compare des caractéristiques à un besoin et prépare une réponse avec des preuves.",
+    "competences": [
+      "Comparer plusieurs objets répondant au même besoin et arrêter un choix."
+    ],
+    "titre": "Cinq ordinateurs à commander",
+    "question": "Quel ordinateur faut-il commander, et pourquoi ?",
+    "situation": [
+      "Cinq ordinateurs de la salle sont hors d'usage. Un vendeur conseille le modèle C, le plus puissant et le plus cher.",
+      "La gestionnaire du collège dispose de 600 000 F. Avant de commander, elle te demande ton avis."
+    ],
+    "etapes": [
+      "De quoi la salle a-t-elle besoin ?",
+      "Que disent les trois devis ?",
+      "Que réponds-tu au vendeur ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A07_Comparer_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A07_Comparer_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A07_Comparer_4eme.pdf"
+  },
+  "s2-a07-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S12",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras comparer des objets avec des critères et justifier ton choix.",
+    "materiel": "Ta gourde",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "28 gourdes à commander, et un souvenir de duvet trempé. L'élève teste l'étanchéité avec un protocole, compare trois modèles à un besoin, puis vérifie le budget.",
+    "competences": [
+      "Choisir un objet parmi plusieurs propositions en vue de répondre à un besoin."
+    ],
+    "titre": "Quelle gourde pour le camping ?",
+    "question": "Comment choisir la bonne gourde ?",
+    "situation": [
+      "La classe part camper une nuit dans un endroit sans robinet. L'an dernier, une gourde a coulé dans un sac et un duvet a été trempé.",
+      "Cette année, le collège commande 28 gourdes identiques."
+    ],
+    "etapes": [
+      "Est-ce que ta gourde fuit ?",
+      "Quelle gourde respecte les trois demandes ?",
+      "Le budget suffit-il ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A07_Choisir_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A07_Choisir_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A07_Choisir_5eme.pdf"
+  },
+  "s2-a08-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S10",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras proposer un test pour vérifier l’origine d’une panne.",
+    "materiel": "Une souris à fil et un tournevis pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Trois idées de panne et une seule souris de rechange. L'élève associe un test à chaque idée, remet un protocole en ordre, répare, puis note l'objet.",
+    "competences": [
+      "Identifier un dysfonctionnement et y remédier : proposer un test qui vérifie l'origine de la panne."
+    ],
+    "titre": "Le clic gauche ne répond plus",
+    "question": "Comment être sûr de la panne avant de réparer ?",
+    "situation": [
+      "Le clic gauche du poste 12 ne répond plus. Trois élèves proposent chacun une explication : la souris, la prise ou le logiciel.",
+      "Chacun voudrait changer un élément différent, mais il n'y a qu'une souris de rechange."
+    ],
+    "etapes": [
+      "Quel test permet de vérifier chaque idée ?",
+      "Dans quel ordre réparer ?",
+      "Quelle note mérite cette souris ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A08_Reparation_4eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A08_Reparation_4eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A08_Reparation_4eme.pdf"
+  },
+  "s2-a08-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S9",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras réparer un objet en suivant un protocole, sans rien casser.",
+    "materiel": "Une souris à fil et un tournevis pour deux",
+    "prerequis": "",
+    "masquerMots": [
+      "Diagnostic"
+    ],
+    "objectif": "Des souris qu'on croyait mortes. L'élève teste, trouve la pièce en cause, répare en suivant un protocole, puis vérifie.",
+    "competences": [
+      "Identifier un dysfonctionnement et y remédier : réaliser une réparation en suivant un protocole fourni."
+    ],
+    "titre": "Des souris d'ordinateur à réparer",
+    "question": "Que faut-il faire pour que la souris remarche ?",
+    "situation": [
+      "Dans la salle informatique, une dizaine de souris attendent dans un carton. Quelqu'un a écrit dessus : « À jeter ».",
+      "Le technicien pense que la plupart peuvent encore servir. Souvent, un cheveu bloque simplement la roue."
+    ],
+    "etapes": [
+      "Qu'est-ce qui ne marche plus ?",
+      "Comment réparer sans rien casser ?",
+      "Combien de souris réparées ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A08_Reparation_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A08_Reparation_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A08_Reparation_5eme.pdf"
+  },
+  "s2-a09-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S11",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras suivre l’énergie dans un objet, de la source au mouvement.",
+    "materiel": "Un mini-ventilateur à piles pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un mini-ventilateur muet malgré des piles neuves. L'élève suit l'énergie d'un élément à l'autre, puis trouve où elle s'arrête.",
+    "competences": [
+      "Décrire l'organisation interne d'un objet : identifier les constituants de la chaîne d'énergie, l'organisation étant donnée."
+    ],
+    "titre": "Le mini-ventilateur ne démarre pas",
+    "question": "Où l'énergie est-elle bloquée ?",
+    "situation": [
+      "Il fait 33 °C dans le bus. Malia allume son mini-ventilateur, mais rien ne se passe.",
+      "Elle met des piles neuves, sans résultat. Pourtant, quand elle pousse l'hélice avec le doigt, elle tourne sans forcer."
+    ],
+    "etapes": [
+      "De quoi est-il fait ?",
+      "Quel chemin suit l'énergie ?",
+      "Où est la panne de Malia ?"
+    ],
+    "fichePdf": "/2027/seq02/FICHE_S2-A09_Ventilateur_5eme.pdf",
+    "ficheDocx": "/2027/seq02/FICHE_S2-A09_Ventilateur_5eme.docx",
+    "ebepPdf": "/2027/seq02/EBEP_S2-A09_Ventilateur_5eme.pdf"
+  },
+  "s3-a01-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S10",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras représenter le trajet d’un fichier dans Internet.",
+    "materiel": "Un ordinateur connecté",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un devoir en retard de deux minutes. L'élève suit la vidéo de la maison au serveur, lit un relevé de trajet et trouve où le temps s'est perdu.",
+    "competences": [
+      "Identifier et représenter la circulation d'une information dans le réseau Internet."
+    ],
+    "titre": "Un devoir reçu deux minutes trop tard",
+    "question": "Où la vidéo a-t-elle perdu deux minutes ?",
+    "situation": [
+      "Nina doit rendre un devoir en ligne avant minuit. À 23 h 59, elle envoie sa vidéo, un fichier de 200 Mo.",
+      "Le site indique qu'il a reçu le fichier à 0 h 01. Nina pense que la distance entre Nouméa et Paris explique ce retard."
+    ],
+    "etapes": [
+      "Par quoi passe la vidéo ?",
+      "Combien de temps pour traverser le monde ?",
+      "Quel chemin suit la réponse du site ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A01_TrajetFichier_3eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A01_TrajetFichier_3eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A01_TrajetFichier_3eme.pdf"
+  },
+  "s3-a01-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S15",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras nommer les composants d’un réseau et choisir une adresse libre.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Deux machines séparées par un mur, et par un réseau. L'élève lit un plan, décode des adresses IP, joue le routage, puis explique la panne qui n'en est pas une.",
+    "competences": [
+      "Décrire l'organisation d'un réseau informatique : composants et adresses, jusqu'à choisir une adresse libre."
+    ],
+    "titre": "Une imprimante introuvable",
+    "question": "Pourquoi ces deux machines ne se voient-elles pas ?",
+    "situation": [
+      "L'imprimante du secrétariat est en panne. La secrétaire voudrait utiliser celle des élèves, mais son ordinateur ne la trouve pas.",
+      "Cette imprimante est pourtant allumée, dans la pièce d'à côté."
+    ],
+    "etapes": [
+      "De quoi sont faits ces deux réseaux ?",
+      "Comment lire une adresse IP ?",
+      "Que manque-t-il à la secrétaire ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A01_DeuxReseaux_4eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A01_DeuxReseaux_4eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A01_DeuxReseaux_4eme.pdf"
+  },
+  "s3-a01-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S15",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras retrouver un fichier sur le réseau du collège et expliquer où il est rangé.",
+    "materiel": "Un ordinateur du collège",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Deux exposés, un seul retrouvé. L'élève lit le plan du réseau, enregistre, change de poste, et comprend où ses fichiers sont rangés.",
+    "competences": [
+      "Identifier les composants qui constituent un réseau local."
+    ],
+    "titre": "L'exposé de Kaï a disparu",
+    "question": "Où se trouve l'exposé de Kaï ?",
+    "situation": [
+      "Lundi, Kaï et Léna écrivent chacun leur exposé sur le poste 4. Jeudi, ils s'installent au poste 9 et ouvrent leur session.",
+      "Léna retrouve son exposé. Kaï ne retrouve pas le sien, alors qu'il doit le présenter dans dix minutes."
+    ],
+    "etapes": [
+      "Par où passe un fichier ?",
+      "Puis-je retrouver mon fichier sur un autre poste ?",
+      "Qu'est-ce que Kaï a fait de différent ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A01_ReseauCollege_5eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A01_ReseauCollege_5eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A01_ReseauCollege_5eme.pdf"
+  },
+  "s3-a02-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S11",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras expliquer comment un message trouve son chemin quand un routeur tombe en panne.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un routeur s'éteint et les messages passent quand même. Six élèves deviennent des routeurs, chacun avec sa seule table, puis découvrent pourquoi il faut les mettre à jour.",
+    "competences": [
+      "Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux, table fournie."
+    ],
+    "titre": "Un routeur en panne à Sydney",
+    "question": "Comment les messages ont-ils trouvé un autre chemin ?",
+    "situation": [
+      "Un samedi soir, un grand routeur tombe en panne à Sydney. Une partie des messages de Nouvelle-Calédonie passait par cette ville.",
+      "À Nouméa, les habitants ne remarquent rien : les vidéos et les messages continuent d'arriver."
+    ],
+    "etapes": [
+      "Que sait un routeur ?",
+      "Que se passe-t-il quand un routeur tombe en panne ?",
+      "Qui met les tables à jour ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A02_Routage_3eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A02_Routage_3eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A02_Routage_3eme.pdf"
+  },
+  "s3-a02-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S15",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras construire un réseau dans un simulateur et prouver qu’il fonctionne.",
+    "materiel": "Un ordinateur avec Filius",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une principale qui veut une preuve avant de payer. L'élève construit le réseau dans Filius, le teste et rend un rapport.",
+    "competences": [
+      "Compléter une simulation pour valider le comportement d'un réseau, y ajouter un objet avec son adresse, résoudre un problème de communication."
+    ],
+    "titre": "Un réseau à vérifier avant de payer",
+    "question": "Comment prouver qu'un réseau fonctionne ?",
+    "situation": [
+      "Le collège équipe une nouvelle salle : 300 000 F de matériel (prix inventé). L'installateur présente son plan et affirme que le réseau fonctionnera.",
+      "La principale veut une preuve avant de signer. Elle te demande de tester le réseau sur un simulateur."
+    ],
+    "etapes": [
+      "Deux machines se parlent-elles ?",
+      "Le réseau complet fonctionne-t-il ?",
+      "Comment trouver une panne ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A02_Filius1_4eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A02_Filius1_4eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A02_Filius1_4eme.pdf"
+  },
+  "s3-a02-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S15",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras décrire le chemin d’un message jusqu’à un pays lointain.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un accident imaginé sur un vrai câble. La classe joue Internet avec des papiers, puis cherche sur la carte par où sort une photo de Nouméa.",
+    "competences": [
+      "Décrire le chemin d'une information dans un réseau : paquets, adresse, liaisons."
+    ],
+    "titre": "Un câble coupé au large de Nouméa",
+    "question": "Comment la photo est-elle arrivée à Paris ?",
+    "situation": [
+      "Imagine qu'au large de Nouméa, l'ancre d'un navire arrache le câble sous-marin Gondwana-1.",
+      "Au même moment, Malia envoie une photo à sa cousine, qui habite à Paris. La photo arrive deux secondes plus tard."
+    ],
+    "etapes": [
+      "Un message voyage-t-il en un seul morceau ?",
+      "Par où sort-on de Nouvelle-Calédonie ?",
+      "Pourquoi faut-il deux câbles ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A02_VoyageMessage_5eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A02_VoyageMessage_5eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A02_VoyageMessage_5eme.pdf"
+  },
+  "s3-a03-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S12",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras expliquer pourquoi on chiffre un message et comment on voit qu’il a changé.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une heure de départ lue, puis changée en route. L'élève joue un wifi public, chiffre un message, puis ajoute un contrôle qui trahit la modification.",
+    "competences": [
+      "Justifier la nécessité de garder la confidentialité et l'intégrité des échanges par le chiffrement."
+    ],
+    "titre": "Un message modifié en chemin",
+    "question": "Comment envoyer un message que personne ne peut lire ni modifier ?",
+    "situation": [
+      "Un club de foot envoie l'heure du départ à son équipe : « Rendez-vous 07 h 30, quai six. » L'équipe reçoit : « Rendez-vous 09 h 30, quai six. » Elle manque le bus.",
+      "Une personne connectée au même wifi public avait lu le message et changé un chiffre."
+    ],
+    "etapes": [
+      "Qui peut lire un message en clair ?",
+      "Comment cacher le message ?",
+      "Comment savoir si le message a changé ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A03_Chiffrement_3eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A03_Chiffrement_3eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A03_Chiffrement_3eme.pdf"
+  },
+  "s3-a03-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S17",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras relier deux réseaux et expliquer comment un nom devient une adresse.",
+    "materiel": "Un ordinateur avec Filius",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un site qui s'ouvre par son numéro mais pas par son nom. L'élève relie deux réseaux avec un routeur, joue l'annuaire, puis installe un serveur DNS.",
+    "competences": [
+      "Résoudre des problèmes pour assurer la communication entre terminaux."
+    ],
+    "titre": "Le site s'ouvre avec un numéro, pas avec son nom",
+    "question": "Pourquoi le numéro fonctionne-t-il, et pas le nom ?",
+    "situation": [
+      "La classe a créé un site. Inès tape son nom, www.filius.com, et le navigateur affiche : « Serveur introuvable ».",
+      "Son voisin tape le numéro 192.168.0.12 sur le même ordinateur, et le site s'affiche."
+    ],
+    "etapes": [
+      "Comment passer d'un réseau à l'autre ?",
+      "Qui traduit le nom en numéro ?",
+      "Que manquait-il à Inès ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A03_Filius2_4eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A03_Filius2_4eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A03_Filius2_4eme.pdf"
+  },
+  "s3-a03-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S16",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras distinguer le système, le navigateur et le moteur de recherche.",
+    "materiel": "Un ordinateur connecté",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un appel à l'aide trop vague. L'élève sépare trois familles de logiciels, change de moteur pour voir ce qui reste, puis trouve la panne avec quatre tests.",
+    "competences": [
+      "Décrire des objets par des descripteurs, et distinguer système, navigateur et moteur."
+    ],
+    "titre": "Un appel au secours de l'oncle Paul",
+    "question": "Comment savoir ce qui est en panne ?",
+    "situation": [
+      "L'oncle Paul appelle Téo : « Google est cassé, plus rien ne marche ! »",
+      "Téo se demande de quoi il parle. Il peut s'agir de la page de recherche, du logiciel qui l'affiche ou de l'ordinateur entier."
+    ],
+    "etapes": [
+      "Qui fait quoi sur cet écran ?",
+      "Peut-on changer de moteur de recherche sans changer de navigateur ?",
+      "Qu'est-ce qui est en panne chez l'oncle Paul ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A03_LogicielsInternet_5eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A03_LogicielsInternet_5eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A03_LogicielsInternet_5eme.pdf"
+  },
+  "s3-a04-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S13",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras faire communiquer deux objets et vérifier la liaison.",
+    "materiel": "Un ordinateur avec Filius",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une bouée connectée et une alarme muette. L'élève trouve la mauvaise adresse, la corrige dans Filius, complète les deux programmes, puis argumente sur un métier.",
+    "competences": [
+      "Interfacer deux objets communicants ; argumenter sur le rôle du numérique dans un métier."
+    ],
+    "titre": "L'alarme de la plage n'a pas sonné",
+    "question": "Que faut-il pour qu'un objet en commande un autre ?",
+    "situation": [
+      "Au poste de secours d'une plage, une alarme doit sonner quand les vagues dépassent 2 m. Une bouée, placée au large, mesure leur hauteur.",
+      "Ce matin, les vagues atteignent 2,6 m. La bouée a envoyé sa mesure, mais l'alarme n'a pas sonné."
+    ],
+    "etapes": [
+      "Pourquoi l'alarme ne reçoit-elle pas la mesure ?",
+      "Comment vérifier, puis commander ?",
+      "Qui travaille autrement grâce à cette bouée ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A04_ObjetsCommunicants_3eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A04_ObjetsCommunicants_3eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A04_ObjetsCommunicants_3eme.pdf"
+  },
+  "s3-a04-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S17",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras lire une adresse web et dire ce qu’une application gratuite te demande.",
+    "materiel": "Un ordinateur connecté pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une seule recherche, et la publicité suit partout. L'élève lit une adresse web, trie les demandes d'une appli, suit l'argent, puis débat.",
+    "competences": [
+      "Identifier les avantages et les inconvénients d'une évolution numérique, appliquer un usage raisonné."
+    ],
+    "titre": "Des publicités pour des palmes",
+    "question": "Si Ludo ne paie rien, qui paie ces applications ?",
+    "situation": [
+      "Hier soir, Ludo a cherché des palmes sur Internet. Ce matin, il voit des publicités pour des palmes dans ses vidéos, dans son jeu et dans sa messagerie.",
+      "Il n'a pourtant rien acheté, et toutes ces applications sont gratuites."
+    ],
+    "etapes": [
+      "Que contient une adresse web ?",
+      "Que demande une application gratuite ?",
+      "Faut-il arrêter d'utiliser ces applications ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A04_Gratuit_4eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A04_Gratuit_4eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A04_Gratuit_4eme.pdf"
+  },
+  "s3-a04-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S17",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras relier trois ordinateurs dans un simulateur et vérifier qu’ils se répondent.",
+    "materiel": "Un ordinateur avec Filius",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un réseau bien câblé où un ordinateur se tait. L'élève simule le réseau dans Filius, teste avec ping, et découvre que deux machines portent la même adresse.",
+    "competences": [
+      "Justifier la nécessité d'identifier les terminaux pour communiquer sur un réseau local."
+    ],
+    "titre": "Un ordinateur qui ne répond pas",
+    "question": "Pourquoi le PC 3 ne répond-il pas ?",
+    "situation": [
+      "Le club informatique relie trois ordinateurs avec des câbles neufs. Tous les voyants sont verts, mais le PC 3 ne répond pas.",
+      "Avant de tout débrancher, le club simule le réseau sur un logiciel, Filius, comme le font les techniciens."
+    ],
+    "etapes": [
+      "Comment deux ordinateurs se parlent-ils ?",
+      "Comment relier trois ordinateurs ?",
+      "Quelle est la panne du PC 3 ?"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A04_Filius_5eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A04_Filius_5eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A04_Filius_5eme.pdf"
+  },
+  "s3-a05-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S14",
+    "demarche": "evaluation",
+    "demarcheLabel": "Synthèse et question type brevet",
+    "objectifEleve": "Tu sauras répondre à une question type brevet sur les réseaux.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "La fin de la séquence 03. Un jeu pour retrouver les mots, puis une question type brevet sur une radio envoyée à l'hôpital.",
+    "competences": [
+      "Représenter la circulation d'une information et justifier le routage (1 et 2), choisir une adresse pour un objet (3), argumenter (4)."
+    ],
+    "titre": "Une radio envoyée à l'hôpital",
+    "question": "Comment être sûr que la bonne image arrive, sans être vue ni changée ?",
+    "situation": [
+      "Dans un dispensaire, sur une île, un infirmier fait la radio de la main d'une fillette qui est tombée. Le médecin spécialiste travaille à l'hôpital, à 300 km de là.",
+      "L'infirmier lui envoie l'image par le réseau. Trois minutes plus tard, le médecin répond qu'il n'y a pas de fracture."
+    ],
+    "etapes": [
+      "Que sais-tu déjà du voyage ?",
+      "Question type brevet : la radio voyage"
+    ],
+    "fichePdf": "/2027/seq03/FICHE_S3-A05_SyntheseBrevet_3eme.pdf",
+    "ficheDocx": "/2027/seq03/FICHE_S3-A05_SyntheseBrevet_3eme.docx",
+    "ebepPdf": "/2027/seq03/EBEP_S3-A05_SyntheseBrevet_3eme.pdf"
+  },
+  "s4-a01-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S16",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras lister les données d’un robot et écrire la règle qui lui manque.",
+    "materiel": "Un ordinateur pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un robot qui cogne. L'élève repère ce que le programme sait, ajoute un capteur, liste les données utilisées et produites, écrit la règle et la teste.",
+    "competences": [
+      "Programmer une nouvelle fonctionnalité : données et évolutions à prévoir ; représenter les données d'un OST."
+    ],
+    "titre": "Un robot qui se cogne à la table",
+    "question": "Que faut-il changer pour qu'il s'arrête avant le choc ?",
+    "situation": [
+      "Le robot aspirateur de la famille de Jeanne avance jusqu'aux pieds de la table, se cogne, recule un peu, puis recommence.",
+      "Jeanne voudrait qu'il s'arrête avant de toucher l'obstacle."
+    ],
+    "etapes": [
+      "Quelles données le robot utilise-t-il ?",
+      "Que faut-il ajouter ?",
+      "Quelle règle écrire ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A01_DonneesCapteur_3eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A01_DonneesCapteur_3eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A01_DonneesCapteur_3eme.pdf"
+  },
+  "s4-a01-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S20",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras repérer un message piégé et dire quelle protection a été perdue.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un mot de passe tapé sur un faux site, des notes modifiées. L'élève audite trois messages, nomme ce qui a été atteint, invente à son tour un piège pour mieux le reconnaître.",
+    "competences": [
+      "Identifier et appliquer les règles pour un usage raisonné : identification, authentification, confidentialité, intégrité, disponibilité."
+    ],
+    "titre": "Des notes modifiées pendant la nuit",
+    "question": "Que peut faire quelqu'un qui vole un mot de passe ?",
+    "situation": [
+      "Hier, une professeure a cliqué sur un lien reçu par message et a tapé son mot de passe sur la page affichée.",
+      "Ce matin, des notes de la classe ont changé, et un élève a pu lire toutes les appréciations."
+    ],
+    "etapes": [
+      "Quel message est un piège ?",
+      "Quelle protection a été perdue ?",
+      "Comment se protéger ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A01_MessagesPieges_4eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A01_MessagesPieges_4eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A01_MessagesPieges_4eme.pdf"
+  },
+  "s4-a01-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S20",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras fabriquer un mot de passe solide et protéger ta session.",
+    "materiel": "Un ordinateur pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un compte de jeu piraté. L'élève découvre deux façons de voler un mot de passe, en fabrique un solide avec une phrase, verrouille sa session et trie les informations à donner.",
+    "competences": [
+      "Connaître et appliquer des règles pour sécuriser son environnement numérique."
+    ],
+    "titre": "Quelqu'un a utilisé le compte de Loïc",
+    "question": "Comment quelqu'un est-il entré dans le compte de Loïc ?",
+    "situation": [
+      "Ce matin, les objets de Loïc ont disparu de son jeu. Ses amis ont reçu des insultes à son nom.",
+      "Son mot de passe était « loic2013 ». Hier soir, il avait répondu au message ci-contre."
+    ],
+    "etapes": [
+      "Deux façons de voler un mot de passe",
+      "Qu'est-ce qui rend un mot de passe long à trouver ?",
+      "Comment protéger sa session et ses données ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A01_MotDePasse_5eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A01_MotDePasse_5eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A01_MotDePasse_5eme.pdf"
+  },
+  "s4-a02-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S16",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras compléter un algorithme et le lire en blocs puis en Python.",
+    "materiel": "Un ordinateur pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Le robot bloqué apprend à contourner. L'élève joue l'algorithme, le complète, associe blocs et lignes Python, programme et teste.",
+    "competences": [
+      "Programmer un algorithme lié à une nouvelle fonctionnalité, le modifier et le tester."
+    ],
+    "titre": "Le robot s'arrête et ne repart plus",
+    "question": "Comment lui apprendre à contourner un obstacle ?",
+    "situation": [
+      "Le robot de la classe s'arrête bien devant un obstacle, mais il reste ensuite immobile.",
+      "Il doit pourtant traverser la salle en évitant les sacs posés par terre."
+    ],
+    "etapes": [
+      "Que doit-il faire après l'arrêt ?",
+      "Le même programme en Python",
+      "Le programme fonctionne-t-il ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A02_BlocsPython_3eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A02_BlocsPython_3eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A02_BlocsPython_3eme.pdf"
+  },
+  "s4-a02-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S20",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras régler qui peut lire ou modifier tes données, et connaître tes droits.",
+    "materiel": "Un ordinateur pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un exposé partagé effacé et une appli trop curieuse. L'élève attribue des droits de lecture et d'écriture, bloque la position, efface les cookies et nomme ses droits.",
+    "competences": [
+      "Identifier et appliquer les règles pour un usage raisonné : droits de lecture et d'écriture, témoins de connexion, géolocalisation, champs obligatoires, rectification et effacement."
+    ],
+    "titre": "Un exposé effacé dans le dossier partagé",
+    "question": "Qui doit pouvoir faire quoi avec nos données ?",
+    "situation": [
+      "Le groupe de Nina a rangé son exposé dans un dossier partagé avec la classe. Vendredi, un élève l'a effacé.",
+      "Son application de club lui propose aussi des magasins situés près de chez elle."
+    ],
+    "etapes": [
+      "Que peut faire chacun dans le dossier ?",
+      "Quelles données donner à l'application ?",
+      "Quels droits as-tu ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A02_Donnees_4eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A02_Donnees_4eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A02_Donnees_4eme.pdf"
+  },
+  "s4-a02-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S21",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras dire à qui appartient une image et citer sa source.",
+    "materiel": "Un ordinateur connecté",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une photo publiée sans accord. L'élève trie les traces, voit à la classe comment une image se copie, puis apprend le droit à l'image et la citation d'un auteur.",
+    "competences": [
+      "Appliquer des règles de respect de la propriété intellectuelle et du droit à l'image."
+    ],
+    "titre": "Une photo supprimée circule encore",
+    "question": "Maëva peut-elle effacer la photo ?",
+    "situation": [
+      "Samedi, Maëva publie une photo de Sam qui fait une grimace. Elle ne lui a pas demandé son accord.",
+      "Lundi, un inconnu commente la photo et Maëva la supprime. Mardi, des élèves se montrent encore une capture d'écran."
+    ],
+    "etapes": [
+      "Quelles traces laisse-t-on ?",
+      "Peut-on récupérer toutes les copies ?",
+      "À qui est une image ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A02_Traces_5eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A02_Traces_5eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A02_Traces_5eme.pdf"
+  },
+  "s4-a03-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S17",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras écrire une fonction et la tester avant de l’utiliser.",
+    "materiel": "Un ordinateur pour deux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un programme répétitif. L'élève repère ce qui revient, découpe la mission, crée une fonction, la teste seule, puis le programme entier.",
+    "competences": [
+      "Traduire un algorithme en programme structuré avec une fonction, le tester et le mettre au point."
+    ],
+    "titre": "Un programme trop long à corriger",
+    "question": "Comment écrire une seule fois ce qui se répète ?",
+    "situation": [
+      "Un robot gardien doit faire le tour d'une salle carrée. Malo a écrit son programme en copiant quatre fois les mêmes blocs.",
+      "La salle change de taille. Malo doit maintenant corriger chaque ligne."
+    ],
+    "etapes": [
+      "Qu'est-ce qui se répète ?",
+      "Une fonction « côté »",
+      "Comment tester ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A03_Fonctions_3eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A03_Fonctions_3eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A03_Fonctions_3eme.pdf"
+  },
+  "s4-a03-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S21",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras reconnaître une cyberviolence, réagir et trouver de l’aide.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un faux compte au nom d'un élève, puis des moqueries. L'élève nomme l'usurpation et le harcèlement, joue le témoin, garde une preuve et sait à qui parler.",
+    "competences": [
+      "Appréhender la responsabilité de chacun dans les dérives (cyberviolence, usurpation d'identité) et réagir."
+    ],
+    "titre": "Un faux compte au nom de Théo",
+    "question": "Que peut-on faire pour Théo ?",
+    "situation": [
+      "Depuis trois jours, un compte qui porte le nom de Théo insulte des élèves de la classe. Théo n'a rien écrit.",
+      "Ses camarades pensent que c'est lui et lui envoient des moqueries chaque soir. Théo n'ose plus venir au collège."
+    ],
+    "etapes": [
+      "Comment nommer ce qui arrive à Théo ?",
+      "Que fait un témoin ?",
+      "Qui peut aider ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A03_Cyberharcelement_5eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A03_Cyberharcelement_5eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A03_Cyberharcelement_5eme.pdf"
+  },
+  "s4-a04-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S18",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras programmer un dialogue entre un humain et un robot.",
+    "materiel": "Une carte micro:bit ou le simulateur",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un robot qui part seul. L'élève distingue entrées et sorties, complète l'algorithme d'une interface, le joue, puis le programme et le teste.",
+    "competences": [
+      "Réaliser et mettre au point un programme commandant un système réel avec une interaction humain-machine."
+    ],
+    "titre": "Un robot qui démarre sans prévenir",
+    "question": "Comment un humain commande-t-il le robot, et que lui répond-il ?",
+    "situation": [
+      "Le robot de livraison du CDI part dès qu'on l'allume. Un élève a dû le retenir au bord de la table.",
+      "La documentaliste voudrait le lancer quand elle est prête et savoir ce qu'il est en train de faire."
+    ],
+    "etapes": [
+      "Que met-on dans une interface ?",
+      "Que doit faire le robot à chaque appui ?",
+      "Le programme fonctionne-t-il sur le robot ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A04_IHM_3eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A04_IHM_3eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A04_IHM_3eme.pdf"
+  },
+  "s4-a05-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S19",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras entraîner un petit modèle d’IA et chercher pourquoi il se trompe.",
+    "materiel": "Un ordinateur avec une webcam",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un tri automatique qui se trompe. L'élève lit un jeu d'entraînement, entraîne son modèle, trouve son biais, le corrige et s'en sert dans une règle.",
+    "competences": [
+      "Représenter les données d'un OST (les images d'entraînement, partie 1) ; programmer un système réel avec une IHM. Entraîner un modèle d'IA et détecter ses biais est travaillé ici."
+    ],
+    "titre": "Une balle confondue avec une pomme",
+    "question": "Pourquoi le modèle se trompe-t-il ?",
+    "situation": [
+      "Une cantine teste une caméra qui reconnaît les objets posés sur un plateau. Elle reconnaît bien les pommes sur une nappe blanche.",
+      "Aujourd'hui, on pose une balle rouge sur la même nappe. La caméra répond « pomme »."
+    ],
+    "etapes": [
+      "Qu'a appris le modèle ?",
+      "Comment entraîner un modèle ?",
+      "Comment améliorer le modèle ?"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A05_ModeleIA_3eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A05_ModeleIA_3eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A05_ModeleIA_3eme.pdf"
+  },
+  "s4-a06-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S20",
+    "demarche": "evaluation",
+    "demarcheLabel": "Synthèse et question type brevet",
+    "objectifEleve": "Tu sauras répondre à une question type brevet sur un programme.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "La fin de la séquence 04. Un jeu pour retrouver les mots, puis une question type brevet sur un chariot robot.",
+    "competences": [
+      "Les trois compétences de la séquence : programmer une fonctionnalité (1), représenter les données (2), programmer avec une interaction (3 et 4)."
+    ],
+    "titre": "Un chariot robot à la bibliothèque",
+    "question": "Que doit faire le programme pour livrer sans heurter personne ?",
+    "situation": [
+      "À la bibliothèque, un chariot robot rapporte les livres rendus jusqu'aux étagères. Il roule dans un couloir où passent des élèves.",
+      "Il doit s'arrêter devant un obstacle, prévenir, puis repartir quand la voie est libre."
+    ],
+    "etapes": [
+      "Que sais-tu déjà ?",
+      "Question type brevet : le chariot"
+    ],
+    "fichePdf": "/2027/seq04/FICHE_S4-A06_SyntheseBrevet_3eme.pdf",
+    "ficheDocx": "/2027/seq04/FICHE_S4-A06_SyntheseBrevet_3eme.docx",
+    "ebepPdf": "/2027/seq04/EBEP_S4-A06_SyntheseBrevet_3eme.pdf"
+  },
+  "s5-a01-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S22",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras proposer des causes de panne et les vérifier dans un ordre utile.",
+    "materiel": "Une lampe torche à piles, un multimètre",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une lampe en panne. L'élève liste des causes à partir du circuit, les teste au multimètre, puis joue à cacher et trouver un défaut.",
+    "competences": [
+      "Formuler des hypothèses expliquant un dysfonctionnement."
+    ],
+    "titre": "La lampe torche ne s'allume plus",
+    "question": "Quelles causes peuvent expliquer la panne, et comment les vérifier ?",
+    "situation": [
+      "Pendant une coupure de courant, le frère de Jade prend la lampe torche. Il appuie sur l'interrupteur, mais elle ne s'allume pas.",
+      "La lampe fonctionnait la veille. Jade propose de chercher la panne avant de la jeter."
+    ],
+    "etapes": [
+      "Quelles sont les causes possibles ?",
+      "Comment vérifier chaque cause ?",
+      "Sais-tu trouver une panne en peu de tests ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A01_Diagnostic_3eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A01_Diagnostic_3eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A01_Diagnostic_3eme.pdf"
+  },
+  "s5-a01-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S22",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras écrire un cahier des charges avec des critères mesurables.",
+    "materiel": "Un réglet, un téléphone",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un support à fabriquer pour la classe de sciences. L'élève formule le besoin, mesure un téléphone, écrit des critères mesurables et analyse l'existant.",
+    "competences": [
+      "Exprimer un besoin et rédiger un cahier des charges avec critères et niveaux."
+    ],
+    "titre": "Un téléphone qui tombe pendant le film",
+    "question": "Comment écrire ce que le support doit faire, pour pouvoir le vérifier ?",
+    "situation": [
+      "En sciences, les élèves filment leurs expériences avec un téléphone. L'appareil glisse, tombe, et la vidéo est ratée.",
+      "La professeure demande à la classe de concevoir un support qui coûte peu cher."
+    ],
+    "etapes": [
+      "Quel est le besoin ?",
+      "Comment écrire un critère mesurable ?",
+      "Que montrent les supports qui existent déjà ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A01_CahierDesCharges_4eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A01_CahierDesCharges_4eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A01_CahierDesCharges_4eme.pdf"
+  },
+  "s5-a01-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S24",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras séparer un besoin d’une envie et écrire un cahier des charges.",
+    "materiel": "Une calculatrice",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une famille sans mots pour son projet. L'élève sépare besoins et envies, interroge un client, remplit un cahier des charges et calcule la surface.",
+    "competences": [
+      "Exprimer un besoin et rédiger un cahier des charges simplifié."
+    ],
+    "titre": "Une maison difficile à dessiner",
+    "question": "Que faut-il écrire avant de dessiner la maison ?",
+    "situation": [
+      "La famille d'Ines a un terrain. Elle demande à une architecte de lui dessiner « une belle maison ».",
+      "L'architecte ne peut pas commencer. Elle demande à la famille d'expliquer d'abord ce dont elle a besoin."
+    ],
+    "etapes": [
+      "Est-ce un besoin ou une envie ?",
+      "Que contient le cahier des charges ?",
+      "Comment vérifier une contrainte ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A01_CahierDesCharges_5eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A01_CahierDesCharges_5eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A01_CahierDesCharges_5eme.pdf"
+  },
+  "s5-a02-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S22",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras écrire un protocole de dépannage, puis de réparation.",
+    "materiel": "La maquette avec son moteur",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un ventilateur muet et un quart d'heure. L'élève lit un arbre de dépannage, dépanne une maquette, puis écrit un protocole de réparation.",
+    "competences": [
+      "Proposer un protocole de dépannage puis de réparation, et le réaliser sur une maquette."
+    ],
+    "titre": "Le ventilateur du CDI ne tourne plus",
+    "question": "Dans quel ordre dépanner, puis réparer ?",
+    "situation": [
+      "Il fait 33 °C au CDI et le petit ventilateur de la documentaliste ne tourne plus.",
+      "Une réunion commence dans quinze minutes. Elle cherche par où commencer."
+    ],
+    "etapes": [
+      "Dans quel ordre tester ?",
+      "Où est la panne de la maquette ?",
+      "Quelle différence entre dépanner et réparer ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A02_Depannage_3eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A02_Depannage_3eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A02_Depannage_3eme.pdf"
+  },
+  "s5-a02-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S23",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras dessiner une solution et la choisir avec des critères pondérés.",
+    "materiel": "Règle, crayon, calculatrice",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Trois solutions à départager. L'élève lit un croquis coté, dessine le sien, calcule des totaux pondérés, change un coefficient et débat.",
+    "competences": [
+      "Pondérer les critères de choix pour comparer des solutions."
+    ],
+    "titre": "Trois idées pour un seul support",
+    "question": "Comment choisir la meilleure solution ?",
+    "situation": [
+      "Trois binômes proposent chacun un support de téléphone. Chacun préfère sa propre idée.",
+      "La professeure demande de choisir à l'aide du cahier des charges."
+    ],
+    "etapes": [
+      "Comment dessiner pour se faire comprendre ?",
+      "Quelle solution obtient la meilleure note ?",
+      "Le choix dépend-il des coefficients ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A02_Choisir_4eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A02_Choisir_4eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A02_Choisir_4eme.pdf"
+  },
+  "s5-a02-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S24",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras tracer un plan à l’échelle avec les signes que tout le monde comprend.",
+    "materiel": "Un ruban à mesurer, une règle, un crayon",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un malentendu de chantier. L'élève lit les codes, calcule à l'échelle 1/100, mesure une pièce, la dessine et fait lire son plan.",
+    "competences": [
+      "Représenter un objet à l'aide de codes et d'une échelle."
+    ],
+    "titre": "Une porte au milieu du salon",
+    "question": "Comment dessiner un plan que tout le monde comprend ?",
+    "situation": [
+      "Le père de Lilou dessine un croquis de la maison et l'envoie au maçon. Trois semaines plus tard, il découvre une porte au milieu du salon.",
+      "Sur son croquis, il avait voulu dessiner un placard. Le maçon n'a pas compris le dessin."
+    ],
+    "etapes": [
+      "Quels signes utilise-t-on sur un plan ?",
+      "Quelle taille dessiner sur le papier ?",
+      "Mon plan est-il lisible ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A02_PlanEchelle_5eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A02_PlanEchelle_5eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A02_PlanEchelle_5eme.pdf"
+  },
+  "s5-a03-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S23",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras mesurer, fabriquer et contrôler une pièce de remplacement.",
+    "materiel": "Un pied à coulisse",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une pièce qui n'existe plus. L'élève mesure, calcule un jeu, ordonne les opérations, fabrique la trappe et la contrôle.",
+    "competences": [
+      "Réaliser une pièce sur mesure pour réparer un objet."
+    ],
+    "titre": "Une trappe de piles à remplacer",
+    "question": "Comment fabriquer une pièce qui remplace la trappe ?",
+    "situation": [
+      "La télécommande du vidéoprojecteur a perdu la trappe qui retient ses piles. Elles tombent à chaque mouvement.",
+      "Le fabricant ne vend plus cette pièce."
+    ],
+    "etapes": [
+      "Mesurer",
+      "Quelles dimensions donner à la pièce ?",
+      "La pièce est-elle aux bonnes dimensions ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A03_Piece_3eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A03_Piece_3eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A03_Piece_3eme.pdf"
+  },
+  "s5-a03-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S23",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras modéliser une pièce aux bonnes dimensions et la contrôler.",
+    "materiel": "Un ordinateur avec SketchUp, un réglet",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une rainure ratée. L'élève apprend trois outils, modélise la base aux cotes exactes, la contrôle, puis calcule et creuse la rainure.",
+    "competences": [
+      "Réaliser une forme par modélisation selon une procédure fournie et la contrôler."
+    ],
+    "titre": "Une rainure trop étroite",
+    "question": "Comment modéliser une pièce aux bonnes dimensions ?",
+    "situation": [
+      "Louane a dessiné la base de son support à la souris, sans taper de dimensions. Une fois la pièce imprimée, le téléphone n'entre pas dans la rainure.",
+      "Dans SketchUp, on peut pourtant taper les dimensions au clavier."
+    ],
+    "etapes": [
+      "Quels outils utiliser ?",
+      "Comment modéliser la base ?",
+      "Quelle largeur donner à la rainure ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A03_SketchUp1_4eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A03_SketchUp1_4eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A03_SketchUp1_4eme.pdf"
+  },
+  "s5-a03-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S25",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras modifier une maquette numérique et contrôler qu’elle convient au client.",
+    "materiel": "Un ordinateur avec Sweet Home 3D",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une seule séance de Sweet Home 3D. L'élève ouvre un fichier de départ, meuble une chambre, mesure un passage, modifie et présente au client.",
+    "competences": [
+      "Mettre en œuvre un logiciel pour réaliser et modifier une forme (maquette numérique, parties 2 et 3)."
+    ],
+    "titre": "Le lit passe-t-il dans la chambre ?",
+    "question": "Comment vérifier que les meubles passent avant de construire ?",
+    "situation": [
+      "La famille d'Ines a reçu le plan de sa future maison. Elle se demande si tous les meubles passeront dans la chambre, et le plan ne suffit pas pour le savoir.",
+      "L'architecte lui montre un logiciel, Sweet Home 3D, qui représente la maison en volume."
+    ],
+    "etapes": [
+      "Que montre le logiciel ?",
+      "Comment meubler la chambre ?",
+      "Le projet convient-il au client ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A03_SweetHome3D_5eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A03_SweetHome3D_5eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A03_SweetHome3D_5eme.pdf"
+  },
+  "s5-a04-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S25",
+    "demarche": "evaluation",
+    "demarcheLabel": "Synthèse et question type brevet",
+    "objectifEleve": "Tu sauras répondre à une question type brevet sur une réparation.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "La fin de la séquence 05. Un jeu pour les mots, puis une question type brevet sans amorce sur un appareil en panne.",
+    "competences": [
+      "Les trois compétences de la séquence : hypothèses (1), protocole de réparation (2), pièce sur mesure (3)."
+    ],
+    "titre": "Le grille-pain ne garde plus le pain",
+    "question": "Que faut-il vérifier, puis réparer ?",
+    "situation": [
+      "Ce matin, le levier du grille-pain de la salle des professeurs ne reste plus baissé. Il remonte aussitôt.",
+      "Un professeur propose d'en acheter un neuf. L'agent d'entretien préfère chercher la panne."
+    ],
+    "etapes": [
+      "Que sais-tu déjà ?",
+      "Question type brevet : le grille-pain"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A04_SyntheseBrevet_3eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A04_SyntheseBrevet_3eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A04_SyntheseBrevet_3eme.pdf"
+  },
+  "s5-a04-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S25",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras modifier un modèle et organiser un travail dans le temps.",
+    "materiel": "Un ordinateur avec SketchUp",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un binôme qui attend. L'élève termine le modèle, lit un planning, calcule les chemins, trouve le chemin critique et la marge, puis organise son binôme.",
+    "competences": [
+      "Modifier une forme par modélisation ; organiser un processus de réalisation avec des tâches identifiées."
+    ],
+    "titre": "Un support à finir pour jeudi",
+    "question": "Comment s'organiser pour finir à temps ?",
+    "situation": [
+      "Le support doit être prêt jeudi. Le binôme de Tao attend la fin de l'impression 3D pour commencer à découper le carton.",
+      "Un autre binôme découpe le carton pendant que la machine imprime."
+    ],
+    "etapes": [
+      "Que faut-il ajouter au modèle ?",
+      "Quelles tâches, dans quel ordre ?",
+      "Comment répartir les tâches dans ton binôme ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A04_Planning_4eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A04_Planning_4eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A04_Planning_4eme.pdf"
+  },
+  "s5-a04-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S27",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras choisir un matériau à partir d’une simulation et d’un essai.",
+    "materiel": "Trois règles de même taille, le fichier de simulation",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une terrasse qui s'enfonce. L'élève classe des matériaux, mesure la flexion de trois règles, compare avec la simulation, règle l'épaisseur et choisit.",
+    "competences": [
+      "Choisir un matériau à partir d'une simulation et d'un protocole de test fourni ; identifier les familles de matériaux."
+    ],
+    "classeur": {
+      "nom": "La simulation",
+      "fichier": "/2027/seq05/SIMULATION_flexion.xlsx"
+    },
+    "titre": "Une terrasse qui plie",
+    "question": "Quel matériau choisir pour que la terrasse plie moins ?",
+    "situation": [
+      "Chez Tom, les planches de la terrasse s'enfoncent quand on marche au milieu. La famille veut la refaire.",
+      "Elle hésite entre le bois, le métal et le plastique."
+    ],
+    "etapes": [
+      "De quoi est faite une terrasse ?",
+      "Lequel fléchit le moins ?",
+      "Que choisir pour Tom ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A04_Flexion_5eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A04_Flexion_5eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A04_Flexion_5eme.pdf"
+  },
+  "s5-a05-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S25",
+    "demarche": "projet",
+    "demarcheLabel": "Démarche de projet",
+    "objectifEleve": "Tu sauras choisir un appareil de mesure et proposer un protocole de test.",
+    "materiel": "Carton, ciseaux, colle, réglet, rapporteur, balance",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un désaccord sur un test. L'élève fabrique son prototype, choisit les appareils, propose un protocole et le fait appliquer par un voisin.",
+    "competences": [
+      "Choisir les appareils de mesure à utiliser ; proposer un protocole de test et l'appliquer."
+    ],
+    "titre": "Deux avis sur le même prototype",
+    "question": "Comment prouver que le prototype respecte le cahier des charges ?",
+    "situation": [
+      "Deux élèves testent le même support en carton. Le premier y pose un téléphone pendant une seconde et dit que le support tient. Le second le secoue et dit qu'il tombe.",
+      "Ils n'ont pas fait le même essai, et ils ne peuvent pas se mettre d'accord."
+    ],
+    "etapes": [
+      "Comment fabriquer le prototype ?",
+      "Quel appareil de mesure choisir ?",
+      "Quel protocole proposes-tu ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A05_Protocole_4eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A05_Protocole_4eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A05_Protocole_4eme.pdf"
+  },
+  "s5-a05-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S27",
+    "demarche": "projet",
+    "demarcheLabel": "Démarche de projet",
+    "objectifEleve": "Tu sauras fabriquer une maquette en suivant des étapes, la contrôler et l’améliorer.",
+    "materiel": "Papier épais, règle, équerre, ciseaux, colle, ficelle",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une maquette ratée. L'élève lit un planning, assemble sa pièce avec une gamme, contrôle à ±2 mm, puis améliore une pièce.",
+    "competences": [
+      "Suivre un processus de réalisation avec des tâches identifiées, assembler et fabriquer une solution, l'améliorer."
+    ],
+    "titre": "Une maquette collée trop tôt",
+    "question": "Comment réussir la maquette dans le temps donné ?",
+    "situation": [
+      "Deux élèves ont collé les murs de leur maquette avant de découper la porte. Ils ne peuvent plus la découper, et les murs sont de travers.",
+      "Ils recommencent. Il leur reste 45 minutes."
+    ],
+    "etapes": [
+      "Dans quel ordre faire les tâches ?",
+      "Comment assembler et contrôler la pièce ?",
+      "Comment améliorer la maquette ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A05_Maquette_5eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A05_Maquette_5eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A05_Maquette_5eme.pdf"
+  },
+  "s5-a06-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S27",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras choisir un matériau et un procédé pour fabriquer une série.",
+    "materiel": "Un ordinateur, le fichier de simulation",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Du prototype à la série. L'élève relie forme et procédé, compare des matériaux en réglant une simulation de flexion, calcule les temps et pense à la seconde vie.",
+    "competences": [
+      "Comparer des solutions et arrêter un choix (matériau, procédé) ; mettre en relation la forme d'une pièce avec le procédé."
+    ],
+    "classeur": {
+      "nom": "La simulation",
+      "fichier": "/2027/seq05/SIMULATION_flexion.xlsx"
+    },
+    "titre": "Quel procédé pour trente supports ?",
+    "question": "Quel matériau et quel procédé pour trente supports ?",
+    "situation": [
+      "Le prototype du support a réussi ses tests. Le collège en commande trente.",
+      "Il faut choisir entre le carton, le contreplaqué, l'acrylique et le PLA. Le support doit très peu plier sous le poids du téléphone."
+    ],
+    "etapes": [
+      "Faut-il ajouter ou enlever de la matière ?",
+      "Lequel plie le moins ?",
+      "Quel procédé pour trente supports ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A06_Materiaux_4eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A06_Materiaux_4eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A06_Materiaux_4eme.pdf"
+  },
+  "s5-a06-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S29",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras distinguer deux façons de fabriquer une pièce et t’en protéger.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un besoin en série. L'élève classe les procédés, repère les dispositifs de sécurité, calcule les temps et choisit la machine.",
+    "competences": [
+      "Découvrir les procédés de réalisation d'un atelier de fabrication collaboratif et leurs protections."
+    ],
+    "titre": "Trente petites chaises à fabriquer",
+    "question": "Quelle machine choisir pour trente chaises plates ?",
+    "situation": [
+      "La classe veut meubler ses maquettes. Elle a besoin de trente petites chaises identiques, faites de pièces plates à assembler.",
+      "L'atelier dispose d'une imprimante 3D et d'une découpeuse laser."
+    ],
+    "etapes": [
+      "Faut-il ajouter ou enlever de la matière ?",
+      "Comment se protéger des machines ?",
+      "Combien de temps prend chaque machine ?"
+    ],
+    "fichePdf": "/2027/seq05/FICHE_S5-A06_Atelier_5eme.pdf",
+    "ficheDocx": "/2027/seq05/FICHE_S5-A06_Atelier_5eme.docx",
+    "ebepPdf": "/2027/seq05/EBEP_S5-A06_Atelier_5eme.pdf"
+  },
+  "s6-a01-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S26",
+    "demarche": "projet",
+    "demarcheLabel": "Démarche de projet",
+    "objectifEleve": "Tu sauras formuler un besoin et répartir les tâches d’une équipe.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Le lancement du projet. L'élève formule le besoin, complète le cahier des charges, répartit les tâches et prépare les revues.",
+    "competences": [
+      "Élaborer un processus de conception avec des tâches identifiées : mobilisé, non évalué ; l'équipe sera évaluée sur le prototype (A05-A06)."
+    ],
+    "titre": "Une salle de classe trop chaude",
+    "question": "Que doit faire notre objet, et comment s'organiser pour le produire ?",
+    "situation": [
+      "À 14 heures, il fait 34 °C dans la salle de classe. Les élèves ont du mal à se concentrer, mais personne ne pense à ouvrir les fenêtres ou à allumer le ventilateur.",
+      "La classe décide de fabriquer un objet qui signale quand il fait trop chaud."
+    ],
+    "etapes": [
+      "À quel besoin répond notre objet ?",
+      "Comment répartir les tâches ?",
+      "Comment vérifier que l'on avance ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A01_Besoin_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A01_Besoin_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A01_Besoin_3eme.pdf"
+  },
+  "s6-a01-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S29",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras nommer les constituants d’un robot et suivre son énergie et ses informations.",
+    "materiel": "Un mBot chargé",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Le demi-tour du mBot. L'élève identifie les constituants, suit l'énergie avec ses formes, traduit le programme et le joue.",
+    "competences": [
+      "Identifier les constituants des chaînes d'énergie et d'information et leur fonction."
+    ],
+    "titre": "Le robot fait demi-tour tout seul",
+    "question": "Que se passe-t-il entre l'obstacle détecté et le demi-tour ?",
+    "situation": [
+      "Le mBot roule vers un mur. Avant de le toucher, il fait demi-tour sans que personne n'intervienne.",
+      "La classe veut comprendre ce qui se passe à l'intérieur du robot."
+    ],
+    "etapes": [
+      "Quel est le rôle de chaque constituant ?",
+      "Sous quelle forme l'énergie entre-t-elle et sort-elle ?",
+      "Que commande le programme ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A01_Anatomie_4eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A01_Anatomie_4eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A01_Anatomie_4eme.pdf"
+  },
+  "s6-a01-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S31",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras écrire un algorithme qu’un autre peut exécuter sans se tromper.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Sans ordinateur. L'élève joue le robot, trace un trajet, découvre la boucle, prédit l'effet d'un changement puis écrit son algorithme.",
+    "competences": [
+      "Écrire et mettre au point un algorithme simple."
+    ],
+    "titre": "Un robot qui ne comprend pas la consigne",
+    "question": "Comment donner des ordres qu'une machine peut suivre ?",
+    "situation": [
+      "La grand-mère d'Émile demande à son robot aspirateur d'aller « dans le coin, là-bas ». Le robot reste immobile.",
+      "Il ne comprend ni les gestes ni les phrases. Il suit seulement des instructions exactes, une par une."
+    ],
+    "etapes": [
+      "Comment le robot suit-il les ordres ?",
+      "La boucle",
+      "Mon algorithme"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A01_Algorithme_5eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A01_Algorithme_5eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A01_Algorithme_5eme.pdf"
+  },
+  "s6-a02-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S27",
+    "demarche": "projet",
+    "demarcheLabel": "Démarche de projet",
+    "objectifEleve": "Tu sauras montrer une solution avec un croquis et un algorithme.",
+    "materiel": "Feuilles blanches, feutres",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Trois solutions dessinées, notées et débattues ; l'algorithme de la solution retenue est complété.",
+    "competences": [
+      "Proposer un ensemble de solutions pour produire un nouvel objet (croquis, algorithme)."
+    ],
+    "titre": "Trois idées pour alerter la classe",
+    "question": "Quelle solution retenir, et comment la montrer ?",
+    "situation": [
+      "Pour signaler qu'il fait trop chaud, Manon propose une sirène, Iosefa un drapeau qui monte et Sione des LED de couleur.",
+      "L'équipe doit retenir une seule idée et expliquer son choix."
+    ],
+    "etapes": [
+      "Trois solutions en croquis",
+      "Choisir ensemble",
+      "L'algorithme"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A02_Solutions_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A02_Solutions_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A02_Solutions_3eme.pdf"
+  },
+  "s6-a02-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S29",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras programmer un robot réel et régler un virage par essais.",
+    "materiel": "Un mBot, un ordinateur avec mBlock",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un virage raté. L'élève lit l'événement déclencheur, prédit, règle la rotation par essais puis réalise un carré.",
+    "competences": [
+      "Réaliser et mettre au point un programme commandant un système réel, avec un événement déclencheur."
+    ],
+    "titre": "Un virage trop grand",
+    "question": "Comment régler un robot réel pour qu'il tourne à 90° ?",
+    "situation": [
+      "Hana programme un virage d'une seconde pour tourner à angle droit. Le robot fait presque un demi-tour et touche le mur.",
+      "Le même programme fonctionnait bien à l'écran, dans la simulation."
+    ],
+    "etapes": [
+      "Que déclenche le programme ?",
+      "Quelle durée donne un virage de 90° ?",
+      "Le carré"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A02_mBlock_4eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A02_mBlock_4eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A02_mBlock_4eme.pdf"
+  },
+  "s6-a02-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S31",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras traduire un algorithme en blocs et utiliser une boucle.",
+    "materiel": "Un ordinateur avec Scratch",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un carré ouvert. L'élève exécute le programme à la main, le monte, prédit l'effet d'un paramètre, puis cherche l'angle d'un triangle.",
+    "competences": [
+      "Exécuter pas à pas, écrire et mettre au point un programme avec une boucle."
+    ],
+    "titre": "Un carré qui reste ouvert",
+    "question": "Comment traduire un algorithme en blocs qui dessinent un carré ?",
+    "situation": [
+      "Ryan veut dessiner un carré avec Scratch. Quand il lance son programme, la figure reste ouverte.",
+      "Il pense que le logiciel s'est trompé. Pourtant, le lutin a exécuté chaque bloc du programme."
+    ],
+    "etapes": [
+      "Que fait le programme ?",
+      "Sur ordinateur",
+      "Comment dessiner un triangle ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A02_Carre_5eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A02_Carre_5eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A02_Carre_5eme.pdf"
+  },
+  "s6-a03-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S27",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras choisir un matériau et son procédé, et justifier ce choix.",
+    "materiel": "Les échantillons de matériaux",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Trois matériaux notés et comparés, dont l'empreinte carbone ; choix, procédé et fiche du matériau.",
+    "competences": [
+      "Choisir un matériau et justifier ce choix et son procédé au regard des contraintes."
+    ],
+    "titre": "Un boîtier pour le signal de chaleur",
+    "question": "Quel matériau choisir, avec quel procédé ?",
+    "situation": [
+      "Le signal sera accroché au mur, près de la porte. Son boîtier doit protéger la carte, durer toute l'année et coûter peu cher.",
+      "L'équipe hésite entre le carton, le contreplaqué et le PLA."
+    ],
+    "etapes": [
+      "Trois matériaux",
+      "Choisir",
+      "Comment présenter le matériau choisi ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A03_Materiau_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A03_Materiau_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A03_Materiau_3eme.pdf"
+  },
+  "s6-a03-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S31",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras programmer un robot qui décide avec deux informations.",
+    "materiel": "Un mBot, un ordinateur avec mBlock",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Un robot indécis. L'élève comprend ET, OU et NON, complète le programme, l'exécute à la main, puis le teste et le corrige.",
+    "competences": [
+      "Programmer un algorithme avec conditions combinées, le tester et le corriger."
+    ],
+    "titre": "Un robot qui s'arrête sans raison",
+    "question": "Comment un robot peut-il décider avec deux informations ?",
+    "situation": [
+      "Le robot doit suivre une ligne noire et s'arrêter devant un obstacle.",
+      "Aux premiers essais, il s'arrête parfois alors qu'il n'y a pas d'obstacle, et il continue d'avancer quand la ligne disparaît."
+    ],
+    "etapes": [
+      "Que veulent dire ET, OU et NON ?",
+      "Quel programme écrire ?",
+      "Le programme fonctionne-t-il sur le robot ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A03_Capteurs_4eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A03_Capteurs_4eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A03_Capteurs_4eme.pdf"
+  },
+  "s6-a03-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S33",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras utiliser une variable et une condition, et prévoir ce que fait le programme.",
+    "materiel": "Un ordinateur avec Scratch",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une spirale. L'élève exécute à la main, comprend la variable, prédit l'effet d'un paramètre, puis ajoute une condition.",
+    "competences": [
+      "Utiliser une variable et une condition dans un programme, et l'exécuter pas à pas."
+    ],
+    "titre": "Un aspirateur qui nettoie en spirale",
+    "question": "Comment faire avancer le robot un peu plus à chaque fois ?",
+    "situation": [
+      "Le robot aspirateur nettoie la pièce en suivant une spirale. À chaque virage, il avance un peu plus loin que la fois d'avant.",
+      "Avec une boucle ordinaire, tous les côtés auraient la même longueur."
+    ],
+    "etapes": [
+      "Comment le programme garde-t-il une valeur ?",
+      "Que se passe-t-il si on change une valeur ?",
+      "Une condition"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A03_Variable_5eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A03_Variable_5eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A03_Variable_5eme.pdf"
+  },
+  "s6-a04-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S28",
+    "demarche": "dirige",
+    "demarcheLabel": "Travail dirigé",
+    "objectifEleve": "Tu sauras choisir une source d’énergie avec un calcul de durée.",
+    "materiel": "Une calculatrice",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "L'élève calcule le besoin énergétique, compare trois sources, choisit et complète la chaîne d'énergie.",
+    "competences": [
+      "Choisir une source d'énergie en argumentant sur les critères."
+    ],
+    "titre": "Un signal sans câble au sol",
+    "question": "Quelle source d'énergie choisir pour notre signal ?",
+    "situation": [
+      "Le signal doit fonctionner de 7 h à 17 h, près de la porte. Aucun câble ne doit passer au sol, pour des raisons de sécurité.",
+      "L'équipe peut utiliser des piles, une batterie, un petit panneau solaire ou une prise de courant."
+    ],
+    "etapes": [
+      "Combien de temps dure chaque source ?",
+      "Comparer",
+      "Quelle est la chaîne d'énergie du signal ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A04_Energie_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A04_Energie_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A04_Energie_3eme.pdf"
+  },
+  "s6-a04-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S32",
+    "demarche": "projet",
+    "demarcheLabel": "Démarche de projet",
+    "objectifEleve": "Tu sauras mesurer la performance d’un robot avec un protocole, puis l’améliorer.",
+    "materiel": "Un mBot, un chronomètre, un mètre ruban",
+    "prerequis": "",
+    "masquerMots": [
+      "Programme (codage)"
+    ],
+    "objectif": "Un désaccord. La classe choisit les instruments, écrit son règlement, court, puis change un réglage et compare.",
+    "competences": [
+      "Choisir les appareils de mesure ; proposer un protocole de test et l'appliquer."
+    ],
+    "titre": "Quel robot est le plus rapide ?",
+    "question": "Comment mesurer et améliorer la performance d'un robot ?",
+    "situation": [
+      "Deux équipes pensent avoir le robot le plus rapide. La première a lancé le sien à la main, la seconde a compté dans sa tête avant de partir.",
+      "Elles n'ont pas suivi les mêmes règles, et leurs résultats ne peuvent pas être comparés."
+    ],
+    "etapes": [
+      "Quel instrument de mesure choisir ?",
+      "Quel règlement proposez-vous ?",
+      "Comment améliorer votre robot ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A04_Defi_4eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A04_Defi_4eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A04_Defi_4eme.pdf"
+  },
+  "s6-a04-5eme": {
+    "anneeClasse": "2027",
+    "semaine": "S33",
+    "demarche": "projet",
+    "demarcheLabel": "Démarche de projet",
+    "objectifEleve": "Tu sauras concevoir un programme, le tester et le corriger.",
+    "materiel": "Un ordinateur avec Scratch, un chronomètre",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Le défi final. L'élève trace un chemin, le découpe, code, teste, note ses erreurs, ajoute une condition et échange son programme.",
+    "competences": [
+      "Concevoir, tester et mettre au point un programme qui répond à un cahier des charges."
+    ],
+    "titre": "Un robot dans un labyrinthe",
+    "question": "Comment concevoir, tester et améliorer un programme ?",
+    "situation": [
+      "Le robot du collège doit aller d'un point A à un point B en passant entre les meubles. On prépare son trajet dans Scratch, avec un lutin.",
+      "Au premier essai, le lutin touche un mur. Il faut comprendre pourquoi et corriger le programme."
+    ],
+    "etapes": [
+      "Quel chemin le lutin doit-il suivre ?",
+      "Le programme respecte-t-il le cahier des charges ?",
+      "Améliorer"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A04_Labyrinthe_5eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A04_Labyrinthe_5eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A04_Labyrinthe_5eme.pdf"
+  },
+  "s6-a05-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S29",
+    "demarche": "projet",
+    "demarcheLabel": "Démarche de projet",
+    "objectifEleve": "Tu sauras assembler un prototype et vérifier chaque fonction.",
+    "materiel": "Une carte micro:bit, sa batterie, un câble",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "L'équipe choisit les constituants, assemble dans l'ordre, programme le seuil et vérifie chaque fonction.",
+    "competences": [
+      "Choisir les constituants et assembler un prototype, vérifier ses fonctions."
+    ],
+    "titre": "Rien ne s'allume",
+    "question": "Comment assembler et vérifier le prototype ?",
+    "situation": [
+      "La carte, la batterie et le câble sont sur la table. L'équipe d'Ana les a branchés sans ordre précis, et rien ne s'allume.",
+      "Elle débranche tout et recommence avec méthode."
+    ],
+    "etapes": [
+      "Quels constituants utiliser ?",
+      "Dans quel ordre assembler ?",
+      "Vérifier"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A05_Prototype_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A05_Prototype_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A05_Prototype_3eme.pdf"
+  },
+  "s6-a05-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S33",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras comparer des sources d’énergie avec des chiffres et en choisir une.",
+    "materiel": "Une calculatrice",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une lampe sans prise. L'élève lit les exigences, suit l'énergie, calcule le coût sur 3 ans de quatre solutions et choisit.",
+    "competences": [
+      "Choisir une source d'énergie et une forme d'énergie pour répondre à un besoin, avec des critères chiffrés."
+    ],
+    "titre": "Éclairer un local sans prise",
+    "question": "Quelle source d'énergie choisir, sans surveillance et à un coût raisonnable ?",
+    "situation": [
+      "Le local à vélos du collège n'a pas de prise de courant. On voudrait y installer une petite lampe LED, allumée deux heures chaque soir.",
+      "Quatre solutions sont proposées pour l'alimenter."
+    ],
+    "etapes": [
+      "Que doit respecter la lampe ?",
+      "Comparer",
+      "Que se passe-t-il s'il y a peu de soleil ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A05_SourceEnergie_4eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A05_SourceEnergie_4eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A05_SourceEnergie_4eme.pdf"
+  },
+  "s6-a06-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S30",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras modéliser un boîtier, le fabriquer et le contrôler.",
+    "materiel": "Un pied à coulisse, la carte",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "L'équipe calcule les cotes, modélise le boîtier, choisit le moyen, fabrique et contrôle.",
+    "competences": [
+      "Modéliser une forme voulue, choisir les moyens et la produire."
+    ],
+    "titre": "Une boîte trop petite pour la carte",
+    "question": "Comment modéliser et produire la forme voulue ?",
+    "situation": [
+      "L'équipe de Kevin a choisi une boîte sans mesurer la carte. La carte force et le couvercle ne ferme pas.",
+      "L'équipe décide de fabriquer un boîtier sur mesure."
+    ],
+    "etapes": [
+      "Quelles dimensions ?",
+      "Comment modéliser et fabriquer le boîtier ?",
+      "Contrôler"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A06_Boitier_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A06_Boitier_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A06_Boitier_3eme.pdf"
+  },
+  "s6-a06-4eme": {
+    "anneeClasse": "2027",
+    "semaine": "S34",
+    "demarche": "tp",
+    "demarcheLabel": "Travaux pratiques",
+    "objectifEleve": "Tu sauras trier et calculer des mesures dans un tableur pour conclure.",
+    "materiel": "Un ordinateur avec un tableur, le fichier de mesures",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Les mesures du défi. L'élève lit la structure, calcule, trie, filtre et interprète le compromis vitesse-précision.",
+    "competences": [
+      "Exploiter des mesures dans un tableur pour comparer des réglages."
+    ],
+    "classeur": {
+      "nom": "Les mesures",
+      "fichier": "/2027/seq06/MESURES_defi.xlsx"
+    },
+    "titre": "Douze mesures à comparer",
+    "question": "Comment un tableur aide-t-il à trouver le meilleur réglage ?",
+    "situation": [
+      "Après le défi, la classe a relevé douze mesures : le temps du parcours et l'écart à la cible, selon la vitesse du robot.",
+      "Dans ce tableau, il est difficile de voir quel réglage est le meilleur."
+    ],
+    "etapes": [
+      "Comment les mesures sont rangées",
+      "Que disent les calculs ?",
+      "Interpréter"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A06_Tableur_4eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A06_Tableur_4eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A06_Tableur_4eme.pdf"
+  },
+  "s6-a07-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S31",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras valider un objet par une simulation, puis par une mesure.",
+    "materiel": "Le fichier de simulation, deux appuis, une masse",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "L'équipe simule la flexion, cherche la limite, propose un protocole, mesure le réel, puis teste la portée du signal.",
+    "competences": [
+      "Valider la tenue mécanique par simulation et protocole, et les performances par un protocole mesuré."
+    ],
+    "classeur": {
+      "nom": "La simulation",
+      "fichier": "/2027/seq06/SIMULATION_flexion.xlsx"
+    },
+    "titre": "Une étagère qui ne doit pas plier",
+    "question": "Comment prouver que l'étagère et le signal respectent le cahier des charges ?",
+    "situation": [
+      "Le signal est posé sur une petite étagère qui porte 200 g.",
+      "Le cahier des charges impose une limite : au milieu, l'étagère doit descendre de moins de 1 mm."
+    ],
+    "etapes": [
+      "Simuler",
+      "Quel protocole pour mesurer la flèche réelle ?",
+      "Le signal se voit-il d'assez loin ?"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A07_Validation_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A07_Validation_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A07_Validation_3eme.pdf"
+  },
+  "s6-a08-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S33",
+    "demarche": "evaluation",
+    "demarcheLabel": "Synthèse et question type brevet",
+    "objectifEleve": "Tu sauras rendre compte d’un projet et répondre à une question type brevet.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Une revue de projet par équipe, puis la question type brevet sur une lampe de jardin : autonomie, matériau, protocole.",
+    "competences": [
+      "Les trois compétences de la séquence : prototyper (revue), choisir (2), valider (1 et 3)."
+    ],
+    "titre": "Présenter le projet en cinq minutes",
+    "question": "Comment rendre compte du projet et réutiliser la méthode ?",
+    "situation": [
+      "Le prototype fonctionne. Chaque équipe a cinq minutes pour présenter son projet à la classe.",
+      "Ensuite, chacun répond par écrit à une question sur un objet nouveau, avec la même méthode."
+    ],
+    "etapes": [
+      "La revue",
+      "Question type brevet : la lampe de jardin"
+    ],
+    "fichePdf": "/2027/seq06/FICHE_S6-A08_Revue_3eme.pdf",
+    "ficheDocx": "/2027/seq06/FICHE_S6-A08_Revue_3eme.docx",
+    "ebepPdf": "/2027/seq06/EBEP_S6-A08_Revue_3eme.pdf"
+  },
+  "s7-a01-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S34",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras relier une découverte, une innovation et ses effets.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Trois générations d'objets pour écouter. L'élève situe la rupture, relie découverte, innovation et effets, puis débat.",
+    "competences": [
+      "Identifier une innovation de rupture et relier une découverte à ses effets sur la société."
+    ],
+    "titre": "Du disque à la musique en ligne",
+    "question": "Comment une découverte peut-elle changer une société ?",
+    "situation": [
+      "Le grand-père de Paul lui montre un disque de douze chansons. À son époque, on achetait un disque et on l'écoutait pendant des années.",
+      "Paul écoute des millions de titres sur son téléphone, sans acheter de disque."
+    ],
+    "etapes": [
+      "Trois générations",
+      "Quel lien entre une découverte et ses effets ?",
+      "Quels sont les effets positifs et négatifs ?"
+    ],
+    "fichePdf": "/2027/seq07/FICHE_S7-A01_Innovation_3eme.pdf",
+    "ficheDocx": "/2027/seq07/FICHE_S7-A01_Innovation_3eme.docx",
+    "ebepPdf": "/2027/seq07/EBEP_S7-A01_Innovation_3eme.pdf"
+  },
+  "s7-a02-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S35",
+    "demarche": "investigation",
+    "demarcheLabel": "Démarche d'investigation",
+    "objectifEleve": "Tu sauras écrire une demande précise à une IA et vérifier sa réponse.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "Deux réponses différentes. L'élève construit un prompt, compare deux IA, cherche l'origine des écarts et débat sur l'énergie et l'usage.",
+    "competences": [
+      "Argumenter sur les incidences d'un objet technique (IA) sur la société et les contraintes sociétales."
+    ],
+    "titre": "Deux demandes, deux réponses",
+    "question": "Comment bien demander à une IA, et que faut-il vérifier ?",
+    "situation": [
+      "Lina écrit à une IA : « notice ventilateur ». Elle reçoit une page sur un ventilateur de plafond d'hôpital, qui ne correspond pas au sien.",
+      "Son voisin décrit précisément son appareil et ce qu'il cherche. Il obtient la bonne notice."
+    ],
+    "etapes": [
+      "Que contient une demande précise ?",
+      "Deux IA donnent-elles la même réponse ?",
+      "Une IA consomme-t-elle de l'énergie ?"
+    ],
+    "fichePdf": "/2027/seq07/FICHE_S7-A02_IAGenerative_3eme.pdf",
+    "ficheDocx": "/2027/seq07/FICHE_S7-A02_IAGenerative_3eme.docx",
+    "ebepPdf": "/2027/seq07/EBEP_S7-A02_IAGenerative_3eme.pdf"
+  },
+  "s7-a03-3eme": {
+    "anneeClasse": "2027",
+    "semaine": "S35",
+    "demarche": "evaluation",
+    "demarcheLabel": "Synthèse et question type brevet",
+    "objectifEleve": "Tu sauras argumenter sur les effets d’une innovation, comme au brevet.",
+    "materiel": "",
+    "prerequis": "",
+    "masquerMots": [],
+    "objectif": "La fin de l'année. Un jeu pour les mots, puis une question type brevet sur une navette autonome.",
+    "competences": [
+      "Les deux compétences : découverte et innovation (1, 2), argumenter sur les incidences (3)."
+    ],
+    "titre": "Une navette sans conducteur",
+    "question": "Quels effets une innovation a-t-elle sur la société ?",
+    "situation": [
+      "Plusieurs villes testent des navettes qui roulent sans conducteur.",
+      "Certains habitants les trouvent pratiques. D'autres se demandent si elles sont assez sûres."
+    ],
+    "etapes": [
+      "Que sais-tu déjà ?",
+      "Question type brevet : la navette"
+    ],
+    "fichePdf": "/2027/seq07/FICHE_S7-A03_BrevetBlanc_3eme.pdf",
+    "ficheDocx": "/2027/seq07/FICHE_S7-A03_BrevetBlanc_3eme.docx",
+    "ebepPdf": "/2027/seq07/EBEP_S7-A03_BrevetBlanc_3eme.pdf"
   }
 }

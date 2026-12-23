@@ -1,0 +1,21 @@
+---
+code: "S6-A06"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S30"
+phase: "Modéliser"
+titre: "Une boîte trop petite pour la carte"
+question: "Comment modéliser et produire la forme voulue ?"
+objectif: "L'équipe calcule les cotes, modélise le boîtier, choisit le moyen, fabrique et contrôle."
+competences: ["Modéliser une forme voulue, choisir les moyens et la produire."]
+prerequis: ""
+materiel: "Un pied à coulisse, la carte"
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A06_Boitier_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A06_Boitier_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A06_Boitier_3eme.pdf"
+qr: "/qr/s6-a06-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

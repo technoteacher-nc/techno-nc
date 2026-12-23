@@ -1,0 +1,21 @@
+---
+code: "S7-A03"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S35"
+phase: "Représenter"
+titre: "Une navette sans conducteur"
+question: "Quels effets une innovation a-t-elle sur la société ?"
+objectif: "La fin de l'année. Un jeu pour les mots, puis une question type brevet sur une navette autonome."
+competences: ["Les deux compétences : découverte et innovation (1, 2), argumenter sur les incidences (3)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq07"
+seqTitre: "Séquence 07 — INNOVATION ET SOCIÉTÉ"
+fichePdf: "/2027/seq07/FICHE_S7-A03_BrevetBlanc_3eme.pdf"
+ficheDocx: "/2027/seq07/FICHE_S7-A03_BrevetBlanc_3eme.docx"
+ebepPdf: "/2027/seq07/EBEP_S7-A03_BrevetBlanc_3eme.pdf"
+qr: "/qr/s7-a03-3eme.png"
+theme: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+---

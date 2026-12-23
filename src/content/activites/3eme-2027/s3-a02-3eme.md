@@ -1,0 +1,21 @@
+---
+code: "S3-A02"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S11"
+phase: "Analyser"
+titre: "Un routeur en panne à Sydney"
+question: "Comment les messages ont-ils trouvé un autre chemin ?"
+objectif: "Un routeur s'éteint et les messages passent quand même. Six élèves deviennent des routeurs, chacun avec sa seule table, puis découvrent pourquoi il faut les mettre à jour."
+competences: ["Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux, table fournie."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq03"
+seqTitre: "Séquence 03 — RÉSEAUX ET INTERNET"
+fichePdf: "/2027/seq03/FICHE_S3-A02_Routage_3eme.pdf"
+ficheDocx: "/2027/seq03/FICHE_S3-A02_Routage_3eme.docx"
+ebepPdf: "/2027/seq03/EBEP_S3-A02_Routage_3eme.pdf"
+qr: "/qr/s3-a02-3eme.png"
+theme: "Usages et impacts sociétaux du numérique"
+---

@@ -1,0 +1,21 @@
+---
+code: "S3-A04"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S13"
+phase: "Modéliser"
+titre: "L'alarme de la plage n'a pas sonné"
+question: "Que faut-il pour qu'un objet en commande un autre ?"
+objectif: "Une bouée connectée et une alarme muette. L'élève trouve la mauvaise adresse, la corrige dans Filius, complète les deux programmes, puis argumente sur un métier."
+competences: ["Interfacer deux objets communicants ; argumenter sur le rôle du numérique dans un métier."]
+prerequis: ""
+materiel: "Un ordinateur avec Filius"
+annee: "2027"
+seq: "seq03"
+seqTitre: "Séquence 03 — RÉSEAUX ET INTERNET"
+fichePdf: "/2027/seq03/FICHE_S3-A04_ObjetsCommunicants_3eme.pdf"
+ficheDocx: "/2027/seq03/FICHE_S3-A04_ObjetsCommunicants_3eme.docx"
+ebepPdf: "/2027/seq03/EBEP_S3-A04_ObjetsCommunicants_3eme.pdf"
+qr: "/qr/s3-a04-3eme.png"
+theme: "Usages et impacts sociétaux du numérique"
+---

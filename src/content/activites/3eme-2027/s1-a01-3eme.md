@@ -1,0 +1,21 @@
+---
+code: "S1-A01"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S1"
+phase: "Analyser"
+titre: "Une clé USB difficile à brancher"
+question: "Que faut-il améliorer en premier sur cette clé ?"
+objectif: "Un petit agacement que tout le monde connaît. L'élève le mesure, le compare à d'autres gênes, puis décrit une meilleure expérience."
+competences: ["Décrire l'expérience de l'utilisateur d'un objet avec un mode de représentation choisi."]
+prerequis: ""
+materiel: "Une clé USB et une prise"
+annee: "2027"
+seq: "seq01"
+seqTitre: "Séquence 01 — CHOISIR UN OBJET"
+fichePdf: "/2027/seq01/FICHE_S1-A01_ExperienceUtilisateur_3eme.pdf"
+ficheDocx: "/2027/seq01/FICHE_S1-A01_ExperienceUtilisateur_3eme.docx"
+ebepPdf: "/2027/seq01/EBEP_S1-A01_ExperienceUtilisateur_3eme.pdf"
+qr: "/qr/s1-a01-3eme.png"
+theme: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+---

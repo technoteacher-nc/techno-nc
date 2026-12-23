@@ -1,0 +1,21 @@
+---
+code: "S1-A02"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S1"
+phase: "Analyser"
+titre: "Un appareil jeté pour un joint"
+question: "Quel modèle acheter, pour pouvoir le réparer à la prochaine panne ?"
+objectif: "Un appareil jeté pour une bague en caoutchouc. L'élève juge la démontabilité d'un vrai objet, calcule deux indices de réparabilité, puis compare à des exigences."
+competences: ["Évaluer des objets selon des exigences ou des critères : performances, coût, indice de réparabilité."]
+prerequis: ""
+materiel: "Une souris hors d’usage, un tournevis"
+annee: "2027"
+seq: "seq01"
+seqTitre: "Séquence 01 — CHOISIR UN OBJET"
+fichePdf: "/2027/seq01/FICHE_S1-A02_IndiceReparabilite_3eme.pdf"
+ficheDocx: "/2027/seq01/FICHE_S1-A02_IndiceReparabilite_3eme.docx"
+ebepPdf: "/2027/seq01/EBEP_S1-A02_IndiceReparabilite_3eme.pdf"
+qr: "/qr/s1-a02-3eme.png"
+theme: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+---

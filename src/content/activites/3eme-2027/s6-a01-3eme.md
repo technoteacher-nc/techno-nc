@@ -1,0 +1,21 @@
+---
+code: "S6-A01"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S26"
+phase: "Produire"
+titre: "Une salle de classe trop chaude"
+question: "Que doit faire notre objet, et comment s'organiser pour le produire ?"
+objectif: "Le lancement du projet. L'élève formule le besoin, complète le cahier des charges, répartit les tâches et prépare les revues."
+competences: ["Élaborer un processus de conception avec des tâches identifiées : mobilisé, non évalué ; l'équipe sera évaluée sur le prototype (A05-A06)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A01_Besoin_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A01_Besoin_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A01_Besoin_3eme.pdf"
+qr: "/qr/s6-a01-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

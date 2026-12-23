@@ -1,0 +1,104 @@
+{
+  "seq02-5eme": {
+    "titre": "Compléter une chaîne d'énergie",
+    "quand": "un objet fonctionne avec de l'énergie, et on te demande de suivre son chemin.",
+    "activite": "s2-a07-5eme",
+    "pdf": "/2027/seq02/METHODE_5eme_S2.pdf"
+  },
+  "seq03-5eme": {
+    "titre": "Représenter un réseau par un schéma",
+    "quand": "on te décrit des appareils et leurs câbles, et tu dois montrer comment ils sont connectés.",
+    "activite": "s3-a04-5eme",
+    "pdf": "/2027/seq03/METHODE_5eme_S3.pdf"
+  },
+  "seq04-5eme": {
+    "titre": "Justifier une réponse",
+    "quand": "une question demande « pourquoi », « explique » ou « justifie ».",
+    "activite": "s4-a01-5eme",
+    "pdf": "/2027/seq04/METHODE_5eme_S4.pdf"
+  },
+  "seq05-5eme": {
+    "titre": "Tracer un plan à l'échelle 1/100",
+    "quand": "tu dois représenter une pièce trop grande pour ta feuille.",
+    "activite": "s5-a02-5eme",
+    "pdf": "/2027/seq05/METHODE_5eme_S5.pdf"
+  },
+  "seq06-5eme": {
+    "titre": "Exécuter un programme à la main",
+    "quand": "tu veux savoir ce que fait un programme sans ordinateur, ou trouver une erreur.",
+    "activite": "s6-a02-5eme",
+    "pdf": "/2027/seq06/METHODE_5eme_S6.pdf"
+  },
+  "seq02-4eme": {
+    "titre": "Représenter un système par ses deux chaînes",
+    "quand": "un objet mesure ou reçoit un ordre, puis agit.",
+    "activite": "s2-a02-4eme",
+    "pdf": "/2027/seq02/METHODE_4eme_S2.pdf"
+  },
+  "seq03-4eme": {
+    "titre": "Choisir une adresse IP",
+    "quand": "tu ajoutes un appareil dans un réseau qui existe déjà.",
+    "activite": "s3-a02-4eme",
+    "pdf": "/2027/seq03/METHODE_4eme_S3.pdf"
+  },
+  "seq04-4eme": {
+    "titre": "Rédiger une réponse avec une preuve",
+    "quand": "on te demande un avis sur un document : message, site, photo.",
+    "activite": null,
+    "pdf": "/2027/seq04/METHODE_4eme_S4.pdf"
+  },
+  "seq05-4eme": {
+    "titre": "Écrire un protocole de test",
+    "quand": "tu dois vérifier un objet, et quelqu'un d'autre doit pouvoir refaire ton test.",
+    "activite": "s5-a05-4eme",
+    "pdf": "/2027/seq05/METHODE_4eme_S5.pdf"
+  },
+  "seq06-4eme": {
+    "titre": "Passer d'une phrase à un programme",
+    "quand": "on décrit en français ce que doit faire un système.",
+    "activite": "s6-a03-4eme",
+    "pdf": "/2027/seq06/METHODE_4eme_S6.pdf"
+  },
+  "seq01-3eme": {
+    "titre": "Rédiger un choix argumenté",
+    "quand": "une question demande de choisir un objet et de justifier.",
+    "activite": "s1-a03-3eme",
+    "pdf": "/2027/seq01/METHODE_3eme_S1.pdf"
+  },
+  "seq02-3eme": {
+    "titre": "Représenter et interpréter des mesures",
+    "quand": "un capteur a donné une série de valeurs.",
+    "activite": "s2-a04-3eme",
+    "pdf": "/2027/seq02/METHODE_3eme_S2.pdf"
+  },
+  "seq03-3eme": {
+    "titre": "Décrire un trajet dans un réseau",
+    "quand": "tu dois expliquer par où passe une information.",
+    "activite": "s3-a02-3eme",
+    "pdf": "/2027/seq03/METHODE_3eme_S3.pdf"
+  },
+  "seq04-3eme": {
+    "titre": "Écrire un algorithme avec deux conditions",
+    "quand": "une décision en entraîne une autre.",
+    "activite": "s4-a02-3eme",
+    "pdf": "/2027/seq04/METHODE_3eme_S4.pdf"
+  },
+  "seq05-3eme": {
+    "titre": "Formuler une hypothèse et la tester",
+    "quand": "un objet ne fonctionne plus et tu ne sais pas pourquoi.",
+    "activite": "s5-a02-3eme",
+    "pdf": "/2027/seq05/METHODE_3eme_S5.pdf"
+  },
+  "seq06-3eme": {
+    "titre": "Mesurer, puis conclure",
+    "quand": "tu dois prouver qu'un objet respecte son cahier des charges.",
+    "activite": "s6-a07-3eme",
+    "pdf": "/2027/seq06/METHODE_3eme_S6.pdf"
+  },
+  "seq07-3eme": {
+    "titre": "Rédiger un argumentaire",
+    "quand": "on te demande de discuter les effets d'une innovation.",
+    "activite": "s7-a03-3eme",
+    "pdf": "/2027/seq07/METHODE_3eme_S7.pdf"
+  }
+}

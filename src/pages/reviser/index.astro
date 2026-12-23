@@ -30,7 +30,7 @@ const urlPage = new URL(u('/reviser/'), Astro.site).href;
 const donneesLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: 'Quiz de révision — Technologie cycle 4',
+  name: 'Quiz de révision, Technologie cycle 4',
   url: urlPage,
   itemListElement: donnees.quiz.map((q, i) => ({
     '@type': 'ListItem', position: i + 1, name: q.titre,
@@ -38,7 +38,7 @@ const donneesLd = {
 };
 ---
 <Base
-  titre="Réviser — quiz de Technologie"
+  titre="Réviser avec les quiz de Technologie"
   description={`${donnees.quiz.length} quiz d'entraînement, ${total} questions, une séquence par quiz. Sans compte, correction immédiate.`}>
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />

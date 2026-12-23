@@ -54,7 +54,7 @@ const urlPage = new URL(u('/ressources/lexique/'), Astro.site).href;
 const donneesLd = {
   '@context': 'https://schema.org',
   '@type': 'DefinedTermSet',
-  name: 'Lexique de Technologie — Cycle 4 & Brevet',
+  name: 'Lexique de Technologie, cycle 4 et brevet',
   url: urlPage,
   inLanguage: 'fr',
   hasDefinedTerm: [
@@ -68,7 +68,7 @@ const donneesLd = {
 };
 ---
 <Base
-  titre="Lexique & consolidation — Technologie cycle 4"
+  titre="Lexique & consolidation, Technologie cycle 4"
   description="Le vocabulaire de Technologie du cycle 4 et du Brevet, plus les notions de maths et de physique-chimie utiles aux activités : unités, conversions, échelles.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
@@ -138,7 +138,7 @@ const donneesLd = {
 
   <!-- ---------- consolidation maths / physique-chimie ---------- -->
   <h2 class="lex-bandeau lex-bandeau--conso" id="consolidation">
-    Consolidation — maths &amp; physique-chimie<span>{nbNotions} notions · les bases à maîtriser</span>
+    Consolidation : maths &amp; physique-chimie<span>{nbNotions} notions · les bases à maîtriser</span>
   </h2>
   <p class="conso-intro">
     Ce ne sont pas des leçons d'une autre matière : ce sont les points précis sur
@@ -159,7 +159,7 @@ const donneesLd = {
           <p class="conso-chapeau">{b.intro}</p>
           {b.schema && (
             <figure class="conso-schema">
-              <img src={u(b.schema)} alt={`Schéma — ${b.titre}`} loading="lazy" {...dimensionsPng(b.schema)} />
+              <img src={u(b.schema)} alt={`Schéma : ${b.titre}`} loading="lazy" {...dimensionsPng(b.schema)} />
             </figure>
           )}
           <ul class="conso-liste">

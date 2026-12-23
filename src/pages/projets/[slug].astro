@@ -36,7 +36,7 @@ const synthese = synthesesSequence.find(s => s.cle === 'projet-' + projet.slug);
 const donneesLd = {
   '@context': 'https://schema.org',
   '@type': 'LearningResource',
-  name: `${projet.titre} — projet ${projet.niveauLabel}`,
+  name: `${projet.titre}, projet ${projet.niveauLabel}`,
   description: projet.resume,
   url: urlPage,
   inLanguage: 'fr',
@@ -48,7 +48,7 @@ const donneesLd = {
 };
 ---
 <Base
-  titre={`${projet.titre} — projet ${projet.niveauLabel}`}
+  titre={`${projet.titre}, projet ${projet.niveauLabel}`}
   description={projet.resume.slice(0, 155)}>
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
@@ -107,11 +107,11 @@ const donneesLd = {
             {a.fichePdf && (
               <p class="proj-fiche">
                 <a class="btn btn--fiche" href={u(a.fichePdf)} download>
-                  Fiche élève — PDF à imprimer
+                  Fiche élève (PDF à imprimer)
                 </a>
                 {a.ebepPdf && (
                   <a class="btn" href={u(a.ebepPdf)} download>
-                    Version adaptée — 1 page
+                    Version adaptée (1 page)
                   </a>
                 )}
               </p>

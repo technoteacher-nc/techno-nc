@@ -1,0 +1,21 @@
+---
+code: "S3-A05"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S14"
+phase: "Représenter"
+titre: "Une radio envoyée à l'hôpital"
+question: "Comment être sûr que la bonne image arrive, sans être vue ni changée ?"
+objectif: "La fin de la séquence 03. Un jeu pour retrouver les mots, puis une question type brevet sur une radio envoyée à l'hôpital."
+competences: ["Représenter la circulation d'une information et justifier le routage (1 et 2), choisir une adresse pour un objet (3), argumenter (4)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq03"
+seqTitre: "Séquence 03 — RÉSEAUX ET INTERNET"
+fichePdf: "/2027/seq03/FICHE_S3-A05_SyntheseBrevet_3eme.pdf"
+ficheDocx: "/2027/seq03/FICHE_S3-A05_SyntheseBrevet_3eme.docx"
+ebepPdf: "/2027/seq03/EBEP_S3-A05_SyntheseBrevet_3eme.pdf"
+qr: "/qr/s3-a05-3eme.png"
+theme: "Usages et impacts sociétaux du numérique"
+---

@@ -119,7 +119,7 @@ for (const b of blocs) {
     case 'definition':
       return (
         <section class="fl-bloc fl-definition">
-          <h4>Définition — {b.label}</h4>
+          <h4>Définition : {b.label}</h4>
           <textarea class="fl-zone" rows={Math.max(2, b.n)} data-champ={id()}
                     aria-label={`Définition de ${b.label}`}></textarea>
         </section>
@@ -129,7 +129,7 @@ for (const b of blocs) {
       return (
         <section class="fl-bloc fl-dessin">
           <p class="fl-dessin-note">
-            {b.label || 'Zone de dessin'} — à faire sur la fiche papier ou dans le logiciel.
+            {b.label || 'Zone de dessin'} : à faire sur la fiche papier ou dans le logiciel.
           </p>
           <textarea class="fl-zone" rows="3" data-champ={id()}
                     aria-label="Décris ce que tu as dessiné"
@@ -192,7 +192,7 @@ for (const b of blocs) {
     case 'bilan':
       return (
         <section class="fl-bloc fl-bilan" data-partie="Bilan">
-          <h4>Bilan — ce que je retiens</h4>
+          <h4>Bilan : ce que je retiens</h4>
           <ul>
             {b.lignes.map(segs => (
               <li>

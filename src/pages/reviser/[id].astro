@@ -50,7 +50,7 @@ function renvoi(act) {
 const questions = quiz.questions.map(q => ({ ...q, renvoi: renvoi(q.act) }));
 ---
 <Base
-  titre={`${quiz.titre} — quiz de révision`}
+  titre={`${quiz.titre}, quiz de révision`}
   description={`${quiz.questions.length} questions pour réviser : ${quiz.sous}`}>
 
   <nav class="fil" aria-label="Fil d'Ariane">
@@ -194,7 +194,7 @@ const questions = quiz.questions.map(q => ({ ...q, renvoi: renvoi(q.act) }));
       // est la coche, qui est aussi ce que le surlignage vert accompagne.
       elVerdict.textContent = juste
         ? 'Juste.'
-        : 'Ce n\'est pas ça — la bonne réponse est celle marquée ✓.';
+        : 'Ce n\'est pas ça. La bonne réponse est marquée ✓.';
       elVerdict.classList.add(juste ? 'quiz-verdict--juste' : 'quiz-verdict--faux');
       elVerdict.hidden = false;
 

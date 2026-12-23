@@ -1,0 +1,21 @@
+---
+code: "S6-A08"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S33"
+phase: "Représenter"
+titre: "Présenter le projet en cinq minutes"
+question: "Comment rendre compte du projet et réutiliser la méthode ?"
+objectif: "Une revue de projet par équipe, puis la question type brevet sur une lampe de jardin : autonomie, matériau, protocole."
+competences: ["Les trois compétences de la séquence : prototyper (revue), choisir (2), valider (1 et 3)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A08_Revue_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A08_Revue_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A08_Revue_3eme.pdf"
+qr: "/qr/s6-a08-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

@@ -1,0 +1,21 @@
+---
+code: "S5-A03"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S23"
+phase: "Modéliser"
+titre: "Une trappe de piles à remplacer"
+question: "Comment fabriquer une pièce qui remplace la trappe ?"
+objectif: "Une pièce qui n'existe plus. L'élève mesure, calcule un jeu, ordonne les opérations, fabrique la trappe et la contrôle."
+competences: ["Réaliser une pièce sur mesure pour réparer un objet."]
+prerequis: ""
+materiel: "Un pied à coulisse"
+annee: "2027"
+seq: "seq05"
+seqTitre: "Séquence 05 — DÉPANNER ET RÉPARER"
+fichePdf: "/2027/seq05/FICHE_S5-A03_Piece_3eme.pdf"
+ficheDocx: "/2027/seq05/FICHE_S5-A03_Piece_3eme.docx"
+ebepPdf: "/2027/seq05/EBEP_S5-A03_Piece_3eme.pdf"
+qr: "/qr/s5-a03-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

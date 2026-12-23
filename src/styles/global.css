@@ -1944,3 +1944,12 @@ main > .hero:first-child, .fil:has(+ .hero) { margin-top: -1px; }
 .simu-tag { color: var(--encre); }
 .simu-tag:not(.simu-tag--install) { background: var(--calque); }
 .etape:not(.etape--ici) { background: rgba(15, 37, 56, .18); }
+
+/* La page « Méthode » de la séquence, sur la page d'activité. */
+.methode {
+  margin: 2rem 0 0; padding: 1.2rem 1.5rem 1.35rem;
+  background: var(--th-pale); border-radius: 14px;
+}
+.methode p { margin: .4rem 0 .9rem; max-width: var(--mesure); }
+.methode .methode-titre { margin: .2rem 0 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+@media (min-width: 52rem) { .methode { max-width: calc(100% - 17.5rem - 2.75rem); } }

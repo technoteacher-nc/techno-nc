@@ -1,0 +1,21 @@
+---
+code: "S7-A02"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S35"
+phase: "Analyser"
+titre: "Deux demandes, deux réponses"
+question: "Comment bien demander à une IA, et que faut-il vérifier ?"
+objectif: "Deux réponses différentes. L'élève construit un prompt, compare deux IA, cherche l'origine des écarts et débat sur l'énergie et l'usage."
+competences: ["Argumenter sur les incidences d'un objet technique (IA) sur la société et les contraintes sociétales."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq07"
+seqTitre: "Séquence 07 — INNOVATION ET SOCIÉTÉ"
+fichePdf: "/2027/seq07/FICHE_S7-A02_IAGenerative_3eme.pdf"
+ficheDocx: "/2027/seq07/FICHE_S7-A02_IAGenerative_3eme.docx"
+ebepPdf: "/2027/seq07/EBEP_S7-A02_IAGenerative_3eme.pdf"
+qr: "/qr/s7-a02-3eme.png"
+theme: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+---

@@ -69,7 +69,7 @@ export const consolidation: BlocConsolidation[] = [
       {
         nom: 'Aire (surface)', symbole: 'm², cm²',
         def: 'Ce que couvre une figure plate. Pour un rectangle : longueur × largeur. Les deux mesures doivent être dans la MÊME unité avant de multiplier.',
-        repere: 'Une chambre de 3 m × 3 m fait 9 m² — le minimum réglementaire.',
+        repere: 'Une chambre de 3 m × 3 m fait 9 m², le minimum réglementaire.',
         activites: ['s5-a01-5eme', 's5-a02-5eme', 's5-a03-5eme'],
       },
       {
@@ -336,6 +336,6 @@ export const conversions: TableauConversion[] = [
       '1 kWh = 1 000 Wh',
       'Une LED de 8 W allumée 10 h consomme 80 Wh',
     ],
-    piege: 'Le watt (W) est une PUISSANCE — ce que l’appareil demande à l’instant. Le wattheure (Wh) est une ÉNERGIE — ce qu’il a consommé au total. Ce ne sont pas les mêmes grandeurs.',
+    piege: 'Le watt (W) est une PUISSANCE : ce que l’appareil demande à l’instant. Le wattheure (Wh) est une ÉNERGIE : ce qu’il a consommé au total. Ce ne sont pas les mêmes grandeurs.',
   },
 ];

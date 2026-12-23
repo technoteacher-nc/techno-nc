@@ -30,7 +30,7 @@ const activites = (tuto.lienActivites || [])
   .map(id => acts.find(a => a.id === id))
   .filter(Boolean);
 ---
-<Base titre={`Tuto ${tuto.logiciel} — ${tuto.titre}`} description={tuto.resume}>
+<Base titre={`Tuto ${tuto.logiciel} : ${tuto.titre}`} description={tuto.resume}>
 
   <nav class="fil" aria-label="Fil d'Ariane">
     <a href={u('/')}>Accueil</a> / <a href={u('/ressources')}>Ressources</a> / <a href={u('/ressources/tutos')}>Tutos</a> / {tuto.logiciel}
@@ -116,7 +116,7 @@ const activites = (tuto.lienActivites || [])
       <h2 class="bloc-titre">Tu t'en serviras pour</h2>
       <ul>
         {activites.map(a => (
-          <li><a href={u(`/${a.data.annee}/${a.data.seq}/${a.id}`)}>{a.data.code} {a.data.niveauLabel} — {a.data.titre}</a></li>
+          <li><a href={u(`/${a.data.annee}/${a.data.seq}/${a.id}`)}>{a.data.code} {a.data.niveauLabel} : {a.data.titre}</a></li>
         ))}
       </ul>
     </section>

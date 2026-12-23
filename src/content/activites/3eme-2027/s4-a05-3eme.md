@@ -1,0 +1,21 @@
+---
+code: "S4-A05"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S19"
+phase: "Analyser"
+titre: "Une balle confondue avec une pomme"
+question: "Pourquoi le modèle se trompe-t-il ?"
+objectif: "Un tri automatique qui se trompe. L'élève lit un jeu d'entraînement, entraîne son modèle, trouve son biais, le corrige et s'en sert dans une règle."
+competences: ["Représenter les données d'un OST (les images d'entraînement, partie 1) ; programmer un système réel avec une IHM. Entraîner un modèle d'IA et détecter ses biais est travaillé ici."]
+prerequis: ""
+materiel: "Un ordinateur avec une webcam"
+annee: "2027"
+seq: "seq04"
+seqTitre: "Séquence 04 — PROGRAMMER UN ROBOT"
+fichePdf: "/2027/seq04/FICHE_S4-A05_ModeleIA_3eme.pdf"
+ficheDocx: "/2027/seq04/FICHE_S4-A05_ModeleIA_3eme.docx"
+ebepPdf: "/2027/seq04/EBEP_S4-A05_ModeleIA_3eme.pdf"
+qr: "/qr/s4-a05-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

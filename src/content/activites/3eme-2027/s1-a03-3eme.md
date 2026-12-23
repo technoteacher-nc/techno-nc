@@ -1,0 +1,21 @@
+---
+code: "S1-A03"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S2"
+phase: "Représenter"
+titre: "Une île sans réseau électrique"
+question: "Quelle installation choisir, et comment justifier ce choix ?"
+objectif: "Un gîte sans réseau électrique, trois vendeurs. L'élève écarte l'objet qui ne suffit pas, compare les autres avec des coefficients, puis défend une installation."
+competences: ["Choisir un objet et argumenter ce choix avec son cycle de vie et les trois piliers du développement durable."]
+prerequis: ""
+materiel: "Une calculatrice"
+annee: "2027"
+seq: "seq01"
+seqTitre: "Séquence 01 — CHOISIR UN OBJET"
+fichePdf: "/2027/seq01/FICHE_S1-A03_AnalyseMulticritere_3eme.pdf"
+ficheDocx: "/2027/seq01/FICHE_S1-A03_AnalyseMulticritere_3eme.docx"
+ebepPdf: "/2027/seq01/EBEP_S1-A03_AnalyseMulticritere_3eme.pdf"
+qr: "/qr/s1-a03-3eme.png"
+theme: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+---

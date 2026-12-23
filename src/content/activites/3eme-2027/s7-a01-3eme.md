@@ -1,0 +1,21 @@
+---
+code: "S7-A01"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S34"
+phase: "Analyser"
+titre: "Du disque à la musique en ligne"
+question: "Comment une découverte peut-elle changer une société ?"
+objectif: "Trois générations d'objets pour écouter. L'élève situe la rupture, relie découverte, innovation et effets, puis débat."
+competences: ["Identifier une innovation de rupture et relier une découverte à ses effets sur la société."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq07"
+seqTitre: "Séquence 07 — INNOVATION ET SOCIÉTÉ"
+fichePdf: "/2027/seq07/FICHE_S7-A01_Innovation_3eme.pdf"
+ficheDocx: "/2027/seq07/FICHE_S7-A01_Innovation_3eme.docx"
+ebepPdf: "/2027/seq07/EBEP_S7-A01_Innovation_3eme.pdf"
+qr: "/qr/s7-a01-3eme.png"
+theme: "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser"
+---

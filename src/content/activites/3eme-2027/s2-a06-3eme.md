@@ -1,0 +1,21 @@
+---
+code: "S2-A06"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S9"
+phase: "Représenter"
+titre: "Le moteur de la navette s'arrête"
+question: "Pourquoi le moteur s'est-il arrêté tout seul ?"
+objectif: "La fin de la séquence 02. Un jeu pour retrouver les mots, puis une question type brevet sur un objet jamais vu."
+competences: ["Représenter la chaîne d'énergie, associer une grandeur à une donnée (3), caractériser la chaîne d'information (4)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq02"
+seqTitre: "Séquence 02 — LES CHAÎNES DU DRONE"
+fichePdf: "/2027/seq02/FICHE_S2-A06_SyntheseBrevet_3eme.pdf"
+ficheDocx: "/2027/seq02/FICHE_S2-A06_SyntheseBrevet_3eme.docx"
+ebepPdf: "/2027/seq02/EBEP_S2-A06_SyntheseBrevet_3eme.pdf"
+qr: "/qr/s2-a06-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

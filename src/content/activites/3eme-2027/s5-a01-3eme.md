@@ -1,0 +1,21 @@
+---
+code: "S5-A01"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S22"
+phase: "Analyser"
+titre: "La lampe torche ne s'allume plus"
+question: "Quelles causes peuvent expliquer la panne, et comment les vérifier ?"
+objectif: "Une lampe en panne. L'élève liste des causes à partir du circuit, les teste au multimètre, puis joue à cacher et trouver un défaut."
+competences: ["Formuler des hypothèses expliquant un dysfonctionnement."]
+prerequis: ""
+materiel: "Une lampe torche à piles, un multimètre"
+annee: "2027"
+seq: "seq05"
+seqTitre: "Séquence 05 — DÉPANNER ET RÉPARER"
+fichePdf: "/2027/seq05/FICHE_S5-A01_Diagnostic_3eme.pdf"
+ficheDocx: "/2027/seq05/FICHE_S5-A01_Diagnostic_3eme.docx"
+ebepPdf: "/2027/seq05/EBEP_S5-A01_Diagnostic_3eme.pdf"
+qr: "/qr/s5-a01-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

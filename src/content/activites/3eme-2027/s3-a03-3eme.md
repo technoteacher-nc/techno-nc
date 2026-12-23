@@ -1,0 +1,21 @@
+---
+code: "S3-A03"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S12"
+phase: "Analyser"
+titre: "Un message modifié en chemin"
+question: "Comment envoyer un message que personne ne peut lire ni modifier ?"
+objectif: "Une heure de départ lue, puis changée en route. L'élève joue un wifi public, chiffre un message, puis ajoute un contrôle qui trahit la modification."
+competences: ["Justifier la nécessité de garder la confidentialité et l'intégrité des échanges par le chiffrement."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq03"
+seqTitre: "Séquence 03 — RÉSEAUX ET INTERNET"
+fichePdf: "/2027/seq03/FICHE_S3-A03_Chiffrement_3eme.pdf"
+ficheDocx: "/2027/seq03/FICHE_S3-A03_Chiffrement_3eme.docx"
+ebepPdf: "/2027/seq03/EBEP_S3-A03_Chiffrement_3eme.pdf"
+qr: "/qr/s3-a03-3eme.png"
+theme: "Usages et impacts sociétaux du numérique"
+---

@@ -7,6 +7,7 @@ import Frise from '../components/Frise.astro';
 import { getActivites } from '../data/activites';
 import { vueSequence, deuxTemps } from '../data/sequences';
 import donneesQuiz from '../data/quiz.json';
+import methodes from '../data/methodes-2027.json';
 import calendrier from '../data/calendrier.json';
 
 export async function getStaticPaths() {
@@ -48,7 +49,7 @@ const sequences = [...parSeq.entries()]
   }));
 ---
 <Base
-  titre={`${label} — Technologie, Académie Technologique`}
+  titre={`${label} · Technologie, Académie Technologique`}
   description={`Activités de Technologie ${label}, toutes séquences, Collège d'Auteuil.`}>
 
   <section class="hero">
@@ -56,8 +57,8 @@ const sequences = [...parSeq.entries()]
     <p>Choisis ta séquence. Le numéro est le même que sur ta fiche.</p>
     {niveau === '3eme' && (
       <p class="hero-note">
-        La 3ème se construit pour la rentrée 2027 : la séquence 02 est prête,
-        les autres arrivent au fil de l'année.
+        Les sept séquences de l'année sont prêtes. Chacune se termine par une
+        question du même type que celles du brevet.
       </p>
     )}
   </section>
@@ -99,7 +100,7 @@ const sequences = [...parSeq.entries()]
       <ol class="chaine">
         {seq.items.map(a => (
           <li>
-            <a class="maillon" data-phase={a.data.phase} data-slug={a.id} data-semaine={a.data.annee === calendrier.annee ? a.data.semaine : undefined} data-sequence={seq.code} href={`${base}/${a.data.annee}/${a.data.seq}/${a.id}`}>
+            <a class="maillon" data-phase={a.data.phase} data-slug={a.id} data-semaine={(a.data.anneeClasse ?? a.data.annee) === calendrier.annee ? a.data.semaine : undefined} data-sequence={seq.code} href={`${base}/${a.data.annee}/${a.data.seq}/${a.id}`}>
               <span class="num"><span class="hors-ecran">Activité </span>{Number(a.data.code.split('-A')[1])}</span>
               <span class="corps">
                 <span class="titre">{deuxTemps(a.data.titre)[0]}</span>
@@ -109,6 +110,15 @@ const sequences = [...parSeq.entries()]
           </li>
         ))}
       </ol>
+      {methodes[`${seq.code}-${niveau}`] && (
+        <p class="seq-quiz">
+          <a href={base + methodes[`${seq.code}-${niveau}`].pdf} download>
+            Méthode : {methodes[`${seq.code}-${niveau}`].titre.replace(/^./, c => c.toLowerCase())}
+            <span aria-hidden="true">↓</span>
+          </a>
+          <span class="seq-quiz-note">Une page à garder dans ton classeur.</span>
+        </p>
+      )}
       {seq.quiz && (
         <p class="seq-quiz">
           <a href={`${base}/reviser/${seq.quiz}`}>

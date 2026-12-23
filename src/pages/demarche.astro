@@ -34,16 +34,17 @@ const TEINTE = {
   dirige: 'dir',
   tp: 'tp',
   projet: 'proj',
+  evaluation: 'eval',
 };
 
 const EXPLICATION = {
-  investigation: "Tu cherches d'abord, on t'explique après. Tu manipules, tu observes, tu te trompes — et c'est en comparant ce que tu croyais à ce que tu as vu que la notion se met en place.",
+  investigation: "Tu cherches d'abord, on t'explique après. Tu manipules, tu observes, tu te trompes parfois. Tu compares ensuite ce que tu croyais avec ce que tu as vu : c'est ainsi que tu comprends la notion.",
   dirige: "On avance ensemble, pas à pas. La forme du travail est imposée parce que c'est elle qu'il faut apprendre : un croquis coté, un cahier des charges, un tableau de comparaison.",
-  tp: "Tu manipules un logiciel ou un système réel, en suivant un protocole. Ce qui compte, c'est de PROUVER que ça marche : un résultat relevé, pas une impression.",
-  projet: "Tu as une réalisation à mener et des choix à assumer. Personne ne te donne la bonne solution : tu la défends avec tes mesures.",
+  tp: "Tu manipules un logiciel ou un système réel, en suivant un protocole. Tu dois prouver que ça marche avec un résultat relevé.",
+  projet: "Tu réalises un objet et tu fais des choix. Plusieurs solutions sont possibles : tu justifies la tienne avec tes mesures.",
 };
 
-const NIVEAU_CRCN = { 1: 'niveau 1 — découverte', 2: 'niveau 2 — application', 3: 'niveau 3 — autonomie', 4: 'niveau 4 — expertise' };
+const NIVEAU_CRCN = { 1: 'niveau 1, découverte', 2: 'niveau 2, application', 3: 'niveau 3, autonomie', 4: 'niveau 4, expertise' };
 
 const urlPage = new URL(u('/demarche/'), Astro.site).href;
 const donneesLd = {
@@ -56,13 +57,13 @@ const donneesLd = {
 };
 ---
 <Base
-  titre="Comment on travaille en technologie — cycle 4"
+  titre="Comment on travaille en technologie, cycle 4"
   description="Le programme suivi (BO n°9 du 29 février 2024), les séquences de l'année en 5ème et en 4ème, les quatre démarches de travail et ce qui est évalué.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
   <section class="hero">
-    <span class="eyebrow">La méthode, pas les fiches</span>
+    <span class="eyebrow">Cycle 4</span>
     <h1>Comment on <em>travaille</em> en technologie</h1>
     <p>
       Cette page dit ce qu'on fait pendant l'année, dans quel ordre, et pourquoi.
@@ -83,9 +84,9 @@ const donneesLd = {
   <section class="bloc">
     <h2>Les quatre façons de travailler</h2>
     <p class="chapo">
-      Une activité n'est pas l'autre. Le bandeau de couleur, en haut de chaque
-      fiche du tableau plus bas, dit laquelle tu vas vivre — et donc ce qu'on
-      attend de toi.
+      Il y a quatre sortes d'activités. Dans le tableau plus bas, la couleur
+      indique la sorte d'activité, et donc ce qu'on attend de toi. En 3ème, chaque
+      séquence se termine aussi par une question type brevet.
     </p>
     <ul class="demarches">
       {d.demarches.map(dem => (
@@ -101,46 +102,46 @@ const donneesLd = {
   <section class="bloc">
     <h2>Ce qu'il y a dans chaque fiche</h2>
     <p class="chapo">
-      Toutes les fiches sont bâties pareil. Ce n'est pas une coquetterie : tu ne
-      dois jamais avoir à chercher OÙ regarder, seulement à réfléchir.
+      Toutes les fiches sont construites de la même façon. Tu sais donc où
+      regarder, et tu peux te concentrer sur la question.
     </p>
     <ol class="anatomie">
-      <li><b>L'objectif</b> — une phrase, en haut : ce que tu sauras faire à la fin.</li>
-      <li><b>La situation</b> — pourquoi cette question se pose, et où.</li>
-      <li><b>La problématique</b> — la question à laquelle la séance répond.</li>
-      <li><b>Les parties numérotées</b> — une consigne = un geste à faire.</li>
-      <li><b>Le bilan</b> — les phrases à compléter, à recopier dans ton classeur.</li>
-      <li><b>Le vocabulaire</b> — les mots de l'activité, définis dans le <a href={u('/ressources/lexique')}>lexique</a>.</li>
+      <li><b>La situation</b> : quelqu'un a un problème avec un objet, et te demande de l'aide.</li>
+      <li><b>Le problème</b> : la question à laquelle la séance répond. Tu votes avant de commencer.</li>
+      <li><b>Les documents</b> : photos, schémas, tableaux, numérotés. Tu y cherches tes preuves.</li>
+      <li><b>Les parties</b> : leur titre est une question, et chaque consigne demande une seule action.</li>
+      <li><b>Je réponds au problème</b> : ta réponse rédigée, avec la justification.</li>
+      <li><b>Je retiens</b> : l'essentiel, à compléter.</li>
+      <li><b>La page Méthode</b>, une par séquence : un geste montré sur un exemple, que tu refais ensuite.</li>
+      <li><b>Le vocabulaire</b> : les mots de l'activité, définis dans le <a href={u('/ressources/lexique')}>lexique</a>.</li>
     </ol>
     <p class="note">
-      Une seule question par fiche demande une vraie rédaction : celle du bilan.
-      Partout ailleurs, tu coches, tu entoures, tu complètes — et chaque
-      justification commence par une amorce, pour que tu saches quelle forme de
-      réponse est attendue.
+      Tu coches, tu complètes, tu mesures et tu dessines. Quand il faut rédiger,
+      une amorce t'aide à commencer ta phrase. En 3ème, cette aide diminue au fil
+      de l'année, jusqu'aux questions du même type que celles du brevet.
     </p>
   </section>
 
   <section class="bloc">
-    <h2>Personne n'est laissé de côté</h2>
+    <h2>Pour les élèves qui en ont besoin</h2>
     <div class="deux">
       <div>
         <h3>Une version adaptée pour chaque activité</h3>
         <p>
           Les {d.chiffres.ebep} activités ont leur <b>version adaptée</b> : une
-          seule page, aucune rédaction, deux temps — « je fais », puis
+          seule page, aucune rédaction, et deux temps : « je fais », puis
           « j'entoure ». Le contenu travaillé est le même, l'exigence d'écriture
           ne l'est pas. Elle se télécharge depuis la page de l'activité, par tout
           le monde et sans rien demander.
         </p>
       </div>
       <div>
-        <h3>La fiche se remplit aussi en ligne</h3>
+        <h3>La fiche s'écrit aussi à l'ordinateur</h3>
         <p>
-          Chaque activité existe en version remplissable dans le navigateur :
-          mêmes questions, cadres qui s'agrandissent, sauvegarde automatique.
-          Utile si écrire à la main est difficile, si tu as été absent, ou si tu
-          veux relire au propre. Rien n'est envoyé sur Internet : tout reste sur
-          ton appareil.
+          Chaque fiche se télécharge en version Word, à remplir au clavier. Le
+          bouton est en bas de la page de l'activité. Utile si écrire à la main
+          est difficile. Les activités des projets se remplissent aussi
+          directement dans le navigateur, et rien n'est envoyé sur Internet.
         </p>
       </div>
     </div>
@@ -162,17 +163,16 @@ const donneesLd = {
         <p>
           {d.chiffres.quizQuestions} questions de quiz réparties en
           {' '}{d.chiffres.quizSeries} séries, dans <a href={u('/reviser')}>Réviser</a>.
-          Chaque réponse est expliquée, juste ou fausse — et l'ordre des
-          questions change à chaque partie, pour qu'on révise la notion et non
-          la position de la bonne case.
+          Chaque réponse est expliquée, juste ou fausse. L'ordre des
+          questions change à chaque partie.
         </p>
       </div>
       <div>
         <h3>Les évaluations</h3>
         <p>
           Elles sont annoncées à l'avance, portent la mention TRAVAIL INDIVIDUEL,
-          et leur barème est écrit sur le sujet. Elles reprennent exactement ce
-          qui a été travaillé en activité — jamais autre chose.
+          et leur barème est écrit sur le sujet. Elles portent sur ce qui a
+          été travaillé pendant les activités.
         </p>
       </div>
     </div>
@@ -191,9 +191,7 @@ const donneesLd = {
         <h3 class="niveau-titre">{p.niveauLabel}</h3>
         {p.nonEnseigne && (
           <p class="non-enseigne">
-            Niveau <b>non enseigné cette année</b> dans l'établissement. Le projet
-            est prêt, ses fiches et son corrigé sont publiés, mais il n'a jamais
-            été mené en classe.
+            Niveau <b>non enseigné cette année</b> dans l'établissement.
           </p>
         )}
         {p.sequences.map(s => (
@@ -213,7 +211,7 @@ const donneesLd = {
                 {s.activites.map(a => (
                   <tr>
                     <td class="sem">{a.semaine}</td>
-                    <td><b>{a.code}</b> — {a.titre}</td>
+                    <td><b>{a.code}</b> {a.titre}</td>
                     <td><span class={'puce puce--' + TEINTE[a.demarche]}>{a.demarcheLabel}</span></td>
                     <td>{a.objectif}</td>
                   </tr>
@@ -227,7 +225,7 @@ const donneesLd = {
               {s.crcn.length > 0 && (
                 <><dt>Compétences numériques (CRCN)</dt>
                 <dd><ul class="crcn">{s.crcn.map(c => (
-                  <li><b>{c.code}</b> {c.intitule} — <i>{NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)}</i></li>
+                  <li><b>{c.code}</b> {c.intitule} <i>({NIVEAU_CRCN[c.niveauVise] || ('niveau ' + c.niveauVise)})</i></li>
                 ))}</ul></dd></>
               )}
             </dl>
@@ -242,14 +240,14 @@ const donneesLd = {
     <p class="chapo">
       Ce site suit le <b>{d.programme.reference}</b>. Ce n'est pas une collection
       d'idées : les activités s'appuient sur les repères de progressivité du
-      programme, 38 par niveau. Les fiches en ligne en travaillent{' '}
-      {d.programme.couverture.map((c, i) => <>{i > 0 && ' et '}<b>{c.travailles} en {c.label}</b></>)}.
-      Ce qui manque encore est écrit ici, avec la raison.
+      programme, 38 par niveau. Les fiches en travaillent entièrement{' '}
+      {d.programme.couverture.map((c, i) => <>{i > 0 && (i === d.programme.couverture.length - 1 ? ' et ' : ', ')}<b>{c.travailles} en {c.label}</b></>)}.
+      Ceux qui ne le sont qu'en partie sont écrits ici, avec la raison.
     </p>
-    {d.programme.couverture.map(c => (
+    {d.programme.couverture.filter(c => c.manques.length).map(c => (
       <details class="seq">
         <summary>
-          <span class="seq-nom">Ce qui n'est pas encore travaillé en {c.label}</span>
+          <span class="seq-nom">Ce qui n'est travaillé qu'en partie en {c.label}</span>
           <span class="seq-meta">{c.manques.length} repères sur {c.total}</span>
         </summary>
         <ul class="competences">
@@ -260,7 +258,7 @@ const donneesLd = {
     <details class="seq">
       <summary><span class="seq-nom">Les {d.programme.competences.length} compétences de fin de cycle</span></summary>
       <ul class="competences">
-        {d.programme.competences.map(c => <li><b>{c.code}</b> — {c.libelle}</li>)}
+        {d.programme.competences.map(c => <li><b>{c.code}</b> {c.libelle}</li>)}
       </ul>
       <p class="note">
         Texte officiel : <a href={d.programme.url} rel="noopener">{d.programme.reference}</a>.
@@ -317,6 +315,7 @@ const donneesLd = {
   .puce--dir  { color: #8A5A00; }
   .puce--tp   { color: #0A3D8F; }
   .puce--proj { color: #7A2E86; }
+  .puce--eval { color: #9B2C2C; }
 
   .anatomie { max-width: 68ch; padding-left: 1.2rem; }
   .anatomie li { margin: .3rem 0; }

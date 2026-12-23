@@ -1,0 +1,21 @@
+---
+code: "S5-A02"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S22"
+phase: "Représenter"
+titre: "Le ventilateur du CDI ne tourne plus"
+question: "Dans quel ordre dépanner, puis réparer ?"
+objectif: "Un ventilateur muet et un quart d'heure. L'élève lit un arbre de dépannage, dépanne une maquette, puis écrit un protocole de réparation."
+competences: ["Proposer un protocole de dépannage puis de réparation, et le réaliser sur une maquette."]
+prerequis: ""
+materiel: "La maquette avec son moteur"
+annee: "2027"
+seq: "seq05"
+seqTitre: "Séquence 05 — DÉPANNER ET RÉPARER"
+fichePdf: "/2027/seq05/FICHE_S5-A02_Depannage_3eme.pdf"
+ficheDocx: "/2027/seq05/FICHE_S5-A02_Depannage_3eme.docx"
+ebepPdf: "/2027/seq05/EBEP_S5-A02_Depannage_3eme.pdf"
+qr: "/qr/s5-a02-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

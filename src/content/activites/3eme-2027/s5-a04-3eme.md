@@ -1,0 +1,21 @@
+---
+code: "S5-A04"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S25"
+phase: "Représenter"
+titre: "Le grille-pain ne garde plus le pain"
+question: "Que faut-il vérifier, puis réparer ?"
+objectif: "La fin de la séquence 05. Un jeu pour les mots, puis une question type brevet sans amorce sur un appareil en panne."
+competences: ["Les trois compétences de la séquence : hypothèses (1), protocole de réparation (2), pièce sur mesure (3)."]
+prerequis: ""
+materiel: ""
+annee: "2027"
+seq: "seq05"
+seqTitre: "Séquence 05 — DÉPANNER ET RÉPARER"
+fichePdf: "/2027/seq05/FICHE_S5-A04_SyntheseBrevet_3eme.pdf"
+ficheDocx: "/2027/seq05/FICHE_S5-A04_SyntheseBrevet_3eme.docx"
+ebepPdf: "/2027/seq05/EBEP_S5-A04_SyntheseBrevet_3eme.pdf"
+qr: "/qr/s5-a04-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

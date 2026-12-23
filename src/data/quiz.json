@@ -336,7 +336,7 @@
       "Un objet en métal"
      ],
      "bonne": 2,
-     "expli": "Ce qui fait un OST, c'est d'avoir été conçu pour rendre un service — pas sa matière ni sa taille.",
+     "expli": "Ce qui fait un OST, c'est d'avoir été conçu pour rendre un service. Sa matière et sa taille ne comptent pas.",
      "act": "s1-a05-5eme"
     },
     {
@@ -534,7 +534,7 @@
       "elles ont le même prix"
      ],
      "bonne": 2,
-     "expli": "Le besoin — s'éclairer — n'a pas changé en cent cinquante ans ; seule la solution technique a changé.",
+     "expli": "Le besoin (s'éclairer) n'a pas changé en cent cinquante ans ; seule la solution technique a changé.",
      "act": "s2-a05-4eme"
     },
     {
@@ -1326,7 +1326,7 @@
       "À mesurer l'audience"
      ],
      "bonne": 1,
-     "expli": "Les cookies essentiels servent au site lui-même — panier, connexion, langue. Ce sont les seuls qui ne se refusent pas.",
+     "expli": "Les cookies essentiels servent au site lui-même : panier, connexion, langue. Ce sont les seuls qui ne se refusent pas.",
      "act": "s4-a02-4eme"
     }
    ]
@@ -1348,7 +1348,7 @@
       "Le fait qu'on s'en souvienne"
      ],
      "bonne": 1,
-     "expli": "C'est la longueur qui fait exploser le nombre d'essais à tenter — bien plus qu'un chiffre ajouté à la fin.",
+     "expli": "C'est la longueur qui fait exploser le nombre d'essais à tenter, bien plus qu'un chiffre ajouté à la fin.",
      "act": "s4-a01-5eme"
     },
     {
@@ -1425,7 +1425,7 @@
       "À bloquer les publicités"
      ],
      "bonne": 1,
-     "expli": "Le cookie permet au site de te retrouver d'une visite à l'autre — et parfois de te suivre d'un site à l'autre.",
+     "expli": "Le cookie permet au site de te retrouver d'une visite à l'autre, et parfois de te suivre d'un site à l'autre.",
      "act": "s4-a02-5eme"
     },
     {
@@ -1601,7 +1601,7 @@
       "toujours verticales"
      ],
      "bonne": 1,
-     "expli": "En perspective cavalière les fuyantes restent parallèles — c'est ce qui la distingue d'une perspective à point de fuite.",
+     "expli": "En perspective cavalière les fuyantes restent parallèles : c'est ce qui la distingue d'une perspective à point de fuite.",
      "act": "s5-a02-4eme"
     },
     {
@@ -2064,7 +2064,7 @@
    "niveau": "5eme",
    "niveauLabel": "5ème",
    "titre": "Algorithmique — 5ème",
-   "sous": "Instructions, boucles, variables et événements — du débranché à Scratch.",
+   "sous": "Instructions, boucles, variables et événements, du débranché à Scratch.",
    "questions": [
     {
      "q": "Qu'est-ce qu'un algorithme ?",

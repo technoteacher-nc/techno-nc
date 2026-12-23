@@ -1,0 +1,21 @@
+---
+code: "S4-A01"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S16"
+phase: "Analyser"
+titre: "Un robot qui se cogne à la table"
+question: "Que faut-il changer pour qu'il s'arrête avant le choc ?"
+objectif: "Un robot qui cogne. L'élève repère ce que le programme sait, ajoute un capteur, liste les données utilisées et produites, écrit la règle et la teste."
+competences: ["Programmer une nouvelle fonctionnalité : données et évolutions à prévoir ; représenter les données d'un OST."]
+prerequis: ""
+materiel: "Un ordinateur pour deux"
+annee: "2027"
+seq: "seq04"
+seqTitre: "Séquence 04 — PROGRAMMER UN ROBOT"
+fichePdf: "/2027/seq04/FICHE_S4-A01_DonneesCapteur_3eme.pdf"
+ficheDocx: "/2027/seq04/FICHE_S4-A01_DonneesCapteur_3eme.docx"
+ebepPdf: "/2027/seq04/EBEP_S4-A01_DonneesCapteur_3eme.pdf"
+qr: "/qr/s4-a01-3eme.png"
+theme: "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre"
+---

@@ -66,6 +66,20 @@ export const FRISES: Record<string, { titre: string; dates: [string, string][] }
     ['2007', 'Scratch : on assemble des blocs'],
     ['2016', 'La carte micro:bit entre dans les classes'],
   ] },
+  eclairer: { titre: 'S’éclairer à l’électricité', dates: [
+    ['1800', 'La pile de Volta fournit de l’électricité'],
+    ['1879', 'Edison met au point une lampe à filament durable'],
+    ['1899', 'David Misell brevette une lampe torche à piles'],
+    ['1962', 'Nick Holonyak fabrique une LED rouge'],
+    ['2014', 'Prix Nobel de physique pour la LED bleue'],
+  ] },
+  inventions: { titre: 'Des inventions qui ont changé la vie', dates: [
+    ['Vers 1450', 'Gutenberg imprime avec des caractères mobiles'],
+    ['1796', 'Edward Jenner teste la vaccination contre la variole'],
+    ['1876', 'Alexander Graham Bell brevette le téléphone'],
+    ['1947', 'Le premier transistor, aux Bell Labs'],
+    ['1989', 'Tim Berners-Lee imagine le Web au CERN'],
+  ] },
   robot: { titre: 'Les robots', dates: [
     ['Vers 1948', 'Les « tortues » de Grey Walter roulent vers la lumière'],
     ['1961', 'Unimate, premier robot d’usine, chez General Motors'],

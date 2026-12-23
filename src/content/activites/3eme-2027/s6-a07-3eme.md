@@ -1,0 +1,21 @@
+---
+code: "S6-A07"
+niveau: "3eme"
+niveauLabel: "3ème"
+semaine: "S31"
+phase: "Analyser"
+titre: "Une étagère qui ne doit pas plier"
+question: "Comment prouver que l'étagère et le signal respectent le cahier des charges ?"
+objectif: "L'équipe simule la flexion, cherche la limite, propose un protocole, mesure le réel, puis teste la portée du signal."
+competences: ["Valider la tenue mécanique par simulation et protocole, et les performances par un protocole mesuré."]
+prerequis: ""
+materiel: "Le fichier de simulation, deux appuis, une masse"
+annee: "2027"
+seq: "seq06"
+seqTitre: "Séquence 06 — LE PROJET"
+fichePdf: "/2027/seq06/FICHE_S6-A07_Validation_3eme.pdf"
+ficheDocx: "/2027/seq06/FICHE_S6-A07_Validation_3eme.docx"
+ebepPdf: "/2027/seq06/EBEP_S6-A07_Validation_3eme.pdf"
+qr: "/qr/s6-a07-3eme.png"
+theme: "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire"
+---

@@ -37,14 +37,14 @@ const donneesLd = {
 };
 ---
 <Base
-  titre="Académie Technologique — Technologie au collège, Nouvelle-Calédonie"
+  titre="Académie Technologique · Technologie au collège, Nouvelle-Calédonie"
   description="Fiches d'activité de Technologie, cycle 4, programme 2024. Collège d'Auteuil, Nouvelle-Calédonie.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
   <section class="hero">
     <h1>Tu es en quelle classe ?</h1>
-    <p>Retrouve ta fiche, rattrape une séance, vérifie ta correction.</p>
+    <p>Retrouve ta fiche, rattrape une séance, révise avec les quiz.</p>
     <div class="accueil-niveaux">
       {NIVEAUX.map(n => {
         const r = resume(n.id);
@@ -101,7 +101,7 @@ const donneesLd = {
     <ul class="accueil-annee">
       <li><Objet nom="pont" /><span><strong>5ème</strong> Tu dessines une maison, puis tu construis un pont avec une seule feuille de papier.</span></li>
       <li><Objet nom="lampe" /><span><strong>4ème</strong> Tu programmes un robot et tu fabriques un abat-jour qui éclaire sans éblouir.</span></li>
-      <li><Objet nom="enceinte" /><span><strong>3ème</strong> Tu comprends comment marche un drone et tu fabriques un amplificateur de son.</span></li>
+      <li><Objet nom="enceinte" /><span><strong>3ème</strong> Tu répares un drone, tu programmes un robot et tu mènes un projet en équipe.</span></li>
     </ul>
   </section>
 
@@ -129,17 +129,14 @@ const donneesLd = {
       <li>
         <span class="roles-num">3</span>
         <div>
-          <h3>Voir la correction</h3>
-          <!-- « un mot » était ambigu : l'élève pouvait comprendre que le
-               professeur dit un mot à l'oral. C'est un mot de passe, écrit au
-               tableau, et le reste du site l'appelle déjà ainsi. -->
-          <p>En fin de séance, le professeur écrit un <strong>mot de passe</strong> au tableau : il ouvre la correction de l'activité.</p>
+          <h3>Réviser</h3>
+          <p>Une page Méthode par séquence, des <a href={base + '/reviser'}>quiz</a> corrigés tout de suite et le <a href={base + '/ressources/lexique'}>lexique</a>.</p>
         </div>
       </li>
     </ol>
     <p class="roles-note">
-      Tu peux aussi <a href={base + '/mode-demploi'}>remplir une fiche en ligne</a>,
-      surtout pour rattraper à la maison. En classe, on écrit sur le papier.
+      Tu peux aussi écrire ta fiche au clavier : la version Word est en bas de la page
+      de chaque activité. En classe, on écrit sur le papier.
     </p>
   </section>
 

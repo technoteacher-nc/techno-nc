@@ -44,7 +44,7 @@ const u = p => base + p;
 const retour = u(`/${d.annee}/${d.seq}/${act.id}`);
 ---
 <Base
-  titre={`${d.code} ${d.niveauLabel} — ${d.titre}, à remplir en ligne`}
+  titre={`${d.code} ${d.niveauLabel} : ${d.titre}, à remplir en ligne`}
   description={`Remplis l'activité « ${d.titre} » directement en ligne : tes réponses sont enregistrées sur ton appareil, sans compte.`}
   robots="index,follow">
 
@@ -154,7 +154,7 @@ const retour = u(`/${d.annee}/${d.seq}/${act.id}`);
 
       const majProgres = () => {
         progres.hidden = false;
-        progres.textContent = `${remplis()} réponse(s) sur ${champs.length} — enregistré sur cet appareil.`;
+        progres.textContent = `${remplis()} réponse(s) sur ${champs.length}, enregistré sur cet appareil.`;
       };
 
       let horloge;
@@ -167,7 +167,7 @@ const retour = u(`/${d.annee}/${d.seq}/${act.id}`);
         try {
           localStorage.setItem(cle, JSON.stringify(o));
           pastille.dataset.etat = 'ok';
-          etat.innerHTML = 'Enregistré <strong>sur cet appareil</strong> — tu peux fermer la page et revenir.';
+          etat.innerHTML = 'Enregistré <strong>sur cet appareil</strong>. Tu peux fermer la page et revenir.';
         } catch {
           pastille.dataset.etat = 'ko';
           etat.textContent = "Impossible d'enregistrer (navigation privée ?). Imprime ta fiche avant de fermer.";
@@ -347,7 +347,7 @@ Ouvre la bonne activité, puis reprends ton fichier.`);
             if (!note || bloc.nextElementSibling?.classList.contains('fl-note-prof')) continue;
             const p = document.createElement('p');
             p.className = 'fl-note-prof';
-            p.innerHTML = '<strong>À retenir —</strong> ';
+            p.innerHTML = '<strong>À retenir :</strong> ';
             p.append(note);
             bloc.insertAdjacentElement('afterend', p);
           }

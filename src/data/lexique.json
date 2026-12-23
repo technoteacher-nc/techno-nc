@@ -26,7 +26,7 @@
         },
         {
           "mot": "Mémoire vive (RAM)",
-          "def": "La mémoire de travail : elle garde ce qui est ouvert en ce moment. Piège : tout s'y efface à l'extinction — un texte non enregistré est perdu.",
+          "def": "La mémoire de travail : elle garde ce qui est ouvert en ce moment. Piège : tout s'y efface à l'extinction. Un texte non enregistré est perdu.",
           "activites": [
             "s1-a03-5eme",
             "s1-a03-4eme",
@@ -178,7 +178,7 @@
         },
         {
           "mot": "Libre de droits (Creative Commons)",
-          "def": "Une image libre de droits est une image que son auteur autorise à réutiliser, sous certaines conditions. Piège : une image SANS licence indiquée est protégée par défaut — l'absence de mention n'autorise rien.",
+          "def": "Une image libre de droits est une image que son auteur autorise à réutiliser, sous certaines conditions. Piège : une image SANS licence indiquée est protégée par défaut. L'absence de mention n'autorise rien.",
           "activites": [
             "s1-a01-5eme",
             "s1-a01-4eme"
@@ -301,7 +301,7 @@
         },
         {
           "mot": "Panne",
-          "def": "Un objet en panne ne fait plus ce pour quoi il est fait. Attention : en panne ne veut pas dire cassé — un cheveu dans une molette suffit à mettre une souris en panne.",
+          "def": "Un objet en panne ne fait plus ce pour quoi il est fait. Attention : en panne ne veut pas dire cassé : un cheveu dans une molette suffit à mettre une souris en panne.",
           "activites": [
             "s2-a08-5eme",
             "s2-a08-4eme"
@@ -413,7 +413,7 @@
       ]
     },
     {
-      "titre": "La structure interne — Matière, Énergie, Information",
+      "titre": "La structure interne : Matière, Énergie, Information",
       "repere": "MEI",
       "termes": [
         {
@@ -443,7 +443,7 @@
         },
         {
           "mot": "Énergie",
-          "def": "Ce qui fait fonctionner l'objet : sans elle, rien ne bouge, ne chauffe et ne s'allume. Elle existe sous plusieurs formes — électrique (la prise, la pile), mécanique (un mouvement, le vent), thermique (la chaleur), lumineuse (le soleil), chimique (l'essence, la nourriture). Un objet technique fait passer l'énergie d'une forme à une autre : une lampe transforme de l'électricité en lumière, un moteur en mouvement.",
+          "def": "Ce qui fait fonctionner l'objet : sans elle, rien ne bouge, ne chauffe et ne s'allume. Elle existe sous plusieurs formes : électrique (la prise, la pile), mécanique (un mouvement, le vent), thermique (la chaleur), lumineuse (le soleil), chimique (l'essence, la nourriture). Un objet technique fait passer l'énergie d'une forme à une autre : une lampe transforme de l'électricité en lumière, un moteur en mouvement.",
           "activites": [
             "s6-a01-4eme",
             "s6-a01-5eme",
@@ -471,7 +471,7 @@
         },
         {
           "mot": "Information",
-          "def": "Ce qui renseigne ou ce qui commande — et qui ne pèse rien : une valeur, un signal, un message. Dans un objet technique elle suit toujours le même chemin : on l'ACQUIERT avec un capteur, on la TRAITE avec un microcontrôleur, on la COMMUNIQUE par un écran, une LED ou un réseau. Elle change de forme en route : courant électrique dans un câble, lumière dans une fibre, ondes radio dans le Wi-Fi, texte ou image sur un écran.",
+          "def": "Ce qui renseigne ou ce qui commande, et qui ne pèse rien : une valeur, un signal, un message. Dans un objet technique elle suit toujours le même chemin : on l'ACQUIERT avec un capteur, on la TRAITE avec un microcontrôleur, on la COMMUNIQUE par un écran, une LED ou un réseau. Elle change de forme en route : courant électrique dans un câble, lumière dans une fibre, ondes radio dans le Wi-Fi, texte ou image sur un écran.",
           "activites": [
             "s6-a01-4eme",
             "s6-a01-5eme",
@@ -494,7 +494,7 @@
         },
         {
           "mot": "Chaîne d'énergie",
-          "def": "La suite des éléments qui amènent l'énergie jusqu'à l'action voulue — un mouvement, de la chaleur, de la lumière. Quatre étapes : alimenter (la batterie), distribuer (le relais), convertir (le moteur, la lampe), transmettre (les engrenages).",
+          "def": "La suite des éléments qui amènent l'énergie jusqu'à l'action voulue (un mouvement, de la chaleur, de la lumière). Quatre étapes : alimenter (la batterie), distribuer (le relais), convertir (le moteur, la lampe), transmettre (les engrenages).",
           "activites": [
             "s6-a01-4eme",
             "s6-a01-5eme"
@@ -557,7 +557,7 @@
         },
         {
           "mot": "Schéma SysML",
-          "def": "Le schéma des ingénieurs : des blocs nommés (les composants), reliés par des flèches étiquetées avec ce qui circule entre eux — matière, énergie ou information.",
+          "def": "Le schéma des ingénieurs : des blocs nommés (les composants), reliés par des flèches étiquetées avec ce qui circule entre eux : matière, énergie ou information.",
           "activites": [
             "s2-a02-4eme",
             "s2-a03-4eme"
@@ -565,7 +565,7 @@
         },
         {
           "mot": "Objet connecté",
-          "def": "Un objet qui capte une information et agit tout seul, souvent en échangeant avec un réseau. Piège : un objet ÉLECTRIQUE n'est pas forcément connecté — un ventilateur à bouton ne capte rien.",
+          "def": "Un objet qui capte une information et agit tout seul, souvent en échangeant avec un réseau. Piège : un objet ÉLECTRIQUE n'est pas forcément connecté : un ventilateur à bouton ne capte rien.",
           "activites": [
             "s2-a03-5eme",
             "s2-a03-4eme"
@@ -635,7 +635,7 @@
         },
         {
           "mot": "Téléverser",
-          "def": "Envoyer le programme depuis l'ordinateur vers l'objet qui va l'exécuter — la carte du robot, par exemple. Tant qu'on n'a pas téléversé, le robot exécute l'ancien programme.",
+          "def": "Envoyer le programme depuis l'ordinateur vers l'objet qui va l'exécuter, par exemple la carte du robot. Tant qu'on n'a pas téléversé, le robot exécute l'ancien programme.",
           "activites": [
             "s6-a02-4eme",
             "s6-a03-4eme",
@@ -654,7 +654,7 @@
         },
         {
           "mot": "Adresse IP",
-          "def": "Le numéro qui identifie une machine sur un réseau, comme un numéro de maison identifie une maison dans une rue. Elle s'écrit avec QUATRE nombres séparés par des points : 192.168.0.10. Chaque nombre va de 0 à 255, jamais plus. Ces valeurs ne se calculent pas et ne veulent rien dire en elles-mêmes : elles sont attribuées. Dans la salle, les trois premiers nombres (192.168.0) sont les mêmes pour toutes les machines — c'est le RÉSEAU ; seul le dernier change d'une machine à l'autre — c'est LA MACHINE.",
+          "def": "Le numéro qui identifie une machine sur un réseau, comme un numéro de maison identifie une maison dans une rue. Elle s'écrit avec QUATRE nombres séparés par des points : 192.168.0.10. Chaque nombre va de 0 à 255, jamais plus. Ces valeurs ne se calculent pas et ne veulent rien dire en elles-mêmes : elles sont attribuées. Dans la salle, les trois premiers nombres (192.168.0) sont les mêmes pour toutes les machines : ils désignent le RÉSEAU. Seul le dernier change d'une machine à l'autre : il désigne LA MACHINE.",
           "activites": [
             "s3-a01-4eme",
             "s3-a01-5eme",
@@ -796,7 +796,7 @@
       "termes": [
         {
           "mot": "URL",
-          "def": "L'adresse d'une page sur Internet, celle qu'on tape dans la barre du navigateur. Elle se lit par morceaux : https://www.exemple.nc/page — le protocole, le nom du site, le pays, puis la page.",
+          "def": "L'adresse d'une page sur Internet, celle qu'on tape dans la barre du navigateur. Elle se lit par morceaux : https://www.exemple.nc/page contient le protocole, le nom du site, le pays, puis la page.",
           "activites": [
             "s3-a03-5eme",
             "s3-a04-4eme"
@@ -804,7 +804,7 @@
         },
         {
           "mot": "Navigateur",
-          "def": "Le logiciel qui affiche les pages web : Chrome, Firefox, Edge, Safari. Il n'est pas un moteur de recherche — c'est la fenêtre, pas le moteur.",
+          "def": "Le logiciel qui affiche les pages web : Chrome, Firefox, Edge, Safari. Ce n'est pas un moteur de recherche : c'est la fenêtre dans laquelle la page s'affiche.",
           "activites": [
             "s3-a03-5eme",
             "s3-a04-4eme",
@@ -884,7 +884,7 @@
         },
         {
           "mot": "Mot de passe",
-          "def": "La clé qui protège un compte. Ce qui le rend solide est d'abord sa LONGUEUR, pas les caractères bizarres — et il ne sert que pour un seul site.",
+          "def": "La clé qui protège un compte. Ce qui le rend solide est d'abord sa LONGUEUR, pas les caractères bizarres. Il ne sert que pour un seul site.",
           "activites": [
             "s4-a01-5eme",
             "s1-a01-5eme",
@@ -935,7 +935,7 @@
         },
         {
           "mot": "Portée",
-          "def": "La distance entre les deux appuis — et rien d'autre. Ce n'est pas la longueur totale du pont, qui dépasse souvent de ses appuis.",
+          "def": "La distance entre les deux appuis. Ce n'est pas la longueur totale du pont, qui dépasse souvent de ses appuis.",
           "activites": [
             "pont-a4-a01",
             "pont-a4-a03"
@@ -1083,7 +1083,7 @@
         },
         {
           "mot": "Taux d'ajour",
-          "def": "Le pourcentage de la surface qui est percée. Plus il est élevé, plus la lumière passe — et moins la pièce tient.",
+          "def": "Le pourcentage de la surface qui est percée. Plus il est élevé, plus la lumière passe, et moins la pièce tient.",
           "activites": [
             "abat-jour-a02",
             "abat-jour-a06"
