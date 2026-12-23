@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Le même essai pour tous, animation de Technologie</title>
+<meta name="description" content="Teste deux sacs en papier et trouve comment les comparer sans te tromper.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+fieldset{border:1px solid var(--trait);border-radius:6px;margin:0;padding:8px 14px}legend{font:700 22px Rajdhani,system-ui,sans-serif;padding:0 6px}fieldset select{width:100%}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;border-top:1px solid var(--trait);padding-top:8px}.cols ul,.log{margin:4px 0;padding-left:20px}.defi .gros{margin:4px 0;font-size:26px;line-height:1.2}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le même essai pour tous</h1></header>
+<main>
+<p>Deux sacs en papier : lequel est le plus solide ? Lina teste le sac 1, Adam teste le sac 2. Règle leurs essais, puis compare.</p>
+<div class="duo" id="z"></div>
+<label for="n">Nombre d'essais pour chaque sac</label><select id="n"><option>1</option><option>5</option><option>10</option></select>
+<div class="barre"><button id="go" class="plein">Lancer les essais</button></div>
+<table><thead><tr><th>Sac</th><th>Essai</th><th>Il a tenu</th></tr></thead><tbody id="t"></tbody></table>
+<p class="retour" id="r" role="status"></p>
+<h2>Conclus</h2>
+<p>Quand tu penses avoir une preuve, choisis le sac le plus solide.</p>
+<div class="barre" id="c"></div><p class="retour" id="r2" role="status"></p>
+<h2>Quel appareil pour quelle mesure ?</h2>
+<div id="k"></div>
+<div class="defi">À toi : écris le protocole que tu viens d'utiliser. Un camarade doit pouvoir le refaire sans te poser de question.</div>
+<p class="note">Essais simulés. La solidité change un peu d'un sac à l'autre, comme en vrai.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+// Classer des éléments un par un. fam : [nom, indice donné en cas d’erreur] ; items : [texte, numéro de la famille].
+const classer = (z, fam, items, bien) => { let k = 0, juste = 0, pur = true; melange(items); z.className = 'defi';
+  z.innerHTML = '<p class="gros"></p><div class="barre"></div><p class="retour" role="status"></p><div class="cols"></div>'; const [t, b, r, c] = z.children;
+  const montre = () => { t.textContent = k < items.length ? items[k][0] : `${juste} sur ${items.length} du premier coup`; if (k === items.length) { b.textContent = ''; btn(b, 'Recommencer', () => classer(z, fam, items)); } };
+  fam.forEach(([n, aide], i) => { c.insertAdjacentHTML('beforeend', `<div><strong>${n}</strong><ul></ul></div>`); btn(b, n, () => { const x = items[k]; if (x[1] !== i) { pur = false; r.textContent = `Pas « ${n} ». ${aide}`; return; }
+    const li = document.createElement('li'); li.textContent = x[0]; c.children[i].lastChild.appendChild(li); if (pur) juste++; pur = true; k++; r.textContent = 'Oui.'; if (bien) bien(x); montre(); }); }); montre(); };
+const S = [['m', 'Masse dans le sac', ['2 kg', '3 kg', '4 kg', '5 kg']], ['d', 'Durée', ['5 s', '30 s', '60 s']], ['g', 'Geste', ['sac immobile', 'en marchant']]], def = [[0, 0, 0], [2, 2, 1]];
+['Lina, sac 1', 'Adam, sac 2'].forEach((n, i) => { const f = document.createElement('fieldset'); f.innerHTML = `<legend>${n}</legend>` + S.map(([id, t, o], j) => `<label for="${id}${i}">${t}</label><select id="${id}${i}">${o.map((x, k) => `<option value="${k}"${k === def[i][j] ? ' selected' : ''}>${x}</option>`).join('')}</select>`).join(''); $('z').appendChild(f); });
+const fort = alea(0, 1), force = [0, 1].map(i => i === fort ? 4.9 : 3.7); let preuve = false;
+const reg = i => S.map(([id]) => +$(id + i).value);
+$('go').onclick = () => { const n = +$('n').value, R = [0, 1].map(i => { const [m, d, g] = reg(i), charge = (2 + m) * (1 + d * .05) * (g ? 1.2 : 1); let ok = 0; for (let k = 0; k < n; k++) if (force[i] + (Math.random() + Math.random() - 1) * .7 > charge) ok++; return ok; });
+  $('t').innerHTML = R.map((x, i) => `<tr><td>${i + 1}</td><td>${reg(i).map((v, j) => S[j][2][v]).join(', ')}</td><td>${x} fois sur ${n}</td></tr>`).join('');
+  const dif = S.filter((s, j) => reg(0)[j] !== reg(1)[j]).map(s => s[1].toLowerCase()); preuve = false; $('r2').textContent = '';
+  $('r').textContent = dif.length ? `Les deux essais sont différents (${dif.join(', ')}). On ne peut pas comparer les sacs.` : n === 1 ? 'Même essai pour les deux, mais une seule fois. Est-ce que le hasard peut jouer ?' : Math.abs(R[0] - R[1]) < n * .6 ? 'Même essai pour les deux, mais les résultats sont trop proches. Change la masse ou la durée pour les deux sacs.' : (preuve = true, 'Même essai, répété, et un écart net. Tu peux conclure.'); };
+[0, 1].forEach(i => btn($('c'), 'Le sac ' + (i + 1), () => { $('r2').textContent = !preuve ? 'Tu n’as pas encore de preuve. Relis le dernier résultat.' : i === fort ? 'Oui, et tu peux le prouver : même masse, même durée, même geste, plusieurs essais.' : 'Relis le tableau : quel sac a tenu le plus souvent ?'; }));
+classer($('k'), [['Thermomètre', 'Il mesure une température.'], ['Dynamomètre', 'Il mesure une force, en newtons.'], ['Sonomètre', 'Il mesure un niveau sonore, en décibels.'], ['Multimètre', 'Il mesure une grandeur électrique.'], ['Mètre ruban', 'Il mesure une longueur.']], [['La température de l’eau dans une gourde isotherme', 0], ['La force pour tirer un tiroir', 1], ['Le bruit d’un ventilateur', 2], ['La tension d’une pile', 3], ['La distance parcourue par un avion en papier', 4]]);
+</script>
+</body>
+</html>

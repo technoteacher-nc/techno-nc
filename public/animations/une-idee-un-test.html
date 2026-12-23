@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Une idée, un test, animation de Technologie</title>
+<meta name="description" content="Une enceinte reste muette : vérifie une idée à la fois et prouve la panne.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#B0452B;--th-pale:#FBEDE9}
+.enc{max-width:420px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;border-top:1px solid var(--trait);padding-top:8px}.cols ul,.log{margin:4px 0;padding-left:20px}.defi .gros{margin:4px 0;font-size:26px;line-height:1.2}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Une idée, un test</h1></header>
+<main>
+<p>L'enceinte sans fil du foyer reste muette. Quatre élèves ont quatre idées. Un bon test vérifie une seule idée à la fois.</p>
+<svg class="enc" viewBox="0 0 400 150" role="img" aria-label="Un téléphone, une enceinte et son chargeur"><g id="s"></g></svg>
+<h2>1. Trouve la panne et prouve-le</h2>
+<p>Choisis tes tests, lis les résultats, puis conclus. Essaie d'y arriver avec le moins de tests possible.</p>
+<div id="e"></div>
+<h2>2. Et si on change tout d'un coup ?</h2>
+<p>Nolan prend un autre téléphone, un autre morceau et branche le chargeur, tout en même temps.</p>
+<div class="barre"><button id="tout">Faire l'essai de Nolan</button></div>
+<div class="defi" id="n" hidden><p><strong>La musique joue.</strong> Que répond Nolan si on lui demande quelle était la panne ?</p><div class="barre" id="nr"></div><p class="retour" id="r" role="status"></p></div>
+<h2>3. Quel test pour quelle idée ?</h2>
+<p>Autres objets, même méthode. Choisis le test qui vérifie l'idée, et rien d'autre.</p>
+<div class="defi"><p class="gros" id="q"></p><div class="barre" id="t"></div><p class="retour" id="r3" role="status"></p></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+// Enquête : une cause est tirée au sort. tests : [geste, i => résultat pour la cause i, texte si vrai, texte si faux]. On ne valide que ce qui est prouvé.
+const enquete = (z, causes, tests) => { const f = alea(0, causes.length - 1), vus = new Set(); let fini = false; z.className = 'defi';
+  z.innerHTML = '<div class="barre"></div><ul class="log"></ul><p><strong>Ta conclusion :</strong></p><div class="barre"></div><p class="retour" role="status"></p><div class="barre"></div>'; const [b, l, , c, r, n] = z.children;
+  const reste = () => causes.filter((_, i) => [...vus].every(k => tests[k][1](i) === tests[k][1](f)));
+  tests.forEach((t, k) => { const x = btn(b, t[0], () => { vus.add(k); x.disabled = true; const li = document.createElement('li'); li.innerHTML = `${t[0]} : <strong>${t[1](f) ? t[2] : t[3]}</strong>`; l.appendChild(li); if (!fini) r.textContent = ''; }); });
+  causes.forEach((t, i) => btn(c, t, () => { if (fini) return; const p = reste(); if (!vus.size) r.textContent = 'Tu n’as encore rien vérifié. Fais un premier test.'; else if (!p.includes(t)) r.textContent = 'Un de tes résultats dit le contraire. Relis-les.'; else if (p.length > 1) r.textContent = `C’est possible, mais pas prouvé : ${p.length} causes expliquent encore tes résultats.`;
+    else { fini = true; r.textContent = `Oui, et c’est prouvé, avec ${vus.size} test${vus.size > 1 ? 's' : ''}.`; } }));
+  btn(n, 'Autre panne', () => enquete(z, causes, tests)); };
+const g = $('s'); el('rect', { x: 30, y: 18, width: 66, height: 116, rx: 9, fill: '#16324A' }, g); el('rect', { x: 37, y: 30, width: 52, height: 88, fill: '#9BD3E0' }, g); el('text', { x: 63, y: 86, 'text-anchor': 'middle', 'font-size': 34, fill: '#16324A' }, g, '♪');
+[0, 1, 2].forEach(i => el('path', { d: `M${116 + i * 16} ${58 - i * 8} q${14 + i * 4} ${18 + i * 8} 0 ${36 + i * 16}`, fill: 'none', stroke: '#00728A', 'stroke-width': 5, 'stroke-dasharray': '6 6' }, g));
+el('rect', { x: 186, y: 30, width: 130, height: 92, rx: 12, fill: '#48607A' }, g); [218, 284].forEach(x => { el('circle', { cx: x, cy: 76, r: 25, fill: '#0F2538' }, g); el('circle', { cx: x, cy: 76, r: 9, fill: '#C6D5E0' }, g); });
+el('path', { d: 'M316 104 H346 V60', fill: 'none', stroke: '#16324A', 'stroke-width': 5 }, g); el('rect', { x: 330, y: 28, width: 32, height: 34, rx: 4, fill: '#FFC83D', stroke: '#16324A', 'stroke-width': 2 }, g);
+enquete($('e'), ['La batterie est vide', 'Le téléphone est en cause', 'Le morceau est abîmé', 'L’enceinte est cassée'], [['Brancher le chargeur', i => i === 0, 'La musique joue.', 'Toujours rien.'], ['Prendre un autre téléphone, avec le même morceau', i => i === 1, 'La musique joue.', 'Toujours rien.'], ['Lancer un autre morceau', i => i === 2, 'La musique joue.', 'Toujours rien.'], ['Garder le téléphone, prendre une autre enceinte chargée', i => i === 0 || i === 3, 'La musique joue.', 'Toujours rien.']]);
+$('tout').onclick = () => { $('n').hidden = false; };
+[['« C’était la batterie. »', 'Rien ne le prouve : il a aussi changé le téléphone et le morceau.'], ['« Je ne peux pas le savoir. »', 'Oui. Trois choses ont changé, et une seule a peut-être suffi.'], ['« Tout était en panne. »', 'Une seule panne suffit à couper la musique.']].forEach(([a, b]) => btn($('nr'), a, () => $('r').textContent = b));
+const Q = [['« L’ampoule de la lampe est grillée. »', 'Monter cette ampoule sur une lampe qui marche', ['Changer l’ampoule et la prise', 'Secouer la lampe']], ['« La pile de la télécommande est vide. »', 'Mettre des piles neuves dans la télécommande', ['Acheter une autre télévision', 'Changer les piles et la télécommande']], ['« Le pneu est percé. »', 'Plonger la chambre à air dans l’eau et chercher des bulles', ['Changer la roue entière', 'Gonfler plus fort et partir']], ['« Le fichier est abîmé. »', 'Ouvrir un autre fichier du même type, avec le même logiciel', ['Changer de fichier et d’ordinateur', 'Réinstaller tout l’ordinateur']]]; let k = 0;
+function question() { const [i, b, f] = Q[k]; $('q').textContent = i; $('t').textContent = ''; melange([b, ...f]).forEach(x => btn($('t'), x, () => { if (x !== b) { $('r3').textContent = 'Ce geste ne vérifie pas seulement cette idée.'; return; } k = (k + 1) % Q.length; $('r3').textContent = 'Oui. ' + (k ? 'Idée suivante.' : 'Tu as vérifié les quatre idées.'); question(); })); }
+question();
+</script>
+</body>
+</html>

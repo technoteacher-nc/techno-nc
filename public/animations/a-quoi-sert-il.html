@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>À quoi sert-il vraiment ?, animation de Technologie</title>
+<meta name="description" content="Sépare la fonction principale, les services en plus et les contraintes, puis trouve ce qui agit avec l'objet.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+.carte-i{max-width:560px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;border-top:1px solid var(--trait);padding-top:8px}.cols ul,.log{margin:4px 0;padding-left:20px}.defi .gros{margin:4px 0;font-size:26px;line-height:1.2}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>À quoi sert-il vraiment ?</h1></header>
+<main>
+<p>Un objet rend un service, parfois plusieurs. Il doit aussi respecter des limites. Pour trouver la fonction principale, pose-toi une question : sans ce service, est-ce que l'objet servirait encore ?</p>
+<h2>1. Le service, les bonus, les limites</h2>
+<div class="barre" id="o" role="group" aria-label="Objets"></div>
+<div id="c"></div>
+<h2>2. Ce qui agit avec le vélo</h2>
+<p>Classe chaque élément. Il se place autour du vélo quand tu as trouvé sa famille.</p>
+<svg class="carte-i" viewBox="0 0 420 300" role="img" aria-labelledby="ti"><title id="ti">Le vélo au centre, ce qui agit avec lui autour</title><g id="s"></g></svg>
+<div id="i"></div>
+<div class="defi">À toi : choisis un objet de ta trousse. Trouve sa fonction principale, une contrainte et deux éléments qui agissent avec lui.</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+// Classer des éléments un par un. fam : [nom, indice donné en cas d’erreur] ; items : [texte, numéro de la famille].
+const classer = (z, fam, items, bien) => { let k = 0, juste = 0, pur = true; melange(items); z.className = 'defi';
+  z.innerHTML = '<p class="gros"></p><div class="barre"></div><p class="retour" role="status"></p><div class="cols"></div>'; const [t, b, r, c] = z.children;
+  const montre = () => { t.textContent = k < items.length ? items[k][0] : `${juste} sur ${items.length} du premier coup`; if (k === items.length) { b.textContent = ''; btn(b, 'Recommencer', () => classer(z, fam, items)); } };
+  fam.forEach(([n, aide], i) => { c.insertAdjacentHTML('beforeend', `<div><strong>${n}</strong><ul></ul></div>`); btn(b, n, () => { const x = items[k]; if (x[1] !== i) { pur = false; r.textContent = `Pas « ${n} ». ${aide}`; return; }
+    const li = document.createElement('li'); li.textContent = x[0]; c.children[i].lastChild.appendChild(li); if (pur) juste++; pur = true; k++; r.textContent = 'Oui.'; if (bien) bien(x); montre(); }); }); montre(); };
+const O = { 'Un vélo': [['Se déplacer en pédalant', 0], ['Porter un panier', 1], ['Faire de l’exercice', 1], ['Coûter moins de 40 000 F', 2], ['Freiner sur un sol mouillé', 2]],
+  'Un parapluie': [['Garder au sec la personne qui le tient', 0], ['Faire de l’ombre', 1], ['Servir de canne', 1], ['Tenir dans un sac', 2], ['Ne pas se retourner au vent', 2]],
+  'Un sac à dos': [['Transporter des affaires sur le dos', 0], ['Montrer le logo de ton équipe', 1], ['Servir de coussin', 1], ['Peser moins d’un kilo à vide', 2], ['Tenir toute une année', 2]] };
+const K = [['Fonction principale', 'Sans elle, l’objet ne servirait plus à rien.'], ['Service en plus', 'On pourrait s’en passer, l’objet servirait encore.'], ['Contrainte', 'Ce n’est pas un service, c’est une limite à respecter.']];
+const choix = n => { [...$('o').children].forEach(b => b.setAttribute('aria-pressed', b.textContent === n)); classer($('c'), K, O[n].slice()); };
+Object.keys(O).forEach(n => btn($('o'), n, () => choix(n))); choix('Un vélo');
+const g = $('s'), T = ['#00728A', '#B0452B', '#2F7D32', '#6B4FA0']; let nb = 0;
+const traits = el('g', {}, g); el('ellipse', { cx: 210, cy: 150, rx: 78, ry: 48, fill: '#fff', stroke: '#16324A', 'stroke-width': 3 }, g);
+[172, 248].forEach(x => el('circle', { cx: x, cy: 160, r: 20, fill: 'none', stroke: '#16324A', 'stroke-width': 4 }, g)); el('path', { d: 'M172 160 L194 130 H234 L248 160 M194 130 L208 160 L234 130 M186 124 H202 M234 130 L230 120 H242 M172 160 H208', fill: 'none', stroke: '#16324A', 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
+const P = [[70, 40], [210, 26], [350, 40], [62, 150], [358, 150], [70, 262], [210, 278], [350, 262]];
+classer($('i'), [['Utilisateur', 'C’est une personne qui s’en sert ou s’en occupe.'], ['Autre objet', 'C’est un objet fabriqué qui agit avec le vélo.'], ['Environnement', 'C’est ce qui l’entoure, la nature, le temps.'], ['Donnée', 'C’est une information reçue ou affichée.']],
+  [['Le cycliste', 0, 'Cycliste'], ['La mécanicienne', 0, 'Mécanicienne'], ['L’antivol', 1, 'Antivol'], ['La pompe à air', 1, 'Pompe'], ['Le vent', 2, 'Vent'], ['Le sable de la piste', 2, 'Sable'], ['La vitesse affichée au compteur', 3, 'Vitesse'], ['Le trajet reçu par le téléphone', 3, 'Trajet']],
+  x => { const [a, b] = P[nb++]; el('line', { x1: 210, y1: 150, x2: a, y2: b, stroke: T[x[1]], 'stroke-width': 3 }, traits); el('rect', { x: a - 60, y: b - 18, width: 120, height: 36, rx: 6, fill: T[x[1]] }, g); el('text', { x: a, y: b + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#fff' }, g, x[2]); });
+</script>
+</body>
+</html>

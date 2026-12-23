@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Dans un texte ou dans un tableau ?, animation de Technologie</title>
+<meta name="description" content="Cherche les mêmes informations dans un texte, puis dans un tableau, et compare tes temps.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+.doc{border:1px solid var(--trait);border-radius:6px;padding:10px 14px;margin:10px 0}
+th button{font-size:15px;min-height:40px;padding:2px 6px;border-width:1px}@media(max-width:400px){td,th{padding:5px 4px;font-size:15px}}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Dans un texte ou dans un tableau ?</h1></header>
+<main>
+<p>Le collège ouvre des clubs le midi. Les mêmes informations peuvent s'écrire dans un texte ou dans un tableau. Réponds à six questions et mesure ton temps.</p>
+<div class="barre"><button id="go" class="plein">Commencer</button></div>
+<div id="jeu" hidden><p class="gros" id="q"></p><div class="barre" id="rep"></div><p class="retour" id="r" role="status"></p><div class="doc" id="doc"></div></div>
+<div class="defi" id="bilan" hidden></div>
+<h2>Trier un tableau</h2>
+<p>Huit clubs, dans le désordre. Appuie sur le titre d'une colonne pour ranger les lignes, puis réponds.</p>
+<table><thead><tr id="tete"></tr></thead><tbody id="corps"></tbody></table>
+<div class="defi"><p><strong id="q2"></strong></p><div class="barre" id="rep2"></div><p class="retour" id="r2" role="status"></p></div>
+<p class="note">Clubs, salles et nombres de places inventés pour l'exercice.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const J = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi'], N = ['Échecs', 'Dessin', 'Robotique', 'Chorale', 'Ping-pong', 'Journal', 'Jardin', 'Théâtre'], C = ['Club', 'Jour', 'Salle', 'Places'];
+function clubs(n) { const s = melange([...Array(20)].map((_, i) => 101 + i)), p = melange([...Array(20)].map((_, i) => 9 + i)); return melange(N.slice()).slice(0, n).map((c, i) => [c, alea(0, 4), s[i], p[i]]); }
+const texte = d => d.map((c, i) => [`Le club ${c[0]} se retrouve le ${J[c[1]]} en salle ${c[2]}, où ${c[3]} élèves peuvent entrer.`, `En salle ${c[2]}, le ${J[c[1]]}, tu trouveras le club ${c[0]}, qui offre ${c[3]} places.`, `Il reste ${c[3]} places pour le club ${c[0]}, ouvert le ${J[c[1]]} dans la salle ${c[2]}.`][i % 3]).join(' ');
+const lignes = d => d.map(c => `<tr><td>${c[0]}</td><td>${J[c[1]]}</td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('');
+const tableau = d => `<table><thead><tr>${C.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${lignes(d)}</tbody></table>`;
+let k, d, t0, temps, vus;
+$('go').onclick = () => { k = 0; temps = [0, 0]; $('bilan').hidden = true; $('jeu').hidden = false; $('go').hidden = true; suite(); };
+function suite() { const m = k < 3 ? 0 : 1; if (k % 3 === 0) { d = clubs(7); vus = melange([0, 1, 2, 3, 4, 5, 6]); $('doc').innerHTML = m ? tableau(d) : `<p>${texte(d)}</p>`; }
+  const c = d[vus[k % 3]], col = [2, 1, 3][k % 3], v = col === 1 ? J[c[1]] : c[col];
+  $('q').textContent = [`Dans quelle salle est le club ${c[0]} ?`, `Quel jour a lieu le club ${c[0]} ?`, `Combien de places a le club ${c[0]} ?`][k % 3];
+  const autres = melange(col === 1 ? J.filter(j => j !== v) : d.filter(x => x !== c).map(x => x[col])).slice(0, 3);
+  $('rep').textContent = ''; melange([v, ...autres]).forEach(x => btn($('rep'), x, () => { if (x !== v) { $('r').textContent = 'Non. Cherche encore, le temps continue.'; return; }
+    temps[m] += performance.now() - t0; k++; $('r').textContent = 'Oui.'; k < 6 ? suite() : fin(); })); t0 = performance.now(); }
+function fin() { $('jeu').hidden = true; $('go').hidden = false; $('go').textContent = 'Recommencer'; $('bilan').hidden = false;
+  $('bilan').innerHTML = `<p>Dans le texte : <strong>${fr(temps[0] / 3000)} s</strong> par question.<br>Dans le tableau : <strong>${fr(temps[1] / 3000)} s</strong> par question.</p><p>Comment tes yeux se déplacent-ils dans chaque document ? Explique la différence à ton voisin.</p>`; }
+let e = clubs(8), sens = 0, but;
+C.forEach((c, i) => { const th = document.createElement('th'); $('tete').appendChild(th); btn(th, c, () => { sens = sens === i + 1 ? -i - 1 : i + 1; const s = Math.sign(sens); e.sort((a, b) => s * (i ? a[i] - b[i] : a[0].localeCompare(b[0], 'fr'))); [...$('tete').children].forEach((h, j) => { h.setAttribute('aria-sort', j !== i ? 'none' : s > 0 ? 'ascending' : 'descending'); h.firstChild.textContent = C[j] + (j === i ? s > 0 ? ' ▲' : ' ▼' : ''); }); $('corps').innerHTML = lignes(e); }); });
+function question() { but = alea(0, 1); const v = e.slice().sort((a, b) => a[3] - b[3])[but ? 7 : 0][0]; $('q2').textContent = but ? 'Quel club a le plus de places ?' : 'Quel club a le moins de places ?'; $('rep2').textContent = '';
+  e.map(c => c[0]).sort((a, b) => a.localeCompare(b, 'fr')).forEach(n => btn($('rep2'), n, () => { $('r2').textContent = n === v ? 'Oui. Une fois la colonne triée, la réponse est au bout.' : 'Non. Quelle colonne dois-tu trier ?'; })); }
+$('corps').innerHTML = lignes(e); question();
+</script>
+</body>
+</html>

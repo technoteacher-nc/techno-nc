@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Les trois flux d'un lave-linge, animation de Technologie</title>
+<meta name="description" content="Classe la matière, l'énergie et l'information, coupe un flux et regarde ce qui s'arrête.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+@keyframes tour{to{transform:rotate(360deg)}}.t{transform-origin:210px 128px}.marche .t{animation:tour 1.6s linear infinite}
+@media(prefers-reduced-motion:reduce){.marche .t{animation-duration:12s}}.mac{max-width:520px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;border-top:1px solid var(--trait);padding-top:8px}.cols ul,.log{margin:4px 0;padding-left:20px}.defi .gros{margin:4px 0;font-size:26px;line-height:1.2}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Les trois flux d'un lave-linge</h1></header>
+<main>
+<p>Un lave-linge reçoit des choses et en rend d'autres. Tout ce qui circule s'appelle un <strong>flux</strong>. Il en existe trois sortes.</p>
+<h2>1. Classe les flux du lave-linge</h2>
+<div id="c"></div>
+<h2>2. Coupe un flux</h2>
+<p>Avant d'appuyer, prévois ce que la machine va faire. Puis vérifie.</p>
+<div class="barre" id="f"></div>
+<svg class="mac" viewBox="0 0 420 240" role="img" aria-labelledby="ti"><title id="ti">Un lave-linge et ses flux</title><g id="s"></g></svg>
+<p class="retour" id="r" role="status"></p>
+<h2>3. Quel flux manque ?</h2>
+<p>Ce matin, le lave-linge ne lave pas. Fais des vérifications, puis conclus.</p>
+<div id="e"></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+// Classer des éléments un par un. fam : [nom, indice donné en cas d’erreur] ; items : [texte, numéro de la famille].
+const classer = (z, fam, items, bien) => { let k = 0, juste = 0, pur = true; melange(items); z.className = 'defi';
+  z.innerHTML = '<p class="gros"></p><div class="barre"></div><p class="retour" role="status"></p><div class="cols"></div>'; const [t, b, r, c] = z.children;
+  const montre = () => { t.textContent = k < items.length ? items[k][0] : `${juste} sur ${items.length} du premier coup`; if (k === items.length) { b.textContent = ''; btn(b, 'Recommencer', () => classer(z, fam, items)); } };
+  fam.forEach(([n, aide], i) => { c.insertAdjacentHTML('beforeend', `<div><strong>${n}</strong><ul></ul></div>`); btn(b, n, () => { const x = items[k]; if (x[1] !== i) { pur = false; r.textContent = `Pas « ${n} ». ${aide}`; return; }
+    const li = document.createElement('li'); li.textContent = x[0]; c.children[i].lastChild.appendChild(li); if (pur) juste++; pur = true; k++; r.textContent = 'Oui.'; if (bien) bien(x); montre(); }); }); montre(); };
+// Enquête : une cause est tirée au sort. tests : [geste, i => résultat pour la cause i, texte si vrai, texte si faux]. On ne valide que ce qui est prouvé.
+const enquete = (z, causes, tests) => { const f = alea(0, causes.length - 1), vus = new Set(); let fini = false; z.className = 'defi';
+  z.innerHTML = '<div class="barre"></div><ul class="log"></ul><p><strong>Ta conclusion :</strong></p><div class="barre"></div><p class="retour" role="status"></p><div class="barre"></div>'; const [b, l, , c, r, n] = z.children;
+  const reste = () => causes.filter((_, i) => [...vus].every(k => tests[k][1](i) === tests[k][1](f)));
+  tests.forEach((t, k) => { const x = btn(b, t[0], () => { vus.add(k); x.disabled = true; const li = document.createElement('li'); li.innerHTML = `${t[0]} : <strong>${t[1](f) ? t[2] : t[3]}</strong>`; l.appendChild(li); if (!fini) r.textContent = ''; }); });
+  causes.forEach((t, i) => btn(c, t, () => { if (fini) return; const p = reste(); if (!vus.size) r.textContent = 'Tu n’as encore rien vérifié. Fais un premier test.'; else if (!p.includes(t)) r.textContent = 'Un de tes résultats dit le contraire. Relis-les.'; else if (p.length > 1) r.textContent = `C’est possible, mais pas prouvé : ${p.length} causes expliquent encore tes résultats.`;
+    else { fini = true; r.textContent = `Oui, et c’est prouvé, avec ${vus.size} test${vus.size > 1 ? 's' : ''}.`; } }));
+  btn(n, 'Autre panne', () => enquete(z, causes, tests)); };
+classer($('c'), [['Matière', 'La matière se touche.'], ['Énergie', 'L’énergie fait fonctionner ou chauffe.'], ['Information', 'L’information renseigne ou commande.']],
+  [['L’eau du robinet', 0], ['Le linge sale', 0], ['La lessive', 0], ['L’eau sale qui repart', 0], ['Le courant de la prise', 1], ['La chaleur du hublot', 1], ['Le programme choisi', 2], ['Le temps restant affiché', 2], ['Le bip de fin', 2]]);
+const F = [['L’eau', 'matière', '#00728A'], ['Le courant', 'énergie', '#B0452B'], ['Le programme', 'information', '#6B4FA0']], on = [true, true, true];
+F.forEach((x, i) => btn($('f'), '', () => { on[i] = !on[i]; dessine(); }));
+function dessine() { [...$('f').children].forEach((b, i) => { b.textContent = (on[i] ? 'Couper ' : 'Remettre ') + F[i][0].toLowerCase(); b.setAttribute('aria-pressed', !on[i]); });
+  const g = $('s'), marche = on.every(Boolean); g.textContent = ''; g.setAttribute('class', marche ? 'marche' : '');
+  F.forEach((x, i) => { const y = 62 + i * 60; el('text', { x: 4, y: y - 10, 'font-size': 17, 'font-weight': 700, fill: x[2] }, g, x[0]); el('line', { x1: 4, y1: y, x2: on[i] ? 112 : 48, y2: y, stroke: x[2], 'stroke-width': 6, 'stroke-dasharray': on[i] ? 'none' : '8 7' }, g); el('path', on[i] ? { d: `M108 ${y - 10} L126 ${y} L108 ${y + 10} Z`, fill: x[2] } : { d: `M58 ${y - 9} l18 18 m0 -18 l-18 18`, stroke: '#16324A', 'stroke-width': 5 }, g); });
+  el('rect', { x: 130, y: 22, width: 160, height: 200, rx: 8, fill: '#EDF4F8', stroke: '#16324A', 'stroke-width': 3 }, g);
+  el('rect', { x: 144, y: 34, width: 132, height: 30, rx: 4, fill: on[1] ? '#0F2538' : '#C6D5E0' }, g);
+  el('text', { x: 210, y: 55, 'text-anchor': 'middle', 'font-size': 16, fill: '#fff' }, g, !on[1] ? '' : !on[2] ? 'Programme ?' : on[0] ? '42 min' : 'Eau ?');
+  el('circle', { cx: 210, cy: 142, r: 58, fill: '#fff', stroke: '#48607A', 'stroke-width': 8 }, g);
+  const t = el('g', { transform: 'translate(0 14)' }, g), u = el('g', { class: 't' }, t); if (on[0]) el('path', { d: 'M162 146 A50 50 0 0 0 258 146 Z', fill: '#9BD3E0' }, t);
+  [[190, 112, '#A8336B'], [228, 120, '#FFC83D'], [204, 150, '#2F7D32']].forEach(([x, y, c]) => el('rect', { x: x - 11, y: y - 9, width: 24, height: 18, rx: 6, fill: c }, u));
+  if (marche) [['Eau sale', '#00728A', 62], ['Chaleur', '#B0452B', 122], ['Temps, bip', '#6B4FA0', 182]].forEach(([n, c, y]) => { el('text', { x: 300, y: y - 10, 'font-size': 17, 'font-weight': 700, fill: c }, g, n); el('line', { x1: 298, y1: y, x2: 396, y2: y, stroke: c, 'stroke-width': 6 }, g); el('path', { d: `M394 ${y - 10} L412 ${y} L394 ${y + 10} Z`, fill: c }, g); });
+  $('r').textContent = marche ? 'Les trois flux arrivent : le lave-linge fonctionne.' : !on[1] ? 'L’écran est éteint et rien ne bouge.' : !on[2] ? 'L’écran est allumé, mais la machine ne sait pas quoi faire.' : 'La machine est prête, mais elle attend et le linge reste sec.'; }
+dessine();
+enquete($('e'), ['Il manque la matière', 'Il manque l’énergie', 'Il manque l’information'], [['Regarder l’écran', i => i !== 1, 'L’écran est allumé.', 'L’écran est éteint.'], ['Ouvrir le robinet du lavabo', i => i !== 0, 'L’eau coule.', 'Rien ne coule.'], ['Allumer la lampe sur la même prise', i => i !== 1, 'La lampe s’allume.', 'La lampe reste éteinte.'], ['Regarder le bouton des programmes', i => i !== 2, 'Il est sur « coton ».', 'Il est entre deux programmes.']]);
+</script>
+</body>
+</html>

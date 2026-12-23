@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Dans le réservoir, animation de Technologie</title>
+<meta name="description" content="Fais marcher une chasse d'eau, abîme une pièce, puis trouve la panne.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+.res{max-width:520px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;border-top:1px solid var(--trait);padding-top:8px}.cols ul,.log{margin:4px 0;padding-left:20px}.defi .gros{margin:4px 0;font-size:26px;line-height:1.2}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Dans le réservoir</h1></header>
+<main>
+<p>Voici l'intérieur du réservoir d'une chasse d'eau. Cinq pièces travaillent ensemble, sans électricité.</p>
+<svg class="res" viewBox="-18 0 438 290" role="img" aria-labelledby="ti"><title id="ti">Coupe d'un réservoir de chasse d'eau</title><g id="s"></g></svg>
+<div class="barre"><button id="tire" class="plein">Appuyer sur le bouton</button></div>
+<p class="retour" id="r" role="status"></p>
+<h2>1. Abîme une pièce</h2>
+<p>Choisis une pièce, prévois ce qui va se passer, puis appuie sur le bouton de la chasse.</p>
+<div class="barre" id="p" role="group" aria-label="Pièce abîmée"></div>
+<h2>2. Donne son rôle à chaque pièce</h2>
+<div id="c"></div>
+<h2>3. Trouve la pièce en panne</h2>
+<p>La chasse d'eau du gymnase marche mal. Fais des essais, puis conclus.</p>
+<div id="e"></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+// Classer des éléments un par un. fam : [nom, indice donné en cas d’erreur] ; items : [texte, numéro de la famille].
+const classer = (z, fam, items, bien) => { let k = 0, juste = 0, pur = true; melange(items); z.className = 'defi';
+  z.innerHTML = '<p class="gros"></p><div class="barre"></div><p class="retour" role="status"></p><div class="cols"></div>'; const [t, b, r, c] = z.children;
+  const montre = () => { t.textContent = k < items.length ? items[k][0] : `${juste} sur ${items.length} du premier coup`; if (k === items.length) { b.textContent = ''; btn(b, 'Recommencer', () => classer(z, fam, items)); } };
+  fam.forEach(([n, aide], i) => { c.insertAdjacentHTML('beforeend', `<div><strong>${n}</strong><ul></ul></div>`); btn(b, n, () => { const x = items[k]; if (x[1] !== i) { pur = false; r.textContent = `Pas « ${n} ». ${aide}`; return; }
+    const li = document.createElement('li'); li.textContent = x[0]; c.children[i].lastChild.appendChild(li); if (pur) juste++; pur = true; k++; r.textContent = 'Oui.'; if (bien) bien(x); montre(); }); }); montre(); };
+// Enquête : une cause est tirée au sort. tests : [geste, i => résultat pour la cause i, texte si vrai, texte si faux]. On ne valide que ce qui est prouvé.
+const enquete = (z, causes, tests) => { const f = alea(0, causes.length - 1), vus = new Set(); let fini = false; z.className = 'defi';
+  z.innerHTML = '<div class="barre"></div><ul class="log"></ul><p><strong>Ta conclusion :</strong></p><div class="barre"></div><p class="retour" role="status"></p><div class="barre"></div>'; const [b, l, , c, r, n] = z.children;
+  const reste = () => causes.filter((_, i) => [...vus].every(k => tests[k][1](i) === tests[k][1](f)));
+  tests.forEach((t, k) => { const x = btn(b, t[0], () => { vus.add(k); x.disabled = true; const li = document.createElement('li'); li.innerHTML = `${t[0]} : <strong>${t[1](f) ? t[2] : t[3]}</strong>`; l.appendChild(li); if (!fini) r.textContent = ''; }); });
+  causes.forEach((t, i) => btn(c, t, () => { if (fini) return; const p = reste(); if (!vus.size) r.textContent = 'Tu n’as encore rien vérifié. Fais un premier test.'; else if (!p.includes(t)) r.textContent = 'Un de tes résultats dit le contraire. Relis-les.'; else if (p.length > 1) r.textContent = `C’est possible, mais pas prouvé : ${p.length} causes expliquent encore tes résultats.`;
+    else { fini = true; r.textContent = `Oui, et c’est prouvé, avec ${vus.size} test${vus.size > 1 ? 's' : ''}.`; } }));
+  btn(n, 'Autre panne', () => enquete(z, causes, tests)); };
+const P = ['Aucune panne', 'Bouton détaché', 'Clapet usé', 'Flotteur bloqué en bas', 'Robinet d’arrivée fermé'];
+let niv = .82, ouvert = false, pan = 0, dit = '';
+P.forEach((t, i) => btn($('p'), t, () => { pan = i; ouvert = false; niv = .82; [...$('p').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); }));
+$('p').firstChild.setAttribute('aria-pressed', true);
+const g = $('s'), eau = el('rect', { x: 63, width: 234, fill: '#9BD3E0' }, g);
+el('path', { d: 'M60 40 V250 H158 M202 250 H300 V40', fill: 'none', stroke: '#16324A', 'stroke-width': 6 }, g);
+el('path', { d: 'M158 250 V286 M202 250 V286', stroke: '#16324A', 'stroke-width': 6 }, g);
+const jet = el('rect', { x: 162, y: 252, width: 36, height: 36, fill: '#9BD3E0' }, g), tp = el('rect', { x: 222, y: 72, width: 18, height: 178, fill: '#fff', stroke: '#48607A', 'stroke-width': 3 }, g), deb = el('rect', { x: 225, y: 74, width: 12, height: 174, fill: '#5BB3C7' }, g);
+const tige = el('g', {}, g); el('rect', { x: 177, y: 34, width: 6, height: 196, fill: '#48607A' }, tige); el('rect', { x: 150, y: 228, width: 60, height: 16, rx: 5, fill: '#B0452B' }, tige);
+const bout = el('rect', { x: 158, y: 14, width: 44, height: 16, rx: 5, fill: '#FFC83D', stroke: '#16324A', 'stroke-width': 2 }, g);
+el('rect', { x: 26, y: 58, width: 52, height: 18, rx: 3, fill: '#2F7D32' }, g); const filet = el('rect', { x: 72, y: 76, width: 7, height: 172, fill: '#5BB3C7' }, g);
+const bras = el('line', { x1: 78, y1: 68, stroke: '#16324A', 'stroke-width': 4 }, g), flot = el('circle', { cx: 124, r: 17, fill: '#A8336B' }, g);
+[['Bouton', 208, 28, '#16324A'], ['Arrivée', -16, 100, '#2F7D32'], ['Réservoir', 308, 110, '#16324A'], ['Trop-plein', 308, 150, '#48607A'], ['Clapet', 308, 238, '#B0452B'], ['Flotteur', 308, 190, '#A8336B']].forEach(([t, x, y, c]) => el('text', { x, y, 'font-size': 18, 'font-weight': 700, fill: c }, g, t));
+$('tire').onclick = () => { if (pan === 1) { dire('Le bouton descend, mais rien ne bouge en dessous.'); return; } ouvert = true; dire('Le clapet se lève : l’eau descend.'); };
+const dire = t => { if (t !== dit) { dit = t; $('r').textContent = t; } };
+function pas() { const vient = pan !== 4 && (pan === 3 || niv < .82), fuit = pan === 2 && niv > .3;
+  if (ouvert) { niv -= .03; if (niv < .06) { ouvert = false; } } if (fuit && !ouvert) niv -= .004; if (vient) niv += .007;
+  const deborde = niv >= .9; niv = Math.max(.03, Math.min(.9, niv));
+  if (!ouvert) { if (pan === 4 && niv < .1) dire('Le réservoir reste vide.'); else if (deborde) dire('L’eau ne s’arrête plus. Elle part dans le trop-plein.'); else if (pan === 2 && niv < .8) dire('L’eau s’échappe sans cesse et le robinet coule toujours.'); else if (vient && niv < .8) dire('Le clapet est retombé : le réservoir se remplit.'); else if (pan === 0 && niv >= .82 && dit) dire('Le réservoir est plein : l’eau s’arrête.'); }
+  const y = 250 - niv * 196; eau.setAttribute('y', y); eau.setAttribute('height', 248 - y); jet.setAttribute('visibility', ouvert || fuit ? 'visible' : 'hidden'); jet.setAttribute('width', ouvert ? 36 : 8); deb.setAttribute('visibility', deborde ? 'visible' : 'hidden'); filet.setAttribute('visibility', vient ? 'visible' : 'hidden');
+  tige.setAttribute('transform', `translate(0 ${ouvert ? -22 : 0})`); bout.setAttribute('y', ouvert ? 20 : 14); const fy = pan === 3 ? 205 : y; flot.setAttribute('cy', fy); bras.setAttribute('x2', 124); bras.setAttribute('y2', fy); }
+setInterval(pas, 50); pas();
+classer($('c'), [['Bouton', 'C’est la pièce que l’on touche.'], ['Clapet', 'Il est au fond, sur le trou.'], ['Flotteur', 'Il monte et descend avec l’eau.'], ['Arrivée', 'Elle est branchée sur le tuyau du mur.'], ['Réservoir', 'C’est la grande cuve.']], [['Il garde l’eau en attendant', 4], ['Il bouche le trou, ou laisse partir l’eau', 1], ['Il reçoit l’appui du doigt', 0], ['Il suit le niveau et fait fermer l’eau', 2], ['Elle laisse entrer l’eau neuve', 3]]);
+enquete($('e'), ['Le bouton est détaché', 'Le clapet est usé', 'Le flotteur est bloqué', 'L’arrivée d’eau est fermée'], [['Appuyer, réservoir plein', i => i !== 0, 'L’eau descend.', 'Rien ne descend.'], ['Regarder le réservoir après dix minutes', i => i !== 3, 'Il contient de l’eau.', 'Il est vide.'], ['Écouter une heure plus tard', i => i === 1 || i === 2, 'On entend couler.', 'Aucun bruit.'], ['Regarder le trop-plein', i => i === 2, 'De l’eau y passe.', 'Il est sec.']]);
+</script>
+</body>
+</html>

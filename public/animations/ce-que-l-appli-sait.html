@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Ce que l'appli sait de toi, animation de Technologie</title>
+<meta name="description" content="Lis une adresse web, trie les accès demandés et trouve d'où vient une publicité.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.url{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.url button{font:600 17px Consolas,monospace;padding:6px 8px;word-break:break-all}
+td button{min-width:96px}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Ce que l'appli sait de toi</h1></header>
+<main>
+<p>Une application gratuite et un site web reçoivent des informations sur toi. Apprends à les repérer.</p>
+<h2>1. Lis une adresse web</h2>
+<div class="defi"><p><strong id="q"></strong></p><div class="url" id="u"></div><p class="retour" id="r" role="status"></p></div>
+<h2>2. Accorde seulement le nécessaire</h2>
+<p>Trois applications demandent des accès. Garde ceux qui servent vraiment à l'application, refuse les autres.</p>
+<div class="barre" id="a" role="group" aria-label="Applications"></div>
+<table><thead><tr><th>Elle demande l'accès à</th><th>Ta décision</th></tr></thead><tbody id="p"></tbody></table>
+<div class="barre"><button id="v" class="plein">Vérifier</button></div><p class="retour" id="r2" role="status"></p>
+<h2>3. D'où vient cette publicité ?</h2>
+<p>Voici la journée d'Inès sur Internet. Une publicité s'affiche le soir. Quelle trace l'a fait apparaître ?</p>
+<div class="defi"><p class="gros" id="pub"></p><div class="barre" id="tr"></div><p class="retour" id="r3" role="status"></p></div>
+<p class="note">Sites, applications et publicités inventés pour l'exercice.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const U = [['https://', 'www.recettes-du-soir', '.fr', '/desserts/gateau-banane'], ['https://', 'www.velo-atelier', '.com', '/reparer/pneu-creve'], ['http://', 'www.jeux-du-midi', '.net', '/puzzles/niveau-3']];
+let u = 0, m = 0;
+const QU = [x => ['Touche ce qui dit si la connexion est chiffrée.', 0, x[0] === 'https://' ? 'Oui. Le « s » de https : personne ne peut lire ce que tu échanges en route.' : 'Oui. Ici il manque le « s » : n’écris jamais de mot de passe sur ce site.'], () => ['Touche le nom du site.', 1, 'Oui. C’est la partie à vérifier avant de te connecter.'], () => ['Touche la fin qui complète le nom.', 2, 'Oui. Elle indique un pays ou un type de site.'], () => ['Touche la page ouverte dans le site.', 3, 'Oui. Le site sait donc ce que tu es venu lire.']];
+function adresse() { const x = U[u], q = QU[m](x); $('q').textContent = q[0]; $('u').textContent = ''; x.forEach((t, i) => btn($('u'), t, () => { if (i !== q[1]) { $('r').textContent = ['C’est le début : il dit comment la page voyage.', 'C’est le nom du site.', 'C’est la fin du nom.', 'C’est la page ouverte.'][i]; return; } $('r').textContent = q[2]; if (++m > 3) { m = 0; u = (u + 1) % 3; } adresse(); })); }
+adresse();
+const A = { 'Carte et trajets': [['Ta position', 1, 'Sans elle, l’appli ne sait pas d’où tu pars.'], ['Tes photos', 0, 'Un trajet se calcule sans tes photos.'], ['Ton micro', 0, 'Une carte se lit sans micro.'], ['Tes contacts', 0, 'Tes amis ne changent pas le trajet.']],
+  'Dictaphone': [['Ton micro', 1, 'Sans micro, rien ne s’enregistre.'], ['Ta position', 0, 'Un enregistrement se fait n’importe où.'], ['Tes contacts', 0, 'Aucun rapport avec l’enregistrement.'], ['L’espace de stockage', 1, 'Il faut ranger le son quelque part.']],
+  'Retouche photo': [['Tes photos', 1, 'Il faut bien ouvrir l’image à retoucher.'], ['Ton micro', 0, 'Une photo n’a pas de son.'], ['Ta position', 0, 'Changer les couleurs ne dépend pas du lieu.'], ['Tes messages', 0, 'Aucun rapport avec une photo.']] };
+let ap, dec;
+function appli(n) { ap = A[n]; dec = ap.map(() => true); [...$('a').children].forEach(b => b.setAttribute('aria-pressed', b.textContent === n)); $('p').textContent = ''; $('r2').textContent = '';
+  ap.forEach((x, i) => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${x[0]}</td><td></td>`; $('p').appendChild(tr); const b = btn(tr.lastChild, 'Accordé', () => { dec[i] = !dec[i]; b.textContent = dec[i] ? 'Accordé' : 'Refusé'; b.setAttribute('aria-pressed', !dec[i]); }); b.setAttribute('aria-pressed', false); }); }
+Object.keys(A).forEach(n => btn($('a'), n, () => appli(n))); appli('Carte et trajets');
+$('v').onclick = () => { const i = ap.findIndex((x, k) => dec[k] !== !!x[1]); $('r2').textContent = i < 0 ? 'Oui. L’application fonctionne et elle en sait le moins possible.' : `« ${ap[i][0]} » : ${ap[i][2]}`; };
+const TR = ['Recherche : « réparer un pneu »', 'Vidéo regardée : un tour de magie', 'Position : près du stade', 'Achat d’un cahier en boutique, en pièces'], PU = [['« Pompes à vélo en promotion »', 0], ['« Coffret du jeune magicien »', 1], ['« Boissons fraîches à 200 mètres »', 2]]; let j = 0;
+function pub() { $('pub').textContent = PU[j][0]; $('tr').textContent = ''; TR.forEach((t, i) => btn($('tr'), t, () => { if (i === 3) { $('r3').textContent = 'Un achat payé en pièces ne laisse pas de trace en ligne.'; return; } if (i !== PU[j][1]) { $('r3').textContent = 'Cherche la trace qui parle du même sujet ou du même lieu.'; return; } j = (j + 1) % 3; $('r3').textContent = 'Oui. ' + (j ? 'Publicité suivante.' : 'Les trois publicités venaient d’une trace.'); pub(); })); }
+pub();
+</script>
+</body>
+</html>

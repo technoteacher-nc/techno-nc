@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Trier, puis calculer, animation de Technologie</title>
+<meta name="description" content="Range des mesures, choisis les bonnes lignes et écris une formule de tableur.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+.grille{overflow-x:auto}.grille td,.grille th{padding:4px 8px;text-align:right}.grille td:nth-child(2),.grille th:nth-child(2){text-align:left}.grille th:first-child{background:var(--calque);color:var(--mine)}
+.lettres th{background:var(--calque);color:var(--mine);text-align:center!important}.pris{background:#FFF1C2}
+@media(max-width:420px){.grille td,.grille th{padding:4px 5px;font-size:14px}}
+.f{font:600 18px Consolas,monospace;background:var(--calque);border-radius:6px;padding:10px 12px;margin:8px 0;word-break:break-all}.champs{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.champs select{width:100%}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Trier, puis calculer</h1></header>
+<main>
+<p>Trois modèles d'avions en papier ont été lancés trois fois. Quel modèle va le plus loin <strong>en moyenne</strong> ?</p>
+<div class="barre" id="tri" role="group" aria-label="Trier"></div>
+<div class="grille"><table><thead><tr class="lettres"><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody id="t"></tbody></table></div>
+<h2>Écris une formule</h2>
+<div class="champs"><div><label for="fo">Calcul</label><select id="fo"><option>MOYENNE</option><option>MIN</option><option>MAX</option></select></div><div><label for="co">Colonne</label><select id="co"><option>C</option><option>D</option></select></div><div><label for="de">De la ligne</label><select id="de"></select></div><div><label for="a">À la ligne</label><select id="a"></select></div></div>
+<p class="f" id="f"></p>
+<p class="retour" id="val" role="status"></p>
+<div class="defi"><p><strong>Réponds.</strong> Le modèle qui va le plus loin en moyenne est :</p><div class="barre" id="m"></div><p class="retour" id="r" role="status"></p><p>Est-ce aussi le modèle du lancer le plus long ? Trie la colonne C pour le savoir.</p></div>
+<div class="barre"><button id="neuf">Autres mesures</button></div>
+<p class="note">Mesures inventées. Dans un vrai tableur, la fonction MOYENNE compte aussi les lignes cachées par un filtre : trie d'abord, puis choisis les bonnes lignes.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const T = ['Modèle', 'Lancer', 'Distance (m)', 'Durée (s)'], L = 'ABCD'; let d, sens = 0, bon;
+for (let i = 2; i <= 10; i++) ['de', 'a'].forEach(s => { const o = document.createElement('option'); o.textContent = i; $(s).appendChild(o); }); $('a').value = 10;
+function neuf() { const n = melange(['Flèche', 'Planeur', 'Navette']), v = [[82, 85, 79], [104, 41, 47], [66, 58, 71]].map(x => { const s = alea(-6, 6); return melange(x.map(y => (y + s + alea(-1, 1)) / 10)); }); bon = n[0];
+  d = melange(n.flatMap((m, i) => v[i].map((x, k) => [m, k + 1, x, Math.round((x / 4 + alea(-3, 3) / 10) * 10) / 10]))); sens = 0; $('r').textContent = ''; dessine(); }
+T.forEach((t, i) => btn($('tri'), 'Trier : ' + t.replace(/ \(.*/, '').toLowerCase(), () => { sens = sens === i + 1 ? -i - 1 : i + 1; const s = Math.sign(sens); d.sort((a, b) => s * (i ? a[i] - b[i] : a[0].localeCompare(b[0], 'fr'))); dessine(); }));
+const un = x => x.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+function dessine() { const c = L.indexOf($('co').value), x = +$('de').value, y = +$('a').value, p = Math.min(x, y), q = Math.max(x, y);
+  [...$('tri').children].forEach((b, i) => { b.setAttribute('aria-pressed', Math.abs(sens) === i + 1); b.textContent = 'Trier : ' + T[i].replace(/ \(.*/, '').toLowerCase() + (Math.abs(sens) === i + 1 ? sens > 0 ? ' ▲' : ' ▼' : ''); });
+  $('t').innerHTML = `<tr><th>1</th>${T.map(t => `<th>${t}</th>`).join('')}</tr>` + d.map((l, i) => `<tr><th>${i + 2}</th>${l.map((v, j) => `<td${j === c && i + 2 >= p && i + 2 <= q ? ' class="pris"' : ''}>${j > 1 ? un(v) : v}</td>`).join('')}</tr>`).join('');
+  const z = d.slice(p - 2, q - 1).map(l => l[c]), f = $('fo').value, v = f === 'MIN' ? Math.min(...z) : f === 'MAX' ? Math.max(...z) : z.reduce((a, b) => a + b) / z.length, M = [...new Set(d.slice(p - 2, q - 1).map(l => l[0]))];
+  $('f').textContent = `=${f}(${L[c]}${p}:${L[c]}${q})`; $('val').textContent = `Résultat : ${fr2(v)} ${c === 2 ? 'm' : 's'}. Lignes choisies : ${M.length > 1 ? M.length + ' modèles mélangés' : M[0] + ', ' + z.length + (z.length > 1 ? ' lancers' : ' lancer')}.`; }
+['fo', 'co', 'de', 'a'].forEach(i => $(i).onchange = dessine);
+['Flèche', 'Navette', 'Planeur'].forEach(n => btn($('m'), n, () => { $('r').textContent = n === bon ? 'Oui. Sa moyenne sur trois lancers est la plus grande.' : 'Non. Trie par modèle, puis calcule la moyenne de ses trois lancers.'; }));
+$('neuf').onclick = neuf; neuf();
+</script>
+</body>
+</html>

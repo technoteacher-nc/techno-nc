@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Ajouter ou enlever de la matière, animation de Technologie</title>
+<meta name="description" content="Fabrique la même pièce de deux façons, compare les chutes et les temps.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.pl{max-width:420px;margin:0 auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px;border-top:1px solid var(--trait);padding-top:8px}.cols ul,.log{margin:4px 0;padding-left:20px}.defi .gros{margin:4px 0;font-size:26px;line-height:1.2}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Ajouter ou enlever de la matière</h1></header>
+<main>
+<p>Voici un porte-clés à fabriquer. Une machine peut l'obtenir en ajoutant de la matière, une autre en partant d'une plaque. Fais avancer les deux.</p>
+<div class="duo"><div><h2>On ajoute</h2><svg class="pl" viewBox="0 0 252 172" role="img" aria-label="La pièce monte couche par couche"><g id="a"></g></svg><p id="ta"></p></div><div><h2>On enlève</h2><svg class="pl" viewBox="0 0 252 172" role="img" aria-label="La pièce est découpée dans une plaque"><g id="b"></g></svg><p id="tb"></p></div></div>
+<div class="barre"><button id="pas" class="plein">Avancer d'une étape</button><button id="zero">Recommencer</button></div>
+<p class="retour" id="r" role="status"></p>
+<h2>Ajouter ou enlever ?</h2>
+<div id="c"></div>
+<h2>Combien de temps pour une série ?</h2>
+<p>Machine A : 5 min de réglage, puis 8 min par pièce. Machine B : 20 min de réglage, puis 2 min par pièce.</p>
+<label for="n">Nombre de porte-clés : <span id="vn"></span></label><input type="range" id="n" min="1" max="12" value="1">
+<svg viewBox="0 0 440 110" role="img" aria-label="Le temps des deux machines"><g id="s"></g></svg>
+<div class="defi"><p>À partir de combien de pièces la machine B est-elle plus rapide ?</p><div class="barre"><input type="text" id="rep" inputmode="numeric" autocomplete="off" aria-label="Nombre de pièces"><button id="ok" class="plein">Vérifier</button></div><p class="retour" id="r2" role="status"></p></div>
+<p class="note">Dessin simplifié, durées inventées. Une vraie imprimante 3D gaspille aussi un peu de matière, par exemple dans les supports.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+// Classer des éléments un par un. fam : [nom, indice donné en cas d’erreur] ; items : [texte, numéro de la famille].
+const classer = (z, fam, items, bien) => { let k = 0, juste = 0, pur = true; melange(items); z.className = 'defi';
+  z.innerHTML = '<p class="gros"></p><div class="barre"></div><p class="retour" role="status"></p><div class="cols"></div>'; const [t, b, r, c] = z.children;
+  const montre = () => { t.textContent = k < items.length ? items[k][0] : `${juste} sur ${items.length} du premier coup`; if (k === items.length) { b.textContent = ''; btn(b, 'Recommencer', () => classer(z, fam, items)); } };
+  fam.forEach(([n, aide], i) => { c.insertAdjacentHTML('beforeend', `<div><strong>${n}</strong><ul></ul></div>`); btn(b, n, () => { const x = items[k]; if (x[1] !== i) { pur = false; r.textContent = `Pas « ${n} ». ${aide}`; return; }
+    const li = document.createElement('li'); li.textContent = x[0]; c.children[i].lastChild.appendChild(li); if (pur) juste++; pur = true; k++; r.textContent = 'Oui.'; if (bien) bien(x); montre(); }); }); montre(); };
+const F = ['....####....', '...##..##...', '....####....', '.....##.....', '.....##.....', '.....####...', '.....##.....', '.....####...'], plein = F.join('').split('#').length - 1; let k = 0;
+function dessine() { const a = $('a'), b = $('b'); a.textContent = b.textContent = ''; let na = 0, chute = 0;
+  F.forEach((l, y) => [...l].forEach((c, x) => { const p = c === '#', r = { x: 6 + x * 20, y: 6 + y * 20, width: 19, height: 19 }; const fait = y >= 8 - k; if (p && fait) { na++; el('rect', { ...r, fill: '#A8336B' }, a); } else el('rect', { ...r, fill: '#fff', stroke: '#C6D5E0' }, a);
+    const ote = !p && y < k; if (ote) { chute++; el('rect', { ...r, fill: '#fff', stroke: '#C6D5E0', 'stroke-dasharray': '3 3' }, b); } else el('rect', { ...r, fill: p && y < k ? '#A8336B' : '#D9B98C' }, b); }));
+  $('ta').innerHTML = `Matière utilisée : <strong>${na}</strong> carrés.<br>Chutes : <strong>0</strong>.`; $('tb').innerHTML = `Matière utilisée : <strong>96</strong> carrés.<br>Chutes : <strong>${chute}</strong>.`;
+  $('pas').disabled = k === 8; $('r').textContent = k < 8 ? '' : `Les deux pièces sont identiques. L’une a demandé ${plein} carrés de matière, l’autre une plaque de 96.`; }
+$('pas').onclick = () => { k++; dessine(); }; $('zero').onclick = () => { k = 0; dessine(); }; dessine();
+classer($('c'), [['On ajoute de la matière', 'La pièce grandit pendant le travail.'], ['On enlève de la matière', 'Il reste des chutes, des copeaux ou de la poussière.']], [['Monter un mur de briques', 0], ['Déposer un cordon de colle chaude', 0], ['Empiler des feuilles de papier collées', 0], ['Tailler un crayon', 1], ['Percer une planche', 1], ['Poncer un bord', 1], ['Découper un rond aux ciseaux', 1]]);
+function temps() { const n = +$('n').value, g = $('s'); g.textContent = ''; $('vn').textContent = n; [['A', 5, 8, '#00728A'], ['B', 20, 2, '#B0452B']].forEach(([l, r, p, c], i) => { const y = 8 + i * 50, e = 3.1, t = r + n * p; el('text', { x: 2, y: y + 27, 'font-size': 22, 'font-weight': 700, fill: '#16324A' }, g, l); el('rect', { x: 26, y, width: r * e, height: 38, fill: '#48607A' }, g); el('rect', { x: 26 + r * e, y, width: n * p * e, height: 38, fill: c }, g); el('text', { x: 32 + t * e, y: y + 26, 'font-size': 18, 'font-weight': 700, fill: '#16324A' }, g, t + ' min'); }); }
+$('n').oninput = temps; temps();
+$('ok').onclick = () => { const x = lire('rep'); $('r2').textContent = isNaN(x) ? 'Écris un nombre.' : x === 3 ? 'Oui. Le long réglage de B (en gris) est alors rattrapé.' : x < 3 ? 'Pas encore. Règle le curseur sur ta réponse et compare les deux durées.' : 'B est bien plus rapide à ce moment-là, mais cela arrive plus tôt.'; };
+$('rep').onkeydown = e => { if (e.key === 'Enter') $('ok').click(); };
+</script>
+</body>
+</html>

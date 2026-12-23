@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Et si le client change ?, animation de Technologie</title>
+<meta name="description" content="Quatre clients, quatre sacs à dos : compare chaque sac à chaque besoin.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+@media(max-width:480px){td,th{padding:5px 3px;font-size:14.5px}#t2 button{min-width:44px!important;padding:4px 2px!important}}#t2 button{min-width:56px;padding:4px 6px;font-size:17px}#t2 td,#t2 th{text-align:center}#t2 td:first-child{text-align:left}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Et si le client change ?</h1></header>
+<main>
+<p>Un magasin vend quatre sacs à dos. Quatre clients entrent, avec quatre besoins. Le même sac peut-il convenir à tous ?</p>
+<table><thead><tr><th>Sac</th><th>Contenance</th><th>Masse</th><th>Étanche</th><th>Prix</th></tr></thead><tbody id="t1"></tbody></table>
+<h2 id="nom"></h2>
+<p id="bes"></p>
+<p>Appuie sur chaque case pour écrire oui ou non : le sac respecte-t-il la demande ?</p>
+<table><thead><tr><th>Demande</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody id="t2"></tbody></table>
+<div class="barre"><button id="v" class="plein">Vérifier le tableau</button></div><p class="retour" id="r" role="status"></p>
+<div class="defi" id="ch" hidden><p><strong>Quel sac lui conseilles-tu ?</strong></p><div class="barre" id="b"></div><p class="retour" id="r2" role="status"></p><div class="barre"><button id="s" hidden>Client suivant</button></div></div>
+<p class="note">Sacs et prix inventés pour l'exercice.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const S = [['A', 15, 500, false, 3500], ['B', 25, 900, true, 6500], ['C', 40, 1400, true, 9800], ['D', 25, 700, false, 4200]];
+const C = [['Lou va au collège à pied', 'Elle porte ses affaires tous les jours. Elle a mal au dos et un petit budget.', [['20 L au moins', s => s[1] >= 20], ['800 g au plus', s => s[2] <= 800], ['5 000 F au plus', s => s[4] <= 5000]]],
+  ['Sam part en kayak', 'Son sac sera posé au fond du bateau, dans l’eau.', [['20 L au moins', s => s[1] >= 20], ['étanche', s => s[3]], ['7 000 F au plus', s => s[4] <= 7000]]],
+  ['Une famille marche trois jours', 'Il faut porter les vêtements et le repas de tous. Il peut pleuvoir.', [['35 L au moins', s => s[1] >= 35], ['étanche', s => s[3]], ['10 000 F au plus', s => s[4] <= 10000]]],
+  ['Malik court en montagne', 'Il emporte de l’eau et un coupe-vent. Chaque gramme compte.', [['10 L au moins', s => s[1] >= 10], ['600 g au plus', s => s[2] <= 600], ['4 000 F au plus', s => s[4] <= 4000]]]];
+$('t1').innerHTML = S.map(s => `<tr><td>${s[0]}</td><td>${s[1]} L</td><td>${fr(s[2])} g</td><td>${s[3] ? 'oui' : 'non'}</td><td>${fr(s[4])} F</td></tr>`).join('');
+let k = 0, rep; const choisis = [];
+function client() { const [n, b, D] = C[k]; rep = D.map(() => [0, 0, 0, 0]); $('nom').textContent = n; $('bes').textContent = b; $('r').textContent = $('r2').textContent = ''; $('ch').hidden = $('s').hidden = true; $('t2').textContent = '';
+  D.forEach(([t], i) => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${t}</td>`; S.forEach((s, j) => { const td = document.createElement('td'); tr.appendChild(td); const x = btn(td, '?', () => { rep[i][j] = rep[i][j] === 1 ? 2 : 1; x.textContent = ['?', 'oui', 'non'][rep[i][j]]; dit(); }); const dit = () => x.setAttribute('aria-label', `Sac ${s[0]}, ${t} : ${['à remplir', 'oui', 'non'][rep[i][j]]}`); dit(); }); $('t2').appendChild(tr); }); }
+$('v').onclick = () => { const D = C[k][2]; if (rep.flat().includes(0)) { $('r').textContent = 'Il reste des cases à remplir.'; return; }
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) if ((rep[i][j] === 1) !== D[i][1](S[j])) { $('r').textContent = `Relis la ligne du sac ${S[j][0]} pour la demande « ${D[i][0]} ».`; return; } $('r').textContent = 'Le tableau est juste.'; $('ch').hidden = false; };
+S.forEach((s, j) => btn($('b'), 'Sac ' + s[0], () => { const non = C[k][2].filter(x => !x[1](s)).map(x => x[0]); if (non.length) { $('r2').textContent = `Le sac ${s[0]} ne respecte pas : ${non.join(', ')}.`; return; } choisis[k] = s[0]; const fin = k === 3; $('r2').textContent = fin ? `Les quatre clients repartent avec les sacs ${choisis.join(', ')}. Pourquoi aucun n'a-t-il le même ?` : 'Oui. C’est le seul qui a trois « oui ».'; $('s').textContent = fin ? 'Recommencer' : 'Client suivant'; $('s').hidden = false; }));
+$('s').onclick = () => { k = (k + 1) % 4; client(); }; client();
+</script>
+</body>
+</html>

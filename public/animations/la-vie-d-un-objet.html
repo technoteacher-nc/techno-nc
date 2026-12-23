@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Garder ou changer ?, animation de Technologie</title>
+<meta name="description" content="Suis la vie d'un tee-shirt, puis compare le CO₂ d'un objet gardé et d'un objet neuf.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+.gr{max-width:600px;margin:0 auto}.et{list-style:none;padding:0;margin:8px 0;min-height:2em}.et li{margin:4px 0}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Garder ou changer ?</h1></header>
+<main>
+<p>Un objet pollue avant d'arriver chez toi, pendant qu'il sert et après. Suis d'abord la vie d'un tee-shirt, puis compare deux choix.</p>
+<h2>1. La vie d'un tee-shirt</h2>
+<p>Appuie sur les étapes dans l'ordre, de la première à la dernière.</p>
+<div class="barre" id="b"></div><ol class="et" id="ol"></ol><p class="retour" id="r" role="status"></p>
+<h2>2. Garder ou changer ?</h2>
+<p>L'objet marche encore. Le modèle neuf consomme moins, mais il faut le fabriquer. Déplace le curseur, année après année.</p>
+<div class="barre" id="o" role="group" aria-label="Objets"></div>
+<table><thead><tr><th></th><th>Fabriquer</th><th>Utiliser un an</th></tr></thead><tbody id="t"></tbody></table>
+<svg class="gr" viewBox="0 0 440 250" role="img" aria-labelledby="ti"><title id="ti">Le CO₂ des deux choix, année après année</title><g id="s"></g></svg>
+<label for="n">Durée : <span id="vn"></span></label><input type="range" id="n" min="0" max="10" value="1">
+<p class="retour" id="c" role="status"></p>
+<div class="defi"><p>Pour le vieux climatiseur, au bout de combien d'années entières le neuf a-t-il moins pollué que l'ancien ?</p><div class="barre"><input type="text" id="rep" inputmode="numeric" autocomplete="off" aria-label="Nombre d'années"><button id="ok" class="plein">Vérifier</button></div><p class="retour" id="r2" role="status"></p><p>Pourquoi la réponse change-t-elle d'un objet à l'autre ? Regarde les deux colonnes du tableau.</p></div>
+<p class="note">Valeurs simplifiées, inventées pour l'exercice, en kilogrammes de CO₂.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const E = ['Cultiver le coton', 'Tisser et coudre', 'Transporter jusqu’au magasin', 'Porter et laver', 'Donner, trier ou recycler']; let k = 0;
+melange(E.slice()).forEach(t => { const b = btn($('b'), t, () => { if (t !== E[k]) { $('r').textContent = 'Pas encore. Que faut-il avoir fait avant ?'; return; } k++; b.disabled = true; const li = document.createElement('li'); li.textContent = `${k}. ${t}`; $('ol').appendChild(li); $('r').textContent = k < 5 ? 'Oui. Et ensuite ?' : 'La vie du tee-shirt est complète.'; }); });
+const O = [['Un ventilateur', 30, 4, 3], ['Un vieux climatiseur', 120, 90, 40], ['Une perceuse', 24, 1, .5]]; let i = 0;
+O.forEach((o, j) => btn($('o'), o[0], () => { i = j; dessine(); }));
+function dessine() { const [nom, f, a, b] = O[i], n = +$('n').value, max = Math.max(a * 10, f + b * 10) * 1.08, X = x => 46 + x * 38, Y = y => 215 - y / max * 190, g = $('s'); g.textContent = '';
+  [...$('o').children].forEach((x, j) => x.setAttribute('aria-pressed', j === i)); $('t').innerHTML = `<tr><td>Garder l’ancien</td><td>déjà fait</td><td>${fr(a)} kg</td></tr><tr><td>Acheter le neuf</td><td>${f} kg</td><td>${fr(b)} kg</td></tr>`;
+  el('path', { d: 'M46 20 V215 H430', fill: 'none', stroke: '#16324A', 'stroke-width': 2 }, g); for (let x = 0; x <= 10; x += 2) el('text', { x: X(x), y: 238, 'text-anchor': 'middle', 'font-size': 16, fill: '#16324A' }, g, x); el('text', { x: 52, y: 18, 'font-size': 16, fill: '#16324A' }, g, 'kg de CO₂'); el('text', { x: 434, y: 208, 'text-anchor': 'end', 'font-size': 16, fill: '#16324A' }, g, 'années');
+  [[0, a, '#2F7D32', 'garder'], [f, b, '#B0452B', 'changer']].forEach(([d, p, c, t]) => { el('line', { x1: X(0), y1: Y(d), x2: X(n), y2: Y(d + p * n), stroke: c, 'stroke-width': 5, 'stroke-dasharray': t === 'changer' ? '10 6' : 'none' }, g); el('circle', { cx: X(n), cy: Y(d + p * n), r: 7, fill: c }, g); });
+  const A = a * n, B = f + b * n; $('vn').textContent = n + (n > 1 ? ' ans' : ' an'); $('c').innerHTML = `<span style="color:#2F7D32">Garder (trait plein) : ${fr(A)} kg.</span> <span style="color:#B0452B">Changer (tirets) : ${fr(B)} kg.</span>`; }
+$('n').oninput = dessine; dessine();
+$('ok').onclick = () => { const x = lire('rep'); $('r2').textContent = isNaN(x) ? 'Écris un nombre.' : x === 3 ? 'Oui. Avant, la fabrication du neuf pèse encore trop lourd.' : x < 3 ? 'Trop tôt. Règle le curseur sur ta réponse et compare les deux nombres.' : 'C’est vrai à ce moment-là, mais cela arrive plus tôt.'; };
+$('rep').onkeydown = e => { if (e.key === 'Enter') $('ok').click(); };
+</script>
+</body>
+</html>

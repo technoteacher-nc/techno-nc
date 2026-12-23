@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Trois jours sans soleil, animation de Technologie</title>
+<meta name="description" content="Choisis un panneau et une batterie pour qu'une station météo tienne toute la semaine.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+.gr{max-width:640px;margin:0 auto}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Trois jours sans soleil</h1></header>
+<main>
+<p>Une station météo est posée sur une colline, loin de toute prise. Elle consomme <strong>48 Wh par jour</strong>. Un panneau la nourrit le jour, une batterie garde l'énergie en réserve.</p>
+<p>La semaine prévue : deux jours de soleil, <strong>trois jours de nuages</strong>, deux jours de soleil.</p>
+<label for="p">Panneau : <span id="vp"></span></label><input type="range" id="p" min="5" max="50" step="5" value="10">
+<label for="c">Batterie : <span id="vc"></span></label><input type="range" id="c" min="20" max="200" step="20" value="40">
+<svg class="gr" viewBox="0 0 440 240" role="img" aria-labelledby="ti"><title id="ti">L'énergie dans la batterie, heure par heure, pendant sept jours</title><g id="s"></g></svg>
+<p class="retour" id="r" role="status"></p>
+<table><tbody id="t"></tbody></table>
+<div class="defi"><p><strong>Défi 1.</strong> Fais tenir la station toute la semaine.</p><p><strong>Défi 2.</strong> Réussis pour <strong><span id="but"></span> F ou moins</strong>. Agrandis-tu le panneau ou la batterie ?</p><p class="retour" id="d" role="status"></p></div>
+<div class="defi">À toi : regarde la courbe la nuit, puis les jours de nuages. Explique à quoi sert la batterie avec ces deux moments.</div>
+<p class="note">Prix et valeurs simplifiés, inventés pour l'exercice. Le wattheure (Wh) mesure une quantité d'énergie.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const JO = [5, 5, 1, 1, 1, 5, 5], prix = (p, c) => p * 300 + c * 40;
+function semaine(p, c) { let b = c, pts = [[0, c]], stop = null, nuit = 0; for (let h = 0; h < 168; h++) { const j = Math.floor(h / 24), x = h % 24, s = x >= 7 && x < 17 ? p * JO[j] / 10 : 0; b = Math.min(c, b + s - 2); if (b <= 0) { b = 0; if (stop === null) stop = h + 1; } pts.push([h + 1, b]); } return { pts, stop }; }
+let mini = 1e9; for (let p = 5; p <= 50; p += 5) for (let c = 20; c <= 200; c += 20) if (semaine(p, c).stop === null) mini = Math.min(mini, prix(p, c));
+$('but').textContent = fr(mini);
+function dessine() { const p = +$('p').value, c = +$('c').value, { pts, stop } = semaine(p, c), g = $('s'), X = h => 34 + h * 2.38, Y = v => 196 - v / 200 * 150; g.textContent = '';
+  $('vp').textContent = p + ' W'; $('vc').textContent = c + ' Wh';
+  JO.forEach((s, j) => { const x = X(j * 24); el('rect', { x, y: 40, width: 57.1, height: 156, fill: s > 1 ? '#FFF6DC' : '#DCE5EC' }, g); el('text', { x: x + 28, y: 218, 'text-anchor': 'middle', 'font-size': 17, fill: '#16324A' }, g, 'J' + (j + 1));
+    if (s > 1) el('circle', { cx: x + 28, cy: 20, r: 11, fill: '#FFC83D', stroke: '#E0A400', 'stroke-width': 2 }, g); else el('path', { d: `M${x + 14} 28 a8 8 0 0 1 4 -15 a11 11 0 0 1 20 0 a8 8 0 0 1 4 15 Z`, fill: '#8FA5B6' }, g); });
+  el('line', { x1: 34, y1: Y(c), x2: 434, y2: Y(c), stroke: '#48607A', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, g); el('text', { x: 38, y: Y(c) - 5, 'font-size': 15, fill: '#16324A' }, g, 'batterie pleine'); el('text', { x: 28, y: 200, 'text-anchor': 'end', 'font-size': 15, fill: '#16324A' }, g, '0');
+  el('path', { d: 'M' + pts.map(([h, v]) => `${X(h).toFixed(1)} ${Y(v).toFixed(1)}`).join('L'), fill: 'none', stroke: '#2F7D32', 'stroke-width': 4, 'stroke-linejoin': 'round' }, g);
+  if (stop !== null) el('path', { d: `M${X(stop) - 9} 187 l18 18 m0 -18 l-18 18`, stroke: '#B0452B', 'stroke-width': 5 }, g);
+  const P = prix(p, c); $('r').textContent = stop === null ? 'La station fonctionne toute la semaine.' : `La batterie est vide le jour ${Math.floor((stop - 1) / 24) + 1}, vers ${(stop % 24) || 24} h. La station s’arrête.`;
+  $('t').innerHTML = `<tr><td>Énergie reçue un jour de soleil</td><td>${p * 5} Wh</td></tr><tr><td>Énergie reçue un jour de nuages</td><td>${p} Wh</td></tr><tr><td>Énergie consommée par jour</td><td>48 Wh</td></tr><tr><td>Prix</td><td><strong>${fr(P)} F</strong></td></tr>`;
+  $('d').textContent = stop !== null ? '' : P <= mini ? 'Les deux défis sont réussis.' : 'Défi 1 réussi. Peux-tu dépenser moins ?'; }
+$('p').oninput = $('c').oninput = dessine; dessine();
+</script>
+</body>
+</html>
