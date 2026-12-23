@@ -1,0 +1,127 @@
+---
+// L'ACTIVITÉ AU TABLEAU. Le professeur ouvre la page, clique sur « Projeter » : la
+// situation, le problème, les étapes et la question finale s'affichent en grand, avec un
+// minuteur. Rien à préparer : tout vient de la page. Aucune réponse n'y figure.
+// Flèches, espace, ou télécommande de présentation (PageSuivante, PagePrécédente).
+const { titre, repere, couleur, situation, question, vote, etapes, materiel, mots, qr } = Astro.props;
+---
+<dialog class="projo" data-projo data-couleur={couleur} aria-label={`${titre}, à projeter`}>
+  <header class="projo-tete"><p>{repere}</p><p data-projo-rang></p></header>
+
+  <div class="projo-vues">
+    <section data-vue>
+      <h2>{titre}</h2>
+      {situation.map(l => <p class="projo-texte">{l}</p>)}
+      <div class="projo-qr"><img src={qr} alt="" width="110" height="110" loading="lazy" /><p>La page de l'activité</p></div>
+    </section>
+    <section data-vue hidden>
+      <p class="projo-etiquette">Problème</p>
+      <p class="projo-question">{question}</p>
+      {vote && <p class="projo-texte">Avant de commencer, écris ce que tu en penses. Ça ne se note pas.</p>}
+    </section>
+    {etapes.length > 0 && (
+      <section data-vue hidden>
+        <p class="projo-etiquette">Ce que tu vas faire</p>
+        <ol class="projo-etapes">
+          {etapes.map(e => (
+            <li><button type="button" aria-pressed="false" data-etape><span>{e.texte}{e.facultatif && <em>si tu as le temps</em>}</span></button></li>
+          ))}
+        </ol>
+        {materiel && <p class="projo-materiel"><strong>Matériel :</strong> {materiel}</p>}
+      </section>
+    )}
+    <section data-vue hidden>
+      <p class="projo-etiquette">Je réponds au problème</p>
+      <p class="projo-question">{question}</p>
+      {mots.length > 0 && <>
+        <p class="projo-texte">Ces mots peuvent t'aider :</p>
+        <ul class="projo-mots">{mots.map(m => <li>{m.mot}</li>)}</ul>
+      </>}
+    </section>
+  </div>
+
+  <footer class="projo-pied">
+    <div class="projo-minuteur" data-minuteur>
+      <span class="projo-temps" data-temps role="timer" hidden>0:00</span>
+      {[2, 5, 10, 15].map(m => <button type="button" data-minutes={m}>{m} min</button>)}
+      <button type="button" data-pause hidden>Pause</button>
+    </div>
+    <div class="projo-nav">
+      <button type="button" data-avant>← Avant</button>
+      <button type="button" data-apres>Suite →</button>
+      <button type="button" data-quitter>Quitter</button>
+    </div>
+  </footer>
+</dialog>
+
+<script>
+  const d = document.querySelector('[data-projo]');
+  const ouvrir = document.querySelector('[data-projeter]');
+  if (d && ouvrir && d.showModal) {
+    const $ = s => d.querySelector(s);
+    const vues = [...d.querySelectorAll('[data-vue]')];
+    let i = 0;
+    const aller = n => {
+      i = Math.max(0, Math.min(vues.length - 1, n));
+      vues.forEach((v, k) => { v.hidden = k !== i; });
+      $('[data-projo-rang]').textContent = `${i + 1} / ${vues.length}`;
+      $('[data-avant]').disabled = i === 0;
+      $('[data-apres]').disabled = i === vues.length - 1;
+    };
+
+    // Le minuteur se cale sur l'horloge : un onglet ralenti ne le fait pas dériver.
+    let fin = 0, reste = 0, tic = null;
+    const temps = $('[data-temps]'), boite = $('[data-minuteur]'), pause = $('[data-pause]');
+    const montrer = () => {
+      const s = Math.max(0, Math.ceil(reste / 1000));
+      temps.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    };
+    const arreter = () => { clearInterval(tic); tic = null; };
+    const marcher = () => {
+      arreter();
+      fin = Date.now() + reste;
+      pause.textContent = 'Pause';
+      tic = setInterval(() => {
+        reste = fin - Date.now();
+        montrer();
+        if (reste <= 0) { arreter(); pause.hidden = true; temps.textContent = 'Temps écoulé'; boite.classList.add('projo-minuteur--fini'); }
+      }, 250);
+    };
+    d.querySelectorAll('[data-minutes]').forEach(b => b.addEventListener('click', () => {
+      reste = Number(b.dataset.minutes) * 60000;
+      boite.classList.remove('projo-minuteur--fini');
+      pause.hidden = temps.hidden = false;
+      montrer(); marcher();
+    }));
+    pause.addEventListener('click', () => {
+      if (tic) { reste = fin - Date.now(); arreter(); pause.textContent = 'Reprendre'; } else marcher();
+    });
+
+    // L'étape en cours se marque d'un clic, pour que la classe sache où elle en est.
+    const etapes = [...d.querySelectorAll('[data-etape]')];
+    etapes.forEach(b => b.addEventListener('click', () => {
+      const deja = b.getAttribute('aria-pressed') === 'true';
+      etapes.forEach(x => x.setAttribute('aria-pressed', String(x === b && !deja)));
+    }));
+
+    $('[data-avant]').addEventListener('click', () => aller(i - 1));
+    $('[data-apres]').addEventListener('click', () => aller(i + 1));
+    $('[data-quitter]').addEventListener('click', () => d.close());
+    d.addEventListener('keydown', e => {
+      const surBouton = e.target.closest('button');
+      if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !surBouton)) { e.preventDefault(); aller(i + 1); }
+      if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); aller(i - 1); }
+    });
+    d.addEventListener('close', () => { arreter(); if (document.fullscreenElement) document.exitFullscreen(); ouvrir.focus(); });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && d.open) d.close(); });
+
+    ouvrir.addEventListener('click', async () => {
+      // Le plein écran d'abord : la fenêtre doit s'ouvrir par-dessus. Refusé, elle remplit l'onglet.
+      try { await document.documentElement.requestFullscreen(); } catch { /* sans plein écran */ }
+      aller(0);
+      d.showModal();
+      $('[data-apres]').focus();
+    });
+    ouvrir.hidden = false;
+  }
+</script>

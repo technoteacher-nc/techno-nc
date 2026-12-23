@@ -1,0 +1,42 @@
+---
+// « Qu'as-tu déjà vu en classe ? » : on ne révise que ce qui a été travaillé.
+// Le choix est retenu sur l'appareil. Envoie « revision:depart » avec les numéros cochés.
+//   liste : [{ s, nom, couleur }]
+const { niveau, liste, bouton } = Astro.props;
+---
+<form class="choix-seq" data-choix-seq data-niveau={niveau} hidden>
+  <fieldset>
+    <legend>Coche les séquences déjà vues en classe</legend>
+    <div class="choix-seq-liste">
+      {liste.map(x => (
+        <label data-couleur={x.couleur}>
+          <input type="checkbox" value={x.s} />
+          <span class="choix-seq-num">{x.s}</span>
+          <span>{x.nom}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <button class="btn btn--fort" type="submit">{bouton}</button>
+  <p class="choix-seq-note" data-choix-note role="status"></p>
+</form>
+<noscript><p>Cette page a besoin de JavaScript pour tirer les questions au sort.</p></noscript>
+
+<script>
+  import { sequencesVues, noterSequences } from '../scripts/memoire.js';
+  const f = document.querySelector('[data-choix-seq]');
+  if (f) {
+    const cases = [...f.querySelectorAll('input')];
+    const vues = sequencesVues(f.dataset.niveau);
+    cases.forEach(c => { c.checked = vues.includes(c.value); });
+    f.hidden = false;
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const choix = cases.filter(c => c.checked).map(c => c.value);
+      if (!choix.length) { f.querySelector('[data-choix-note]').textContent = 'Coche au moins une séquence.'; return; }
+      noterSequences(f.dataset.niveau, choix);
+      f.hidden = true;
+      document.dispatchEvent(new CustomEvent('revision:depart', { detail: choix }));
+    });
+  }
+</script>

@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Citation from '../../../components/Citation.astro';
 import Photo from '../../../components/Photo.astro';
+import Projeter from '../../../components/Projeter.astro';
 import { vueSequence, objetActivite, photoActivite, deuxTemps } from '../../../data/sequences';
 import { getActivites, estRefaite } from '../../../data/activites';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
@@ -129,7 +130,10 @@ const aFaire = (enr?.etapes ?? parties.map(titre => ({ titre }))).map((e, i) => 
 // Les animations qui parlent de CETTE activité. Proposées ici plutôt que dans
 // un index : au moment où l'élève bloque, il est sur la fiche, pas sur la page
 // Ressources.
-const pourAllerPlusLoin = simulateursDe(act.id);
+// Les nôtres, faites pour ces activités, passent en grand ; les autres restent en bas.
+const toutes = simulateursDe(act.id);
+const aManipuler = toutes.filter(s => s.source === 'Notre animation');
+const pourAllerPlusLoin = toutes.filter(s => s.source !== 'Notre animation');
 const tutosActivite = tutos.tutos.filter(t => t.lienActivites?.includes(act.id));
 
 // Vingt-cinq fiches sur trente-sept portent « PROBLÉMATIQUE : » en tête de leur
@@ -233,6 +237,7 @@ const donneesLd = [
     {d.classeur && <a class="btn" href={u(d.classeur.fichier)} download>
       {d.classeur.nom}<span class="btn-meta">tableur · {poids(d.classeur.fichier)}</span>
     </a>}
+    <button class="btn btn--projeter" type="button" data-projeter hidden>Projeter au tableau</button>
   </div>
 
   {/* LA DOUBLE PAGE. À gauche ce qu'on lit dans l'ordre — situation, problème,
@@ -310,6 +315,22 @@ const donneesLd = [
       )}
     </aside>
   </div>
+
+  {aManipuler.length > 0 && (
+    <section class="manip" aria-labelledby="t-manip">
+      <h2 class="etiquette" id="t-manip">À toi de manipuler</h2>
+      <ul>
+        {aManipuler.map(s => (
+          <li>
+            <a href={s.url}>
+              <span class="manip-signe" aria-hidden="true"></span>
+              <span><strong>{s.nom}</strong><span>{s.desc}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 
   {mots.length > 0 && (
     <section class="mots" aria-labelledby="t-mots">
@@ -457,6 +478,10 @@ const donneesLd = [
 
   {citation && <Citation texte={citation.texte} auteur={citation.auteur} />}
   </div>
+
+  <Projeter titre={titre} repere={`${d.niveauLabel} · Séquence ${vue.numero} · Activité ${rang}`} couleur={vue.couleur}
+    situation={situation} question={question} vote={laDemarche?.demarche === 'investigation'}
+    etapes={aFaire} materiel={d.materiel} mots={mots} qr={u(d.qr)} />
 
   {/* Les données passent par des attributs plutôt que par `define:vars` : un
       script à variables injectées reste en ligne et n'est pas assemblé par

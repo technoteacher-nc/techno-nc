@@ -1,0 +1,214 @@
+---
+// Le joueur de quiz, partagé par les quiz de séquence et le défi mélangé.
+//   questions : [{ q, r, bonne, expli, renvoi, s }] ; s = numéro de séquence (défi)
+//   tirage    : nombre de questions tirées au sort (0 = toutes, dans un ordre tiré au sort)
+const { id, questions, tirage = 0 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = p => base + p;
+---
+<div class="quiz" data-quiz data-quiz-id={id} data-tirage={tirage || undefined} hidden={tirage > 0}>
+  <script type="application/json" data-questions set:html={JSON.stringify(questions)} />
+
+  <div class="quiz-barre">
+    <div class="quiz-jauge"><span data-jauge></span></div>
+    <p class="quiz-compteur" data-compteur>Question 1 / {tirage || questions.length}</p>
+  </div>
+
+  <section class="quiz-carte-q">
+    <p class="quiz-question" data-question>…</p>
+    <ul class="quiz-reponses" data-reponses></ul>
+    <p class="quiz-verdict" data-verdict hidden></p>
+    <p class="quiz-expli" data-expli hidden></p>
+    <button class="btn btn--fort" type="button" data-suivant hidden>Question suivante →</button>
+  </section>
+
+  <section class="quiz-fin" data-fin hidden>
+    <h2>Terminé</h2>
+    <p class="quiz-score" data-score></p>
+    <p class="quiz-conseil" data-conseil></p>
+
+    {/* Le moment où l'élève sait exactement ce qu'il n'a pas compris était
+        aussi celui où le site cessait de l'aider : il n'avait qu'un score.
+        Ici, chaque question ratée revient avec sa bonne réponse, son
+        explication, et le lien vers l'activité qui la traite. */}
+    <div class="quiz-revoir" data-revoir hidden>
+      <h3>À revoir</h3>
+      <ol data-manquees></ol>
+    </div>
+
+    <div class="docs">
+      <button class="btn btn--fort" type="button" data-rejouer>{tirage ? 'Un autre défi' : 'Recommencer'}</button>
+      <slot />
+      <a class="btn" href={u('/reviser')}>Les autres quiz</a>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { noterEssai, noterQuiz, essais } from '../scripts/memoire.js';
+  import { melanger, empreinte, tirer } from '../scripts/revision.js';
+
+  const racine = document.querySelector('[data-quiz]');
+  if (racine) {
+    const brutes = JSON.parse(racine.querySelector('[data-questions]').textContent).map(q => ({ ...q, cle: empreinte(q.q) }));
+    // Un défi tire quelques questions dans les séquences cochées ; un quiz les pose toutes.
+    const tirage = Number(racine.dataset.tirage) || 0;
+    let sequences = null;
+    const elQuestion = racine.querySelector('[data-question]');
+    const elReponses = racine.querySelector('[data-reponses]');
+    const elVerdict = racine.querySelector('[data-verdict]');
+    const elSuivant = racine.querySelector('[data-suivant]');
+    const elCompteur = racine.querySelector('[data-compteur]');
+    const elJauge = racine.querySelector('[data-jauge]');
+    const elFin = racine.querySelector('[data-fin]');
+    const elScore = racine.querySelector('[data-score]');
+    const elConseil = racine.querySelector('[data-conseil]');
+    const elExpli = racine.querySelector('[data-expli]');
+    const elRevoir = racine.querySelector('[data-revoir]');
+    const elManquees = racine.querySelector('[data-manquees]');
+    const carte = racine.querySelector('.quiz-carte-q');
+
+    let liste = [], i = 0, justes = 0, manquees = [];
+
+    function preparer() {
+      const source = tirage ? tirer(brutes.filter(q => sequences.includes(q.s)), essais('rep'), tirage) : melanger(brutes);
+      liste = source.map(q => {
+        const ordre = melanger(q.r.map((texte, k) => ({ texte, juste: k + 1 === q.bonne })));
+        return { cle: q.cle, q: q.q, options: ordre, expli: q.expli, renvoi: q.renvoi, bonne: q.r[q.bonne - 1] };
+      });
+      i = 0; justes = 0; manquees = [];
+      elFin.hidden = true;
+      carte.hidden = false;
+      racine.querySelector('.quiz-barre').hidden = false;
+      afficher();
+    }
+
+    function afficher() {
+      const q = liste[i];
+      elQuestion.textContent = q.q;
+      elCompteur.textContent = `Question ${i + 1} / ${liste.length}`;
+      elJauge.style.width = (i / liste.length * 100) + '%';
+      elVerdict.hidden = true;
+      elVerdict.className = 'quiz-verdict';
+      elExpli.hidden = true;
+      elSuivant.hidden = true;
+      elReponses.innerHTML = '';
+
+      q.options.forEach(opt => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-choix';
+        b.textContent = opt.texte;
+        b.addEventListener('click', () => repondre(b, opt.juste, q));
+        li.appendChild(b);
+        elReponses.appendChild(li);
+      });
+    }
+
+    function repondre(bouton, juste, q) {
+      // Une fois répondu, les autres boutons ne réagissent plus : on ne
+      // « repioche » pas jusqu'à tomber juste.
+      elReponses.querySelectorAll('.quiz-choix').forEach(b => {
+        b.disabled = true;
+        const estJuste = q.options.find(o => o.texte === b.textContent).juste;
+        if (estJuste) b.classList.add('quiz-choix--juste');
+      });
+      if (!juste) bouton.classList.add('quiz-choix--faux');
+      if (juste) justes++; else manquees.push(q);
+      noterEssai('rep', q.cle, juste);
+
+      // Ne JAMAIS désigner la bonne réponse par sa couleur : un élève
+      // daltonien lit la consigne et ne peut pas l'exécuter. Le repère donné
+      // est la coche, qui est aussi ce que le surlignage vert accompagne.
+      elVerdict.textContent = juste
+        ? 'Juste.'
+        : 'Ce n\'est pas ça. La bonne réponse est marquée ✓.';
+      elVerdict.classList.add(juste ? 'quiz-verdict--juste' : 'quiz-verdict--faux');
+      elVerdict.hidden = false;
+
+      // L'explication s'affiche que la réponse soit juste ou fausse : celui qui
+      // a coché au hasard et tombé juste a autant besoin du pourquoi que
+      // celui qui s'est trompé.
+      if (q.expli) { elExpli.textContent = q.expli; elExpli.hidden = false; }
+
+      elSuivant.hidden = false;
+      elSuivant.textContent = (i === liste.length - 1) ? 'Voir mon résultat →' : 'Question suivante →';
+      elSuivant.focus();
+    }
+
+    elSuivant.addEventListener('click', () => {
+      i++;
+      if (i < liste.length) { afficher(); return; }
+      carte.hidden = true;
+      racine.querySelector('.quiz-barre').hidden = true;
+      elJauge.style.width = '100%';
+      elScore.textContent = justes <= 1
+        ? `${justes} bonne réponse sur ${liste.length}.`
+        : `${justes} bonnes réponses sur ${liste.length}.`;
+      elConseil.textContent = justes === liste.length
+        ? (tirage ? 'Rien à revoir. Reviens dans quelques jours pour vérifier que tu as retenu.' : 'Rien à revoir. Essaie un autre quiz.')
+        : justes >= liste.length * 0.7
+          ? (tirage ? 'Bien. Les questions ratées reviendront dans ton prochain défi.' : 'Bien. Relis les questions ci-dessous, puis recommence.')
+          : 'Reprends les activités listées ci-dessous avant de rejouer.';
+
+      construireRevoir();
+      enregistrer(justes, liste.length);
+      elFin.hidden = false;
+      elFin.scrollIntoView({ block: 'nearest' });
+    });
+
+    // Le meilleur score est retenu sur l'appareil, rien n'est envoyé. Il
+    // s'affiche ensuite sur la liste des quiz : c'est ce qui donne une raison
+    // de revenir battre son propre résultat.
+    function enregistrer(justes, total) {
+      noterQuiz(racine.dataset.quizId, justes, total);
+      document.dispatchEvent(new CustomEvent('revision:fin'));
+    }
+
+    // Le récapitulatif : une entrée par question ratée, avec la bonne réponse,
+    // le pourquoi, et le lien vers l'activité qui la traite. Les questions
+    // réussies n'y figurent pas — l'élève est déjà revenu sur chacune au
+    // moment où il a répondu.
+    function construireRevoir() {
+      elManquees.innerHTML = '';
+      if (!manquees.length) { elRevoir.hidden = true; return; }
+
+      manquees.forEach(q => {
+        const li = document.createElement('li');
+
+        const question = document.createElement('p');
+        question.className = 'quiz-revoir-q';
+        question.textContent = q.q;
+        li.appendChild(question);
+
+        const rep = document.createElement('p');
+        rep.className = 'quiz-revoir-r';
+        rep.textContent = q.bonne;
+        li.appendChild(rep);
+
+        if (q.expli) {
+          const e = document.createElement('p');
+          e.className = 'quiz-revoir-e';
+          e.textContent = q.expli;
+          li.appendChild(e);
+        }
+
+        if (q.renvoi) {
+          const a = document.createElement('a');
+          a.className = 'quiz-revoir-lien';
+          a.href = q.renvoi.lien;
+          a.textContent = q.renvoi.titre + ' →';
+          li.appendChild(a);
+        }
+
+        elManquees.appendChild(li);
+      });
+      elRevoir.hidden = false;
+    }
+
+    racine.querySelector('[data-rejouer]').addEventListener('click', preparer);
+    if (tirage) document.addEventListener('revision:depart', e => { sequences = e.detail; racine.hidden = false; preparer(); });
+    else preparer();
+  }
+</script>

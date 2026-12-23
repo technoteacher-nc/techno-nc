@@ -1,0 +1,74 @@
+---
+// LE DÉFI MÉLANGÉ. Un quiz par séquence se réussit la semaine même, puis s'oublie. Ici,
+// dix questions prises dans toutes les séquences déjà vues : les erreurs reviennent
+// d'abord, puis ce qui n'a pas été revu depuis longtemps (scripts/revision.js).
+import Base from '../../../layouts/Base.astro';
+import Objet from '../../../components/Objet.astro';
+import JoueurQuiz from '../../../components/JoueurQuiz.astro';
+import ChoixSequences from '../../../components/ChoixSequences.astro';
+import { NIVEAUX, vueSequence } from '../../../data/sequences';
+import { questionsAvecRenvoi } from '../../../data/renvois';
+import donnees from '../../../data/quiz.json';
+
+export const getStaticPaths = () => NIVEAUX.map(n => ({ params: { niveau: n.id }, props: { label: n.label } }));
+
+const { niveau } = Astro.params;
+const { label } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = p => base + p;
+const quiz = donnees.quiz.filter(q => q.niveau === niveau)
+  .map(q => ({ ...q, vue: vueSequence(q.seq, q.niveau) }))
+  .map(q => ({ ...q, s: q.vue.numero ?? 'P' }))
+  .sort((a, b) => a.s.localeCompare(b.s));
+const questions = (await Promise.all(quiz.map(async q =>
+  (await questionsAvecRenvoi(q)).map(x => ({ ...x, s: q.s }))))).flat();
+---
+<Base titre={`Le défi mélangé, ${label}`}
+  description={`Dix questions de Technologie tirées dans les séquences déjà vues en ${label}. Les erreurs reviennent, la correction est immédiate.`}>
+  <nav class="fil" aria-label="Fil d'Ariane">
+    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / {label}
+  </nav>
+
+  <div class="activite">
+  <header class="bandeau">
+    <div>
+      <p class="bandeau-seq">Réviser · {label}</p>
+      <h1>Le défi mélangé</h1>
+      <p class="bandeau-sous">Dix questions prises dans tout ce que tu as déjà vu. Tes erreurs reviennent en premier.</p>
+    </div>
+    <div class="bandeau-objet"><Objet nom="blocs" /></div>
+  </header>
+
+  <ChoixSequences niveau={niveau} liste={quiz.map(q => ({ s: q.s, nom: q.vue.nom, couleur: q.vue.couleur }))} bouton="Commencer le défi" />
+  <JoueurQuiz id={`defi-${niveau}`} questions={questions} tirage={10}>
+    <a class="btn" href={u(`/reviser/mots/${niveau}`)}>Les mots à retenir</a>
+  </JoueurQuiz>
+
+  <section class="acquis" data-acquis data-cles={questions.map(q => q.q).join('\u0001')} hidden>
+    <h2>Ce que tu as retenu</h2>
+    <p class="acquis-barre" aria-hidden="true"><span data-acquis-jauge></span></p>
+    <p data-acquis-texte></p>
+    <p class="acquis-note">Une question compte quand tu la réussis deux jours différents. Ce suivi reste sur ton appareil.</p>
+  </section>
+  </div>
+</Base>
+
+<script>
+  import { essais } from '../../../scripts/memoire.js';
+  import { empreinte, acquis } from '../../../scripts/revision.js';
+  const bloc = document.querySelector('[data-acquis]');
+  const liste = bloc.dataset.cles.split('\u0001').map(q => ({ cle: empreinte(q) }));
+  const maj = () => {
+    const e = essais('rep');
+    const vues = liste.filter(x => e[x.cle]).length;
+    if (!vues) return;
+    const n = acquis(liste, e);
+    bloc.querySelector('[data-acquis-jauge]').style.width = 100 * n / liste.length + '%';
+    bloc.querySelector('[data-acquis-texte]').textContent =
+      (n ? `${n} question${n > 1 ? 's' : ''} retenue${n > 1 ? 's' : ''} sur ${liste.length}. ` : '')
+      + `Tu as déjà essayé ${vues} question${vues > 1 ? 's' : ''} sur ${liste.length}.`;
+    bloc.hidden = false;
+  };
+  document.addEventListener('revision:fin', maj);
+  maj();
+</script>

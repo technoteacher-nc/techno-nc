@@ -1,0 +1,141 @@
+---
+// LES MOTS À RETENIR. L'élève lit la définition, cherche le mot dans sa tête, puis se
+// vérifie. Chercher avant de voir fait mieux retenir que relire. Un mot manqué revient à
+// la fin de la série, puis en premier la fois suivante.
+import Base from '../../../layouts/Base.astro';
+import Objet from '../../../components/Objet.astro';
+import ChoixSequences from '../../../components/ChoixSequences.astro';
+import { NIVEAUX, vueSequence } from '../../../data/sequences';
+import { getActivites } from '../../../data/activites';
+import lexique from '../../../data/lexique.json';
+
+export const getStaticPaths = () => NIVEAUX.map(n => ({ params: { niveau: n.id }, props: { label: n.label } }));
+
+const { niveau } = Astro.params;
+const { label } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = p => base + p;
+
+const enLigne = new Set((await getActivites()).map(a => a.id));
+const PROJET = { '5eme': /^pont-a4/, '4eme': /^abat-jour/ }[niveau];
+const seqDuMot = m => {
+  const n = m.activites.filter(a => a.endsWith('-' + niveau) && enLigne.has(a)).map(a => a[1]).sort()[0];
+  return n ?? (PROJET && m.activites.some(a => PROJET.test(a)) ? 'P' : null);
+};
+// La définition ne doit pas donner le mot : ses mots, et leur famille, y sont remplacés.
+const cacher = m => {
+  const racines = (m.mot.match(/[\p{L}]{3,}/gu) ?? [])
+    .filter(x => x.length > 3 || x === x.toUpperCase())
+    .map(x => (x === x.toUpperCase() ? x : x.slice(0, Math.max(4, x.length - 2))));
+  return racines.reduce((d, r) => d.replace(new RegExp(`(?<!\\p{L})${r}\\p{L}*`, 'giu'), '……'), m.def);
+};
+const mots = lexique.themes.flatMap(t => t.termes)
+  .map(m => ({ mot: m.mot, def: m.def, trou: cacher(m), s: seqDuMot(m) })).filter(m => m.s);
+const liste = [...new Set(mots.map(m => m.s))].sort().map(s => {
+  const v = vueSequence(s === 'P' ? 'projets' : `seq0${s}`, niveau);
+  return { s, nom: v.nom, couleur: v.couleur };
+});
+---
+<Base titre={`Les mots à retenir, ${label}`}
+  description={`${mots.length} mots de Technologie à retrouver à partir de leur définition, en ${label}. Huit cartes par série.`}>
+  <nav class="fil" aria-label="Fil d'Ariane">
+    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / {label}
+  </nav>
+
+  <div class="activite">
+  <header class="bandeau">
+    <div>
+      <p class="bandeau-seq">Réviser · {label}</p>
+      <h1>Les mots à retenir</h1>
+      <p class="bandeau-sous">Huit cartes. Lis la définition, cherche le mot dans ta tête, puis vérifie.</p>
+    </div>
+    <div class="bandeau-objet"><Objet nom="stylo" /></div>
+  </header>
+
+  <ChoixSequences niveau={niveau} liste={liste} bouton="Commencer la série" />
+
+  <div class="quiz" data-cartes data-niveau={niveau} hidden>
+    <script type="application/json" data-mots set:html={JSON.stringify(mots)} />
+    <div class="quiz-barre">
+      <div class="quiz-jauge"><span data-jauge></span></div>
+      <p class="quiz-compteur" data-compteur></p>
+    </div>
+    <section class="quiz-carte-q carte-mot" data-carte>
+      <p class="carte-mot-def" data-def></p>
+      <p class="carte-mot-mot" data-mot tabindex="-1" hidden></p>
+      <div class="docs">
+        <button class="btn btn--fort" type="button" data-voir>Voir le mot</button>
+        <button class="btn btn--fort" type="button" data-oui hidden>Je l'avais</button>
+        <button class="btn" type="button" data-non hidden>Pas encore</button>
+      </div>
+    </section>
+    <section class="quiz-fin" data-fin hidden>
+      <h2>Série terminée</h2>
+      <p class="quiz-score" data-score></p>
+      <p class="quiz-conseil" data-conseil></p>
+      <ul class="cartes-bilan" data-bilan></ul>
+      <div class="docs">
+        <button class="btn btn--fort" type="button" data-encore>Huit autres mots</button>
+        <a class="btn" href={u(`/reviser/defi/${niveau}`)}>Le défi mélangé</a>
+        <a class="btn" href={u('/ressources/lexique')}>Tout le lexique</a>
+      </div>
+    </section>
+  </div>
+  </div>
+</Base>
+
+<script>
+  import { noterEssai, essais } from '../../../scripts/memoire.js';
+  import { empreinte, tirer } from '../../../scripts/revision.js';
+  const r = document.querySelector('[data-cartes]');
+  const $ = n => r.querySelector(`[data-${n}]`);
+  const tous = JSON.parse($('mots').textContent).map(m => ({ ...m, cle: empreinte(m.mot) }));
+  let sequences = [], file = [], serie = [], rates = new Set(), sus = 0;
+
+  function lancer() {
+    serie = tirer(tous.filter(m => sequences.includes(m.s)), essais('mots'), 8);
+    file = serie.slice(); rates = new Set(); sus = 0;
+    $('fin').hidden = true; $('carte').hidden = false;
+    r.querySelector('.quiz-barre').hidden = false;
+    r.hidden = false;
+    afficher();
+  }
+  function afficher() {
+    const m = file[0];
+    $('def').textContent = m.trou;
+    $('mot').hidden = $('oui').hidden = $('non').hidden = true;
+    $('voir').hidden = false;
+    $('compteur').textContent = `${sus} / ${serie.length}`;
+    $('jauge').style.width = 100 * sus / serie.length + '%';
+    $('voir').focus({ preventScroll: true });
+  }
+  $('voir').addEventListener('click', () => {
+    $('def').textContent = file[0].def;
+    $('mot').textContent = file[0].mot;
+    $('mot').hidden = $('oui').hidden = $('non').hidden = false;
+    $('voir').hidden = true;
+    $('mot').focus({ preventScroll: true });
+  });
+  function repondre(su) {
+    const m = file.shift();
+    // Seul le premier essai compte : retrouver un mot vu il y a une minute ne prouve rien.
+    if (!rates.has(m.cle)) noterEssai('mots', m.cle, su);
+    if (su) sus++; else { rates.add(m.cle); file.push(m); }
+    if (file.length) { afficher(); return; }
+    $('carte').hidden = true;
+    r.querySelector('.quiz-barre').hidden = true;
+    const n = serie.length - rates.size;
+    $('score').textContent = `${n} mot${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''} du premier coup sur ${serie.length}.`;
+    $('conseil').textContent = rates.size
+      ? 'Les mots ci-dessous reviendront en premier la prochaine fois.'
+      : 'Reviens dans quelques jours pour vérifier que tu les as gardés.';
+    $('bilan').replaceChildren(...serie.filter(x => rates.has(x.cle)).map(x => {
+      const li = document.createElement('li'); li.textContent = x.mot; return li;
+    }));
+    $('fin').hidden = false;
+  }
+  $('oui').addEventListener('click', () => repondre(true));
+  $('non').addEventListener('click', () => repondre(false));
+  $('encore').addEventListener('click', lancer);
+  document.addEventListener('revision:depart', e => { sequences = e.detail; lancer(); });
+</script>

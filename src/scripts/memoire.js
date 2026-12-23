@@ -25,19 +25,18 @@ const CLE = 'techno-nc:v1';
 // Toute lecture peut échouer : navigation privée sur iOS, stockage plein,
 // réglage d'entreprise. Dans ce cas le site fonctionne comme avant, sans
 // mémoire — jamais avec une erreur à l'écran.
+//
+// rep  : les questions de quiz déjà jouées, mots : les cartes de vocabulaire,
+//        { empreinte: [réussites à des jours différents, date du dernier essai] } ;
+// seqs : les séquences que l'élève a cochées comme déjà vues, par niveau.
 function lire() {
-  try {
-    const brut = localStorage.getItem(CLE);
-    if (!brut) return { vues: {}, quiz: {}, dernier: null };
-    const o = JSON.parse(brut);
-    return {
-      vues: o && typeof o.vues === 'object' ? o.vues : {},
-      quiz: o && typeof o.quiz === 'object' ? o.quiz : {},
-      dernier: o && o.dernier ? o.dernier : null,
-    };
-  } catch {
-    return { vues: {}, quiz: {}, dernier: null };
-  }
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(CLE)); } catch { /* mémoire vide */ }
+  const objet = k => (o && o[k] && typeof o[k] === 'object' ? o[k] : {});
+  return {
+    vues: objet('vues'), quiz: objet('quiz'), rep: objet('rep'), mots: objet('mots'), seqs: objet('seqs'),
+    dernier: o && o.dernier ? o.dernier : null,
+  };
 }
 
 function ecrire(etat) {
@@ -80,6 +79,36 @@ export function scoresQuiz() {
   return lire().quiz;
 }
 
+const DEMI_JOUR = 12 * 3600 * 1000;
+
+/** Retient si une question (`rep`) ou un mot (`mots`) a été réussi. Une erreur
+ *  remet à zéro ; deux réussites dans la même demi-journée n'en font qu'une :
+ *  rejouer aussitôt ne prouve pas qu'on a retenu. */
+export function noterEssai(genre, cle, juste) {
+  const e = lire();
+  const [n, quand] = e[genre][cle] ?? [0, 0];
+  const maintenant = Date.now();
+  if (!juste) e[genre][cle] = [0, maintenant];
+  else if (n === 0 || maintenant - quand > DEMI_JOUR) e[genre][cle] = [n + 1, maintenant];
+  ecrire(e);
+}
+
+export function essais(genre) { return lire()[genre]; }
+
+/** Les séquences cochées par l'élève ; à défaut, celles dont il a ouvert une activité. */
+export function sequencesVues(niveau) {
+  const e = lire();
+  if (Array.isArray(e.seqs[niveau]) && e.seqs[niveau].length) return e.seqs[niveau];
+  const vues = Object.keys(e.vues).filter(s => s.endsWith('-' + niveau)).map(s => (s.match(/^s(\d)-/) || [])[1]).filter(Boolean);
+  return vues.length ? [...new Set(vues)] : ['1'];
+}
+
+export function noterSequences(niveau, liste) {
+  const e = lire();
+  e.seqs[niveau] = liste;
+  ecrire(e);
+}
+
 /** La dernière activité ouverte, pour le bouton « reprendre ». */
 export function dernierePage() {
   return lire().dernier;
@@ -101,5 +130,5 @@ export function toutEffacer() {
  *  que lorsqu'ils ont un sens. */
 export function memoireNonVide() {
   const e = lire();
-  return Object.keys(e.vues).length > 0 || Object.keys(e.quiz).length > 0;
+  return ['vues', 'quiz', 'rep', 'mots'].some(k => Object.keys(e[k]).length > 0);
 }

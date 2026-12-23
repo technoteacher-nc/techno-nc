@@ -11,7 +11,7 @@ const annee = new Date().getFullYear();
 // « page » sur la page du niveau elle-même, « true » (élément courant) ailleurs.
 const niveauDeLaPage = !path.includes('/reviser') && !path.includes('/projets')
   ? (path.match(/[-/](5eme|4eme|3eme)(?:\/|$)/) || [])[1] : null;
-const courant = (n: string) => path.replace(/\/$/, '').endsWith('/' + n) ? 'page' : (niveauDeLaPage === n ? 'true' : undefined);
+const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'page' : (niveauDeLaPage === n ? 'true' : undefined);
 ---
 <!doctype html>
 <html lang="fr">

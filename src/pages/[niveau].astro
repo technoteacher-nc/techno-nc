@@ -140,6 +140,13 @@ const sequences = [...parSeq.entries()]
       ))}
     </section>
   ))}
+  <section class="seq-revoir">
+    <h2>Pour ne rien oublier</h2>
+    <div class="entrainement">
+      <a href={`${base}/reviser/defi/${niveau}`}><strong>Le défi mélangé</strong><span>Dix questions prises dans tout ce que tu as déjà vu.</span></a>
+      <a href={`${base}/reviser/mots/${niveau}`}><strong>Les mots à retenir</strong><span>Huit définitions, à toi de retrouver le mot.</span></a>
+    </div>
+  </section>
   <Citation cle={niveau} />
   {calendrier.statut === 'valide' && <script type="application/json" id="calendrier" set:html={JSON.stringify(calendrier)} />}
 

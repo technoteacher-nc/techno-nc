@@ -45,7 +45,7 @@ const donneesLd = {
 
   <section class="hero">
     <h1>Entraîne-toi en quiz</h1>
-    <p>Tu réponds, la correction s'affiche tout de suite. Pas de compte, pas de note.</p>
+    <p>Cinq minutes suffisent. La correction s'affiche tout de suite, sans compte et sans note.</p>
   </section>
 
   {parNiveau.map(g => (
@@ -54,6 +54,17 @@ const donneesLd = {
         {g.niveau === '5eme' ? '5ème' : g.niveau === '4eme' ? '4ème' : '3ème'}
         <span>{g.liste.length} quiz</span>
       </h2>
+      <div class="entrainement">
+        <a href={u(`/reviser/defi/${g.niveau}`)}>
+          <strong>Le défi mélangé</strong>
+          <span>Dix questions prises dans tout ce que tu as déjà vu.</span>
+        </a>
+        <a href={u(`/reviser/mots/${g.niveau}`)}>
+          <strong>Les mots à retenir</strong>
+          <span>Huit définitions, à toi de retrouver le mot.</span>
+        </a>
+      </div>
+      <h3 class="quiz-par-seq">Un quiz par séquence</h3>
       <div class="quiz-liste">
         {g.liste.map(q => (
           <a class="quiz-carte carte-objet" href={u(`/reviser/${q.id}`)} data-quiz-carte={q.id} data-couleur={vueSequence(q.seq, q.niveau).couleur}>
