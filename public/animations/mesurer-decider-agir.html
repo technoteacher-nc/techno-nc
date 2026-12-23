@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesurer, décider, agir, animation de Technologie</title>
+<meta name="description" content="Complète le programme d'une barrière de parking et trouve le bon seuil.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.scene{max-width:640px;margin:0 auto}.prog{border:1px solid var(--trait);border-radius:6px;padding:10px 14px;font-weight:600;font-size:18px}.prog p{margin:8px 0;padding:4px 6px;border-radius:4px}.prog .dans{margin-left:26px}.prog .ici{background:var(--soleil)}.prog input{width:4.5em}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Mesurer, décider, agir</h1></header>
+<main>
+<p>À l'entrée d'un parking, une barrière doit s'ouvrir devant les voitures. Un capteur mesure la distance du premier obstacle. Complète le programme, puis fais l'essai.</p>
+<svg class="scene" viewBox="0 0 440 190" role="img" aria-labelledby="t1"><title id="t1">La voiture, un piéton sur le trottoir et la barrière</title><g id="s"></g></svg>
+<div class="prog"><p>Répéter sans arrêt :</p>
+<p class="dans" id="l1">mesurer la distance</p>
+<p class="dans" id="l2">si distance &lt; <input type="text" inputmode="numeric" id="seuil" value="50" aria-label="Seuil en centimètres"> cm alors</p>
+<p class="dans" id="l3" style="margin-left:52px"><select id="oui" aria-label="Action si la condition est vraie"><option>…</option><option>ouvrir</option><option>fermer</option></select></p>
+<p class="dans">sinon</p>
+<p class="dans" id="l5" style="margin-left:52px"><select id="non" aria-label="Action si la condition est fausse"><option>…</option><option>ouvrir</option><option>fermer</option></select></p></div>
+<div class="barre"><button id="go" class="plein">Faire avancer la voiture</button></div>
+<p>Distance mesurée : <strong id="d"></strong>. La condition est <strong id="c"></strong>.</p>
+<p class="retour" id="r" role="status"></p>
+<div class="defi"><p>Le cahier des charges :</p><ul><li>La voiture ne touche jamais la barrière, qui met deux secondes à s'ouvrir.</li><li>Un piéton reste à 400 cm, sur le trottoir : il ne doit pas l'ouvrir.</li><li>La barrière est fermée quand personne n'est là.</li></ul></div>
+<h2>Trouve l'erreur</h2>
+<p>Après la réussite, change un seul élément pour provoquer une panne. Ton voisin lit le programme et cherche ce que tu as changé.</p>
+<p class="note">Distances et vitesses inventées pour l'exercice.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+let x = 600, ang = 0, id = null;
+function dessine(actif) { const g = $('s'), X = d => 330 - d * .5; g.textContent = '';
+  el('rect', { x: 0, y: 150, width: 440, height: 40, fill: '#C6D5E0' }, g); el('rect', { x: 0, y: 84, width: 440, height: 8, fill: '#EDF4F8' }, g);
+  el('circle', { cx: X(400), cy: 50, r: 8, fill: '#48607A' }, g); el('path', { d: `M${X(400)} 58 V76 M${X(400)} 76 l-7 14 M${X(400)} 76 l7 14 M${X(400) - 9} 64 h18`, stroke: '#48607A', 'stroke-width': 4, fill: 'none' }, g); el('text', { x: X(400) + 16, y: 55, 'font-size': 14, fill: '#48607A' }, g, 'piéton, 400 cm');
+  el('rect', { x: 336, y: 104, width: 14, height: 52, fill: '#16324A' }, g); const a = ang * Math.PI / 180; el('line', { x1: 343, y1: 112, x2: 343 + 80 * Math.cos(a), y2: 112 - 80 * Math.sin(a), stroke: '#B0452B', 'stroke-width': 8, 'stroke-linecap': 'round' }, g);
+  if (x < 600) { const v = X(x); el('path', { d: `M${v - 88} 150 V128 L${v - 70} 126 L${v - 56} 106 H${v - 24} L${v - 12} 126 L${v} 130 V150 Z`, fill: '#00728A' }, g); [v - 68, v - 20].forEach(c => el('circle', { cx: c, cy: 152, r: 10, fill: '#0F2538' }, g)); }
+  ['l1', 'l2', 'l3', 'l5'].forEach(i => $(i).classList.toggle('ici', actif === i)); }
+function fin(t) { clearInterval(id); id = null; $('go').disabled = false; $('r').textContent = t; }
+$('go').onclick = () => { if (id) return; const s = lire('seuil'), o = $('oui').value, n = $('non').value;
+  if (isNaN(s) || o === '…' || n === '…') { $('r').textContent = 'Complète les trois cases du programme avant l\'essai.'; return; }
+  $('go').disabled = true; $('r').textContent = 'Le piéton est là, la voiture arrive.'; x = 599; ang = 0; let t = 0, trop = false;
+  id = setInterval(() => { t++; const loin = t < 30; if (!loin) x -= 5; const m = Math.min(x > 0 ? x : 0, 400), v = m < s, act = v ? o : n; $('d').textContent = Math.round(m) + ' cm'; $('c').textContent = v ? 'vraie' : 'fausse';
+    ang = Math.max(0, Math.min(85, ang + (act === 'ouvrir' ? 2.2 : -2.2))); if (loin && ang > 20) trop = true; dessine(t % 8 < 3 ? 'l1' : t % 8 < 5 ? 'l2' : v ? 'l3' : 'l5');
+    if (trop && t > 30) return fin(o === 'fermer' ? 'La barrière s\'ouvre quand personne n\'est là. Relis les deux actions.' : n === 'ouvrir' ? 'La barrière s\'ouvre toujours : les deux actions sont les mêmes.' : 'Le piéton a ouvert la barrière. La condition est vraie trop tôt.');
+    if (x <= 0 && ang < 80) return fin(act === 'ouvrir' ? 'La voiture touche la barrière, qui n\'a pas fini de s\'ouvrir. La condition est vraie trop tard.' : 'La voiture touche la barrière, restée fermée. Relis les actions.');
+    if (x <= -190) fin(`Réussi avec ${fr(s)} cm : la voiture passe, le piéton n'ouvre rien. Quelles autres valeurs marcheraient ?`); }, 40); };
+dessine(); $('d').textContent = '400 cm'; $('c').textContent = 'à tester';
+</script>
+</body>
+</html>

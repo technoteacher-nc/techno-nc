@@ -6,7 +6,7 @@
 // pour l'élève qui cherche par notion plutôt que par activité.
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
-import { simulateurs, nbSimulateurs } from '../../data/ressources';
+import { simulateurs, nbSimulateurs, niveauxDe } from '../../data/ressources';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
@@ -24,7 +24,7 @@ const donneesLd = {
 ---
 <Base
   titre="Animations & logiciels de Technologie, cycle 4"
-  description="Des animations et des logiciels gratuits pour revoir une notion de Technologie, rangés par séquence. La plupart s'ouvrent dans le navigateur, sans rien installer.">
+  description="Des animations et des logiciels gratuits pour revoir une notion de Technologie, rangés par thème et par niveau. La plupart s'ouvrent dans le navigateur, sans rien installer.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
@@ -43,20 +43,28 @@ const donneesLd = {
     </p>
   </section>
 
+  <fieldset class="simu-tri">
+    <legend>Je suis en</legend>
+    {[['tous', 'Tous les niveaux'], ['5eme', '5ème'], ['4eme', '4ème'], ['3eme', '3ème']].map(([v, t], i) => (
+      <label><input type="radio" name="niveau" value={v} checked={i === 0} />{t}</label>
+    ))}
+  </fieldset>
+
   {simulateurs.map(groupe => (
     <section class="simu-groupe">
       <h2 class="simu-groupe-titre">
-        {groupe.titre}<span class="eyebrow-mini">{groupe.repere}</span>
+        {groupe.titre}
       </h2>
       <ul class="simu-liste">
         {groupe.items.map(it => (
-          <li>
+          <li data-niveaux={niveauxDe(it).join(' ')}>
             <a href={it.url} rel="noopener external" target="_blank">
               {it.nom}<span class="hors-ecran"> (nouvel onglet)</span><span class="simu-fleche" aria-hidden="true">↗</span>
             </a>
             <p>{it.desc}</p>
             <p class="simu-meta">
               {it.source}
+              {niveauxDe(it).length > 0 && <span>{niveauxDe(it).map(n => n.replace('eme', 'ème')).join(', ')}</span>}
               {it.navigateur
                 ? <span class="simu-tag">en ligne</span>
                 : <span class="simu-tag simu-tag--install">à installer</span>}

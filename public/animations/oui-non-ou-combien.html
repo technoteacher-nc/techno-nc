@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oui, non ou combien ?, animation de Technologie</title>
+<meta name="description" content="Compare un capteur logique et un capteur analogique, puis règle un seuil.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.cuve{max-width:640px;margin:0 auto}@media(max-width:400px){td,th{padding:6px 5px;font-size:15px}}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Oui, non ou combien ?</h1></header>
+<main>
+<p>Une cuve recueille l'eau de pluie pour arroser le potager. Deux capteurs surveillent l'eau : un flotteur, placé à mi-hauteur, et une sonde plongée dans la cuve.</p>
+<svg class="cuve" viewBox="0 0 440 230" role="img" aria-labelledby="t1"><title id="t1">La cuve, et ce que renvoient les deux capteurs</title><g id="s"></g></svg>
+<label for="niv">Change le niveau de l'eau, lentement</label><input type="range" id="niv" min="0" max="1000" value="120">
+<table><tbody><tr><th>Le flotteur renvoie</th><td id="a"></td></tr><tr><th>La sonde renvoie</th><td id="b"></td></tr></tbody></table>
+<div class="defi">À toi : l'eau monte de 10 % à 40 %. Quel capteur s'en aperçoit ? Fais l'essai avant de répondre.</div>
+
+<h2>Fais décider le programme</h2>
+<p>Le programme lit la sonde et compare avec un <strong>seuil</strong>. On veut que l'alarme sonne avant que la cuve déborde, mais jamais quand elle est à moitié pleine.</p>
+<label for="seuil">Seuil : <span id="vs"></span> %</label><input type="range" id="seuil" min="0" max="100" value="30">
+<p>« niveau &gt; seuil » est <span class="gros" id="cond"></span></p>
+<div class="barre"><button id="pluie" class="plein">Faire tomber la pluie</button></div>
+<p class="retour" id="r1" role="status"></p>
+
+<h2>Range la valeur dans le bon format</h2>
+<div class="defi"><p>Un programme a lu : <span class="gros" id="val"></span></p><p id="quoi"></p><div class="barre" id="fmt"></div><p class="retour" id="r2" role="status"></p><p>Série de bonnes réponses : <strong id="serie">0</strong></p></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+let trace = [], id = null;
+const niv = () => +$('niv').value / 10;
+function dessine() {
+  const n = niv(), g = $('s'), s = +$('seuil').value; g.textContent = '';
+  trace.push(n); if (trace.length > 90) trace.shift();
+  el('rect', { x: 12, y: 190 - n * 1.6, width: 110, height: n * 1.6, fill: '#7CC3D4' }, g); el('path', { d: 'M12 22 V190 H122 V22', fill: 'none', stroke: '#16324A', 'stroke-width': 4 }, g);
+  const h = n > 50 ? -14 : 14; el('line', { x1: 122, y1: 110, x2: 88, y2: 110 + h, stroke: '#16324A', 'stroke-width': 3 }, g); el('circle', { cx: 84, cy: 110 + h, r: 9, fill: '#B0452B' }, g); el('line', { x1: 34, y1: 14, x2: 34, y2: 184, stroke: '#FFC83D', 'stroke-width': 6 }, g);
+  el('text', { x: 67, y: 214, 'text-anchor': 'middle', 'font-size': 16, fill: '#16324A' }, g, 'La cuve');
+  const bande = (y, t) => { el('text', { x: 160, y: y - 6, 'font-size': 16, 'font-weight': 700, fill: '#16324A' }, g, t); el('rect', { x: 160, y, width: 270, height: 70, fill: '#EDF4F8', stroke: '#C6D5E0' }, g); };
+  bande(24, 'Le flotteur'); bande(130, 'La sonde');
+  const tr = f => trace.map((v, i) => (i ? 'L' : 'M') + (160 + i * 3) + ' ' + f(v)).join(' '); let p = '';
+  trace.forEach((v, i) => { const y = v > 50 ? 34 : 84, x = 160 + i * 3; p += i ? `H${x}V${y}` : `M${x} ${y}`; });
+  el('path', { d: p, fill: 'none', stroke: '#B0452B', 'stroke-width': 3 }, g); el('path', { d: tr(v => 196 - v * .62), fill: 'none', stroke: '#00728A', 'stroke-width': 3 }, g);
+  el('text', { x: 430, y: 220, 'text-anchor': 'end', 'font-size': 15, fill: '#48607A' }, g, 'temps →');
+  $('a').textContent = n > 50 ? 'vrai' : 'faux'; $('b').textContent = fr(n) + '\u00a0%'; $('vs').textContent = s; $('cond').textContent = n > s ? 'vrai' : 'faux';
+}
+$('niv').oninput = dessine; $('seuil').oninput = () => { trace.pop(); dessine(); };
+$('pluie').onclick = () => { if (id) return; let n = 10, son = null; const s = +$('seuil').value; trace = []; $('r1').textContent = 'La pluie tombe.'; $('pluie').disabled = true; $('seuil').disabled = true;
+  id = setInterval(() => { n += 1.5; $('niv').value = n * 10; dessine(); if (son === null && n > s) son = n;
+    if (n >= 100) { clearInterval(id); id = null; $('pluie').disabled = false; $('seuil').disabled = false;
+      $('r1').textContent = s >= 97 ? 'L\'alarme sonne quand la cuve déborde déjà. C\'est trop tard.' : s <= 50 ? `L'alarme sonne à ${s} %. La cuve n'est pas encore bien remplie : elle sonne pour rien.` : `L'alarme sonne à ${s} %, avant le débordement. Ton seuil convient.`; } }, 45); };
+const F = ['booléen', 'entier', 'décimal']; let bon, serie = 0;
+function tire() { bon = alea(0, 2); const [v, q] = bon === 0 ? [Math.random() < .5 ? 'vrai' : 'faux', ['La porte est-elle fermée ?', 'Le bouton est-il appuyé ?', 'Fait-il nuit ?'][alea(0, 2)]] : bon === 1 ? [fr(alea(2, 1200)), ['Nombre de personnes entrées', 'Nombre de tours de roue', 'Nombre de pas'][alea(0, 2)]] : [fr(alea(11, 99) * 1.1 + .3).replace(/^(\d+)$/, '$1,5'), ['Température, en °C', 'Vitesse, en m/s', 'Masse, en kg'][alea(0, 2)]]; $('val').textContent = v; $('quoi').textContent = q + '.'; }
+F.forEach((f, i) => btn($('fmt'), f, () => { if (i === bon) { serie++; $('r2').textContent = 'Oui. Voici la valeur suivante.'; tire(); } else { serie = 0; $('r2').textContent = bon === 0 ? 'Il n\'y a que deux réponses possibles.' : bon === 1 ? 'On compte des choses entières, sans virgule.' : 'Regarde la virgule.'; } $('serie').textContent = serie; }));
+dessine(); tire();
+</script>
+</body>
+</html>

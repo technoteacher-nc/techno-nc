@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combien d'essais faut-il ?, animation de Technologie</title>
+<meta name="description" content="Dix essais ou mille : regarde le hasard s'effacer, puis compare deux objets sans te tromper.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+.points{max-width:620px;margin:0 auto}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Combien d'essais faut-il ?</h1></header>
+<main>
+<p>Une pile se glisse dans une télécommande dans deux sens possibles, dont un seul est bon. Si on ne regarde pas, on a une chance sur deux de réussir. Mais que mesure-t-on vraiment quand on essaie ?</p>
+
+<h2>1. Fais dix essais</h2>
+<div class="barre"><button id="un" class="plein">Glisser la pile sans regarder</button><button id="zero">Recommencer</button></div>
+<p id="suite" aria-live="polite"></p>
+<p>Réussites : <span class="gros" id="score">0 / 0</span></p>
+
+<h2>2. Toute une classe essaie</h2>
+<p>Vingt-quatre élèves font chacun le même nombre d'essais. Chaque point montre le résultat d'un élève.</p>
+<div class="barre" id="nb"></div>
+<svg class="points" viewBox="0 0 420 210" role="img" aria-labelledby="t2"><title id="t2">Résultat de chaque élève, en pourcentage de réussite</title><g id="g"></g></svg>
+<p>Le plus petit résultat : <strong id="mini"></strong>. Le plus grand : <strong id="maxi"></strong>.</p>
+<div class="defi">À toi : change le nombre d'essais. Que devient l'écart entre les élèves ?</div>
+
+<h2>3. Quelle télécommande est la plus facile ?</h2>
+<p>Deux télécommandes ont une marque différente pour guider la pile. L'une aide plus que l'autre. Choisis combien d'essais tu fais sur chacune, puis décide.</p>
+<div class="barre" id="tests"></div>
+<table><thead><tr><th></th><th>Essais</th><th>Réussites</th><th>En %</th></tr></thead><tbody id="tab"></tbody></table>
+<div class="barre"><button data-c="0">La A est plus facile</button><button data-c="1">La B est plus facile</button><button id="autres">Deux autres télécommandes</button></div>
+<p class="retour" id="r" role="status"></p>
+<p class="note">Essais simulés par l'ordinateur, avec des valeurs inventées.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+let ok = 0, n = 0, suite = [];
+const tirages = (k, p) => { let s = 0; for (let i = 0; i < k; i++) if (Math.random() < p) s++; return s; };
+function essai() { if (n >= 10) return; const b = Math.random() < .5; n++; if (b) ok++; suite.push(b ? 'réussi' : 'raté'); montre(); }
+function montre() { $('score').textContent = `${ok} / ${n}`; $('un').disabled = n >= 10;
+  $('suite').textContent = n ? 'Tes essais : ' + suite.join(', ') + '.' + (n >= 10 ? ' Recommence une fois : trouves-tu le même score ?' : '') : 'Appuie sur le bouton pour le premier essai.'; }
+$('un').onclick = essai; $('zero').onclick = () => { ok = n = 0; suite = []; montre(); };
+[10, 100, 1000].forEach(k => { const b = btn($('nb'), fr(k) + ' essais chacun', () => classe(k)); b.dataset.k = k; });
+function classe(k) {
+  [...$('nb').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.k == k));
+  const g = $('g'), X = v => 30 + v * 3.6, r = []; g.textContent = '';
+  for (let i = 0; i < 24; i++) r.push(tirages(k, .5) * 100 / k);
+  el('line', { x1: 30, x2: 390, y1: 170, y2: 170, stroke: '#16324A', 'stroke-width': 2 }, g);
+  for (let v = 0; v <= 100; v += 25) { el('line', { x1: X(v), x2: X(v), y1: 170, y2: 177, stroke: '#16324A', 'stroke-width': 2 }, g); el('text', { x: X(v), y: 197, 'text-anchor': 'middle', 'font-size': 16, fill: '#16324A' }, g, v + '\u00a0%'); }
+  const pile = {}; r.forEach(v => { const c = Math.round(v / 3); pile[c] = (pile[c] || 0) + 1; el('circle', { cx: X(v), cy: 172 - pile[c] * 9, r: 4.5, fill: '#00728A' }, g); });
+  $('mini').textContent = fr(Math.min(...r)) + '\u00a0%'; $('maxi').textContent = fr(Math.max(...r)) + '\u00a0%';
+}
+let P, T;
+function neuf() { const f = Math.random() < .5; P = f ? [.75, .6] : [.6, .75]; T = [[0, 0], [0, 0]]; $('r').textContent = ''; table(); }
+function table() { $('tab').innerHTML = ['A', 'B'].map((l, i) => `<tr><td>${l}</td><td>${fr(T[i][0])}</td><td>${fr(T[i][1])}</td><td>${T[i][0] ? fr(T[i][1] * 100 / T[i][0]) + '\u00a0%' : ''}</td></tr>`).join(''); }
+[5, 50, 500].forEach(k => btn($('tests'), `Ajouter ${k} essais`, () => { T.forEach((t, i) => { t[0] += k; t[1] += tirages(k, P[i]); }); table(); $('r').textContent = ''; }));
+document.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const c = +b.dataset.c;
+  if (!T[0][0]) { $('r').textContent = 'Fais d\'abord des essais.'; return; }
+  const juste = P[c] > P[1 - c], peu = T[0][0] < 50;
+  $('r').textContent = (juste ? 'Oui, c\'est bien elle.' : 'Non, c\'était l\'autre.') + (peu ? ` Avec ${T[0][0]} essais seulement, ta réponse tenait beaucoup au hasard.` : ` Tu avais fait ${fr(T[0][0])} essais sur chacune.`); });
+$('autres').onclick = neuf; montre(); classe(10); neuf();
+</script>
+</body>
+</html>

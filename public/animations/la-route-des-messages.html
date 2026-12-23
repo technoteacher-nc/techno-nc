@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La route des messages, animation de Technologie</title>
+<meta name="description" content="Suis un message de routeur en routeur, provoque une panne et corrige les tables.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+.res{max-width:620px;margin:0 auto}td select{font-size:16px;padding:4px 6px}
+@media(max-width:400px){td,th{padding:6px 5px;font-size:15px}}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>La route des messages</h1></header>
+<main>
+<p>Six routeurs relient deux villes. Un message part de A et doit arriver en F. Aucun routeur ne connaît tout le trajet : chacun lit seulement <strong>sa ligne</strong> du tableau.</p>
+<svg class="res" viewBox="0 0 440 230" role="img" aria-labelledby="t1"><title id="t1">Les six routeurs et leurs liaisons</title><g id="s"></g></svg>
+<div class="barre"><button id="go" class="plein">Envoyer le message</button></div>
+<p class="retour" id="r" role="status">Les tables sont justes. Suis d'abord le trajet du doigt, puis vérifie.</p>
+
+<h2>Les tables de routage, pour aller en F</h2>
+<table><thead><tr><th>Je suis</th><th>Je passe le message à</th></tr></thead><tbody id="tab"></tbody></table>
+
+<h2>Une panne arrive</h2>
+<p>Mets un routeur en panne, puis corrige les tables pour que le message arrive quand même.</p>
+<div class="barre" id="pan"></div>
+<div class="barre"><button id="reset">Tout remettre en route</button></div>
+<p>Lignes changées par rapport au départ : <strong id="chg">0</strong></p>
+<div class="defi">Défi : mets D en panne et répare en changeant le moins de lignes possible. Recommence avec D et C en panne ensemble.</div>
+
+<h2>Et si les routeurs se prévenaient ?</h2>
+<p>Dans un vrai réseau, personne ne corrige les tables à la main. Les routeurs voisins s'échangent ce qu'ils savent, avec les mêmes règles.</p>
+<div class="barre"><button id="proto">Laisser les routeurs se prévenir</button></div>
+<p class="retour" id="r2" role="status"></p>
+<p class="note">Réseau inventé et simplifié. Un vrai routeur garde une ligne pour chaque réseau à atteindre.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const P = { A: [40, 115], B: [140, 45], C: [140, 185], D: [280, 45], E: [280, 185], F: [400, 115] }, V = { A: ['B', 'C'], B: ['A', 'D', 'E'], C: ['A', 'E'], D: ['B', 'F'], E: ['C', 'B', 'F'], F: ['D', 'E'] }, T0 = { A: 'B', B: 'D', C: 'E', D: 'F', E: 'F' };
+let T = { ...T0 }, panne = new Set(), chemin = [], occupe = false;
+function dessine(pos) { const g = $('s'); g.textContent = '';
+  for (const a in V) V[a].forEach(b => { if (a < b) { const mort = panne.has(a) || panne.has(b), ch = chemin.some((c, i) => i && [chemin[i - 1], c].sort().join() === a + ',' + b); el('line', { x1: P[a][0], y1: P[a][1], x2: P[b][0], y2: P[b][1], stroke: ch ? '#E0A400' : mort ? '#C6D5E0' : '#48607A', 'stroke-width': ch ? 7 : 3, 'stroke-dasharray': mort ? '5 6' : 'none' }, g); } });
+  for (const a in P) { const m = panne.has(a); el('circle', { cx: P[a][0], cy: P[a][1], r: 24, fill: m ? '#fff' : a === 'F' || a === 'A' ? '#0F2538' : '#00728A', stroke: m ? '#B0452B' : 'none', 'stroke-width': 3 }, g); el('text', { x: P[a][0], y: P[a][1] + 8, 'text-anchor': 'middle', 'font-size': 23, 'font-weight': 700, fill: m ? '#B0452B' : '#fff' }, g, a); if (m) el('text', { x: P[a][0], y: P[a][1] + (P[a][1] < 100 ? -28 : 41), 'text-anchor': 'middle', 'font-size': 14, fill: '#B0452B' }, g, 'en panne'); }
+  if (pos) el('rect', { x: P[pos][0] + 10, y: P[pos][1] - 36, width: 30, height: 20, rx: 3, fill: '#FFC83D', stroke: '#16324A', 'stroke-width': 2 }, g); }
+function table() { $('tab').textContent = ''; for (const a in T0) { const tr = document.createElement('tr'); tr.innerHTML = `<td>${a}${panne.has(a) ? ' (en panne)' : ''}</td><td></td>`; const s = document.createElement('select'); s.setAttribute('aria-label', 'Table du routeur ' + a); V[a].forEach(b => s.add(new Option(b, b, false, T[a] === b))); s.disabled = panne.has(a) || occupe; s.onchange = () => { T[a] = s.value; chemin = []; dessine(); table(); }; tr.lastChild.appendChild(s); $('tab').appendChild(tr); }
+  $('chg').textContent = Object.keys(T0).filter(a => T[a] !== T0[a]).length; [...$('pan').children].forEach(b => { b.setAttribute('aria-pressed', panne.has(b.dataset.r)); b.disabled = occupe; }); ['go', 'reset', 'proto'].forEach(i => $(i).disabled = occupe); }
+'BCDE'.split('').forEach(r => { const b = btn($('pan'), 'Panne de ' + r, () => { panne.has(r) ? panne.delete(r) : panne.add(r); chemin = []; $('r').textContent = 'Le message arrivera-t-il ? Prévois, puis envoie.'; $('r2').textContent = ''; dessine(); table(); }); b.dataset.r = r; });
+const attends = t => new Promise(r => setTimeout(r, t));
+$('go').onclick = async () => { occupe = true; table(); chemin = ['A']; $('r').textContent = 'Le message part de A.'; dessine('A'); let ici = 'A', fin = '';
+  while (!fin) { await attends(550); const s = T[ici]; if (panne.has(s)) { fin = `Le message est bloqué en ${ici} : sa table dit de passer par ${s}, qui est en panne.`; break; } const vu = chemin.includes(s); chemin.push(s); ici = s; dessine(ici); if (ici === 'F') fin = `Arrivé en F par ${chemin.join(', ')}.`; else if (vu) fin = `Le message tourne en rond : il est déjà passé par ${s}.`; }
+  $('r').textContent = fin; occupe = false; table(); };
+$('reset').onclick = () => { T = { ...T0 }; panne.clear(); chemin = []; $('r').textContent = 'Les tables du départ sont revenues.'; $('r2').textContent = ''; dessine(); table(); };
+$('proto').onclick = async () => { occupe = true; table(); let D = { F: 0 }, tour = 0, bouge = true;
+  while (bouge) { bouge = false; const N = { ...D }; for (const a in T0) { if (panne.has(a)) continue; for (const b of V[a]) if (!panne.has(b) && D[b] !== undefined && (N[a] === undefined || D[b] + 1 < N[a])) { N[a] = D[b] + 1; T[a] = b; bouge = true; } } D = N; if (bouge) { tour++; $('r2').textContent = `Échange ${tour} : ${Object.keys(D).filter(k => k !== 'F').join(', ')} ${Object.keys(D).length > 2 ? 'savent' : 'sait'} comment aller en F.`; chemin = []; dessine(); table(); await attends(1100); } }
+  occupe = false; table(); $('r2').textContent = D.A === undefined ? 'Aucun chemin ne reste entre A et F. Les routeurs ne peuvent pas en inventer un.' : `Les tables sont justes après ${tour} échanges entre voisins. Envoie un message pour vérifier.`; };
+dessine(); table();
+</script>
+</body>
+</html>

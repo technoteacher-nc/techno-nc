@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les deux chaînes d'un sèche-mains, animation de Technologie</title>
+<meta name="description" content="Branche l'ordre au bon endroit pour que l'information commande l'énergie.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#2F7D32;--th-pale:#E9F5E9}
+.sch{max-width:640px;margin:0 auto}.bloc{fill:#fff;stroke:#16324A;stroke-width:2}.actif{fill:#FFC83D}.ener{fill:#E9F5E9}.ener.actif{fill:#8ED094}
+table .barre{margin:0}td button{font-size:16px;min-height:42px;padding:4px 8px}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Les deux chaînes d'un sèche-mains</h1></header>
+<main>
+<p>Dans les toilettes du gymnase, un sèche-mains souffle dès qu'on approche les mains. Il a deux chaînes : l'une transporte de l'<strong>information</strong>, l'autre de l'<strong>énergie</strong>.</p>
+<svg class="sch" viewBox="0 0 440 250" role="img" aria-labelledby="t1"><title id="t1">Les deux chaînes du sèche-mains</title><g id="s"></g></svg>
+<label for="dist">Mains à <span id="vd"></span> cm du sèche-mains</label><input type="range" id="dist" min="5" max="60" value="60">
+<p class="retour" id="etat" role="status"></p>
+
+<h2>1. À qui la carte donne-t-elle l'ordre ?</h2>
+<p>Le fil de la carte est débranché. Choisis où le brancher, puis approche les mains.</p>
+<div class="barre" id="fil"></div>
+<p class="retour" id="r1" role="status"></p>
+
+<h2>2. D'où vient l'information ?</h2>
+<p>Une information vient de l'<strong>utilisateur</strong>, qui donne un ordre par l'interface, ou de l'<strong>environnement</strong>, mesuré par un capteur.</p>
+<table><tbody id="tri"></tbody></table>
+<p class="retour" id="r2" role="status"></p>
+<div class="defi">À toi : cherche dans la salle un objet qui a les deux chaînes. Nomme son capteur ou son bouton, puis la pièce qui reçoit l'ordre.</div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const E = [['prise', 'électrique', 8], ['relais', '', 118], ['moteur', '', 228], ['hélice', '', 338]], I = [['capteur', 'de présence', 8], ['carte', 'électronique', 168], ['voyant', '', 328]];
+let fil = null;
+function boite(g, x, y, a, b, cl) { el('rect', { x, y, width: 94, height: 50, rx: 5, class: 'bloc ' + cl }, g); el('text', { x: x + 47, y: y + (b ? 21 : 31), 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 700, fill: '#16324A' }, g, a); if (b) el('text', { x: x + 47, y: y + 40, 'text-anchor': 'middle', 'font-size': 14, fill: '#16324A' }, g, b); }
+function fl(g, x1, y1, x2, y2, c, on) { el('line', { x1, y1, x2, y2, stroke: c, 'stroke-width': on ? 6 : 3, 'stroke-dasharray': on ? 'none' : '6 5' }, g); const h = y1 === y2; el('path', { d: h ? `M${x2} ${y2} l-10 -8 v16 z` : `M${x2} ${y2} l-8 -10 h16 z`, fill: c }, g); }
+function dessine() {
+  const d = +$('dist').value, vu = d < 25, info = vu && fil !== null, tourne = vu && fil === 1, g = $('s'); g.textContent = ''; $('vd').textContent = d;
+  el('text', { x: 8, y: 18, 'font-size': 16, 'font-weight': 700, fill: '#00728A' }, g, 'Information');
+  I.forEach(([a, b, x], i) => boite(g, x, 28, a, b, vu ? 'actif' : ''));
+  fl(g, 102, 53, 166, 53, '#00728A', vu); fl(g, 262, 53, 326, 53, '#00728A', vu);
+  el('text', { x: 8, y: 244, 'font-size': 16, 'font-weight': 700, fill: '#2F7D32' }, g, 'Énergie');
+  E.forEach(([a, b, x], i) => boite(g, x, 168, a, b, 'ener' + (i === 0 || tourne ? ' actif' : '')));
+  [0, 1, 2].forEach(i => fl(g, 102 + i * 110, 193, 116 + i * 110, 193, '#2F7D32', i === 0 || tourne));
+  if (fil !== null) { const x = E[fil][2] + 47; el('path', { d: `M215 78 V122 H${x} V156`, fill: 'none', stroke: '#00728A', 'stroke-width': info ? 6 : 3, 'stroke-dasharray': info ? 'none' : '6 5' }, g); el('path', { d: `M${x} 166 l-8 -12 h16 z`, fill: '#00728A' }, g); }
+  $('etat').textContent = !vu ? 'Le capteur ne voit pas de mains. L\'hélice ne tourne pas.' : tourne ? 'Le capteur voit les mains. L\'hélice tourne et l\'air souffle.' : 'Le capteur voit les mains et le voyant s\'allume, mais l\'hélice ne tourne pas.';
+  if (fil !== null && vu) $('r1').textContent = [ 'La prise fournit toujours de l\'énergie. Elle ne sait pas recevoir un ordre.', 'L\'hélice tourne. Explique ce que fait cette pièce quand elle reçoit l\'ordre.', 'Un ordre est trop faible pour faire tourner le moteur : il lui faut beaucoup d\'énergie.', 'L\'hélice est entraînée par le moteur. Elle n\'a rien pour lire un ordre.'][fil];
+  else $('r1').textContent = fil === null ? '' : 'Le fil est branché. Approche les mains avec le curseur.';
+}
+E.forEach(([a], i) => btn($('fil'), 'Sur : ' + a, () => { fil = i; [...$('fil').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i)); dessine(); }));
+$('dist').oninput = dessine;
+const Q = melange([['Un élève appuie sur « air froid ».', 0], ['Des mains arrivent sous l\'appareil.', 1], ['L\'air soufflé devient trop chaud.', 1], ['L\'agent d\'entretien règle la durée à 20 s.', 0]]); let bons = 0;
+Q.forEach(([t, v]) => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${t}</td><td><div class="barre"></div></td>`; $('tri').appendChild(tr); const z = tr.querySelector('.barre'); let fini = false;
+  ['Utilisateur', 'Environnement'].forEach((n, i) => { const b = btn(z, n, () => { if (fini) return; if (i === v) { fini = true; b.setAttribute('aria-pressed', true); bons++; $('r2').textContent = bons === 4 ? 'Les quatre sont justes.' : 'Oui.'; } else $('r2').textContent = v ? 'Personne ne donne d\'ordre ici : quelque chose est mesuré.' : 'Quelqu\'un donne un ordre ici, avec un bouton ou un réglage.'; }); }); });
+dessine();
+</script>
+</body>
+</html>

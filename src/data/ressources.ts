@@ -139,7 +139,7 @@ export const simulateurs: GroupeSimulateurs[] = [
         url: 'https://techno-flash.com/animations/les_peripheriques/les_peripheriques.html',
         activites: ['s1-a04-5eme', 's1-a04-4eme'] },
       { nom: 'Le cahier des charges fonctionnel', source: 'Techno-Flash', navigateur: true,
-        desc: 'Besoin, fonction principale, contraintes : la démarche de la fiche S1-A06.',
+        desc: 'Besoin, fonction principale, contraintes : la démarche pas à pas.',
         url: 'https://techno-flash.com/animations/cahier_des_charges/cahier_des_charges_fonctionnel.html',
         activites: ['s1-a06-5eme', 's1-a06-4eme'] },
     ],
@@ -147,6 +147,14 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq02', titre: 'Usages des objets techniques', repere: 'SÉQUENCE 02',
     items: [
+      { nom: "Les deux chaînes d'un sèche-mains", source: 'Notre animation', navigateur: true,
+        desc: "Branche l'ordre au bon endroit : l'information commande l'énergie.",
+        url: `${ICI}/les-deux-chaines.html`,
+        activites: ['s2-a03-3eme', 's2-a05-3eme', 's2-a06-3eme'] },
+      { nom: "Oui, non ou combien ?", source: 'Notre animation', navigateur: true,
+        desc: "Compare un capteur logique et un capteur analogique, puis règle un seuil.",
+        url: `${ICI}/oui-non-ou-combien.html`,
+        activites: ['s2-a04-3eme'] },
       { nom: "Le bouton trop petit", source: 'Notre animation', navigateur: true,
         desc: "Teste deux écrans, mesure tes temps et tes erreurs, puis construis un écran plus facile à utiliser.",
         url: `${ICI}/bouton-trop-petit.html`,
@@ -154,7 +162,7 @@ export const simulateurs: GroupeSimulateurs[] = [
       { nom: "Où est la panne ?", source: 'Notre animation', navigateur: true,
         desc: "Teste une lampe et une guirlande au multimètre, trouve la pièce en panne et prouve-le.",
         url: `${ICI}/ou-est-la-panne.html`,
-        activites: ['s2-a09-5eme', 's5-a01-3eme', 's5-a02-3eme'] },
+        activites: ['s2-a09-5eme', 's5-a01-3eme', 's5-a02-3eme', 's5-a04-3eme'] },
       { nom: 'La chaîne d’énergie à monter', source: 'Notre animation', navigateur: true,
         desc: 'Alimenter, distribuer, convertir, transmettre : place chaque constituant d’un ventilateur, d’un vélo électrique ou d’un portail.',
         url: `${ICI}/chaine-energie.html`,
@@ -172,6 +180,10 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq03', titre: 'Réseaux et données', repere: 'SÉQUENCE 03',
     items: [
+      { nom: "La route des messages", source: 'Notre animation', navigateur: true,
+        desc: "Suis un message de routeur en routeur, provoque une panne et corrige les tables.",
+        url: `${ICI}/la-route-des-messages.html`,
+        activites: ['s3-a02-3eme', 's3-a05-3eme'] },
       { nom: 'Le paquet qui voyage', source: 'Notre animation', navigateur: true,
         desc: 'De Nouméa à Paris : coupe un câble sous-marin et regarde par où passent les paquets.',
         url: `${ICI}/paquet-qui-voyage.html`,
@@ -193,6 +205,10 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq04', titre: 'Sécurité et citoyenneté numérique', repere: 'SÉQUENCE 04',
     items: [
+      { nom: "Le message chiffré", source: 'Notre animation', navigateur: true,
+        desc: "Chiffre un mot, casse une clé trop simple, repère un message modifié.",
+        url: `${ICI}/le-message-chiffre.html`,
+        activites: ['s3-a03-3eme', 's3-a05-3eme'] },
       { nom: 'Message piégé ou non ?', source: 'Notre animation', navigateur: true,
         desc: 'Six messages inventés : décide, puis touche les indices qui trahissent le piège.',
         url: `${ICI}/message-piege.html`,
@@ -217,6 +233,26 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq05', titre: 'Concevoir, représenter, modéliser', repere: 'SÉQUENCE 05',
     items: [
+      { nom: "Combien d'essais faut-il ?", source: 'Notre animation', navigateur: true,
+        desc: "Dix essais ou mille : regarde le hasard s'effacer, puis compare deux objets.",
+        url: `${ICI}/combien-d-essais.html`,
+        activites: ['s1-a01-3eme'] },
+      { nom: "Facile à réparer ?", source: 'Notre animation', navigateur: true,
+        desc: "Ouvre deux lampes torches, compare les outils et le temps, puis calcule un indice.",
+        url: `${ICI}/facile-a-reparer.html`,
+        activites: ['s1-a02-3eme'] },
+      { nom: "Éliminer, comparer, justifier", source: 'Notre animation', navigateur: true,
+        desc: "Choisis une gourde en trois temps : exigences, critères, arguments.",
+        url: `${ICI}/choisir-un-objet.html`,
+        activites: ['s1-a04-3eme', 's6-a03-3eme'] },
+      { nom: "Le planning du projet", source: 'Notre animation', navigateur: true,
+        desc: "Place six tâches dans le bon ordre, puis regarde ce que provoque un retard.",
+        url: `${ICI}/le-planning-du-projet.html`,
+        activites: ['s6-a01-3eme'] },
+      { nom: "Une invention, des effets", source: 'Notre animation', navigateur: true,
+        desc: "Remets quatre objets dans l'ordre du temps, puis distingue découverte, innovation et effet.",
+        url: `${ICI}/une-invention-des-effets.html`,
+        activites: ['s7-a01-3eme'] },
       { nom: 'Choisir avec des critères', source: 'Notre animation', navigateur: true,
         desc: 'Change les coefficients et regarde si le meilleur choix change.',
         url: `${ICI}/choisir-avec-des-criteres.html`,
@@ -257,6 +293,18 @@ export const simulateurs: GroupeSimulateurs[] = [
   {
     seq: 'seq06', titre: 'Programmer et piloter', repere: 'SÉQUENCE 06',
     items: [
+      { nom: "Mesurer, décider, agir", source: 'Notre animation', navigateur: true,
+        desc: "Complète le programme d'une barrière de parking et trouve le bon seuil.",
+        url: `${ICI}/mesurer-decider-agir.html`,
+        activites: ['s4-a06-3eme'] },
+      { nom: "Entraîner un trieur de feuilles", source: 'Notre animation', navigateur: true,
+        desc: "Montre des exemples à un programme et cherche d'où viennent ses erreurs.",
+        url: `${ICI}/entrainer-un-trieur.html`,
+        activites: ['s4-a05-3eme', 's4-a06-3eme', 's7-a03-3eme'] },
+      { nom: "Une demande précise à une IA", source: 'Notre animation', navigateur: true,
+        desc: "Ajoute un rôle, une tâche, un contexte et un format, puis choisis ce qu'il faut vérifier.",
+        url: `${ICI}/la-demande-precise.html`,
+        activites: ['s7-a02-3eme'] },
       { nom: 'Le programme pas à pas', source: 'Notre animation', navigateur: true,
         desc: 'Écris les ordres d’un robot, prédis son arrivée, puis exécute instruction par instruction.',
         url: `${ICI}/programme-pas-a-pas.html`,
@@ -268,7 +316,7 @@ export const simulateurs: GroupeSimulateurs[] = [
       { nom: "Combien de temps tient la batterie ?", source: 'Notre animation', navigateur: true,
         desc: "Change la capacité, l'usure et la consommation : à quelle heure l'appareil s'éteint-il ?",
         url: `${ICI}/combien-de-temps.html`,
-        activites: ['s2-a04-5eme', 's6-a04-3eme'] },
+        activites: ['s2-a04-5eme', 's6-a04-3eme', 's6-a08-3eme'] },
       { nom: 'MakeCode (micro:bit)', source: 'Microsoft', navigateur: true,
         desc: 'Programmer en blocs et voir le même programme en Python, avec un simulateur.',
         url: 'https://makecode.microbit.org/',
@@ -327,3 +375,10 @@ export const motsDe = (slug: string) =>
     s.termes
       .filter(t => (t[2] as string[] | undefined)?.includes(slug))
       .map(t => ({ mot: t[0] as string, def: t[1] as string, theme: s.repere })));
+
+// Les niveaux où une ressource est proposée, d'après ses activités en vigueur.
+// Les numéros de séquence ne se correspondent plus d'un niveau à l'autre : la
+// page des animations se trie donc par niveau, pas par séquence.
+export const niveauxDe = (s: Simulateur) => ['5eme', '4eme', '3eme'].filter(n =>
+  [...new Set([...(s.activites ?? []), ...(s.activites2027 ?? [])])].some(slug => slug.endsWith(n)
+    && (slug in activites2027 ? s.activites2027 ?? s.activites : s.activites)?.includes(slug)));

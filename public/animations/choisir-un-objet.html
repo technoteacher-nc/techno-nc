@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éliminer, comparer, justifier, animation de Technologie</title>
+<meta name="description" content="Choisis une gourde en trois temps : les exigences, les critères, puis les arguments.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+@media(max-width:460px){td,th{padding:5px 4px;font-size:14.5px}}
+td button{font-size:16px;min-height:40px;padding:4px 8px}.non{opacity:.45;text-decoration:line-through}
+.args{list-style:none;margin:0;padding:0}.args button{width:100%;text-align:left;font:inherit;font-weight:600;margin:4px 0}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Éliminer, comparer, justifier</h1></header>
+<main>
+<p>Le club de randonnée achète des gourdes. On procède en trois temps : on élimine, on compare, on justifie.</p>
+<h2>1. Élimine avec les exigences</h2>
+<p>Une <strong>exigence</strong> doit être respectée. Ici : <strong>au moins 0,75 L</strong> et <strong>2 500 F au plus</strong>. Élimine les gourdes qui ne conviennent pas.</p>
+<table><thead><tr><th>Gourde</th><th>Contenance</th><th>Prix</th><th></th></tr></thead><tbody id="t1"></tbody></table>
+<div class="barre"><button id="v1" class="plein">Vérifier</button></div><p class="retour" id="r1" role="status"></p>
+<div id="p2" hidden>
+<h2>2. Compare avec les critères</h2>
+<p>Un <strong>critère</strong> sert à comparer. Les notes vont de 1 à 4, et 4 est la meilleure. Le <strong>coefficient</strong> dit si le critère compte beaucoup. Règle les coefficients pour ton club.</p>
+<div id="curs"></div>
+<table><thead><tr><th>Critère</th><th>Coef.</th><th>B</th><th>D</th></tr></thead><tbody id="t2"></tbody></table>
+<div class="defi">Défi : trouve des coefficients qui font gagner l'autre gourde. Pour quel club ce réglage serait-il juste ?</div>
+<h2>3. Justifie</h2>
+<p>Un bon argument parle du besoin et s'appuie sur une donnée. Choisis les deux phrases qui convaincraient la présidente du club.</p>
+<ul class="args" id="args"></ul><p class="retour" id="r3" role="status"></p>
+</div>
+<p class="note">Gourdes, prix et notes inventés pour l'exercice.</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const G = [['A', .5, 1400], ['B', .75, 1900], ['C', 1, 3200], ['D', 1, 2400]], ko = new Set();
+function t1() { $('t1').textContent = ''; G.forEach(([n, c, p]) => { const tr = document.createElement('tr'), x = ko.has(n); tr.innerHTML = `<td class="${x ? 'non' : ''}">${n}</td><td class="${x ? 'non' : ''}">${fr2(c)} L</td><td class="${x ? 'non' : ''}">${fr(p)} F</td><td></td>`;
+  const b = btn(tr.lastChild, x ? 'Remettre' : 'Éliminer', () => { x ? ko.delete(n) : ko.add(n); t1(); }); b.setAttribute('aria-label', (x ? 'Remettre' : 'Éliminer') + ' la gourde ' + n); $('t1').appendChild(tr); }); }
+$('v1').onclick = () => { const faux = G.filter(([n, c, p]) => ko.has(n) !== (c < .75 || p > 2500));
+  if (!faux.length) { $('r1').textContent = 'Oui. Il reste les gourdes B et D : les deux respectent les exigences.'; $('p2').hidden = false; }
+  else { const n = faux[0][0]; $('r1').textContent = ko.has(n) ? `La gourde ${n} est éliminée, pourtant elle respecte les deux exigences. Relis ses deux valeurs.` : `La gourde ${n} ne respecte pas une exigence. Laquelle ?`; } };
+const K = [['légèreté', 2, 4, 2], ['solidité', 2, 2, 4], ['nettoyage facile', 2, 3, 3]];
+K.forEach((k, i) => { const l = document.createElement('label'); l.htmlFor = 'k' + i; l.innerHTML = `Coefficient « ${k[0]} » : <span id="vk${i}"></span>`; const s = Object.assign(document.createElement('input'), { type: 'range', id: 'k' + i, min: 0, max: 4, value: k[1] }); s.oninput = () => { k[1] = +s.value; t2(); }; $('curs').append(l, s); });
+function t2() { let b = 0, d = 0; $('t2').innerHTML = K.map((k, i) => { $('vk' + i).textContent = k[1]; b += k[1] * k[2]; d += k[1] * k[3]; return `<tr><td>${k[0]}</td><td>${k[1]}</td><td>${k[2]} × ${k[1]} = ${k[2] * k[1]}</td><td>${k[3]} × ${k[1]} = ${k[3] * k[1]}</td></tr>`; }).join('') + `<tr><th>Total</th><th></th><th>${b}</th><th>${d}</th></tr>`; }
+const A = melange([['J\'ai choisi la D car elle contient 1 L : on boit sans chercher d\'eau pendant la marche.', 1], ['J\'ai choisi la D car sa note de solidité est 4 sur 4 : elle résiste aux chutes sur les cailloux.', 1], ['J\'ai choisi la D car elle est mieux.', 'Mieux que quoi, et sur quel critère ?'], ['J\'ai choisi la D car ma sœur a la même.', 'Ce n\'est pas un besoin du club.'], ['J\'ai choisi la D car elle coûte 2 400 F.', 'La donnée est juste, mais on ne sait pas pourquoi elle compte pour le club.']]);
+const pris = new Set();
+A.forEach(([t, v]) => { const li = document.createElement('li'); $('args').appendChild(li); const b = btn(li, t, () => { if (v !== 1) { $('r3').textContent = v; return; } pris.add(t); b.setAttribute('aria-pressed', true); $('r3').textContent = pris.size < 2 ? 'Oui : un besoin et une donnée. Trouve la deuxième phrase.' : 'Oui. Tes deux arguments parlent du besoin et donnent une preuve.'; }); });
+t1(); t2();
+</script>
+</body>
+</html>

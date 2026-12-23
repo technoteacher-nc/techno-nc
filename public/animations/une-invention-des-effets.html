@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une invention, des effets, animation de Technologie</title>
+<meta name="description" content="Remets quatre objets dans l'ordre du temps, puis distingue découverte, innovation et effet.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.frise{max-width:700px;margin:0 auto}.cartes{list-style:none;margin:0;padding:0}.cartes li{display:flex;gap:8px;align-items:center;border:1px solid var(--trait);border-radius:6px;padding:8px 10px;margin:6px 0}.cartes span{flex:1}.cartes button{min-width:44px;padding:4px 10px}
+.choix3{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.choix3 button{font-size:16px;min-height:42px;padding:4px 10px}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Une invention, des effets</h1></header>
+<main>
+<p>Prendre une photo est devenu banal. Il a fallu plusieurs inventions pour en arriver là, et chacune a changé les habitudes.</p>
+<h2>1. Remets les objets dans l'ordre</h2>
+<p>Du plus ancien, en haut, au plus récent, en bas.</p>
+<ol class="cartes" id="cartes"></ol>
+<div class="barre"><button id="v" class="plein">Vérifier</button><button id="m">Mélanger</button></div>
+<p class="retour" id="r" role="status"></p>
+<div id="fr" hidden><svg class="frise" viewBox="0 0 440 150" role="img" aria-labelledby="t1"><title id="t1">Frise de 1820 à 2020, avec les quatre objets</title><g id="s"></g></svg>
+<ul id="dates"></ul>
+<div class="defi">À toi : entre deux objets qui se suivent, qu'est-ce qui devient possible pour la première fois ? Choisis le passage qui a le plus changé la vie des gens, et dis pourquoi.</div></div>
+
+<h2>2. Découverte, innovation ou effet ?</h2>
+<p>Une <strong>découverte</strong> fait comprendre un phénomène. Une <strong>innovation</strong> en fait un objet nouveau. Un <strong>effet</strong> est ce qui change dans la vie des gens.</p>
+<div id="q"></div>
+<p class="retour" id="r2" role="status"></p>
+<p class="note">Les historiens ne sont pas tous d'accord sur la date exacte de la première photo conservée, ni sur le premier téléphone qui prenait des photos : on écrit donc « vers ».</p>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const O = [['La première photo conservée, avec au moins huit heures de pose', 1827, 'vers 1827', 'Nicéphore Niépce photographie la vue de sa fenêtre'], ['Le petit appareil bon marché, à pellicule', 1900, '1900', 'Kodak vend le Brownie à un prix très bas'], ['Le premier appareil numérique, un prototype', 1975, '1975', 'Steven Sasson, ingénieur chez Kodak, enregistre une image sur une cassette'], ['Le téléphone qui prend des photos', 2000, 'vers 2000', 'Les premiers modèles sont vendus en Asie']];
+let o;
+function cartes() { $('cartes').textContent = ''; o.forEach((c, i) => { const li = document.createElement('li'), t = document.createElement('span'); t.textContent = c[0]; li.appendChild(t); [['↑', -1, 'plus ancien'], ['↓', 1, 'plus récent']].forEach(([f, p, n]) => { const b = btn(li, f, () => { [o[i], o[i + p]] = [o[i + p], o[i]]; $('r').textContent = ''; $('fr').hidden = true; cartes(); }); b.disabled = i + p < 0 || i + p > 3; b.setAttribute('aria-label', c[0] + ' : ' + n); }); $('cartes').appendChild(li); }); }
+const tri = () => o.every((c, i) => !i || o[i - 1][1] < c[1]);
+$('m').onclick = () => { do melange(o); while (tri()); $('r').textContent = ''; $('fr').hidden = true; cartes(); };
+$('v').onclick = () => { if (!tri()) { const n = o.filter((c, i) => c === O[i]).length; $('r').textContent = n ? `${n} ${n > 1 ? 'objets sont bien placés' : 'objet est bien placé'}. Cherche ce que chaque objet utilise : une plaque, une pellicule, une mémoire.` : 'Aucun n\'est à sa place. Lequel ne peut pas exister sans les autres ?'; return; }
+  $('r').textContent = 'L\'ordre est juste.'; $('fr').hidden = false; const g = $('s'), X = a => 30 + (a - 1820) * 1.9; g.textContent = '';
+  el('line', { x1: 20, x2: 424, y1: 84, y2: 84, stroke: '#16324A', 'stroke-width': 4 }, g); el('path', { d: 'M436 84 l-14 -8 v16 z', fill: '#16324A' }, g);
+  for (let a = 1820; a <= 2020; a += 40) { el('line', { x1: X(a), x2: X(a), y1: 84, y2: 94, stroke: '#16324A', 'stroke-width': 2 }, g); el('text', { x: X(a), y: 116, 'text-anchor': 'middle', 'font-size': 16, fill: '#16324A' }, g, a); }
+  O.forEach((c, i) => { el('line', { x1: X(c[1]), x2: X(c[1]), y1: 48, y2: 84, stroke: '#A8336B', 'stroke-width': 3 }, g); el('circle', { cx: X(c[1]), cy: 34, r: 16, fill: '#A8336B' }, g); el('text', { x: X(c[1]), y: 41, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 700, fill: '#fff' }, g, i + 1); });
+  $('dates').innerHTML = O.map((c, i) => `<li><strong>${i + 1}. ${c[2]}</strong> : ${c[3]}.</li>`).join(''); };
+const Q = melange([['La lumière noircit les sels d\'argent.', 0], ['L\'appareil photo à pellicule.', 1], ['Les familles gardent des portraits de chacun.', 2], ['Certaines ondes chauffent l\'eau des aliments.', 0], ['Le four à micro-ondes.', 1], ['On réchauffe un repas en deux minutes.', 2], ['La lumière crée un courant dans certains matériaux.', 0], ['Le panneau solaire.', 1], ['Une maison isolée s\'éclaire sans réseau électrique.', 2]]), AIDE = ['On comprend ce qui se passe dans la nature. Rien n\'est encore fabriqué.', 'C\'est un objet que l\'on fabrique.', 'On parle ici de ce que font les gens.']; let ok = 0;
+Q.forEach(([t, v]) => { const p = document.createElement('div'); p.innerHTML = '<strong></strong>'; p.firstChild.textContent = t; const z = document.createElement('div'); z.className = 'choix3'; p.appendChild(z); $('q').appendChild(p); let fini = false;
+  ['Découverte', 'Innovation', 'Effet'].forEach((n, i) => { const b = btn(z, n, () => { if (fini) return; if (i === v) { fini = true; b.setAttribute('aria-pressed', true); ok++; $('r2').textContent = ok === 9 ? 'Les neuf sont justes. Forme maintenant trois chaînes : une découverte, son innovation, son effet.' : `Oui. ${ok} sur 9.`; } else $('r2').textContent = `« ${t} » ${AIDE[v]}`; }); }); });
+o = O.slice(); $('m').click();
+</script>
+</body>
+</html>

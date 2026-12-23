@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une demande précise à une IA, animation de Technologie</title>
+<meta name="description" content="Ajoute un rôle, une tâche, un contexte et un format, puis choisis ce qu'il faut vérifier.">
+<link rel="stylesheet" href="commun.css">
+<style>:root{--th:#A8336B;--th-pale:#FBEAF2}
+.coche{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400}.coche input{width:24px;height:24px;flex:none;accent-color:var(--th);margin-top:2px}
+.rep{border:1px solid var(--trait);border-radius:6px;padding:10px 14px;min-height:7em}.phr{list-style:none;margin:0;padding:0}.phr button{width:100%;text-align:left;font:inherit;margin:4px 0}</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Une demande précise à une IA</h1></header>
+<main>
+<p>Sami veut s'occuper du basilic de sa grand-mère. Il demande de l'aide à une IA. Ajoute des éléments à sa demande et regarde ce que la réponse devient.</p>
+<p class="note">Ici, aucune IA ne répond : les réponses ont été écrites à l'avance pour l'exercice.</p>
+<div id="el"></div>
+<h2>La demande envoyée</h2><p id="dem" class="defi"></p>
+<h2>La réponse reçue</h2><div class="rep" id="rep" aria-live="polite"></div>
+<div class="defi"><p>À toi :</p><ol><li>Coche un seul élément à la fois. Qu'est-ce que chacun change dans la réponse ?</li><li>Trouve la demande la plus courte qui donne une réponse utile à Sami.</li></ol></div>
+
+<h2>Que faut-il vérifier ?</h2>
+<p>Une IA peut écrire une phrase fausse sur le même ton qu'une phrase juste. Touche les phrases que tu irais contrôler avant d'agir.</p>
+<ul class="phr" id="phr"></ul>
+<div class="barre"><button id="v" class="plein">Comparer avec le contrôle</button></div>
+<div class="retour" id="r" role="status"></div>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script>
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+const el = (t, a, p, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; p.appendChild(e); return e; };
+const btn = (p, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = f; p.appendChild(b); return b; };
+const fr = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 }), fr2 = x => x.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), lire = i => parseFloat($(i).value.replace(',', '.'));
+const melange = t => { for (let i = t.length - 1; i > 0; i--) { const j = alea(0, i); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+const E = [['role', 'Le rôle', 'Tu es un jardinier qui parle à un débutant.'], ['tache', 'La tâche', 'Explique-moi quand et comment l\'arroser.'], ['ctx', 'Le contexte', 'C\'est un basilic en pot, sur un balcon au soleil.'], ['fmt', 'Le format', 'Réponds en trois étapes numérotées.']], on = {};
+E.forEach(([k, n, t]) => { const l = document.createElement('label'); l.className = 'coche'; l.innerHTML = `<input type="checkbox"><span><strong>${n}</strong> : « ${t} »</span>`; l.firstChild.onchange = e => { on[k] = e.target.checked; montre(); }; $('el').appendChild(l); });
+function montre() { const t = E.filter(e => on[e[0]]).map(e => e[2]); $('dem').textContent = '« ' + (t.length ? t.join(' ') + (on.ctx ? '' : ' C\'est pour une plante.') : 'arroser plante') + ' »';
+  let p; if (on.ctx && on.tache) p = on.role ? ['Enfonce un doigt dans la terre, jusqu\'à la première phalange : c\'est ton capteur.', 'Si la terre est sèche, verse de l\'eau au pied, doucement, sans mouiller les feuilles.', 'Vide la soucoupe un peu après, car les racines n\'aiment pas rester dans l\'eau.'] : ['Contrôler l\'humidité du substrat en surface.', 'Si le substrat est sec, arroser au pied, sans mouiller le feuillage.', 'Éliminer l\'eau stagnante de la soucoupe pour éviter l\'asphyxie racinaire.'];
+  else if (on.ctx) p = ['Le basilic est une plante aromatique.', 'En pot et au soleil, sa terre sèche vite.', 'Ses feuilles s\'utilisent en cuisine.'];
+  else if (on.tache) p = ['L\'arrosage dépend de la plante, du sol et de la saison.', 'Certaines plantes boivent beaucoup, d\'autres très peu.', 'Renseigne-toi sur ton espèce.'];
+  else p = ['Une plante a besoin d\'eau, de lumière et de matières minérales.', 'Il existe plusieurs façons d\'arroser : arrosoir, tuyau, goutte à goutte.', 'De quelle plante parles-tu ?'];
+  $('rep').innerHTML = (on.role && !(on.ctx && on.tache) ? '<p>Bonjour, bienvenue au jardin !</p>' : '') + (on.fmt ? '<ol>' + p.map(x => `<li>${x}</li>`).join('') + '</ol>' : '<p>' + p.join(' ') + '</p>'); }
+const P = [['Le basilic aime le soleil.', 0, 'Plutôt juste, et sans danger si c\'est imprécis.'], ['Verse cinq litres d\'eau par jour dans un petit pot.', 1, 'Faux : une quantité se contrôle. Ici, le pot déborderait.'], ['Ajoute un peu d\'eau de Javel pour tuer les insectes.', 1, 'Dangereux : la plante se mange. Un conseil de sécurité ou de santé se contrôle toujours.'], ['On peut couper des feuilles pour cuisiner.', 0, 'Juste, et facile à constater.'], ['Une étude prouve que le basilic pousse deux fois plus vite avec de la musique.', 1, 'Quelle étude ? Sans source que l\'on peut lire, on ne s\'y fie pas.']], ch = new Set();
+P.forEach((p, i) => { const li = document.createElement('li'); $('phr').appendChild(li); const b = btn(li, p[0], () => { ch.has(i) ? ch.delete(i) : ch.add(i); b.setAttribute('aria-pressed', ch.has(i)); $('r').textContent = ''; }); });
+$('v').onclick = () => { const oubli = P.filter((p, i) => p[1] && !ch.has(i)).length; $('r').innerHTML = !ch.size ? 'Touche d\'abord les phrases à contrôler.' : oubli ? `Il en reste ${oubli} à contrôler. Cherche un nombre, un danger ou une preuve annoncée.` : '<p>Tu as repéré les trois phrases à contrôler.</p><ul>' + P.map(p => `<li>${p[0]} <span class="note">${p[2]}</span></li>`).join('') + '</ul>'; };
+montre();
+</script>
+</body>
+</html>
