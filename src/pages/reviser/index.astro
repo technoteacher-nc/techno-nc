@@ -60,7 +60,7 @@ const donneesLd = {
             <Objet nom={vueSequence(q.seq, q.niveau).objet} />
             <span>
               <span class="quiz-seq">{vueSequence(q.seq, q.niveau).numero ? `Séquence ${vueSequence(q.seq, q.niveau).numero}` : 'Projet'}</span>
-              <span class="quiz-nom">{q.seq === 'projets' ? q.titre.split(' — ')[0] : vueSequence(q.seq, q.niveau).nom}</span>
+              <span class="quiz-nom">{q.seq === 'projets' ? q.titre.replace(/, \dème$/, '') : vueSequence(q.seq, q.niveau).nom}</span>
               <span class="quiz-nb">{q.questions.length} questions</span>
             </span>
           </a>

@@ -2,6 +2,8 @@
 // Fiches de synthèse — la ressource de révision n°1 avant une évaluation.
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
+import Objet from '../../components/Objet.astro';
+import { vueSequence } from '../../data/sequences';
 import { syntheses, synthesesSequence } from '../../data/ressources';
 import { statSync } from 'node:fs';
 import path from 'node:path';
@@ -23,6 +25,7 @@ function poids(rel) {
 const GROUPES = [
   { code: '5eme', titre: '5ème', filtre: s => s.niveau === '5eme' && !s.projet },
   { code: '4eme', titre: '4ème', filtre: s => s.niveau === '4eme' && !s.projet },
+  { code: '3eme', titre: '3ème', filtre: s => s.niveau === '3eme' && !s.projet },
   { code: 'projets', titre: 'Projets de fabrication', filtre: s => s.projet },
 ].map(g => ({ ...g, items: synthesesSequence.filter(g.filtre) }));
 
@@ -38,7 +41,7 @@ const donneesLd = {
 ---
 <Base
   titre="Fiches de synthèse, Technologie cycle 4"
-  description="La synthèse à trous de chaque séquence, à compléter avec les mots du lexique, et les fiches par notion : les deux chaînes, le cycle de vie, les matériaux, le diagnostic de panne.">
+  description="Une fiche de synthèse par séquence, à compléter puis à refaire de mémoire, et quatre fiches à lire : les deux chaînes, le cycle de vie, les matériaux, la panne.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
@@ -47,42 +50,34 @@ const donneesLd = {
   </nav>
 
   <section class="hero hero--court">
-    <span class="eyebrow">À relire avant une éval</span>
-    <h1>Fiches de <em>synthèse</em></h1>
-    <p>
-      Deux familles : la <strong>synthèse de ta séquence</strong>, à compléter
-      avec les mots du lexique, et les <strong>fiches par notion</strong>, à
-      lire. Prends-les en PDF pour travailler hors connexion.
-    </p>
+    <h1>Fiches de synthèse</h1>
+    <p>Une feuille par séquence, à compléter, puis à refaire sans regarder.</p>
   </section>
 
   <section class="synth-bloc">
-    <h2 class="synth-titre">La synthèse de ta séquence</h2>
     <p class="synth-chapo">
-      Une feuille par séquence : tout ce qu'il fallait retenir, avec les
-      mots-clés laissés en blanc. Les mots à placer sont exactement ceux du
-      <a href={u('/ressources/lexique')}>lexique</a> rattachés aux activités de
-      la séquence : tu peux y relire chaque définition. À coller
-      dans le classeur après la dernière séance.
+      <strong>Recto :</strong> tu complètes le cours avec les mots proposés.
+      <strong>Verso :</strong> tu caches le recto, tu dessines et tu écris ce dont tu te souviens, puis tu compares.
+      Un mot t'échappe ? Il est dans le <a href={u('/ressources/lexique')}>lexique</a>.
     </p>
 
     {GROUPES.map(g => (
       <div class="synth-groupe">
-        <h3 class="synth-niveau">{g.titre}</h3>
+        <h2 class="niveau-titre" id={g.code}>{g.titre}<span>{g.items.length} fiches</span></h2>
         <ul class="synth-liste">
           {g.items.map(s => {
-            const sp = poids(s.pdf), se = poids(s.pdfEbep);
+            const v = vueSequence(s.seq, s.niveau), sp = poids(s.pdf);
             return (
-              <li class="synth-ligne">
+              <li class="synth-ligne" data-couleur={v.couleur}>
+                <Objet nom={v.objet} />
                 <div class="synth-quoi">
-                  <span class="eyebrow-mini">{s.detail}</span>
+                  <span class="synth-seq">{s.projet ? `Projet de ${s.niveauLabel}` : s.detail}</span>
                   <strong>{s.titre}</strong>
-                  <span class="synth-compte">{s.mots} mots à placer · {s.sections} parties</span>
-                </div>
-                <div class="docs">
-                  <a class="btn btn--fort" href={u(s.pdf)} download>PDF{sp && <span class="btn-meta">{sp}</span>}</a>
-                  <a class="btn" href={u(s.docx)} download>DOCX</a>
-                  <a class="btn" href={u(s.pdfEbep)} download title="Version adaptée : les idées essentielles, en gros caractères, sur une page">Version adaptée{se && <span class="btn-meta">{se}</span>}</a>
+                  <div class="docs">
+                    <a class="btn btn--fort" href={u(s.pdf)} download aria-label={`Synthèse en PDF : ${s.titre}`}>PDF{sp && <span class="btn-meta">{sp}</span>}</a>
+                    <a class="btn" href={u(s.pdfEbep)} download aria-label={`Version adaptée : ${s.titre}`} title="Les idées essentielles, en gros caractères, sur une page">Version adaptée</a>
+                    <a class="synth-word" href={u(s.docx)} download aria-label={`Synthèse au format Word : ${s.titre}`}>Word</a>
+                  </div>
                 </div>
               </li>
             );
@@ -92,28 +87,25 @@ const donneesLd = {
     ))}
   </section>
 
-  <h2 class="synth-titre">Les fiches par notion</h2>
-  <p class="synth-chapo">
-    Celles-ci ne se complètent pas : elles se lisent. Une notion du cycle 4 par
-    fiche, avec son schéma et son quiz.
-  </p>
-
-  <div class="synth-grille">
+  <h2 class="niveau-titre">Les fiches à lire<span>Une notion par fiche, avec un schéma et cinq questions</span></h2>
+  <ul class="synth-liste">
     {syntheses.map(s => {
-      const sp = poids(s.pdf), sd = poids(s.docx);
+      const sp = poids(s.pdf);
       return (
-        <article class="synth-carte">
-          <span class="eyebrow-mini">Synthèse · cycle 4</span>
-          <h2>{s.titre}</h2>
-          <p>{s.description}</p>
-          <div class="docs">
-            <a class="btn btn--fort" href={u(s.pdf)} download>PDF{sp && <span class="btn-meta">{sp}</span>}</a>
-            <a class="btn" href={u(s.docx)} download>DOCX{sd && <span class="btn-meta">{sd}</span>}</a>
+        <li class="synth-ligne" data-couleur={s.couleur}>
+          <Objet nom={s.objet} />
+          <div class="synth-quoi">
+            <strong>{s.titre}</strong>
+            <p>{s.description}</p>
+            <div class="docs">
+              <a class="btn btn--fort" href={u(s.pdf)} download aria-label={`Fiche en PDF : ${s.titre}`}>PDF{sp && <span class="btn-meta">{sp}</span>}</a>
+              <a class="synth-word" href={u(s.docx)} download aria-label={`Fiche au format Word : ${s.titre}`}>Word</a>
+            </div>
           </div>
-        </article>
+        </li>
       );
     })}
-  </div>
+  </ul>
 
   <nav class="res-suite">
     <a class="btn" href={u('/ressources/lexique')}>Lexique →</a>

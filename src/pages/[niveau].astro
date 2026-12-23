@@ -7,6 +7,7 @@ import Frise from '../components/Frise.astro';
 import { getActivites } from '../data/activites';
 import { vueSequence, deuxTemps } from '../data/sequences';
 import donneesQuiz from '../data/quiz.json';
+import { synthesesSequence } from '../data/ressources';
 import methodes from '../data/methodes-2027.json';
 import calendrier from '../data/calendrier.json';
 
@@ -128,6 +129,15 @@ const sequences = [...parSeq.entries()]
           <span class="seq-quiz-note">Correction immédiate, aucune note.</span>
         </p>
       )}
+      {synthesesSequence.filter(s => s.seq === seq.code && s.niveau === niveau).map(s => (
+        <p class="seq-quiz">
+          <a href={base + s.pdf} download>
+            Synthèse à compléter
+            <span aria-hidden="true">↓</span>
+          </a>
+          <span class="seq-quiz-note">À remplir à la fin de la séquence. <a class="lien-simple" href={base + s.pdfEbep} download>Version adaptée</a></span>
+        </p>
+      ))}
     </section>
   ))}
   <Citation cle={niveau} />

@@ -41,30 +41,30 @@ export type GroupeSimulateurs = {
 
 export const syntheses = [
   {
-    titre: "Les deux chaînes d'un objet",
+    titre: "Les deux chaînes d'un objet", objet: 'robot', couleur: '2',
     description:
-      "Chaîne d'information (capteur, microcontrôleur) et chaîne d'énergie (actionneur), avec l'exemple du robot mBot. Schémas + quiz.",
+      "Comment un aspirateur robot décide, puis agit : la chaîne d'information et la chaîne d'énergie.",
     pdf: '/ressources/SYNTHESE_ChainesEnergieInformation_Cycle4.pdf',
     docx: '/ressources/SYNTHESE_ChainesEnergieInformation_Cycle4.docx',
   },
   {
-    titre: "Le cycle de vie d'un objet",
+    titre: "Le cycle de vie d'un objet", objet: 'telephone', couleur: '1',
     description:
-      'Des matières premières à la fin de vie : les 5 étapes, la réparabilité et le cas particulier de la Nouvelle-Calédonie. Schéma + quiz.',
+      "Ce qui se passe avant le magasin et après la poubelle, et pourquoi garder un objet longtemps.",
     pdf: '/ressources/SYNTHESE_CycleDeVie_Cycle4.pdf',
     docx: '/ressources/SYNTHESE_CycleDeVie_Cycle4.docx',
   },
   {
-    titre: 'Les matériaux : familles et propriétés',
+    titre: 'Les matériaux', objet: 'plan', couleur: '5',
     description:
-      'Métalliques, organiques, minéraux, composites : les propriétés qui guident le choix, la corrosion en bord de mer et le nickel calédonien. Quiz.',
+      'Quatre familles, les propriétés qui guident le choix, et ce que fait le sel sur les métaux.',
     pdf: '/ressources/SYNTHESE_Materiaux_Cycle4.pdf',
     docx: '/ressources/SYNTHESE_Materiaux_Cycle4.docx',
   },
   {
-    titre: 'Pannes : diagnostiquer, réparer',
+    titre: 'Trouver et réparer une panne', objet: 'lampe', couleur: '2',
     description:
-      'La démarche d\'enquête du technicien en 5 étapes, la maintenance, et où chercher la panne grâce aux deux chaînes. Exemple mBot + quiz.',
+      "La démarche du technicien en cinq étapes, et où chercher la cause.",
     pdf: '/ressources/SYNTHESE_PannesDiagnostic_Cycle4.pdf',
     docx: '/ressources/SYNTHESE_PannesDiagnostic_Cycle4.docx',
   },
@@ -79,14 +79,14 @@ export const syntheses = [
 // activités. Les deux familles cohabitent sur /ressources/syntheses.
 //
 // ⚠ La liste n'est PAS écrite ici : elle est produite par
-// `node tools/gen-syntheses-seq.cjs`, en même temps que les documents. Une
+// `node tools/activites-2027/gen-syntheses.cjs --site`, en même temps que les documents. Une
 // synthèse ajoutée ou retirée suit toute seule — c'est le contraire de ce qui
 // était arrivé au lexique, dont la copie en ligne et la copie imprimable
 // avaient divergé sans que rien ne le signale.
 import donneesSynthesesSeq from './syntheses-seq.json';
 
 export type SyntheseSequence = {
-  nom: string; cle: string; niveau: string; niveauLabel: string;
+  nom: string; cle: string; niveau: string; niveauLabel: string; seq: string;
   titre: string; detail: string; projet: boolean;
   mots: number; sections: number;
   pdf: string; docx: string; pdfEbep: string; docxEbep: string;

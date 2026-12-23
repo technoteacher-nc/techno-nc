@@ -9,11 +9,7 @@
           "def": "Le boîtier de l'ordinateur, celui qui calcule et qui retient. L'écran et le clavier n'en font pas partie : ce sont des périphériques.",
           "activites": [
             "s1-a03-5eme",
-            "s1-a03-4eme",
-            "s1-a04-5eme",
-            "s1-a04-4eme",
-            "s1-a01-5eme",
-            "s1-a01-4eme"
+            "s1-a03-4eme"
           ]
         },
         {
@@ -29,8 +25,7 @@
           "def": "La mémoire de travail : elle garde ce qui est ouvert en ce moment. Piège : tout s'y efface à l'extinction. Un texte non enregistré est perdu.",
           "activites": [
             "s1-a03-5eme",
-            "s1-a03-4eme",
-            "s1-a01-4eme"
+            "s1-a03-4eme"
           ]
         },
         {
@@ -67,7 +62,7 @@
         },
         {
           "mot": "Périphérique",
-          "def": "Tout ce qui se branche autour de l'unité centrale : clavier, écran, imprimante, clé USB. On les classe par le SENS dans lequel l'information circule, jamais par leur forme.",
+          "def": "Tout ce qui se branche autour de l'unité centrale : clavier, écran, imprimante, clé USB. On les classe par le sens dans lequel l'information circule, jamais par leur forme.",
           "activites": [
             "s1-a04-5eme",
             "s1-a04-4eme"
@@ -75,7 +70,7 @@
         },
         {
           "mot": "Périphérique d'entrée",
-          "def": "Il ENVOIE de l'information vers l'unité centrale : clavier, souris, scanner, microphone.",
+          "def": "Il envoie de l'information vers l'unité centrale : clavier, souris, scanner, microphone.",
           "activites": [
             "s1-a04-5eme",
             "s1-a04-4eme"
@@ -83,7 +78,7 @@
         },
         {
           "mot": "Périphérique de sortie",
-          "def": "Il REÇOIT de l'information depuis l'unité centrale : écran, imprimante, enceintes, vidéoprojecteur.",
+          "def": "Il reçoit de l'information depuis l'unité centrale : écran, imprimante, enceintes, vidéoprojecteur.",
           "activites": [
             "s1-a04-5eme",
             "s1-a04-4eme"
@@ -91,7 +86,7 @@
         },
         {
           "mot": "Périphérique d'entrée-sortie",
-          "def": "Il envoie ET reçoit : clé USB, écran tactile, borne Wi-Fi, imprimante multifonction. Le même appareil peut changer de type selon la fonction utilisée.",
+          "def": "Il envoie et reçoit : clé USB, écran tactile, borne Wi-Fi, imprimante multifonction. Le même appareil peut changer de type selon la fonction utilisée.",
           "activites": [
             "s1-a04-5eme",
             "s1-a04-4eme"
@@ -99,7 +94,7 @@
         },
         {
           "mot": "Octet (Go, To)",
-          "def": "L'unité de QUANTITÉ de mémoire. 1 To = 1 000 Go. Piège : plus de Go de RAM ne rend pas la machine plus rapide, cela lui donne plus de place pour travailler à la fois.",
+          "def": "L'unité de quantité de mémoire. 1 To = 1 000 Go. Piège : plus de Go de RAM ne rend pas la machine plus rapide, cela lui donne plus de place pour travailler à la fois.",
           "activites": [
             "s1-a03-5eme",
             "s1-a03-4eme"
@@ -107,10 +102,10 @@
         },
         {
           "mot": "Fréquence (GHz)",
-          "def": "L'unité de VITESSE du processeur : le nombre d'opérations par seconde. 3 GHz, c'est trois milliards de fois par seconde.",
+          "def": "L'unité de vitesse du processeur : le nombre d'opérations par seconde. 3 GHz, c'est trois milliards de fois par seconde.",
           "activites": [
-            "s1-a03-4eme",
-            "s1-a03-5eme"
+            "s1-a03-5eme",
+            "s1-a03-4eme"
           ]
         },
         {
@@ -118,9 +113,7 @@
           "def": "Un ensemble d'informations enregistré sous un nom. Un fichier bien nommé contient le nom de son auteur : c'est ce qui permet de le retrouver six mois plus tard.",
           "activites": [
             "s1-a01-5eme",
-            "s1-a01-4eme",
-            "s1-a02-5eme",
-            "s1-a02-4eme"
+            "s1-a01-4eme"
           ]
         },
         {
@@ -128,9 +121,7 @@
           "def": "Un rangement qui contient des fichiers et d'autres dossiers. Le chemin dit où l'on se trouve : Espace personnel → TECHNOLOGIE.",
           "activites": [
             "s1-a01-5eme",
-            "s1-a01-4eme",
-            "s1-a02-5eme",
-            "s1-a02-4eme"
+            "s1-a01-4eme"
           ]
         },
         {
@@ -145,18 +136,13 @@
           "def": "Le logiciel qui écrit et met en forme un document. Il fait exactement ce qu'on lui demande : une consigne imprécise donne un résultat imprécis.",
           "activites": [
             "s1-a01-5eme",
-            "s1-a01-4eme",
-            "s1-a02-5eme",
-            "s1-a02-4eme"
+            "s1-a01-4eme"
           ]
         },
         {
           "mot": "Police de caractères",
-          "def": "Le DESSIN des lettres : Calibri, Arial, Times. À ne pas confondre avec la taille, qui est un nombre en points.",
-          "activites": [
-            "s1-a01-5eme",
-            "s1-a01-4eme"
-          ]
+          "def": "Le dessin des lettres : Calibri, Arial, Times. À ne pas confondre avec la taille, qui est un nombre en points.",
+          "activites": []
         },
         {
           "mot": "Sommaire",
@@ -170,18 +156,39 @@
           "mot": "Identifiant et session",
           "def": "L'identifiant dit qui tu es à l'ordinateur ; le mot de passe le prouve. Ouvrir sa session, c'est retrouver son espace personnel sur n'importe quel poste. Le mot de passe ne s'écrit jamais sur une feuille.",
           "activites": [
-            "s1-a01-5eme",
-            "s1-a01-4eme",
-            "s4-a01-4eme",
+            "s3-a01-5eme",
             "s4-a01-5eme"
           ]
         },
         {
           "mot": "Libre de droits (Creative Commons)",
-          "def": "Une image libre de droits est une image que son auteur autorise à réutiliser, sous certaines conditions. Piège : une image SANS licence indiquée est protégée par défaut. L'absence de mention n'autorise rien.",
+          "def": "Une image libre de droits est une image que son auteur autorise à réutiliser, sous certaines conditions. Piège : une image sans licence indiquée est protégée par défaut. L'absence de mention n'autorise rien.",
           "activites": [
             "s1-a01-5eme",
-            "s1-a01-4eme"
+            "s1-a01-4eme",
+            "s4-a02-5eme"
+          ]
+        },
+        {
+          "mot": "Tableau",
+          "def": "Des informations rangées en lignes et en colonnes. Une ligne par objet, une colonne par information : on sait toujours où regarder.",
+          "activites": [
+            "s1-a02-5eme",
+            "s1-a02-4eme"
+          ]
+        },
+        {
+          "mot": "Tableur",
+          "def": "Le logiciel qui range des nombres dans un tableau, les calcule, les trie et en fait des graphiques.",
+          "activites": [
+            "s6-a06-4eme"
+          ]
+        },
+        {
+          "mot": "Formule",
+          "def": "Un calcul écrit dans une case du tableur. Elle commence toujours par le signe =. Si un nombre change, le résultat change tout seul.",
+          "activites": [
+            "s6-a06-4eme"
           ]
         }
       ]
@@ -192,127 +199,113 @@
       "termes": [
         {
           "mot": "Objet et Système Technique (OST)",
-          "def": "Tout ce qui a été fabriqué par l'homme pour répondre à un besoin : un objet, mais aussi un service, un logiciel ou un programme. Une montre connectée est un objet ; la montre reliée au réseau qui la localise forme un système.",
+          "def": "Tout ce qui a été fabriqué par l'humain pour répondre à un besoin : un objet, mais aussi un service, un logiciel ou un programme. Une montre connectée est un objet ; la montre reliée au réseau qui la localise forme un système.",
           "activites": [
-            "s2-a06-4eme",
-            "s2-a06-5eme",
-            "s2-a07-4eme",
-            "s2-a07-5eme",
-            "s1-a05-5eme",
-            "s1-a05-4eme",
-            "s2-a01-5eme",
-            "s2-a01-4eme",
-            "s2-a02-5eme"
+            "s1-a05-5eme"
           ]
         },
         {
           "mot": "Besoin",
           "def": "Ce qui manque à quelqu'un et que l'objet doit venir combler. On le formule du point de vue de l'utilisateur, pas de celui qui fabrique.",
           "activites": [
-            "s5-a01-4eme",
-            "s5-a01-5eme",
-            "s2-a07-5eme",
-            "s2-a06-4eme",
             "s1-a06-5eme",
-            "s1-a06-4eme",
             "s2-a05-5eme",
             "s2-a05-4eme",
-            "s1-a03-4eme"
+            "s2-a07-5eme",
+            "s2-a07-4eme",
+            "s5-a01-5eme",
+            "s6-a01-3eme"
           ]
         },
         {
           "mot": "Cahier des charges (CDC)",
-          "def": "La liste écrite de ce que l'objet doit faire et des limites à respecter : les fonctions attendues, les contraintes et les critères mesurables. Il dit CE QU'IL FAUT OBTENIR, jamais comment s'y prendre.",
+          "def": "La liste écrite de ce que l'objet doit faire et des limites à respecter : les fonctions attendues, les contraintes et les critères mesurables. Il dit ce qu'il faut obtenir, jamais comment s'y prendre.",
           "activites": [
-            "s5-a01-4eme",
-            "s5-a01-5eme",
-            "s5-a02-4eme",
-            "s5-a04-4eme",
-            "s5-a05-4eme",
-            "s5-a03-5eme",
             "pont-a4-a01",
             "abat-jour-a01",
             "amplificateur-passif-a01",
             "s1-a06-5eme",
             "s1-a06-4eme",
-            "s5-a02-5eme",
-            "s5-a04-5eme",
-            "s6-a04-5eme"
+            "s5-a01-5eme",
+            "s5-a01-4eme",
+            "s6-a01-3eme"
           ]
         },
         {
           "mot": "Usage",
           "def": "La façon dont on se sert d'un objet, et dans quelles circonstances. « Je mets mes écouteurs le soir, pour ne pas déranger » décrit un usage.",
           "activites": [
-            "s2-a06-4eme",
-            "s2-a06-5eme",
-            "s2-a07-5eme",
             "s2-a01-5eme",
-            "s2-a01-4eme"
+            "s2-a06-5eme",
+            "s2-a06-4eme",
+            "s1-a01-3eme"
           ]
         },
         {
           "mot": "Utilité",
           "def": "Ce à quoi l'objet sert, sa raison d'exister. « Des écouteurs servent à écouter de la musique sans fil » décrit l'utilité.",
           "activites": [
-            "s2-a06-5eme",
-            "s2-a07-4eme"
+            "s2-a06-5eme"
           ]
         },
         {
           "mot": "Expérience utilisateur (UX)",
           "def": "Ce que ressent une personne pendant qu'elle se sert d'un objet : facile ou pénible, agréable ou agaçant. Un objet peut être très utile et désagréable à utiliser.",
           "activites": [
+            "s2-a06-5eme",
             "s2-a06-4eme",
-            "s2-a06-5eme"
+            "s1-a01-3eme",
+            "s1-a04-3eme"
           ]
         },
         {
           "mot": "Critère",
           "def": "Ce qu'on décide de mesurer pour dire si l'objet convient. Un critère se vérifie avec un instrument, jamais au jugé : « tient 250 g pendant 1 minute » est un critère, « solide » n'en est pas un.",
           "activites": [
-            "s2-a07-4eme",
+            "s1-a06-4eme",
+            "s2-a06-4eme",
             "s2-a07-5eme",
             "s5-a01-4eme",
-            "s5-a01-5eme",
-            "s1-a06-4eme",
-            "s2-a04-4eme"
+            "s5-a02-4eme",
+            "s5-a05-4eme",
+            "s6-a05-4eme",
+            "s1-a02-3eme",
+            "s1-a03-3eme",
+            "s1-a04-3eme"
           ]
         },
         {
           "mot": "Compromis",
           "def": "La solution retenue quand deux critères s'opposent et qu'on ne peut pas satisfaire les deux à fond. On perd un peu des deux côtés, exprès.",
-          "activites": [
-            "s2-a07-4eme",
-            "s5-a01-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Réparabilité",
           "def": "La facilité avec laquelle un objet peut être réparé : pièces trouvables, vis accessibles, notice disponible. Plus un objet est réparable, plus il dure.",
           "activites": [
-            "s2-a07-4eme",
-            "s2-a07-5eme",
             "s2-a04-5eme",
             "s2-a04-4eme",
-            "s2-a08-5eme",
-            "s2-a08-4eme"
+            "s2-a07-4eme",
+            "s1-a02-3eme"
           ]
         },
         {
           "mot": "Panne",
           "def": "Un objet en panne ne fait plus ce pour quoi il est fait. Attention : en panne ne veut pas dire cassé : un cheveu dans une molette suffit à mettre une souris en panne.",
           "activites": [
+            "s2-a02-5eme",
             "s2-a08-5eme",
-            "s2-a08-4eme"
+            "s2-a08-4eme",
+            "s5-a01-3eme",
+            "s5-a04-3eme"
           ]
         },
         {
           "mot": "Diagnostic",
-          "def": "Chercher CE QUI ne marche plus avant de réparer. On teste chaque fonction l'une après l'autre : c'est le diagnostic qui dit où intervenir, pas le tournevis.",
+          "def": "Chercher ce qui ne marche plus avant de réparer. On teste chaque fonction l'une après l'autre : c'est le diagnostic qui dit où intervenir, pas le tournevis.",
           "activites": [
             "s2-a08-5eme",
-            "s2-a08-4eme"
+            "s5-a01-3eme"
           ]
         },
         {
@@ -320,29 +313,29 @@
           "def": "Une suite d'étapes numérotées à suivre dans l'ordre, sans en sauter. Un protocole permet à deux personnes différentes d'obtenir le même résultat.",
           "activites": [
             "s2-a08-5eme",
-            "s2-a08-4eme"
+            "s2-a08-4eme",
+            "s5-a02-3eme"
           ]
         },
         {
           "mot": "Contrainte",
           "def": "Une obligation que le concepteur ne peut pas contourner : la sécurité, le prix, la place disponible, le respect de l'environnement. Elle limite les solutions possibles.",
           "activites": [
-            "s5-a01-4eme",
-            "s5-a01-5eme",
-            "s1-a06-5eme",
-            "s1-a06-4eme",
-            "s2-a01-4eme",
             "s1-a05-5eme",
-            "s1-a05-4eme"
+            "s1-a06-5eme",
+            "s2-a01-4eme",
+            "s5-a01-5eme",
+            "s6-a03-3eme",
+            "s7-a03-3eme"
           ]
         },
         {
           "mot": "Cycle de vie",
           "def": "Toutes les étapes de la vie d'un objet, dans l'ordre : on extrait la matière, on fabrique, on transporte, on utilise, puis on jette ou on recycle. Chaque étape a un coût pour l'environnement.",
           "activites": [
-            "s2-a07-4eme",
             "s2-a04-5eme",
-            "s2-a04-4eme"
+            "s2-a04-4eme",
+            "s1-a03-3eme"
           ]
         },
         {
@@ -350,50 +343,34 @@
           "def": "Le service pour lequel l'objet a été inventé. Si on la retire, l'objet n'a plus de raison d'exister : un téléphone sans appel ni message n'est plus qu'un petit écran.",
           "activites": [
             "s1-a05-5eme",
-            "s1-a05-4eme",
             "s1-a06-5eme",
-            "s1-a06-4eme",
             "s2-a01-5eme",
-            "s2-a01-4eme",
-            "s2-a03-4eme",
-            "s2-a02-5eme"
+            "s2-a01-4eme"
           ]
         },
         {
           "mot": "Fonction secondaire (FS)",
-          "def": "Un service EN PLUS, dont on peut se passer : l'appareil photo ou la lampe torche d'un téléphone. L'objet sert encore sans elle.",
+          "def": "Un service en plus, dont on peut se passer : l'appareil photo ou la lampe torche d'un téléphone. L'objet sert encore sans elle.",
           "activites": [
-            "s2-a01-5eme",
-            "s2-a03-4eme"
+            "s2-a01-5eme"
           ]
         },
         {
           "mot": "Fonction de contrainte (FC)",
-          "def": "Une limite que l'objet doit respecter : sécurité, prix, poids, encombrement, environnement. Elle dit ce qu'il ne doit PAS dépasser, pas ce qu'il doit faire.",
-          "activites": [
-            "s1-a05-5eme",
-            "s1-a05-4eme",
-            "s1-a06-5eme",
-            "s1-a06-4eme",
-            "s2-a01-4eme"
-          ]
+          "def": "Une limite que l'objet doit respecter : sécurité, prix, poids, encombrement, environnement. Elle dit ce qu'il ne doit pas dépasser, pas ce qu'il doit faire.",
+          "activites": []
         },
         {
           "mot": "Composant",
           "def": "Une pièce d'un objet technique. Chacune a un rôle précis, et aucune n'est là par hasard : dans l'unité centrale, le processeur calcule, le disque garde, l'alimentation fournit le courant.",
           "activites": [
-            "s2-a02-5eme",
-            "s1-a03-5eme",
-            "s1-a03-4eme"
+            "s2-a02-5eme"
           ]
         },
         {
           "mot": "Domaine d'application",
           "def": "La grande famille d'usage à laquelle un objet appartient : habitat et confort, énergie et environnement, communication et information, transport et mobilité.",
-          "activites": [
-            "s2-a01-5eme",
-            "s2-a01-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Évolution d'un objet technique",
@@ -407,7 +384,124 @@
           "mot": "Niveau exigé",
           "def": "La valeur chiffrée, avec son unité, à partir de laquelle une exigence est acceptée : « ≥ 10 Mbit/s », « ≤ 60 s ». Sans elle, une exigence comme « rapide » ne se vérifie pas.",
           "activites": [
-            "s1-a06-4eme"
+            "s1-a06-4eme",
+            "s5-a01-4eme",
+            "s1-a04-3eme"
+          ]
+        },
+        {
+          "mot": "Interacteur",
+          "def": "Ce qui agit avec l'objet quand il fonctionne : l'utilisateur, un autre objet, la pluie, le sol.",
+          "activites": [
+            "s2-a01-5eme"
+          ]
+        },
+        {
+          "mot": "Caractéristique",
+          "def": "Une information vérifiable sur un objet : sa masse, son prix, sa mémoire. Elle se lit sur la notice ou se mesure.",
+          "activites": [
+            "s2-a07-4eme"
+          ]
+        },
+        {
+          "mot": "Coefficient",
+          "def": "Le nombre qui dit l'importance d'un critère. On multiplie la note par le coefficient : un critère de coefficient 3 pèse trois fois plus.",
+          "activites": [
+            "s5-a02-4eme",
+            "s1-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Indice de réparabilité",
+          "def": "Une note sur 10 donnée à certains appareils neufs. Elle est calculée avec cinq critères, dont le démontage, les pièces détachées et leur prix.",
+          "activites": [
+            "s2-a04-5eme",
+            "s1-a02-3eme",
+            "s1-a04-3eme"
+          ]
+        },
+        {
+          "mot": "Développement durable",
+          "def": "Répondre à nos besoins sans priver ceux qui viendront après nous. Il a trois piliers : l'économie, l'environnement et le social.",
+          "activites": [
+            "s1-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Hypothèse",
+          "def": "Une explication possible, qu'on n'a pas encore vérifiée. On la teste : l'essai dit si elle est juste.",
+          "activites": [
+            "s2-a08-4eme",
+            "s5-a01-3eme",
+            "s5-a04-3eme"
+          ]
+        },
+        {
+          "mot": "Dépanner",
+          "def": "Remettre l'objet en marche, parfois avec une solution provisoire.",
+          "activites": [
+            "s5-a02-3eme"
+          ]
+        },
+        {
+          "mot": "Réparer",
+          "def": "Supprimer la cause de la panne, pour que l'objet fonctionne longtemps.",
+          "activites": [
+            "s5-a02-3eme",
+            "s5-a04-3eme"
+          ]
+        },
+        {
+          "mot": "Croquis",
+          "def": "Un dessin rapide à main levée, avec des légendes et les cotes utiles. Il montre une idée avant de la fabriquer.",
+          "activites": [
+            "s1-a01-3eme",
+            "s6-a02-3eme"
+          ]
+        },
+        {
+          "mot": "Tâche",
+          "def": "Un travail précis dans un projet, avec une durée et une personne responsable.",
+          "activites": [
+            "s5-a04-4eme",
+            "s6-a01-3eme"
+          ]
+        },
+        {
+          "mot": "Planning",
+          "def": "Le tableau qui place les tâches dans le temps. Il montre celles qui se suivent et celles qui se font en même temps.",
+          "activites": [
+            "s5-a04-4eme",
+            "s6-a01-3eme"
+          ]
+        },
+        {
+          "mot": "Chemin critique",
+          "def": "La plus longue suite de tâches qui dépendent l'une de l'autre. Un retard sur ce chemin retarde tout le projet.",
+          "activites": [
+            "s5-a04-4eme"
+          ]
+        },
+        {
+          "mot": "Revue de projet",
+          "def": "Un point d'équipe à une date prévue : on montre ce qui est fait, on compare au cahier des charges et on décide de la suite.",
+          "activites": [
+            "s6-a08-3eme"
+          ]
+        },
+        {
+          "mot": "Découverte",
+          "def": "Un phénomène que l'on comprend pour la première fois. Le laser est une découverte scientifique avant de devenir un outil.",
+          "activites": [
+            "s7-a01-3eme"
+          ]
+        },
+        {
+          "mot": "Innovation",
+          "def": "Un objet ou un service nouveau, adopté par beaucoup de gens. Elle est dite « de rupture » quand elle change la façon de faire.",
+          "activites": [
+            "s7-a01-3eme",
+            "s7-a03-3eme"
           ]
         }
       ]
@@ -420,10 +514,6 @@
           "mot": "Système technique",
           "def": "Un objet, ou un ensemble d'objets, qui rend un service en faisant circuler trois choses : de la matière, de l'énergie et de l'information. Le réseau du collège en est un : des câbles et un commutateur (matière), les prises qui les alimentent (énergie), les données qui y circulent (information).",
           "activites": [
-            "s3-a01-4eme",
-            "s3-a01-5eme",
-            "s6-a01-4eme",
-            "s6-a01-5eme",
             "s1-a05-4eme",
             "s2-a01-4eme"
           ]
@@ -432,23 +522,14 @@
           "mot": "Matière",
           "def": "Tout ce dont l'objet est fait, et tout ce qu'il transforme ou déplace. Le carton de l'abat-jour, la feuille du pont, l'acier d'un vélo, les câbles du réseau. Un système technique reçoit de la matière, la travaille, et en ressort autre chose.",
           "activites": [
-            "s6-a01-4eme",
-            "s6-a01-5eme",
-            "s2-a07-4eme",
-            "s1-a05-4eme",
-            "s2-a01-4eme",
-            "s5-a06-5eme",
-            "s5-a06-4eme"
+            "s1-a05-4eme"
           ]
         },
         {
           "mot": "Énergie",
-          "def": "Ce qui fait fonctionner l'objet : sans elle, rien ne bouge, ne chauffe et ne s'allume. Elle existe sous plusieurs formes : électrique (la prise, la pile), mécanique (un mouvement, le vent), thermique (la chaleur), lumineuse (le soleil), chimique (l'essence, la nourriture). Un objet technique fait passer l'énergie d'une forme à une autre : une lampe transforme de l'électricité en lumière, un moteur en mouvement.",
+          "def": "Ce qu'il faut pour qu'un objet bouge, chauffe ou s'allume. Elle peut être électrique, mécanique, thermique, lumineuse, chimique. L'objet la fait passer d'une forme à l'autre : le moteur change l'électricité en mouvement.",
           "activites": [
-            "s6-a01-4eme",
-            "s6-a01-5eme",
             "s1-a05-4eme",
-            "s2-a01-4eme",
             "s2-a05-5eme",
             "s2-a05-4eme"
           ]
@@ -456,119 +537,217 @@
         {
           "mot": "Énergie fossile",
           "def": "Une énergie tirée de matières enfouies dans le sol depuis des millions d'années : charbon, pétrole, gaz. Deux conséquences : le stock ne se refait pas à notre échelle, et les brûler rejette du CO₂. En Nouvelle-Calédonie, une grande part de l'électricité vient encore de centrales thermiques.",
-          "activites": [
-            "s2-a07-4eme",
-            "s6-a01-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Énergie renouvelable",
           "def": "Une énergie dont la source se reconstitue en permanence : le soleil (photovoltaïque), le vent (éolien), l'eau qui tombe (hydraulique), la biomasse. Elle ne s'épuise pas, mais elle n'est pas disponible à volonté : un panneau ne produit rien la nuit. En Nouvelle-Calédonie, l'hydraulique de Yaté et les fermes solaires y prennent une place croissante.",
           "activites": [
-            "s2-a07-4eme",
-            "s6-a01-4eme"
+            "s6-a05-4eme"
           ]
         },
         {
           "mot": "Information",
-          "def": "Ce qui renseigne ou ce qui commande, et qui ne pèse rien : une valeur, un signal, un message. Dans un objet technique elle suit toujours le même chemin : on l'ACQUIERT avec un capteur, on la TRAITE avec un microcontrôleur, on la COMMUNIQUE par un écran, une LED ou un réseau. Elle change de forme en route : courant électrique dans un câble, lumière dans une fibre, ondes radio dans le Wi-Fi, texte ou image sur un écran.",
+          "def": "Ce qui renseigne ou ce qui commande : une valeur, un signal, un message. Dans un objet, on l'acquiert avec un capteur, on la traite avec un microcontrôleur, on la communique avec un écran ou un son.",
           "activites": [
-            "s6-a01-4eme",
-            "s6-a01-5eme",
-            "s3-a02-5eme",
-            "s1-a05-4eme",
-            "s2-a01-4eme",
             "s1-a04-5eme",
             "s1-a04-4eme",
-            "s2-a05-5eme",
-            "s2-a05-4eme"
+            "s1-a05-4eme",
+            "s2-a03-5eme"
           ]
         },
         {
           "mot": "Signal analogique et signal numérique",
           "def": "Un signal analogique varie de façon continue, comme l'aiguille d'un thermomètre qui monte doucement. Un signal numérique ne prend que deux états, 0 ou 1. Un ordinateur ne sait traiter que du numérique : le capteur mesure d'abord, puis convertit.",
-          "activites": [
-            "s6-a01-4eme",
-            "s6-a03-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Chaîne d'énergie",
           "def": "La suite des éléments qui amènent l'énergie jusqu'à l'action voulue (un mouvement, de la chaleur, de la lumière). Quatre étapes : alimenter (la batterie), distribuer (le relais), convertir (le moteur, la lampe), transmettre (les engrenages).",
           "activites": [
+            "s2-a09-5eme",
             "s6-a01-4eme",
-            "s6-a01-5eme"
+            "s2-a01-3eme",
+            "s2-a02-3eme",
+            "s2-a05-3eme",
+            "s2-a06-3eme"
           ]
         },
         {
           "mot": "Chaîne d'information",
           "def": "La suite des éléments qui prennent une information, la traitent et la transmettent : le capteur mesure, le microcontrôleur décide, l'écran ou la LED répond. C'est elle qui commande la chaîne d'énergie.",
           "activites": [
-            "s6-a01-4eme",
-            "s6-a03-4eme",
             "s2-a02-4eme",
-            "s2-a03-4eme"
+            "s6-a01-4eme",
+            "s2-a03-3eme",
+            "s2-a05-3eme",
+            "s2-a06-3eme"
           ]
         },
         {
           "mot": "Capteur",
-          "def": "Élément de la chaîne d'information qui prélève une grandeur physique (température, présence, distance…) et la transforme en signal exploitable.",
+          "def": "La pièce qui mesure une grandeur physique (température, distance, lumière) et la transforme en information pour la carte.",
           "activites": [
-            "s6-a01-4eme",
-            "s6-a03-4eme",
             "s2-a02-4eme",
             "s2-a03-5eme",
-            "s2-a03-4eme"
+            "s2-a03-4eme",
+            "s6-a01-4eme",
+            "s6-a03-4eme",
+            "s2-a03-3eme",
+            "s2-a04-3eme",
+            "s4-a01-3eme",
+            "s4-a06-3eme"
           ]
         },
         {
           "mot": "Actionneur",
-          "def": "Élément de la chaîne d'énergie qui transforme l'énergie reçue en un effet physique (rotation d'un moteur, mouvement d'un vérin…).",
+          "def": "La pièce qui transforme l'énergie reçue en action : un moteur tourne, un vérin pousse, une lampe éclaire.",
           "activites": [
-            "s6-a01-4eme",
-            "s2-a02-4eme"
+            "s6-a01-4eme"
           ]
         },
         {
           "mot": "Microcontrôleur",
-          "def": "Unité de traitement de l'information qui exécute le programme pour piloter les actionneurs en fonction des données des capteurs.",
+          "def": "Le petit ordinateur caché dans l'objet. Il exécute le programme : il lit les capteurs et commande les moteurs.",
           "activites": [
-            "s6-a01-4eme",
-            "s6-a02-4eme",
             "s2-a02-4eme",
-            "s2-a03-4eme"
+            "s2-a05-3eme"
           ]
         },
         {
           "mot": "Système automatisé",
           "def": "Un système qui agit sans qu'on appuie sur un bouton : il capte, il décide, il agit. Une lumière qui s'allume quand on entre en est un.",
           "activites": [
-            "s2-a02-4eme",
-            "s2-a03-5eme",
-            "s2-a03-4eme"
+            "s2-a03-5eme"
           ]
         },
         {
-          "mot": "IHM (interface homme-machine)",
-          "def": "La partie du système par laquelle il parle à l'utilisateur : un écran, un voyant, une notification sur un téléphone.",
+          "mot": "IHM (interface humain-machine)",
+          "def": "La partie de l'objet qui sert à lui donner un ordre ou à lire sa réponse : un bouton, un écran, un voyant, un son.",
           "activites": [
-            "s2-a02-4eme"
+            "s2-a02-4eme",
+            "s2-a03-3eme",
+            "s4-a04-3eme"
           ]
         },
         {
           "mot": "Schéma SysML",
           "def": "Le schéma des ingénieurs : des blocs nommés (les composants), reliés par des flèches étiquetées avec ce qui circule entre eux : matière, énergie ou information.",
-          "activites": [
-            "s2-a02-4eme",
-            "s2-a03-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Objet connecté",
-          "def": "Un objet qui capte une information et agit tout seul, souvent en échangeant avec un réseau. Piège : un objet ÉLECTRIQUE n'est pas forcément connecté : un ventilateur à bouton ne capte rien.",
+          "def": "Un objet qui capte une information et agit tout seul, souvent en échangeant avec un réseau. Piège : un objet électrique n'est pas forcément connecté : un ventilateur à bouton ne capte rien.",
           "activites": [
-            "s2-a03-5eme",
-            "s2-a03-4eme"
+            "s2-a03-4eme",
+            "s3-a04-3eme"
+          ]
+        },
+        {
+          "mot": "Flux",
+          "def": "Ce qui circule dans un système : de la matière, de l'énergie ou de l'information.",
+          "activites": [
+            "s1-a05-4eme",
+            "s2-a01-4eme"
+          ]
+        },
+        {
+          "mot": "Alimenter",
+          "def": "Fournir l'énergie à l'objet. C'est le rôle de la pile, de la batterie, de la prise.",
+          "activites": [
+            "s2-a09-5eme",
+            "s2-a01-3eme"
+          ]
+        },
+        {
+          "mot": "Distribuer",
+          "def": "Laisser passer l'énergie, la couper ou la doser. C'est le rôle de l'interrupteur, du relais, du variateur.",
+          "activites": [
+            "s2-a09-5eme",
+            "s2-a01-3eme",
+            "s2-a05-3eme"
+          ]
+        },
+        {
+          "mot": "Convertir",
+          "def": "Changer une énergie en une autre. Le moteur convertit l'énergie électrique en énergie mécanique.",
+          "activites": [
+            "s2-a09-5eme",
+            "s2-a01-3eme"
+          ]
+        },
+        {
+          "mot": "Transmettre",
+          "def": "Amener le mouvement là où il est utile. C'est le rôle des engrenages, d'une courroie, d'une hélice.",
+          "activites": [
+            "s2-a09-5eme",
+            "s2-a01-3eme"
+          ]
+        },
+        {
+          "mot": "Acquérir",
+          "def": "Prendre une information. C'est le rôle du capteur ou du bouton.",
+          "activites": [
+            "s2-a02-4eme"
+          ]
+        },
+        {
+          "mot": "Traiter",
+          "def": "Comparer, calculer, décider avec les informations reçues. C'est le rôle du microcontrôleur.",
+          "activites": [
+            "s2-a02-4eme"
+          ]
+        },
+        {
+          "mot": "Communiquer",
+          "def": "Envoyer le résultat : un ordre au moteur, un message à l'écran, un son.",
+          "activites": [
+            "s2-a02-4eme"
+          ]
+        },
+        {
+          "mot": "Grandeur physique",
+          "def": "Ce qui se mesure et s'écrit avec une unité : une distance, une température, une luminosité.",
+          "activites": [
+            "s2-a03-4eme",
+            "s2-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Information logique",
+          "def": "Une information qui n'a que deux états : oui ou non, 0 ou 1. Un bouton appuyé ou relâché.",
+          "activites": [
+            "s2-a04-3eme",
+            "s2-a06-3eme"
+          ]
+        },
+        {
+          "mot": "Information analogique",
+          "def": "Une information qui peut prendre toutes les valeurs entre deux limites. La distance mesurée par un capteur à ultrasons.",
+          "activites": [
+            "s2-a04-3eme"
+          ]
+        },
+        {
+          "mot": "Schéma bloc",
+          "def": "Un dessin fait de blocs reliés par des flèches. Dans le bloc, la fonction ; dessous, le constituant ; sur la flèche, ce qui circule.",
+          "activites": [
+            "s2-a02-3eme"
+          ]
+        },
+        {
+          "mot": "Source d'énergie",
+          "def": "Ce qui fournit l'énergie au départ : le réseau électrique, une pile, une batterie, le soleil. On la choisit selon le lieu, la durée et le coût.",
+          "activites": [
+            "s6-a05-4eme",
+            "s6-a04-3eme"
+          ]
+        },
+        {
+          "mot": "Autonomie",
+          "def": "Le temps pendant lequel l'objet fonctionne sans être rechargé. On la calcule : capacité divisée par consommation.",
+          "activites": [
+            "s6-a04-3eme"
           ]
         }
       ]
@@ -579,114 +758,114 @@
       "termes": [
         {
           "mot": "Algorithme",
-          "def": "Description précise, étape par étape, de la manière de résoudre un problème.",
+          "def": "Une suite d'instructions précises, dans l'ordre, pour obtenir un résultat. Une recette de cuisine en est un.",
           "activites": [
             "s6-a01-5eme",
             "s6-a02-5eme",
-            "s6-a04-5eme"
+            "s6-a04-5eme",
+            "s4-a01-3eme",
+            "s4-a02-3eme",
+            "s4-a06-3eme",
+            "s6-a02-3eme"
           ]
         },
         {
           "mot": "Programme (codage)",
-          "def": "Assemblage d'instructions informatiques (souvent par blocs au collège) qui guide un robot ou un objet connecté.",
+          "def": "Un algorithme écrit dans un langage que la machine comprend : des blocs, ou du texte comme Python. La machine fait exactement ce qui est écrit.",
           "activites": [
-            "s6-a02-4eme",
             "s6-a02-5eme",
-            "s6-a04-4eme",
+            "s6-a02-4eme",
             "s6-a04-5eme",
-            "s2-a05-5eme",
-            "s2-a05-4eme",
-            "s6-a01-4eme"
+            "s6-a04-4eme",
+            "s4-a03-3eme",
+            "s4-a04-3eme",
+            "s4-a06-3eme"
           ]
         },
         {
           "mot": "Instruction conditionnelle",
-          "def": "Structure de type « Si… alors… sinon » qui exécute des actions différentes selon une condition.",
+          "def": "Le bloc « si … alors … sinon ». Il décide si une action s'exécute. Exemple : si la distance est petite, alors tourner.",
           "activites": [
-            "s6-a03-4eme",
             "s6-a03-5eme",
-            "s6-a04-5eme"
+            "s6-a03-4eme",
+            "s4-a02-3eme"
           ]
         },
         {
           "mot": "Variable",
-          "def": "Donnée stockée par le programme (nombre, mot ou booléen) dont la valeur peut changer pendant l'exécution.",
+          "def": "Une valeur qui porte un nom et qui peut changer pendant le programme. Exemple : le score d'un jeu.",
           "activites": [
             "s6-a03-5eme"
           ]
         },
         {
           "mot": "Boucle",
-          "def": "Bloc de programme qui répète des instructions au lieu de les réécrire. « Répéter 4 fois » remplace quatre lignes identiques.",
+          "def": "Elle répète des instructions sans les réécrire. « Répéter 4 fois » remplace quatre lignes identiques.",
           "activites": [
             "s6-a01-5eme",
             "s6-a02-5eme",
-            "s6-a02-4eme",
-            "s6-a04-5eme"
+            "s6-a03-5eme"
           ]
         },
         {
           "mot": "Événement",
           "def": "Ce qui déclenche un programme : un clic sur le drapeau vert, l'appui sur une touche, un capteur qui change d'état. Sans événement, rien ne démarre.",
           "activites": [
-            "s6-a02-5eme",
-            "s6-a03-5eme"
+            "s6-a02-4eme"
           ]
         },
         {
           "mot": "Téléverser",
           "def": "Envoyer le programme depuis l'ordinateur vers l'objet qui va l'exécuter, par exemple la carte du robot. Tant qu'on n'a pas téléversé, le robot exécute l'ancien programme.",
           "activites": [
-            "s6-a02-4eme",
-            "s6-a03-4eme",
-            "s6-a04-4eme"
+            "s6-a02-4eme"
           ]
         },
         {
           "mot": "Réseau local",
-          "def": "Ensemble d'équipements informatiques (terminaux, commutateurs…) reliés entre eux pour échanger des données au sein d'un bâtiment.",
+          "def": "Les machines d'un même bâtiment, reliées entre elles pour échanger des données. Exemple : le réseau du collège.",
           "activites": [
-            "s3-a01-4eme",
             "s3-a01-5eme",
-            "s3-a02-4eme",
-            "s3-a04-5eme"
+            "s3-a01-4eme",
+            "s3-a04-5eme",
+            "s3-a01-3eme"
           ]
         },
         {
           "mot": "Adresse IP",
-          "def": "Le numéro qui identifie une machine sur un réseau, comme un numéro de maison identifie une maison dans une rue. Elle s'écrit avec QUATRE nombres séparés par des points : 192.168.0.10. Chaque nombre va de 0 à 255, jamais plus. Ces valeurs ne se calculent pas et ne veulent rien dire en elles-mêmes : elles sont attribuées. Dans la salle, les trois premiers nombres (192.168.0) sont les mêmes pour toutes les machines : ils désignent le RÉSEAU. Seul le dernier change d'une machine à l'autre : il désigne LA MACHINE.",
+          "def": "Le numéro d'une machine sur un réseau. Exemple : 192.168.0.10. Dans notre salle, les trois premiers nombres désignent le réseau et le dernier désigne la machine. Deux machines avec la même adresse ne peuvent pas communiquer.",
           "activites": [
             "s3-a01-4eme",
-            "s3-a01-5eme",
+            "s3-a02-5eme",
             "s3-a02-4eme",
             "s3-a03-4eme",
-            "s3-a04-5eme"
+            "s3-a04-5eme",
+            "s3-a04-3eme"
           ]
         },
         {
           "mot": "Masque de sous-réseau",
           "def": "Le nombre qui dit quelle partie de l'adresse IP désigne le réseau et quelle partie désigne la machine. Avec 255.255.255.0, les trois premiers nombres sont le réseau et le dernier est la machine.",
+          "activites": []
+        },
+        {
+          "mot": "Commutateur (switch)",
+          "def": "Boîtier qui relie entre elles les machines d'un même réseau. Chaque machine y est branchée par un câble : c'est la topologie en étoile.",
           "activites": [
+            "s3-a01-4eme",
             "s3-a02-4eme",
             "s3-a04-5eme"
           ]
         },
         {
-          "mot": "Commutateur (switch)",
-          "def": "Boîtier qui relie entre elles les machines d'un MÊME réseau. Chaque machine y est branchée par un câble : c'est la topologie en étoile.",
-          "activites": [
-            "s3-a01-4eme",
-            "s3-a02-4eme",
-            "s3-a04-5eme",
-            "s3-a01-5eme"
-          ]
-        },
-        {
           "mot": "Routeur",
-          "def": "Appareil qui fait communiquer DEUX réseaux différents. Il possède une adresse dans chacun d'eux et aiguille les données de l'un vers l'autre.",
+          "def": "Appareil qui fait communiquer deux réseaux différents. Il possède une adresse dans chacun d'eux et aiguille les données de l'un vers l'autre.",
           "activites": [
             "s3-a01-4eme",
-            "s3-a03-4eme"
+            "s3-a03-4eme",
+            "s3-a01-3eme",
+            "s3-a02-3eme",
+            "s3-a05-3eme"
           ]
         },
         {
@@ -710,6 +889,63 @@
             "s3-a02-4eme",
             "s3-a04-5eme"
           ]
+        },
+        {
+          "mot": "Opérateur logique",
+          "def": "Un mot qui combine des conditions. ET exige que les deux soient vraies, OU en demande une seule, NON inverse le résultat.",
+          "activites": [
+            "s6-a03-4eme"
+          ]
+        },
+        {
+          "mot": "Fonction (programme)",
+          "def": "Un groupe d'instructions qui porte un nom. On l'écrit une fois, on la teste seule, puis on l'appelle autant de fois qu'on veut.",
+          "activites": [
+            "s4-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Python",
+          "def": "Un langage de programmation écrit avec des mots. Les lignes décalées vers la droite appartiennent au bloc du dessus.",
+          "activites": [
+            "s4-a02-3eme"
+          ]
+        },
+        {
+          "mot": "Table de routage",
+          "def": "La liste, dans un routeur, qui dit à quel voisin passer un message selon sa destination.",
+          "activites": [
+            "s3-a02-3eme"
+          ]
+        },
+        {
+          "mot": "Protocole de routage",
+          "def": "Les règles que suivent les routeurs pour se prévenir entre eux et mettre leurs tables à jour quand une liaison est coupée.",
+          "activites": [
+            "s3-a02-3eme"
+          ]
+        },
+        {
+          "mot": "Modèle d'IA",
+          "def": "Un programme qui a appris à partir de nombreux exemples. Il donne une réponse probable, qui peut être fausse.",
+          "activites": [
+            "s4-a05-3eme",
+            "s7-a02-3eme"
+          ]
+        },
+        {
+          "mot": "Biais",
+          "def": "Une erreur qui vient des exemples d'apprentissage : trop semblables ou trop peu variés, ils trompent le modèle.",
+          "activites": [
+            "s4-a05-3eme"
+          ]
+        },
+        {
+          "mot": "Prompt",
+          "def": "La demande écrite à une IA. Elle précise un rôle, une tâche, un contexte et un format.",
+          "activites": [
+            "s7-a02-3eme"
+          ]
         }
       ]
     },
@@ -719,33 +955,28 @@
       "termes": [
         {
           "mot": "Prototypage",
-          "def": "Réalisation d'un modèle concret, souvent simplifié, pour tester et valider des solutions techniques avant la fabrication finale.",
+          "def": "Fabriquer un modèle simplifié pour tester une solution avant la fabrication finale.",
           "activites": [
-            "s5-a05-4eme",
-            "s5-a05-5eme",
-            "s5-a06-4eme",
-            "s5-a06-5eme",
             "pont-a4-a04",
             "abat-jour-a05",
-            "s5-a04-5eme"
+            "s5-a05-5eme",
+            "s5-a05-4eme",
+            "s6-a05-3eme",
+            "s6-a08-3eme"
           ]
         },
         {
           "mot": "CAO / Modélisation numérique",
-          "def": "Utilisation de logiciels (Sweet Home 3D, SketchUp, Tinkercad…) pour créer une représentation virtuelle d'un objet en 3D et simuler son comportement.",
+          "def": "Dessiner une pièce en 3D sur l'ordinateur, aux bonnes dimensions. On peut la mesurer et la modifier avant de la fabriquer. Exemples : Tinkercad, SketchUp, Sweet Home 3D.",
           "activites": [
-            "s5-a03-4eme",
             "s5-a03-5eme",
-            "s5-a04-4eme",
-            "s5-a04-5eme",
-            "s5-a02-5eme"
+            "s5-a03-4eme"
           ]
         },
         {
           "mot": "Fabrication soustractive",
-          "def": "Procédé qui fabrique en RETIRANT de la matière : la découpe laser, la scie, la perceuse. C'est l'inverse de la fabrication additive.",
+          "def": "Procédé qui fabrique en retirant de la matière : la découpe laser, la scie, la perceuse. C'est l'inverse de la fabrication additive.",
           "activites": [
-            "s5-a06-4eme",
             "s5-a06-5eme"
           ]
         },
@@ -753,39 +984,89 @@
           "mot": "Découpe laser",
           "def": "Machine qui découpe une plaque à plat en la brûlant sur un trait très fin. Elle ne sait travailler que le plat : un volume doit d'abord être développé.",
           "activites": [
+            "s5-a06-5eme",
             "s5-a06-4eme",
-            "s5-a06-5eme"
+            "s6-a06-3eme"
           ]
         },
         {
           "mot": "DXF",
           "def": "Le format de fichier envoyé à la découpe laser. Il ne contient que des traits, à plat.",
-          "activites": [
-            "s5-a06-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "STL",
           "def": "Le format de fichier envoyé à l'imprimante 3D. Il contient un volume.",
-          "activites": [
-            "s5-a06-4eme",
-            "s5-a06-5eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Temps machine",
-          "def": "La durée pendant laquelle une machine est occupée par TA pièce. C'est un coût : pendant ce temps, personne d'autre ne peut l'utiliser.",
-          "activites": [
-            "s5-a06-4eme",
-            "s5-a06-5eme"
-          ]
+          "def": "La durée pendant laquelle une machine est occupée par ta pièce. C'est un coût : pendant ce temps, personne d'autre ne peut l'utiliser.",
+          "activites": []
         },
         {
           "mot": "Fabrication additive",
-          "def": "Procédé de fabrication par ajout de matière, couramment appelé impression 3D.",
+          "def": "Fabriquer une pièce en ajoutant de la matière, couche après couche. Exemple : l'impression 3D.",
           "activites": [
+            "s5-a06-5eme",
+            "s5-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Matériau",
+          "def": "La matière choisie pour fabriquer une pièce. On distingue de grandes familles : les métaux, les matières plastiques, les matières organiques comme le bois, les céramiques.",
+          "activites": [
+            "s5-a04-5eme",
             "s5-a06-4eme",
-            "s5-a06-5eme"
+            "s6-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Procédé",
+          "def": "La façon de fabriquer une pièce : découper, percer, imprimer en 3D, mouler. Il dépend de la forme, du matériau et du nombre de pièces.",
+          "activites": [
+            "s5-a06-5eme",
+            "s5-a06-4eme",
+            "s6-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Simulation",
+          "def": "Un calcul fait par l'ordinateur pour prévoir le comportement d'un objet. Un essai réel la vérifie.",
+          "activites": [
+            "s5-a04-5eme",
+            "s5-a06-4eme",
+            "s6-a07-3eme"
+          ]
+        },
+        {
+          "mot": "Maquette numérique",
+          "def": "Un modèle en 3D sur l'ordinateur. On le tourne, on le mesure et on le modifie avant de construire.",
+          "activites": [
+            "s5-a03-5eme"
+          ]
+        },
+        {
+          "mot": "Jeu",
+          "def": "Le petit espace laissé exprès entre deux pièces pour qu'elles entrent l'une dans l'autre.",
+          "activites": [
+            "s5-a03-3eme",
+            "s6-a06-3eme"
+          ]
+        },
+        {
+          "mot": "Tolérance",
+          "def": "L'écart accepté entre la cote demandée et la cote mesurée. « 50 mm ± 1 mm » accepte de 49 à 51 mm.",
+          "activites": [
+            "s5-a05-5eme"
+          ]
+        },
+        {
+          "mot": "Gamme de montage",
+          "def": "La liste des étapes d'assemblage, dans l'ordre, avec les outils et les contrôles.",
+          "activites": [
+            "s5-a05-5eme",
+            "s6-a05-3eme"
           ]
         }
       ]
@@ -797,26 +1078,20 @@
         {
           "mot": "URL",
           "def": "L'adresse d'une page sur Internet, celle qu'on tape dans la barre du navigateur. Elle se lit par morceaux : https://www.exemple.nc/page contient le protocole, le nom du site, le pays, puis la page.",
-          "activites": [
-            "s3-a03-5eme",
-            "s3-a04-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Navigateur",
           "def": "Le logiciel qui affiche les pages web : Chrome, Firefox, Edge, Safari. Ce n'est pas un moteur de recherche : c'est la fenêtre dans laquelle la page s'affiche.",
           "activites": [
-            "s3-a03-5eme",
-            "s3-a04-4eme",
-            "s3-a03-4eme"
+            "s3-a03-5eme"
           ]
         },
         {
           "mot": "Moteur de recherche",
-          "def": "Le service qui cherche des pages à partir de mots-clés : Google, Qwant, Ecosia. Il s'utilise DANS un navigateur.",
+          "def": "Le service qui cherche des pages à partir de mots-clés : Google, Qwant, Ecosia. Il s'utilise dans un navigateur.",
           "activites": [
-            "s3-a03-5eme",
-            "s3-a04-4eme"
+            "s3-a03-5eme"
           ]
         },
         {
@@ -830,12 +1105,9 @@
           "mot": "Serveur",
           "def": "Un ordinateur allumé en permanence qui rend un service aux autres : stocker des fichiers, héberger un site, distribuer des pages. Le tien, en face, est le client.",
           "activites": [
-            "s3-a02-5eme",
-            "s3-a03-4eme",
             "s3-a01-5eme",
-            "s2-a03-4eme",
-            "s3-a01-4eme",
-            "s3-a02-4eme"
+            "s3-a01-3eme",
+            "s3-a05-3eme"
           ]
         },
         {
@@ -849,30 +1121,22 @@
           "mot": "Donnée personnelle",
           "def": "Toute information qui permet de te reconnaître : nom, âge, photo, adresse, mais aussi la liste des sites que tu visites. Elle t'appartient, et la loi te donne des droits dessus.",
           "activites": [
-            "s4-a02-4eme",
+            "s3-a04-4eme",
             "s4-a02-5eme",
-            "s2-a03-4eme",
-            "s4-a01-4eme",
-            "s4-a01-5eme",
-            "s4-a03-5eme"
+            "s4-a02-4eme"
           ]
         },
         {
           "mot": "Trace numérique",
           "def": "Ce que ton activité laisse derrière elle sans que tu l'aies écrit : sites visités, heures de connexion, position. Tu en laisses même quand tu ne publies rien.",
-          "activites": [
-            "s4-a02-4eme",
-            "s4-a02-5eme",
-            "s4-a01-5eme",
-            "s4-a03-5eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Cookie",
           "def": "Petit fichier qu'un site dépose dans ton navigateur pour te reconnaître d'une visite à l'autre. Certains sont utiles au site, d'autres servent à suivre ce que tu fais ailleurs.",
           "activites": [
-            "s4-a02-4eme",
-            "s4-a02-5eme"
+            "s3-a04-4eme",
+            "s4-a02-4eme"
           ]
         },
         {
@@ -884,17 +1148,17 @@
         },
         {
           "mot": "Mot de passe",
-          "def": "La clé qui protège un compte. Ce qui le rend solide est d'abord sa LONGUEUR, pas les caractères bizarres. Il ne sert que pour un seul site.",
+          "def": "La clé qui protège un compte. Ce qui le rend solide est d'abord sa longueur, pas les caractères bizarres. Il ne sert que pour un seul site.",
           "activites": [
             "s4-a01-5eme",
-            "s1-a01-5eme",
-            "s1-a01-4eme"
+            "s4-a01-4eme"
           ]
         },
         {
           "mot": "Hameçonnage (phishing)",
           "def": "Un faux message qui imite une vraie entreprise pour te faire donner ton mot de passe ou ta carte bancaire. Il met presque toujours la pression : « sous 24 h ».",
           "activites": [
+            "s4-a01-5eme",
             "s4-a01-4eme"
           ]
         },
@@ -909,8 +1173,60 @@
           "mot": "Service « gratuit »",
           "def": "Un service qu'on ne paie pas en argent, mais avec ses données et son attention : l'entreprise revend la possibilité de t'afficher de la publicité ciblée.",
           "activites": [
-            "s3-a04-4eme",
-            "s3-a04-5eme"
+            "s3-a04-4eme"
+          ]
+        },
+        {
+          "mot": "Chiffrement",
+          "def": "Transformer un message pour qu'il soit illisible sans la clé.",
+          "activites": [
+            "s3-a03-3eme",
+            "s3-a05-3eme"
+          ]
+        },
+        {
+          "mot": "Confidentialité",
+          "def": "Seules les personnes autorisées peuvent lire les données.",
+          "activites": [
+            "s4-a01-4eme",
+            "s3-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Intégrité",
+          "def": "Les données n'ont pas été modifiées, ni par erreur ni exprès.",
+          "activites": [
+            "s4-a01-4eme",
+            "s3-a03-3eme",
+            "s3-a05-3eme"
+          ]
+        },
+        {
+          "mot": "Disponibilité",
+          "def": "Les données sont accessibles quand on en a besoin.",
+          "activites": [
+            "s4-a01-4eme"
+          ]
+        },
+        {
+          "mot": "Droit à l'image",
+          "def": "Le droit de chacun de refuser que sa photo soit publiée. On demande l'accord de la personne, et celui de ses parents si elle est mineure.",
+          "activites": [
+            "s4-a02-5eme"
+          ]
+        },
+        {
+          "mot": "Usurpation d'identité",
+          "def": "Se faire passer pour quelqu'un d'autre, par exemple avec un faux compte à son nom. C'est puni par la loi.",
+          "activites": [
+            "s4-a03-5eme"
+          ]
+        },
+        {
+          "mot": "Droits d'accès",
+          "def": "Ce que chacun peut faire d'un document partagé : le lire seulement, ou le modifier aussi.",
+          "activites": [
+            "s4-a02-4eme"
           ]
         }
       ]
@@ -938,7 +1254,8 @@
           "def": "La distance entre les deux appuis. Ce n'est pas la longueur totale du pont, qui dépasse souvent de ses appuis.",
           "activites": [
             "pont-a4-a01",
-            "pont-a4-a03"
+            "pont-a4-a03",
+            "s5-a04-5eme"
           ]
         },
         {
@@ -953,19 +1270,20 @@
           "mot": "Flexion",
           "def": "La déformation d'une poutre qui plie sous une charge. En fléchissant, elle se raccourcit d'un côté et s'allonge de l'autre.",
           "activites": [
-            "pont-a4-a01"
+            "pont-a4-a01",
+            "s5-a04-5eme"
           ]
         },
         {
           "mot": "Zone comprimée",
-          "def": "La partie de la poutre dont les fibres se rapprochent : le DESSUS, quand la charge est posée au milieu.",
+          "def": "La partie de la poutre dont les fibres se rapprochent : le dessus, quand la charge est posée au milieu.",
           "activites": [
             "pont-a4-a01"
           ]
         },
         {
           "mot": "Zone tendue",
-          "def": "La partie de la poutre dont les fibres s'écartent : le DESSOUS, dans le même cas.",
+          "def": "La partie de la poutre dont les fibres s'écartent : le dessous, dans le même cas.",
           "activites": [
             "pont-a4-a01"
           ]
@@ -985,6 +1303,14 @@
             "pont-a4-a05",
             "pont-a4-a06"
           ]
+        },
+        {
+          "mot": "Flèche",
+          "def": "La distance dont le milieu d'une planche descend quand on la charge. Plus elle est petite, plus la planche est rigide.",
+          "activites": [
+            "s5-a04-5eme",
+            "s6-a07-3eme"
+          ]
         }
       ]
     },
@@ -994,11 +1320,13 @@
       "termes": [
         {
           "mot": "Protocole",
-          "def": "La liste précise des gestes à faire pour une mesure, écrite AVANT de mesurer. Deux résultats ne se comparent que s'ils viennent du même protocole.",
+          "def": "La liste précise des gestes à faire pour une mesure, écrite avant de mesurer. Deux résultats ne se comparent que s'ils viennent du même protocole.",
           "activites": [
-            "s5-a05-4eme",
             "pont-a4-a05",
-            "amplificateur-passif-a05"
+            "amplificateur-passif-a05",
+            "s5-a05-4eme",
+            "s6-a04-4eme",
+            "s6-a07-3eme"
           ]
         },
         {
@@ -1093,11 +1421,22 @@
           "mot": "Cotation",
           "def": "L'écriture des dimensions sur un dessin. En Technologie, toutes les cotes s'écrivent en millimètres.",
           "activites": [
-            "s5-a02-4eme",
-            "s5-a02-5eme",
-            "s5-a05-5eme",
-            "s5-a03-5eme",
-            "s5-a03-4eme"
+            "s5-a03-4eme",
+            "s6-a06-3eme"
+          ]
+        },
+        {
+          "mot": "Échelle",
+          "def": "Le rapport entre le dessin et la réalité. À l'échelle 1/100, 1 cm sur le plan représente 1 m en vrai.",
+          "activites": [
+            "s5-a02-5eme"
+          ]
+        },
+        {
+          "mot": "Plan",
+          "def": "Le dessin d'un lieu vu de dessus, avec des signes que tout le monde connaît pour les murs, les portes et les fenêtres.",
+          "activites": [
+            "s5-a02-5eme"
           ]
         }
       ]

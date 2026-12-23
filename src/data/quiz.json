@@ -3,10 +3,10 @@
   {
    "id": "seq01-3eme",
    "seq": "seq01",
-   "seqTitre": "Séquence 01 — Choisir un objet",
+   "seqTitre": "Séquence 01 : Choisir un objet",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "Choisir un objet — 3ème",
+   "titre": "Choisir un objet, 3ème",
    "sous": "Expérience utilisateur, réparabilité et choix argumenté.",
    "questions": [
     {
@@ -18,7 +18,7 @@
      ],
      "bonne": 2,
      "expli": "On la mesure par un test ou un sondage, pas par le prix.",
-     "act": null
+     "act": "s1-a01-3eme"
     },
     {
      "q": "Pour montrer les réponses d'un sondage, on trace…",
@@ -29,7 +29,7 @@
      ],
      "bonne": 3,
      "expli": "Chaque bâton montre combien de personnes ont donné la même réponse.",
-     "act": null
+     "act": "s1-a01-3eme"
     },
     {
      "q": "L'indice de réparabilité est une note sur…",
@@ -40,7 +40,7 @@
      ],
      "bonne": 1,
      "expli": "Il va de 0 à 10 : plus il est haut, plus l'objet se répare facilement.",
-     "act": null
+     "act": "s1-a02-3eme"
     },
     {
      "q": "Quel critère aide à réparer un appareil ?",
@@ -51,7 +51,7 @@
      ],
      "bonne": 2,
      "expli": "Sans pièce de rechange, même un objet démontable finit à la poubelle.",
-     "act": null
+     "act": "s1-a02-3eme"
     },
     {
      "q": "Dans une analyse multicritère, le coefficient dit…",
@@ -62,7 +62,7 @@
      ],
      "bonne": 3,
      "expli": "Un critère avec un gros coefficient pèse plus dans le total.",
-     "act": null
+     "act": "s1-a03-3eme"
     },
     {
      "q": "Une note de 3 avec un coefficient 4 compte pour…",
@@ -73,7 +73,7 @@
      ],
      "bonne": 2,
      "expli": "On multiplie la note par le coefficient, puis on additionne les critères.",
-     "act": null
+     "act": "s1-a03-3eme"
     },
     {
      "q": "Les trois piliers du développement durable sont…",
@@ -84,7 +84,7 @@
      ],
      "bonne": 2,
      "expli": "Un choix durable regarde les personnes, l'argent et la planète.",
-     "act": null
+     "act": "s1-a03-3eme"
     },
     {
      "q": "Une exigence qu'on peut vérifier est…",
@@ -95,7 +95,7 @@
      ],
      "bonne": 1,
      "expli": "Une valeur et une unité se mesurent ; une impression ne se vérifie pas.",
-     "act": null
+     "act": "s1-a04-3eme"
     },
     {
      "q": "Si on change les coefficients, le meilleur choix…",
@@ -106,7 +106,7 @@
      ],
      "bonne": 1,
      "expli": "Le choix dépend de ce qui compte le plus pour le besoin.",
-     "act": null
+     "act": "s1-a03-3eme"
     },
     {
      "q": "Avant de jeter un appareil en panne, on vérifie d'abord…",
@@ -117,17 +117,17 @@
      ],
      "bonne": 3,
      "expli": "Réparer évite de fabriquer un objet de plus.",
-     "act": null
+     "act": "s1-a02-3eme"
     }
    ]
   },
   {
    "id": "seq01-4eme",
    "seq": "seq01",
-   "seqTitre": "Séquence 01 — L'ordinateur",
+   "seqTitre": "Séquence 01 : L'ordinateur",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "L'ordinateur — 4ème",
+   "titre": "L'ordinateur, 4ème",
    "sous": "Lire une fiche technique, classer un périphérique, distinguer objet et système, quantifier une exigence.",
    "questions": [
     {
@@ -153,15 +153,15 @@
      "act": "s1-a03-4eme"
     },
     {
-     "q": "Dans quelle unité se mesure la puissance d'une alimentation ?",
+     "q": "Dans « exposé.pdf », que dit l'extension « .pdf » ?",
      "r": [
-      "Le gigahertz",
-      "Le gigaoctet",
-      "Le watt"
+      "Le nom de l'auteur",
+      "La date du fichier",
+      "Le type du fichier"
      ],
      "bonne": 3,
-     "expli": "Le watt mesure une puissance électrique : c'est ce que l'alimentation fournit aux composants.",
-     "act": "s1-a03-4eme"
+     "expli": "L'extension dit de quel type est le fichier, donc avec quel logiciel il s'ouvre.",
+     "act": "s1-a01-4eme"
     },
     {
      "q": "Un écran tactile est un périphérique…",
@@ -245,10 +245,10 @@
   {
    "id": "seq01-5eme",
    "seq": "seq01",
-   "seqTitre": "Séquence 01 — L'ordinateur",
+   "seqTitre": "Séquence 01 : L'ordinateur",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "L'ordinateur — 5ème",
+   "titre": "L'ordinateur, 5ème",
    "sous": "L'unité centrale, les périphériques, les objets techniques et le cahier des charges.",
    "questions": [
     {
@@ -340,15 +340,15 @@
      "act": "s1-a05-5eme"
     },
     {
-     "q": "Le vent qui fait tourner une éolienne est-il un OST ?",
+     "q": "Quel nom de fichier permet de retrouver ton travail ?",
      "r": [
-      "Non : personne ne l'a conçu",
-      "Oui : il produit de l'électricité",
-      "Oui : il fait fonctionner un objet"
+      "PageDeGarde_Durand_5A",
+      "Document1",
+      "truc final"
      ],
      "bonne": 1,
-     "expli": "L'éolienne est un OST, le vent non : il existait bien avant nous, personne ne l'a fabriqué.",
-     "act": "s1-a05-5eme"
+     "expli": "Un bon nom dit ce que contient le fichier et à qui il est.",
+     "act": "s1-a01-5eme"
     },
     {
      "q": "Que dit un cahier des charges ?",
@@ -366,10 +366,10 @@
   {
    "id": "seq02-3eme",
    "seq": "seq02",
-   "seqTitre": "Séquence 02 — Drone et chaînes",
+   "seqTitre": "Séquence 02 : Drone et chaînes",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "Drone et chaînes — 3ème",
+   "titre": "Drone et chaînes, 3ème",
    "sous": "Chaîne d'énergie, capteurs et données.",
    "questions": [
     {
@@ -381,7 +381,7 @@
      ],
      "bonne": 3,
      "expli": "Elle fournit l'énergie au reste de la chaîne.",
-     "act": null
+     "act": "s2-a01-3eme"
     },
     {
      "q": "Un moteur électrique convertit l'énergie électrique en énergie…",
@@ -392,7 +392,7 @@
      ],
      "bonne": 3,
      "expli": "Il fait tourner son axe, et l'axe fait tourner l'hélice.",
-     "act": null
+     "act": "s2-a01-3eme"
     },
     {
      "q": "Les hélices réalisent surtout la fonction…",
@@ -403,7 +403,7 @@
      ],
      "bonne": 2,
      "expli": "Elles transmettent le mouvement du moteur à l'air.",
-     "act": null
+     "act": "s2-a01-3eme"
     },
     {
      "q": "Une information logique a…",
@@ -414,7 +414,7 @@
      ],
      "bonne": 2,
      "expli": "Appuyé ou relâché, vrai ou faux : il n'y a que deux possibilités.",
-     "act": null
+     "act": "s2-a04-3eme"
     },
     {
      "q": "La température de l'air est une grandeur…",
@@ -425,7 +425,7 @@
      ],
      "bonne": 3,
      "expli": "Elle peut prendre une infinité de valeurs, et le programme la range dans un nombre.",
-     "act": null
+     "act": "s2-a04-3eme"
     },
     {
      "q": "Dans un programme, une réponse vrai ou faux est un…",
@@ -436,7 +436,7 @@
      ],
      "bonne": 1,
      "expli": "Le booléen n'a que deux valeurs possibles.",
-     "act": null
+     "act": "s2-a04-3eme"
     },
     {
      "q": "Une commande donnée par le pilote passe par…",
@@ -447,7 +447,7 @@
      ],
      "bonne": 3,
      "expli": "L'IHM permet à la personne de donner un ordre et de recevoir une information.",
-     "act": null
+     "act": "s2-a03-3eme"
     },
     {
      "q": "Un capteur à ultrasons sert à mesurer…",
@@ -458,7 +458,7 @@
      ],
      "bonne": 2,
      "expli": "Il envoie un son et mesure le temps que met son écho à revenir.",
-     "act": null
+     "act": "s2-a03-3eme"
     },
     {
      "q": "Sur un schéma bloc, on écrit sur les flèches…",
@@ -469,7 +469,7 @@
      ],
      "bonne": 1,
      "expli": "Chaque flèche dit ce qui passe d'un bloc à l'autre.",
-     "act": null
+     "act": "s2-a02-3eme"
     },
     {
      "q": "La chaîne qui transporte les mesures jusqu'à la carte est la chaîne…",
@@ -480,18 +480,18 @@
      ],
      "bonne": 1,
      "expli": "Acquérir, traiter, communiquer : c'est la chaîne d'information.",
-     "act": null
+     "act": "s2-a05-3eme"
     }
    ]
   },
   {
    "id": "seq02-4eme",
    "seq": "seq02",
-   "seqTitre": "Séquence 02 — Usages",
+   "seqTitre": "Séquence 02 : Usages",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "Usages — 4ème",
-   "sous": "Chaîne d'information, capteurs, réparabilité, expérience utilisateur et choix argumenté.",
+   "titre": "Usages, 4ème",
+   "sous": "Flux, chaîne d'information, capteurs, réparabilité, expérience utilisateur et choix.",
    "questions": [
     {
      "q": "Dans un système automatisé, l'élément qui détecte s'appelle…",
@@ -571,15 +571,15 @@
      "act": "s2-a06-4eme"
     },
     {
-     "q": "« Est-ce agréable, sans effort ni geste inutile ? » Quel critère ?",
+     "q": "Avant de réparer une souris, on écrit une hypothèse, puis on…",
      "r": [
-      "L'efficacité",
-      "L'accessibilité",
-      "Le confort"
+      "change tout d'un coup",
+      "rachète une souris",
+      "la teste"
      ],
      "bonne": 3,
-     "expli": "Le confort, c'est l'absence d'effort et de geste inutile, une fois qu'on sait s'en servir.",
-     "act": "s2-a06-4eme"
+     "expli": "Une hypothèse est une explication possible. Seul un test dit si elle est juste.",
+     "act": "s2-a08-4eme"
     },
     {
      "q": "Pour choisir un ordinateur pour la salle, on s'appuie sur…",
@@ -593,26 +593,26 @@
      "act": "s2-a07-4eme"
     },
     {
-     "q": "Une recommandation solide s'appuie sur…",
+     "q": "Quels sont les trois flux qui traversent un objet technique ?",
      "r": [
-      "une impression générale",
-      "au moins deux critères chiffrés",
-      "le prix seulement"
+      "Matière, énergie, information",
+      "Eau, air, lumière",
+      "Prix, masse, taille"
      ],
-     "bonne": 2,
-     "expli": "Un seul critère ne suffit pas à défendre un choix : deux chiffres valent mieux qu'une impression.",
-     "act": "s2-a07-4eme"
+     "bonne": 1,
+     "expli": "Un congélateur reçoit du poisson, de l'électricité et des réglages : matière, énergie, information.",
+     "act": "s2-a01-4eme"
     }
    ]
   },
   {
    "id": "seq02-5eme",
    "seq": "seq02",
-   "seqTitre": "Séquence 02 — Usages",
+   "seqTitre": "Séquence 02 : Usages",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Usages — 5ème",
-   "sous": "Fonctions, objets qui pensent, cycle de vie, expérience utilisateur et choix argumenté.",
+   "titre": "Usages, 5ème",
+   "sous": "Fonctions, panne et réparation, cycle de vie, énergie et choix avec des critères.",
    "questions": [
     {
      "q": "La fonction principale d'un objet, c'est…",
@@ -637,14 +637,14 @@
      "act": "s2-a02-5eme"
     },
     {
-     "q": "Un objet « qui pense » capte une information, puis…",
+     "q": "Une porte automatique capte une information, puis…",
      "r": [
-      "il attend qu'on appuie",
-      "il s'éteint",
-      "il agit tout seul"
+      "elle attend qu'on appuie",
+      "elle s'éteint",
+      "elle agit toute seule"
      ],
      "bonne": 3,
-     "expli": "Les deux conditions vont ensemble : capter, puis agir sans qu'on appuie sur un bouton.",
+     "expli": "Le capteur reçoit l'information, la carte décide, le moteur agit.",
      "act": "s2-a03-5eme"
     },
     {
@@ -681,26 +681,26 @@
      "act": "s2-a06-5eme"
     },
     {
-     "q": "« L'appairage est pénible : je m'y reprends à trois fois. » Cette phrase parle de…",
+     "q": "Chercher la cause d'une panne avant de réparer, c'est faire…",
      "r": [
-      "l'utilité",
-      "l'usage",
-      "l'expérience utilisateur"
+      "un croquis",
+      "un sommaire",
+      "un diagnostic"
      ],
      "bonne": 3,
-     "expli": "La phrase parle de ce qu'on ressent en s'en servant : c'est exactement l'expérience utilisateur.",
-     "act": "s2-a06-5eme"
+     "expli": "Le diagnostic dit quelle pièce ne fait plus son travail. On répare ensuite.",
+     "act": "s2-a08-5eme"
     },
     {
-     "q": "Améliorer l'UX d'un objet change-t-il sa fonction d'usage ?",
+     "q": "Dans un mini-ventilateur, l'interrupteur sert à…",
      "r": [
-      "Oui, toujours",
-      "Non : le service rendu reste le même",
-      "Seulement si on change la matière"
+      "convertir l'énergie",
+      "distribuer l'énergie",
+      "fabriquer l'énergie"
      ],
      "bonne": 2,
-     "expli": "Améliorer l'UX change la façon de s'en servir, pas le service rendu : des écouteurs restent des écouteurs.",
-     "act": "s2-a06-5eme"
+     "expli": "Il laisse passer l'énergie ou la coupe : c'est la fonction « distribuer ».",
+     "act": "s2-a09-5eme"
     },
     {
      "q": "Parmi ces phrases, laquelle est un critère CHIFFRÉ ?",
@@ -729,10 +729,10 @@
   {
    "id": "seq03-3eme",
    "seq": "seq03",
-   "seqTitre": "Séquence 03 — De Nouméa à Paris",
+   "seqTitre": "Séquence 03 : De Nouméa à Paris",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "De Nouméa à Paris — 3ème",
+   "titre": "De Nouméa à Paris, 3ème",
    "sous": "Paquets, routage, chiffrement et objets communicants.",
    "questions": [
     {
@@ -744,7 +744,7 @@
      ],
      "bonne": 2,
      "expli": "Il est découpé en morceaux numérotés, puis remis dans l'ordre à l'arrivée.",
-     "act": null
+     "act": "s3-a01-3eme"
     },
     {
      "q": "L'appareil qui passe d'un réseau à un autre est…",
@@ -755,7 +755,7 @@
      ],
      "bonne": 3,
      "expli": "Il lit l'adresse de destination et choisit par où faire passer le paquet.",
-     "act": null
+     "act": "s3-a01-3eme"
     },
     {
      "q": "Une table de routage dit…",
@@ -766,7 +766,7 @@
      ],
      "bonne": 3,
      "expli": "Chaque routeur connaît la prochaine étape, pas tout le trajet.",
-     "act": null
+     "act": "s3-a02-3eme"
     },
     {
      "q": "Si un routeur tombe en panne, le message peut…",
@@ -777,7 +777,7 @@
      ],
      "bonne": 1,
      "expli": "Un réseau bien conçu a plusieurs chemins possibles.",
-     "act": null
+     "act": "s3-a02-3eme"
     },
     {
      "q": "Chiffrer un message sert à…",
@@ -788,7 +788,7 @@
      ],
      "bonne": 2,
      "expli": "Seul celui qui a la clé peut le lire.",
-     "act": null
+     "act": "s3-a03-3eme"
     },
     {
      "q": "La confidentialité veut dire que…",
@@ -799,7 +799,7 @@
      ],
      "bonne": 1,
      "expli": "C'est l'un des buts de la sécurité, avec l'intégrité et la disponibilité.",
-     "act": null
+     "act": "s3-a03-3eme"
     },
     {
      "q": "L'intégrité d'un message, c'est qu'il…",
@@ -810,7 +810,7 @@
      ],
      "bonne": 3,
      "expli": "Un message changé en route peut tromper celui qui le reçoit.",
-     "act": null
+     "act": "s3-a03-3eme"
     },
     {
      "q": "Deux machines d'un même réseau local doivent avoir…",
@@ -821,7 +821,7 @@
      ],
      "bonne": 1,
      "expli": "Sinon on ne sait pas à laquelle envoyer les données.",
-     "act": null
+     "act": "s3-a04-3eme"
     },
     {
      "q": "Pour tester la liaison entre deux ordinateurs, on utilise…",
@@ -832,7 +832,7 @@
      ],
      "bonne": 2,
      "expli": "La réponse montre que l'autre machine est bien joignable.",
-     "act": null
+     "act": "s3-a04-3eme"
     },
     {
      "q": "Pour qu'un objet en commande un autre, il faut d'abord qu'ils…",
@@ -843,18 +843,18 @@
      ],
      "bonne": 1,
      "expli": "Sans liaison, la donnée ne peut pas arriver.",
-     "act": null
+     "act": "s3-a04-3eme"
     }
    ]
   },
   {
    "id": "seq03-4eme",
    "seq": "seq03",
-   "seqTitre": "Séquence 03 — Données et réseaux",
+   "seqTitre": "Séquence 03 : Données et réseaux",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "Réseaux — 4ème",
-   "sous": "Deux réseaux, routeur, passerelle, DNS, et ce que « gratuit » veut dire.",
+   "titre": "Réseaux, 4ème",
+   "sous": "Commutateur, routeur, passerelle, DNS et services gratuits.",
    "questions": [
     {
      "q": "Dans 192.168.0.10, que désigne le DERNIER nombre ?",
@@ -912,15 +912,15 @@
      "act": "s3-a02-4eme"
     },
     {
-     "q": "Dans https://www.mobitag.nc/ncl, que désigne « .nc » ?",
+     "q": "Quel appareil fait passer un message d'un réseau à un autre ?",
      "r": [
-      "Le nom du serveur qui héberge",
-      "Le chemin de la page demandée",
-      "Le domaine de premier niveau"
+      "Le commutateur",
+      "L'imprimante",
+      "Le routeur"
      ],
      "bonne": 3,
-     "expli": "Le domaine de premier niveau se lit tout à droite du nom de domaine : .nc, .fr, .com.",
-     "act": "s3-a04-4eme"
+     "expli": "Le commutateur relie les machines d'un même réseau. Le routeur relie deux réseaux.",
+     "act": "s3-a01-4eme"
     },
     {
      "q": "Le « s » de https indique que la connexion est…",
@@ -945,37 +945,37 @@
      "act": "s3-a04-4eme"
     },
     {
-     "q": "YouTube appartient à…",
+     "q": "Un ping affiche « 0 % de perte ». Cela prouve que…",
      "r": [
-      "Meta, propriétaire de Facebook",
-      "Microsoft, éditeur de Windows",
-      "Google (Alphabet)"
+      "le PC est neuf",
+      "les deux machines communiquent",
+      "l'écran est allumé"
      ],
-     "bonne": 3,
-     "expli": "YouTube a été racheté par Google en 2006 : les deux appartiennent au groupe Alphabet.",
-     "act": "s3-a04-4eme"
+     "bonne": 2,
+     "expli": "Tous les messages envoyés ont reçu une réponse : la liaison fonctionne.",
+     "act": "s3-a02-4eme"
     },
     {
-     "q": "WhatsApp et Instagram appartiennent à…",
+     "q": "Un site s'ouvre avec son numéro, mais pas avec son nom. Que faut-il vérifier ?",
      "r": [
-      "Meta (Facebook)",
-      "Apple, le fabricant de l'iPhone",
-      "Amazon, le site de vente"
+      "L'adresse du serveur DNS",
+      "Le clavier",
+      "L'imprimante"
      ],
      "bonne": 1,
-     "expli": "Les deux appartiennent à Meta, la société qui possède aussi Facebook.",
-     "act": "s3-a04-4eme"
+     "expli": "Le serveur DNS traduit le nom en adresse. Sans lui, la machine ne trouve pas le site par son nom.",
+     "act": "s3-a03-4eme"
     }
    ]
   },
   {
    "id": "seq03-5eme",
    "seq": "seq03",
-   "seqTitre": "Séquence 03 — Données et réseaux",
+   "seqTitre": "Séquence 03 : Données et réseaux",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Réseaux — 5ème",
-   "sous": "Le réseau du collège, le voyage d'un message, les familles de logiciels, Filius.",
+   "titre": "Réseaux, 5ème",
+   "sous": "Serveur, paquets, adresse IP, navigateur et moteur de recherche.",
    "questions": [
     {
      "q": "À quoi sert une adresse IP ?",
@@ -986,17 +986,17 @@
      ],
      "bonne": 1,
      "expli": "Chaque machine a son adresse, comme chaque maison a la sienne : sans elle, on ne sait pas où livrer.",
-     "act": "s3-a01-5eme"
+     "act": "s3-a04-5eme"
     },
     {
-     "q": "Combien de nombres compte une adresse IP comme 192.168.0.10 ?",
+     "q": "Au collège, tes fichiers enregistrés dans ta session sont gardés sur…",
      "r": [
-      "Trois",
-      "Quatre",
-      "Six"
+      "l'écran",
+      "le serveur",
+      "la souris"
      ],
      "bonne": 2,
-     "expli": "Une adresse IPv4 s'écrit avec quatre nombres séparés par des points, par exemple 192.168.0.10.",
+     "expli": "Le serveur garde les fichiers : tu les retrouves depuis n'importe quel poste.",
      "act": "s3-a01-5eme"
     },
     {
@@ -1008,18 +1008,18 @@
      ],
      "bonne": 3,
      "expli": "Le commutateur (switch) relie les machines d'un MÊME réseau : c'est le centre de l'étoile.",
-     "act": "s3-a01-5eme"
+     "act": "s3-a04-5eme"
     },
     {
-     "q": "Quel appareil fait communiquer DEUX réseaux différents ?",
+     "q": "Une photo envoyée sur Internet est découpée en…",
      "r": [
-      "Le routeur",
-      "Le switch",
-      "Le serveur"
+      "pixels",
+      "adresses",
+      "paquets"
      ],
-     "bonne": 1,
-     "expli": "Le routeur fait le lien entre DEUX réseaux différents : c'est la porte de sortie.",
-     "act": "s3-a01-5eme"
+     "bonne": 3,
+     "expli": "Chaque paquet porte l'adresse d'arrivée. Ils sont remis dans l'ordre à la fin.",
+     "act": "s3-a02-5eme"
     },
     {
      "q": "Windows, Android et iOS sont…",
@@ -1063,7 +1063,7 @@
      ],
      "bonne": 2,
      "expli": "ping envoie un petit message et attend la réponse : c'est le test le plus simple pour savoir si une machine est joignable.",
-     "act": "s3-a02-5eme"
+     "act": "s3-a04-5eme"
     },
     {
      "q": "Un ping qui affiche « 0 % perdus » signifie que…",
@@ -1085,17 +1085,17 @@
      ],
      "bonne": 1,
      "expli": "Dans une étoile, tout passe par le centre : si le commutateur tombe, plus rien ne communique.",
-     "act": "s3-a01-5eme"
+     "act": "s3-a04-5eme"
     }
    ]
   },
   {
    "id": "seq04-3eme",
    "seq": "seq04",
-   "seqTitre": "Séquence 04 — Programmer un robot",
+   "seqTitre": "Séquence 04 : Programmer un robot",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "Programmer un robot — 3ème",
+   "titre": "Programmer un robot, 3ème",
    "sous": "Données, fonctions, interface et modèle d'IA.",
    "questions": [
     {
@@ -1107,7 +1107,7 @@
      ],
      "bonne": 3,
      "expli": "Le capteur la fournit, et le programme s'en sert pour décider.",
-     "act": null
+     "act": "s4-a01-3eme"
     },
     {
      "q": "Une fonction dans un programme, c'est…",
@@ -1118,7 +1118,7 @@
      ],
      "bonne": 2,
      "expli": "On l'écrit une fois et on l'appelle autant qu'on veut.",
-     "act": null
+     "act": "s4-a03-3eme"
     },
     {
      "q": "Tester une fonction seule permet de…",
@@ -1129,7 +1129,7 @@
      ],
      "bonne": 1,
      "expli": "Dans un petit morceau, une erreur se repère mieux.",
-     "act": null
+     "act": "s4-a03-3eme"
     },
     {
      "q": "En Python, les lignes décalées sous « if »…",
@@ -1140,7 +1140,7 @@
      ],
      "bonne": 3,
      "expli": "Le décalage dit quelles lignes font partie du « si ».",
-     "act": null
+     "act": "s4-a02-3eme"
     },
     {
      "q": "Un bouton sur la carte est une…",
@@ -1151,7 +1151,7 @@
      ],
      "bonne": 2,
      "expli": "Il permet à la personne de donner un ordre au système.",
-     "act": null
+     "act": "s4-a04-3eme"
     },
     {
      "q": "Un son joué par le robot est une…",
@@ -1162,7 +1162,7 @@
      ],
      "bonne": 1,
      "expli": "Il informe la personne de ce que fait le système.",
-     "act": null
+     "act": "s4-a04-3eme"
     },
     {
      "q": "Une boucle « répéter toujours » sert à…",
@@ -1173,7 +1173,7 @@
      ],
      "bonne": 2,
      "expli": "Le robot doit surveiller sans cesse ce qui l'entoure.",
-     "act": null
+     "act": "s4-a02-3eme"
     },
     {
      "q": "Pour entraîner un modèle d'IA d'images, il faut…",
@@ -1184,7 +1184,7 @@
      ],
      "bonne": 3,
      "expli": "Des exemples trop semblables créent un biais.",
-     "act": null
+     "act": "s4-a05-3eme"
     },
     {
      "q": "Un biais d'un modèle d'IA, c'est…",
@@ -1195,7 +1195,7 @@
      ],
      "bonne": 1,
      "expli": "Le modèle a appris un détail trompeur, comme la couleur du fond.",
-     "act": null
+     "act": "s4-a05-3eme"
     },
     {
      "q": "Pour vérifier un programme sur un robot, on…",
@@ -1206,18 +1206,18 @@
      ],
      "bonne": 1,
      "expli": "Chaque condition doit être essayée au moins une fois.",
-     "act": null
+     "act": "s4-a02-3eme"
     }
    ]
   },
   {
    "id": "seq04-4eme",
    "seq": "seq04",
-   "seqTitre": "Séquence 04 — Cybersécurité",
+   "seqTitre": "Séquence 04 : Cybersécurité",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "Cybersécurité — 4ème",
-   "sous": "Reconnaître un hameçonnage, et les droits que le RGPD te donne.",
+   "titre": "Cybersécurité, 4ème",
+   "sous": "Messages piégés, confidentialité, droits d'accès et données personnelles.",
    "questions": [
     {
      "q": "Que cherche à obtenir un message de phishing (hameçonnage) ?",
@@ -1253,15 +1253,15 @@
      "act": "s4-a01-4eme"
     },
     {
-     "q": "En quelle année le RGPD est-il entré en application ?",
+     "q": "Seules les personnes autorisées peuvent lire mes données. C'est…",
      "r": [
-      "2018",
-      "2012",
-      "2021"
+      "la disponibilité",
+      "la confidentialité",
+      "la publicité"
      ],
-     "bonne": 1,
-     "expli": "Le RGPD s'applique depuis mai 2018 dans toute l'Union européenne.",
-     "act": "s4-a02-4eme"
+     "bonne": 2,
+     "expli": "La sécurité protège trois choses : la confidentialité, l'intégrité et la disponibilité.",
+     "act": "s4-a01-4eme"
     },
     {
      "q": "« Je veux savoir quelles données vous avez sur moi. » Quel droit ?",
@@ -1308,25 +1308,25 @@
      "act": "s4-a02-4eme"
     },
     {
-     "q": "Désactiver la publicité personnalisée…",
+     "q": "Je veux qu'un camarade lise mon exposé sans pouvoir le changer. Je partage en…",
      "r": [
-      "supprime toute publicité",
-      "ralentit la navigation",
-      "ne supprime pas la publicité"
+      "écriture",
+      "copie",
+      "lecture"
      ],
      "bonne": 3,
-     "expli": "Les publicités restent, mais elles cessent d'être choisies d'après ton profil.",
+     "expli": "Le droit de lecture permet de voir. Le droit d'écriture permet aussi de modifier et d'effacer.",
      "act": "s4-a02-4eme"
     },
     {
-     "q": "À quoi servent les cookies dits « essentiels » ?",
+     "q": "Dans un formulaire en ligne, je remplis…",
      "r": [
-      "Au fonctionnement du site",
-      "À la publicité ciblée",
-      "À mesurer l'audience"
+      "seulement les champs obligatoires",
+      "tous les champs",
+      "les champs les plus courts"
      ],
      "bonne": 1,
-     "expli": "Les cookies essentiels servent au site lui-même : panier, connexion, langue. Ce sont les seuls qui ne se refusent pas.",
+     "expli": "Moins je donne de données, moins on peut s'en servir ou me les voler.",
      "act": "s4-a02-4eme"
     }
    ]
@@ -1334,11 +1334,11 @@
   {
    "id": "seq04-5eme",
    "seq": "seq04",
-   "seqTitre": "Séquence 04 — Cybersécurité",
+   "seqTitre": "Séquence 04 : Cybersécurité",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Cybersécurité — 5ème",
-   "sous": "Mots de passe, traces numériques, et que faire face au cyberharcèlement.",
+   "titre": "Cybersécurité, 5ème",
+   "sous": "Mot de passe, droit à l'image et cyberharcèlement.",
    "questions": [
     {
      "q": "Qu'est-ce qui rend d'abord un mot de passe solide ?",
@@ -1363,14 +1363,14 @@
      "act": "s4-a01-5eme"
     },
     {
-     "q": "Une trace numérique, c'est…",
+     "q": "Avant de publier la photo d'une amie, je dois…",
      "r": [
-      "un virus",
-      "une information laissée par mon activité en ligne",
-      "un fichier téléchargé"
+      "ajouter un filtre",
+      "attendre un jour",
+      "avoir son accord"
      ],
-     "bonne": 2,
-     "expli": "Naviguer laisse des traces sans qu'on fasse rien de particulier, et elles s'accumulent.",
+     "bonne": 3,
+     "expli": "Chacun a un droit sur son image. Une fois publiée, une photo peut être copiée par d'autres.",
      "act": "s4-a02-5eme"
     },
     {
@@ -1381,7 +1381,7 @@
       "3018"
      ],
      "bonne": 3,
-     "expli": "Le 3018 aide contre les violences numériques. Depuis la Nouvelle-Calédonie, on le joint par tchat sur 3018.fr.",
+     "expli": "Le 3018 est le numéro national contre les violences numériques : gratuit, confidentiel, sept jours sur sept.",
      "act": "s4-a03-5eme"
     },
     {
@@ -1440,25 +1440,25 @@
      "act": "s4-a03-5eme"
     },
     {
-     "q": "Avant 15 ans, s'inscrire à un réseau social nécessite en plus…",
+     "q": "Je quitte mon poste quelques minutes. Je pense à…",
      "r": [
-      "une adresse mail valide",
-      "un numéro de téléphone",
-      "l'autorisation d'un parent"
+      "verrouiller ma session",
+      "baisser le son",
+      "ranger ma chaise"
      ],
-     "bonne": 3,
-     "expli": "Avant 15 ans, l'accord d'un parent est exigé pour que tes données soient traitées.",
-     "act": "s4-a02-5eme"
+     "bonne": 1,
+     "expli": "Une session ouverte permet à n'importe qui de lire et d'écrire à ma place.",
+     "act": "s4-a01-5eme"
     }
    ]
   },
   {
    "id": "seq05-3eme",
    "seq": "seq05",
-   "seqTitre": "Séquence 05 — Réparer",
+   "seqTitre": "Séquence 05 : Réparer",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "Réparer — 3ème",
+   "titre": "Réparer, 3ème",
    "sous": "Hypothèses, protocole de dépannage et pièce sur mesure.",
    "questions": [
     {
@@ -1470,7 +1470,7 @@
      ],
      "bonne": 3,
      "expli": "Une hypothèse est une cause possible, qu'on va tester.",
-     "act": null
+     "act": "s5-a01-3eme"
     },
     {
      "q": "Pour trouver la cause, on teste…",
@@ -1481,7 +1481,7 @@
      ],
      "bonne": 2,
      "expli": "Sinon on ne sait pas quel changement a réparé.",
-     "act": null
+     "act": "s5-a01-3eme"
     },
     {
      "q": "Le premier test à faire est…",
@@ -1492,7 +1492,7 @@
      ],
      "bonne": 1,
      "expli": "Vérifier les piles prend une minute et évite de démonter.",
-     "act": null
+     "act": "s5-a02-3eme"
     },
     {
      "q": "Un multimètre peut vérifier…",
@@ -1503,7 +1503,7 @@
      ],
      "bonne": 3,
      "expli": "Il mesure aussi la continuité : le courant passe-t-il ?",
-     "act": null
+     "act": "s5-a01-3eme"
     },
     {
      "q": "Avant d'ouvrir un appareil branché au secteur, on…",
@@ -1514,7 +1514,7 @@
      ],
      "bonne": 2,
      "expli": "Le courant du secteur est dangereux, même appareil éteint.",
-     "act": null
+     "act": "s5-a02-3eme"
     },
     {
      "q": "Réparer, c'est…",
@@ -1525,7 +1525,7 @@
      ],
      "bonne": 1,
      "expli": "Dépanner remet en marche vite ; réparer règle la cause.",
-     "act": null
+     "act": "s5-a02-3eme"
     },
     {
      "q": "Le jeu d'une pièce, c'est…",
@@ -1536,7 +1536,7 @@
      ],
      "bonne": 3,
      "expli": "Sans jeu, une pièce imprimée ne rentre souvent pas.",
-     "act": null
+     "act": "s5-a03-3eme"
     },
     {
      "q": "Pour mesurer une petite pièce avec précision, on prend…",
@@ -1547,7 +1547,7 @@
      ],
      "bonne": 1,
      "expli": "Il mesure les longueurs au dixième de millimètre près.",
-     "act": null
+     "act": "s5-a03-3eme"
     },
     {
      "q": "Avant de poser une pièce neuve, on…",
@@ -1558,7 +1558,7 @@
      ],
      "bonne": 2,
      "expli": "Une pièce hors tolérance peut casser ou bloquer.",
-     "act": null
+     "act": "s5-a03-3eme"
     },
     {
      "q": "Réparer au lieu de jeter permet surtout…",
@@ -1569,248 +1569,248 @@
      ],
      "bonne": 3,
      "expli": "Un objet réparé évite d'en fabriquer un nouveau.",
-     "act": null
+     "act": "s5-a02-3eme"
     }
    ]
   },
   {
    "id": "seq05-4eme",
    "seq": "seq05",
-   "seqTitre": "Séquence 05 — Conception",
+   "seqTitre": "Séquence 05 : Conception",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "Conception — 4ème",
-   "sous": "Le support de smartphone : croquis coté, SketchUp, prototype et protocole de test.",
+   "titre": "Conception, 4ème",
+   "sous": "Cahier des charges, coefficients, modélisation, planning, essais et procédés.",
    "questions": [
     {
-     "q": "Que doit obligatoirement porter un croquis coté ?",
+     "q": "« Le support est stable. » Que manque-t-il pour pouvoir le vérifier ?",
      "r": [
-      "Des couleurs",
-      "Des cotes en millimètres",
-      "Une légende"
+      "Un dessin",
+      "Une valeur à atteindre",
+      "Un nom"
      ],
      "bonne": 2,
-     "expli": "En Technologie, toutes les cotes s'écrivent en millimètres : c'est ce qui évite de confondre 1,5 m et 150 mm.",
-     "act": "s5-a02-4eme"
-    },
-    {
-     "q": "Dans une perspective cavalière, les fuyantes sont…",
-     "r": [
-      "parallèles entre elles",
-      "convergentes vers un point",
-      "toujours verticales"
-     ],
-     "bonne": 1,
-     "expli": "En perspective cavalière les fuyantes restent parallèles : c'est ce qui la distingue d'une perspective à point de fuite.",
-     "act": "s5-a02-4eme"
-    },
-    {
-     "q": "À quoi sert l'outil « Pousser/Tirer » de SketchUp ?",
-     "r": [
-      "À colorier une face",
-      "À mesurer une distance",
-      "À donner du volume à une surface"
-     ],
-     "bonne": 3,
-     "expli": "Pousser/Tirer transforme une surface plane en volume : c'est le geste de base de SketchUp.",
-     "act": "s5-a03-4eme"
-    },
-    {
-     "q": "À quoi sert un prototype ?",
-     "r": [
-      "À tester vite et à faible coût",
-      "À vendre l'objet",
-      "À remplacer le cahier des charges"
-     ],
-     "bonne": 1,
-     "expli": "Un prototype sert à découvrir les problèmes tant qu'ils ne coûtent presque rien à corriger.",
-     "act": "s5-a05-4eme"
-    },
-    {
-     "q": "Dans le support de smartphone, quel est le rôle de la ficelle ?",
-     "r": [
-      "Décorer l'objet",
-      "Bloquer l'angle du dossier",
-      "Tenir le téléphone"
-     ],
-     "bonne": 2,
-     "expli": "La ficelle empêche le dossier de s'ouvrir davantage : c'est elle qui tient l'inclinaison.",
-     "act": "s5-a05-4eme"
-    },
-    {
-     "q": "Un test n'a de valeur que si son protocole est…",
-     "r": [
-      "rapide",
-      "original",
-      "précis et reproductible"
-     ],
-     "bonne": 3,
-     "expli": "Si un autre groupe ne peut pas refaire le test à l'identique, le résultat ne prouve rien.",
-     "act": "s5-a05-4eme"
-    },
-    {
-     "q": "Le cahier des charges impose un angle d'inclinaison compris entre…",
-     "r": [
-      "30° et 60°",
-      "0° et 15°",
-      "70° et 90°"
-     ],
-     "bonne": 1,
-     "expli": "C'est la plage imposée par le cahier des charges du support de smartphone.",
+     "expli": "Un critère se mesure, et son niveau dit la valeur à atteindre : par exemple, tenir 250 g pendant 1 minute.",
      "act": "s5-a01-4eme"
     },
     {
-     "q": "Quel format faut-il exporter pour une impression 3D ?",
+     "q": "Un cahier des charges dit…",
      "r": [
-      "DXF",
-      "STL",
-      "PDF"
-     ],
-     "bonne": 2,
-     "expli": "Le STL décrit un volume : c'est le format de l'impression 3D.",
-     "act": "s5-a06-4eme"
-    },
-    {
-     "q": "Quel format faut-il exporter pour une découpe laser ?",
-     "r": [
-      "STL",
-      "JPG",
-      "DXF"
-     ],
-     "bonne": 3,
-     "expli": "Le DXF décrit des tracés à plat : c'est le format de la découpe laser.",
-     "act": "s5-a06-4eme"
-    },
-    {
-     "q": "La charge imposée par le protocole de test est de…",
-     "r": [
-      "250 g pendant 1 minute",
-      "1 kg pendant 10 s",
-      "50 g pendant 5 minutes"
+      "ce que l'objet doit faire",
+      "comment le fabriquer",
+      "qui va l'acheter"
      ],
      "bonne": 1,
-     "expli": "C'est la charge et la durée fixées par le protocole, identiques pour tous les groupes.",
+     "expli": "Il fixe le résultat attendu et laisse libre du moyen d'y arriver.",
+     "act": "s5-a01-4eme"
+    },
+    {
+     "q": "Un critère de coefficient 3 compte…",
+     "r": [
+      "trois points de moins dans le total",
+      "autant que tous les autres critères",
+      "trois fois plus qu'un coefficient 1"
+     ],
+     "bonne": 3,
+     "expli": "On multiplie la note par le coefficient : il dit l'importance du critère.",
+     "act": "s5-a02-4eme"
+    },
+    {
+     "q": "Une solution a 4 sur 5 à un critère de coefficient 2. Cela rapporte…",
+     "r": [
+      "6 points",
+      "8 points",
+      "2 points"
+     ],
+     "bonne": 2,
+     "expli": "4 fois 2 font 8 points. On additionne ensuite les points de tous les critères.",
+     "act": "s5-a02-4eme"
+    },
+    {
+     "q": "Pour obtenir une rainure à la bonne largeur, on…",
+     "r": [
+      "tape la cote au clavier",
+      "dessine à l'œil",
+      "agrandit l'écran"
+     ],
+     "bonne": 1,
+     "expli": "Une cote tapée est exacte. On la contrôle ensuite avec l'outil de mesure.",
+     "act": "s5-a03-4eme"
+    },
+    {
+     "q": "Le chemin critique d'un projet, c'est la suite de tâches…",
+     "r": [
+      "la plus facile",
+      "la moins chère",
+      "qui fixe la durée du projet"
+     ],
+     "bonne": 3,
+     "expli": "Un retard sur ce chemin retarde tout. Les autres tâches ont de la marge.",
+     "act": "s5-a04-4eme"
+    },
+    {
+     "q": "Deux tâches qui ne dépendent pas l'une de l'autre peuvent…",
+     "r": [
+      "être supprimées",
+      "se faire en même temps",
+      "attendre la fin du projet"
+     ],
+     "bonne": 2,
+     "expli": "C'est ce qui fait gagner du temps quand l'équipe se partage le travail.",
+     "act": "s5-a04-4eme"
+    },
+    {
+     "q": "Un protocole de test sert à…",
+     "r": [
+      "obtenir le même résultat si on recommence",
+      "finir le prototype avant les autres groupes",
+      "donner une belle allure au prototype"
+     ],
+     "bonne": 1,
+     "expli": "Il dit ce qu'on fait, combien de fois et quand c'est réussi.",
      "act": "s5-a05-4eme"
+    },
+    {
+     "q": "Une simulation de flexion permet de…",
+     "r": [
+      "peindre la pièce",
+      "peser la pièce",
+      "prévoir si la pièce va plier"
+     ],
+     "bonne": 3,
+     "expli": "Elle compare des matériaux avant de fabriquer. Un essai réel vérifie ensuite.",
+     "act": "s5-a06-4eme"
+    },
+    {
+     "q": "Pour trente pièces plates en bois, le procédé le plus rapide est…",
+     "r": [
+      "l'impression 3D",
+      "la découpe laser",
+      "le modelage à la main"
+     ],
+     "bonne": 2,
+     "expli": "Le procédé se choisit avec la forme, le matériau et le temps. Des pièces plates se découpent toutes à la suite.",
+     "act": "s5-a06-4eme"
     }
    ]
   },
   {
    "id": "seq05-5eme",
    "seq": "seq05",
-   "seqTitre": "Séquence 05 — Conception",
+   "seqTitre": "Séquence 05 : Conception",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Conception — 5ème",
-   "sous": "Ma maison en NC : cahier des charges, plan aux normes, échelles et maquette.",
+   "titre": "Conception, 5ème",
+   "sous": "Besoin et contraintes, plan à l'échelle, maquette, matériaux et fabrication.",
    "questions": [
     {
-     "q": "Que dit un cahier des charges ?",
+     "q": "Dans un cahier des charges, une contrainte dit…",
      "r": [
-      "Comment fabriquer l'objet",
-      "Ce qu'il faut obtenir",
-      "Combien de temps cela prendra"
+      "pourquoi l'objet existe",
+      "ce que l'objet doit respecter",
+      "qui a dessiné l'objet"
      ],
      "bonne": 2,
-     "expli": "Le cahier des charges fixe le RÉSULTAT attendu et laisse le concepteur libre du moyen d'y arriver.",
+     "expli": "Le besoin dit pourquoi l'objet existe. La contrainte dit ce qu'il doit respecter : le prix, la place, la pluie.",
      "act": "s5-a01-5eme"
     },
     {
-     "q": "Pour être utilisable, un critère du cahier des charges doit être…",
+     "q": "« La maison doit être grande. » Cette phrase est difficile à vérifier parce qu'elle…",
      "r": [
-      "mesurable",
-      "original",
-      "court"
+      "n'a pas de nombre",
+      "est trop longue",
+      "parle d'une maison"
      ],
      "bonne": 1,
-     "expli": "Un critère qui ne se mesure pas ne permet pas de dire si l'objet convient ou non.",
+     "expli": "« Au moins trois chambres » se vérifie. « Grande » ne veut pas dire la même chose pour tout le monde.",
      "act": "s5-a01-5eme"
     },
     {
-     "q": "À l'échelle 1/20, une cote réelle est…",
+     "q": "À l'échelle 1/100, 1 cm sur le plan représente…",
      "r": [
-      "multipliée par 20",
-      "divisée par 20",
-      "inchangée"
-     ],
-     "bonne": 2,
-     "expli": "À l'échelle 1/20, le dessin est vingt fois plus petit que la réalité.",
-     "act": "s5-a05-5eme"
-    },
-    {
-     "q": "1 mètre, combien de centimètres ?",
-     "r": [
-      "10",
-      "1 000",
-      "100"
+      "10 m",
+      "1 cm",
+      "1 m"
      ],
      "bonne": 3,
-     "expli": "1 m = 100 cm. Deux colonnes du tableau séparent le mètre du centimètre.",
-     "act": "s5-a05-5eme"
-    },
-    {
-     "q": "Une pièce de 4 m dessinée à l'échelle 1/20 mesure sur le plan…",
-     "r": [
-      "20 cm",
-      "80 cm",
-      "2 cm"
-     ],
-     "bonne": 1,
-     "expli": "4 m font 400 cm, et 400 ÷ 20 = 20 cm.",
-     "act": "s5-a05-5eme"
-    },
-    {
-     "q": "Sur un plan d'architecte, une porte se représente par…",
-     "r": [
-      "un rectangle plein",
-      "un arc de cercle",
-      "une croix"
-     ],
-     "bonne": 2,
-     "expli": "L'arc figure le débattement du battant : il montre de quel côté la porte s'ouvre.",
+     "expli": "1 cm fois 100 donne 100 cm, donc 1 m.",
      "act": "s5-a02-5eme"
     },
     {
-     "q": "À quoi sert Sweet Home 3D ?",
+     "q": "Un mur de 6 m, sur un plan à l'échelle 1/100, mesure…",
      "r": [
-      "À retoucher des photos",
-      "À calculer un devis",
-      "À dessiner un plan et le voir en 3D"
+      "60 cm",
+      "6 cm",
+      "0,6 cm"
+     ],
+     "bonne": 2,
+     "expli": "À cette échelle, 1 m devient 1 cm : 6 m deviennent 6 cm.",
+     "act": "s5-a02-5eme"
+    },
+    {
+     "q": "Sur un plan, une porte se dessine avec…",
+     "r": [
+      "un arc de cercle",
+      "une croix",
+      "un rond plein"
+     ],
+     "bonne": 1,
+     "expli": "L'arc montre de quel côté la porte s'ouvre et la place qu'elle prend.",
+     "act": "s5-a02-5eme"
+    },
+    {
+     "q": "À quoi sert une maquette numérique ?",
+     "r": [
+      "À payer les meubles",
+      "À décorer la salle",
+      "À mesurer et modifier avant de construire"
      ],
      "bonne": 3,
-     "expli": "Sweet Home 3D dessine le plan en 2D et le montre en volume au même moment.",
+     "expli": "Déplacer un mur sur l'écran ne coûte rien. Sur le chantier, c'est trop tard.",
      "act": "s5-a03-5eme"
     },
     {
-     "q": "À quoi sert une maquette ?",
+     "q": "Pour comparer la flexion de trois règles, on garde…",
      "r": [
-      "À vérifier avant de construire en vrai",
-      "À décorer la salle",
-      "À remplacer le plan"
+      "la même couleur",
+      "la même portée et la même masse",
+      "la même marque"
+     ],
+     "bonne": 2,
+     "expli": "Si on change autre chose que le matériau, on ne sait plus ce qui a fait plier la règle.",
+     "act": "s5-a04-5eme"
+    },
+    {
+     "q": "Une planche plus épaisse, du même bois, plie…",
+     "r": [
+      "moins",
+      "autant",
+      "plus"
      ],
      "bonne": 1,
-     "expli": "La maquette coûte une feuille. L'erreur qu'elle révèle coûterait bien plus cher sur un vrai mur.",
+     "expli": "L'épaisseur compte beaucoup : une planche deux fois plus épaisse plie huit fois moins.",
+     "act": "s5-a04-5eme"
+    },
+    {
+     "q": "Une gamme de montage donne…",
+     "r": [
+      "le prix des pièces",
+      "la couleur des pièces",
+      "l'ordre des tâches"
+     ],
+     "bonne": 3,
+     "expli": "Une pièce collée trop tôt ne se corrige plus : l'ordre évite de recommencer.",
      "act": "s5-a05-5eme"
     },
     {
-     "q": "Comment une imprimante 3D fabrique-t-elle une pièce ?",
+     "q": "L'imprimante 3D fabrique une pièce…",
      "r": [
-      "En creusant dans un bloc",
-      "En ajoutant de la matière couche par couche",
-      "En pliant une plaque"
+      "en enlevant de la matière",
+      "en ajoutant de la matière",
+      "en pliant une plaque"
      ],
      "bonne": 2,
-     "expli": "L'impression 3D est une fabrication ADDITIVE : elle ajoute la matière au lieu d'en retirer.",
-     "act": "s5-a06-5eme"
-    },
-    {
-     "q": "La découpeuse laser travaille sur…",
-     "r": [
-      "des volumes",
-      "des liquides",
-      "des matériaux à plat"
-     ],
-     "bonne": 3,
-     "expli": "La découpeuse laser ne travaille que dans un plan : tout volume doit d'abord être mis à plat.",
+     "expli": "C'est une fabrication additive. La découpe laser, elle, enlève de la matière.",
      "act": "s5-a06-5eme"
     }
    ]
@@ -1818,10 +1818,10 @@
   {
    "id": "seq06-3eme",
    "seq": "seq06",
-   "seqTitre": "Séquence 06 — Le projet",
+   "seqTitre": "Séquence 06 : Le projet",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "Le projet — 3ème",
+   "titre": "Le projet, 3ème",
    "sous": "Cahier des charges, choix, tests et revue de projet.",
    "questions": [
     {
@@ -1833,7 +1833,7 @@
      ],
      "bonne": 1,
      "expli": "On dit d'abord à quoi l'objet doit servir, et à qui.",
-     "act": null
+     "act": "s6-a01-3eme"
     },
     {
      "q": "Un cahier des charges contient…",
@@ -1844,7 +1844,7 @@
      ],
      "bonne": 3,
      "expli": "Chaque critère a un niveau qu'on pourra mesurer.",
-     "act": null
+     "act": "s6-a01-3eme"
     },
     {
      "q": "Une revue de projet sert à…",
@@ -1855,7 +1855,7 @@
      ],
      "bonne": 2,
      "expli": "On y montre ce qui est fait, ce qui bloque et ce qu'on change.",
-     "act": null
+     "act": "s6-a08-3eme"
     },
     {
      "q": "Une batterie de 3 000 mAh alimente 30 mA pendant environ…",
@@ -1866,7 +1866,7 @@
      ],
      "bonne": 2,
      "expli": "On divise la capacité par le courant : 3 000 ÷ 30 = 100.",
-     "act": null
+     "act": "s6-a04-3eme"
     },
     {
      "q": "Pour choisir un matériau, on regarde aussi…",
@@ -1877,7 +1877,7 @@
      ],
      "bonne": 3,
      "expli": "Les contraintes environnementales font partie du choix.",
-     "act": null
+     "act": "s6-a03-3eme"
     },
     {
      "q": "Un modèle 3D coté sert à…",
@@ -1888,7 +1888,7 @@
      ],
      "bonne": 3,
      "expli": "Les dimensions du modèle sont celles de la pièce fabriquée.",
-     "act": null
+     "act": "s6-a06-3eme"
     },
     {
      "q": "Une simulation de flexion permet de…",
@@ -1899,7 +1899,7 @@
      ],
      "bonne": 3,
      "expli": "On compare ensuite avec un essai réel.",
-     "act": null
+     "act": "s6-a07-3eme"
     },
     {
      "q": "Un bon protocole de test précise…",
@@ -1910,7 +1910,7 @@
      ],
      "bonne": 1,
      "expli": "Une autre personne doit pouvoir refaire le même test.",
-     "act": null
+     "act": "s6-a07-3eme"
     },
     {
      "q": "Si le réel diffère de la simulation, on…",
@@ -1921,7 +1921,7 @@
      ],
      "bonne": 2,
      "expli": "La simulation est un modèle simplifié de la réalité.",
-     "act": null
+     "act": "s6-a07-3eme"
     },
     {
      "q": "On valide un prototype quand…",
@@ -1932,18 +1932,18 @@
      ],
      "bonne": 1,
      "expli": "Valider, c'est mesurer puis comparer au cahier des charges.",
-     "act": null
+     "act": "s6-a07-3eme"
     }
    ]
   },
   {
    "id": "seq06-4eme",
    "seq": "seq06",
-   "seqTitre": "Séquence 06 — MEI",
+   "seqTitre": "Séquence 06 : MEI",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "Robotique mBot — 4ème",
-   "sous": "Chaînes d'énergie et d'information, capteurs, structure SI/ALORS/SINON.",
+   "titre": "Robotique mBot, 4ème",
+   "sous": "Chaînes d'énergie et d'information, programme, réglages, énergie et tableur.",
    "questions": [
     {
      "q": "Dans quel ordre se lit la chaîne d'information ?",
@@ -1979,15 +1979,15 @@
      "act": "s6-a01-4eme"
     },
     {
-     "q": "Que distingue le capteur suiveur de ligne ?",
+     "q": "Dans un tableur, une formule commence toujours par…",
      "r": [
-      "Le chaud et le froid",
-      "Le noir et le blanc",
-      "Le proche et le lointain"
+      "un point",
+      "une majuscule",
+      "le signe ="
      ],
-     "bonne": 2,
-     "expli": "Le suiveur de ligne mesure la lumière renvoyée : le noir en renvoie peu, le blanc beaucoup.",
-     "act": "s6-a03-4eme"
+     "bonne": 3,
+     "expli": "Sans le signe =, le tableur croit que tu écris du texte et ne calcule rien.",
+     "act": "s6-a06-4eme"
     },
     {
      "q": "À quoi sert la structure SI / ALORS / SINON ?",
@@ -2001,14 +2001,14 @@
      "act": "s6-a03-4eme"
     },
     {
-     "q": "« Répéter indéfiniment » fait tester la condition…",
+     "q": "Le robot tourne de 80° au lieu de 90°. Que faut-il faire ?",
      "r": [
-      "une seule fois",
-      "au démarrage seulement",
-      "en boucle, sans arrêt"
+      "Changer de robot",
+      "Allonger la durée du virage et mesurer encore",
+      "Effacer le programme"
      ],
-     "bonne": 3,
-     "expli": "« Répéter indéfiniment » teste la condition à chaque tour, tant que le programme tourne.",
+     "bonne": 2,
+     "expli": "Un robot réel se règle par essais : on change un réglage, puis on mesure.",
      "act": "s6-a02-4eme"
     },
     {
@@ -2023,25 +2023,25 @@
      "act": "s6-a02-4eme"
     },
     {
-     "q": "Un programme d'évitement où « > » remplace « < » fait que le robot…",
+     "q": "Pour choisir une source d'énergie, on compare…",
      "r": [
-      "fait exactement l'inverse",
-      "ne démarre pas",
-      "avance plus vite"
+      "plusieurs critères",
+      "le prix seulement",
+      "la couleur"
      ],
      "bonne": 1,
-     "expli": "En inversant la comparaison, on inverse la décision : le robot fonce là où il devait éviter.",
-     "act": "s6-a03-4eme"
+     "expli": "Le prix d'achat ne dit pas tout : la durée, l'entretien et les déchets comptent aussi.",
+     "act": "s6-a05-4eme"
     },
     {
-     "q": "Un capteur dont la mesure n'est reliée à aucune condition…",
+     "q": "« Distance < 20 ET ligne noire ». Le robot s'arrête quand…",
      "r": [
-      "protège le robot",
-      "accélère le programme",
-      "ne sert à rien : rien n'est décidé"
+      "une seule est vraie",
+      "les deux sont vraies",
+      "aucune n'est vraie"
      ],
-     "bonne": 3,
-     "expli": "Une mesure qu'aucune condition n'utilise ne change rien au comportement du robot.",
+     "bonne": 2,
+     "expli": "ET exige les deux conditions en même temps. OU se contente d'une seule.",
      "act": "s6-a03-4eme"
     },
     {
@@ -2060,10 +2060,10 @@
   {
    "id": "seq06-5eme",
    "seq": "seq06",
-   "seqTitre": "Séquence 06 — MEI",
+   "seqTitre": "Séquence 06 : MEI",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Algorithmique — 5ème",
+   "titre": "Algorithmique, 5ème",
    "sous": "Instructions, boucles, variables et événements, du débranché à Scratch.",
    "questions": [
     {
@@ -2108,7 +2108,7 @@
      ],
      "bonne": 1,
      "expli": "Un programme Scratch attend un événement pour démarrer. Sans lui, rien ne se passe.",
-     "act": "s6-a03-5eme"
+     "act": "s6-a02-5eme"
     },
     {
      "q": "À quoi sert une variable ?",
@@ -2122,15 +2122,15 @@
      "act": "s6-a03-5eme"
     },
     {
-     "q": "Pour tracer un carré, combien de fois répète-t-on « avancer puis tourner » ?",
+     "q": "Pour trouver plus vite une erreur, on teste le programme…",
      "r": [
-      "3 fois",
-      "6 fois",
-      "4 fois"
+      "une seule fois, à la fin",
+      "par petits morceaux",
+      "sans le lancer"
      ],
-     "bonne": 3,
-     "expli": "Un carré a quatre côtés, donc quatre répétitions d'« avancer puis tourner ».",
-     "act": "s6-a02-5eme"
+     "bonne": 2,
+     "expli": "Si un petit morceau ne marche pas, on sait tout de suite où chercher.",
+     "act": "s6-a04-5eme"
     },
     {
      "q": "Un ordinateur exécute…",
@@ -2166,25 +2166,25 @@
      "act": "s6-a01-5eme"
     },
     {
-     "q": "Écrire l'algorithme AVEC une boucle plutôt que sans permet…",
+     "q": "« Si la distance est plus petite que 10 ». Cette partie du programme est…",
      "r": [
-      "d'économiser des lignes",
-      "d'aller plus vite à l'écran",
-      "de changer le résultat"
+      "une boucle",
+      "un lutin",
+      "une condition"
      ],
-     "bonne": 1,
-     "expli": "La boucle raccourcit le programme sans changer ce qu'il fait, donc sans changer le résultat.",
-     "act": "s6-a02-5eme"
+     "bonne": 3,
+     "expli": "Une condition est vraie ou fausse : elle décide si les blocs s'exécutent.",
+     "act": "s6-a03-5eme"
     }
    ]
   },
   {
    "id": "seq07-3eme",
    "seq": "seq07",
-   "seqTitre": "Séquence 07 — Innovation et IA",
+   "seqTitre": "Séquence 07 : Innovation et IA",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "Innovation et IA — 3ème",
+   "titre": "Innovation et IA, 3ème",
    "sous": "Découverte, innovation, IA générative et société.",
    "questions": [
     {
@@ -2196,7 +2196,7 @@
      ],
      "bonne": 1,
      "expli": "Passer du disque à la musique en ligne a changé les achats et les métiers.",
-     "act": null
+     "act": "s7-a01-3eme"
     },
     {
      "q": "Le laser est une découverte qui a permis…",
@@ -2207,7 +2207,7 @@
      ],
      "bonne": 3,
      "expli": "Une découverte scientifique peut donner des objets nouveaux.",
-     "act": null
+     "act": "s7-a01-3eme"
     },
     {
      "q": "Un billet de bus sur téléphone est un exemple de…",
@@ -2218,7 +2218,7 @@
      ],
      "bonne": 2,
      "expli": "Le support en papier disparaît, l'information reste.",
-     "act": null
+     "act": "s7-a01-3eme"
     },
     {
      "q": "Un bon prompt précise le rôle, la tâche, le contexte et…",
@@ -2229,7 +2229,7 @@
      ],
      "bonne": 3,
      "expli": "Dire la forme attendue évite une réponse inutilisable.",
-     "act": null
+     "act": "s7-a02-3eme"
     },
     {
      "q": "Deux IA répondent différemment à la même question. On…",
@@ -2240,7 +2240,7 @@
      ],
      "bonne": 1,
      "expli": "Une IA peut se tromper avec beaucoup d'assurance.",
-     "act": null
+     "act": "s7-a02-3eme"
     },
     {
      "q": "Dans une demande à une IA, on évite de donner…",
@@ -2251,7 +2251,7 @@
      ],
      "bonne": 1,
      "expli": "Ce qu'on écrit peut être conservé par le service.",
-     "act": null
+     "act": "s7-a02-3eme"
     },
     {
      "q": "Une IA fonctionne sur des serveurs qui…",
@@ -2262,7 +2262,7 @@
      ],
      "bonne": 2,
      "expli": "Des demandes précises évitent des essais inutiles.",
-     "act": null
+     "act": "s7-a02-3eme"
     },
     {
      "q": "Une voiture autonome reconnaît mal les piétons la nuit. Cause possible :",
@@ -2273,7 +2273,7 @@
      ],
      "bonne": 2,
      "expli": "Le modèle apprend ce qu'on lui montre : c'est un biais.",
-     "act": null
+     "act": "s7-a03-3eme"
     },
     {
      "q": "Une contrainte sociétale imposée à un objet peut être…",
@@ -2284,7 +2284,7 @@
      ],
      "bonne": 1,
      "expli": "La société fixe des règles pour protéger les personnes.",
-     "act": null
+     "act": "s7-a03-3eme"
     },
     {
      "q": "Un argumentaire court équilibré présente…",
@@ -2295,7 +2295,7 @@
      ],
      "bonne": 3,
      "expli": "Il aide à décider en regardant les deux côtés.",
-     "act": null
+     "act": "s7-a03-3eme"
     }
    ]
   },
@@ -2305,7 +2305,7 @@
    "seqTitre": "Projets de fabrication",
    "niveau": "3eme",
    "niveauLabel": "3ème",
-   "titre": "L'amplificateur de son passif — 3ème",
+   "titre": "L'amplificateur de son passif, 3ème",
    "sous": "Objet passif, plan d'expérience, développé du cône, décibels et risques auditifs.",
    "questions": [
     {
@@ -2426,7 +2426,7 @@
    "seqTitre": "Projets de fabrication",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "L'abat-jour paramétrique — 4ème",
+   "titre": "L'abat-jour paramétrique, 4ème",
    "sous": "Critères antagonistes, taux d'ajour, développé du cylindre et procédés.",
    "questions": [
     {
@@ -2547,7 +2547,7 @@
    "seqTitre": "Projets de fabrication",
    "niveau": "5eme",
    "niveauLabel": "5ème",
-   "titre": "Le pont en une feuille A4 — 5ème",
+   "titre": "Le pont en une feuille A4, 5ème",
    "sous": "Structure, portée, flexion, protocole d'essai et ratio.",
    "questions": [
     {

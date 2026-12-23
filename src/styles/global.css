@@ -516,54 +516,23 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 /* Les synthèses de SÉQUENCE. Elles sont listées, pas mises en cartes : il y en
    a quinze, et ce qu'on y cherche est une ligne précise — « ma séquence, mon
    niveau » — pas une vitrine à parcourir. */
-.synth-titre {
-  font-family: var(--display); font-weight: 700; font-size: 1.28rem; margin: 2.4rem 0 .2rem;
-}
-.synth-chapo {
-  margin: .35rem 0 0; color: var(--mine); max-width: var(--mesure);
-  line-height: 1.55; font-size: .95rem;
-}
+.synth-chapo { margin: 1.6rem 0 0; max-width: var(--mesure); line-height: 1.6; }
 .synth-bloc { margin: 0; }
-.synth-groupe { margin: 1.4rem 0 0; }
-.synth-niveau {
-  font-family: var(--sans); font-size: .86rem; color: var(--mine);
-  margin: 0 0 .5rem; padding-bottom: .35rem;
-  border-bottom: 1px solid var(--trait);
+.synth-groupe { margin: 2.4rem 0 0; }
+.synth-liste {
+  list-style: none; margin: 1.2rem 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: 1.8rem 2rem;
 }
-.synth-liste { list-style: none; margin: 0; padding: 0; }
-.synth-ligne {
-  display: flex; flex-wrap: wrap; gap: .7rem 1rem;
-  align-items: center; justify-content: space-between;
-  padding: .8rem 0; border-bottom: 1px solid var(--trait);
-}
-.synth-quoi { display: flex; flex-direction: column; gap: .15rem; min-width: 16rem; flex: 1 1 20rem; }
-.synth-quoi strong { font-size: 1rem; line-height: 1.35; }
-.synth-compte { font-family: var(--sans); font-size: .86rem; color: var(--mine); }
-.synth-ligne .docs { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; }
-@media (max-width: 40rem) {
-  .synth-ligne { align-items: flex-start; }
-}
-
-.synth-grille {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
-  margin: 1.25rem 0 0;
-}
-.synth-carte {
-  display: flex; flex-direction: column; gap: .4rem;
-  padding: 1.25rem 1.25rem 1.1rem;
-  border-radius: var(--r); border: 1.5px solid var(--trait);
-  background: var(--papier);
-  transition: border-color .15s, transform .15s;
-}
-.synth-carte:hover { border-color: var(--encre); transform: translateY(-3px); }
-.synth-carte h3 {
-  font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin: 0;
-}
-.synth-carte p { margin: 0; color: var(--mine); font-size: .92rem; line-height: 1.5; }
-.synth-carte .docs { margin-top: .85rem; }
-@media (max-width: 40rem) {
-  .synth-grille { grid-template-columns: 1fr; }
-}
+.synth-ligne { display: grid; grid-template-columns: 6rem 1fr; gap: 0 1.1rem; align-items: start; }
+.synth-ligne > .objet { background: var(--th-pale); border-radius: 4px; padding: .5rem; }
+.synth-seq { display: block; font-size: .95rem; color: var(--mine); }
+.synth-quoi strong { display: block; font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--th); text-wrap: balance; }
+.synth-quoi p { margin: .3rem 0 0; line-height: 1.5; }
+.synth-ligne .docs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .7rem 0 0; }
+.synth-ligne .btn--fort { background: var(--th); border-color: var(--th); }
+.synth-ligne .btn--fort:hover { background: var(--encre); border-color: var(--encre); }
+.synth-word { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 .4rem; font-size: .95rem; color: var(--mine); }
+@media (max-width: 30rem) { .synth-ligne { grid-template-columns: 4.5rem 1fr; gap: 0 .9rem; } }
 
 /* ---------- mode d'emploi élève ----------
    La numérotation n'est pas décorative : ces six étapes se font dans l'ordre,
@@ -1292,48 +1261,36 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
    Une question à la fois, correction immédiate. Le vert et le rouge ne portent
    jamais l'information seuls : le verdict est aussi écrit en toutes lettres,
    et la bonne réponse porte une coche. */
-.quiz { margin: 2.5rem 0 0; }
+.quiz { margin: 1.8rem 0 0; }
 .quiz-barre { display: flex; align-items: center; gap: 1rem; margin: 0 0 1rem; }
-.quiz-jauge {
-  flex: 1; height: 6px; border-radius: 3px; background: var(--calque);
-  overflow: hidden;
-}
-.quiz-jauge span {
-  display: block; height: 100%; width: 0; background: var(--vif);
-  transition: width .25s cubic-bezier(.16,1,.3,1);
-}
-.quiz-compteur {
-  margin: 0; flex: none;
-  font-family: var(--sans); font-size: .86rem; color: var(--mine);
-}
-.quiz-carte-q {
-  border: 1.5px solid var(--trait); border-radius: var(--r);
-  padding: 1.5rem 1.6rem; background: var(--papier);
-}
-.quiz-question {
-  font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.35; margin: 0 0 1.2rem;
-  max-width: var(--mesure); text-wrap: balance;
-}
-.quiz-reponses { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.quiz-jauge { flex: 1; height: 10px; border-radius: 3px; background: var(--th-pale); overflow: hidden; }
+.quiz-jauge span { display: block; height: 100%; width: 0; background: var(--th); transition: width .25s cubic-bezier(.16,1,.3,1); }
+.quiz-compteur { margin: 0; flex: none; font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--th); font-variant-numeric: tabular-nums; }
+.quiz-carte-q { border: 2px solid var(--th-moyen); border-radius: 6px; padding: 1.5rem 1.6rem; background: var(--papier); }
+.quiz-question { font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.25; margin: 0 0 1.2rem; max-width: var(--mesure); text-wrap: balance; }
+.quiz-reponses { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; counter-reset: rep; }
+.quiz-reponses li { counter-increment: rep; }
 .quiz-choix {
-  width: 100%; text-align: left; cursor: pointer;
-  font: inherit; font-size: .98rem; line-height: 1.45;
-  padding: .8rem 1rem; border-radius: 4px;
+  display: grid; grid-template-columns: 2.1rem 1fr; gap: .9rem; align-items: center;
+  width: 100%; min-height: 3.25rem; text-align: left; cursor: pointer;
+  font: inherit; font-size: 1.06rem; line-height: 1.4;
+  padding: .55rem 1rem .55rem .6rem; border-radius: 4px;
   border: 1.5px solid var(--trait); background: var(--papier); color: inherit;
   transition: border-color .12s, background .12s;
 }
-.quiz-choix:hover:not(:disabled) { border-color: var(--encre); background: var(--calque); }
-.quiz-choix:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
-.quiz-choix:disabled { cursor: default; opacity: .75; }
-.quiz-choix--juste {
-  border-color: #0B7A70; background: color-mix(in srgb, #00B3A4 14%, transparent);
-  opacity: 1; font-weight: 600;
+/* A, B, C dans un carré, comme les numéros de la fiche ; la coche ou la croix le remplace */
+.quiz-choix::before {
+  content: counter(rep, upper-alpha); display: grid; place-items: center; width: 2.1rem; height: 2.1rem;
+  border-radius: 4px; background: var(--th); color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.1rem;
 }
-.quiz-choix--juste::before { content: "✓ "; color: #0B7A70; font-weight: 700; }
-.quiz-choix--faux {
-  border-color: #B3261E; background: color-mix(in srgb, #B3261E 10%, transparent); opacity: 1;
-}
-.quiz-choix--faux::before { content: "✗ "; color: #B3261E; font-weight: 700; }
+.quiz-choix:hover:not(:disabled) { border-color: var(--th); background: var(--th-pale); }
+.quiz-choix:focus-visible { outline: 3px solid var(--th); outline-offset: 2px; }
+.quiz-choix:disabled { cursor: default; color: var(--mine); }
+.quiz-choix:disabled:not(.quiz-choix--juste, .quiz-choix--faux)::before { background: var(--calque); color: var(--mine); }
+.quiz-choix--juste, .quiz-choix--juste:disabled { border-color: #0B7A70; background: color-mix(in srgb, #00B3A4 14%, #fff); color: var(--encre); font-weight: 600; }
+.quiz-choix--juste::before { content: "✓"; background: #0B7A70; }
+.quiz-choix--faux, .quiz-choix--faux:disabled { border-color: #B3261E; background: color-mix(in srgb, #B3261E 10%, #fff); color: var(--encre); }
+.quiz-choix--faux::before { content: "✗"; background: #B3261E; }
 .quiz-verdict {
   margin: 1rem 0 0; font-size: .95rem; font-weight: 600;
 }
@@ -1342,11 +1299,11 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .quiz-carte-q .btn { margin-top: 1.1rem; cursor: pointer; }
 
 .quiz-fin {
-  border: 1.5px solid var(--trait); border-radius: var(--r);
-  padding: 1.6rem; background: var(--calque); text-align: center;
+  border: 2px solid var(--th-moyen); border-radius: 6px;
+  padding: 1.6rem; background: var(--th-pale); text-align: center;
 }
 .quiz-fin h2 { font-family: var(--display); margin: 0 0 .5rem; font-size: 1.3rem; }
-.quiz-score { margin: 0 0 .3rem; font-size: 1.5rem; font-weight: 700; font-family: var(--display); }
+.quiz-score { margin: 0 0 .3rem; font-size: 1.9rem; color: var(--th); font-weight: 700; font-family: var(--display); }
 .quiz-conseil { margin: 0 0 1.2rem; color: var(--mine); max-width: var(--mesure); margin-inline: auto; }
 .quiz-fin .docs { justify-content: center; }
 
@@ -1373,7 +1330,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 @media (max-width: 40rem) {
   .quiz-liste { grid-template-columns: 1fr; }
   .quiz-carte-q { padding: 1.2rem 1.1rem; }
-  .quiz-question { font-size: 1.08rem; }
+  .quiz-question { font-size: 1.25rem; }
   .quiz-barre { gap: .7rem; }
 }
 
@@ -1504,9 +1461,9 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .quiz-expli {
   margin: .6rem 0 0;
   padding: .75rem .9rem;
-  background: var(--calque);
-  border-radius: 6px;
-  font-size: .95rem; line-height: 1.55;
+  background: #FFF4D2;
+  border-radius: 4px;
+  font-size: 1rem; line-height: 1.55;
 }
 
 /* ---------- « à revoir » : les questions ratées, à la fin ---------- */
@@ -1856,9 +1813,11 @@ html { overflow-x: clip; }
 .mots-lien { margin: 0; font-weight: 600; }
 .seq-quiz a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 2px solid var(--th); border-radius: 4px; font-family: var(--display); font-weight: 700; color: var(--th); text-decoration: none; }
 .seq-quiz a:hover { background: var(--th); color: #fff; }
+.seq-quiz .lien-simple, .seq-quiz .lien-simple:hover { min-height: 0; padding: 0; border: 0; background: none; font-family: inherit; font-weight: 400; color: var(--th); text-decoration: underline; }
+.activite .quiz .btn--fort { background: var(--th); border-color: var(--th); }
+.activite .quiz .btn--fort:hover { background: var(--encre); border-color: var(--encre); }
 .btn { font-size: 1rem; }
 main h2, main h3 { font-family: var(--display); font-weight: 700; }
-main .synth-niveau { font-size: 1.35rem; color: var(--encre); }
 /* Le fil d'Ariane qui précède une tête jaune en fait partie. */
 .fil:has(+ .hero) { background: var(--encre); box-shadow: 0 0 0 100vmax var(--encre); clip-path: inset(0 -100vmax -1px); padding-top: .9rem; }
 .fil:has(+ .hero) a, .fil:has(+ .hero) { color: #fff; }

@@ -10,7 +10,7 @@
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
 import Objet from '../../components/Objet.astro';
-import { syntheses, nbTermes, nbSimulateurs } from '../../data/ressources';
+import { syntheses, synthesesSequence, nbTermes, nbSimulateurs } from '../../data/ressources';
 import { nbNotions } from '../../data/consolidation';
 import tutos from '../../data/tutos.json';
 
@@ -22,8 +22,8 @@ const entrees = [
     titre: 'Fiches de synthèse',
     objet: 'synthese', couleur: '2',
     quand: 'Avant une évaluation',
-    resume: `Les ${syntheses.length} notions du cycle 4 résumées en une page chacune, avec schémas et quiz : les deux chaînes, le cycle de vie, les matériaux, le diagnostic de panne.`,
-    compte: `${syntheses.length} fiches`,
+    resume: `Une fiche à compléter par séquence, et ${syntheses.length} fiches à lire : les deux chaînes, le cycle de vie, les matériaux, le diagnostic de panne.`,
+    compte: `${synthesesSequence.length + syntheses.length} fiches`,
     href: '/ressources/syntheses',
   },
   {
@@ -64,7 +64,7 @@ const donneesLd = {
 ---
 <Base
   titre="Ressources pour réviser la Technologie, cycle 4"
-  description="Fiches de synthèse, lexique du Brevet et animations gratuites pour réviser la Technologie en 5ème et en 4ème.">
+  description="Fiches de synthèse, lexique du Brevet et animations gratuites pour réviser la Technologie en 5ème, en 4ème et en 3ème.">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 

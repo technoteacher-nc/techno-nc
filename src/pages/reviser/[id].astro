@@ -15,6 +15,7 @@ import Citation from '../../components/Citation.astro';
 import Objet from '../../components/Objet.astro';
 import { vueSequence } from '../../data/sequences';
 import donnees from '../../data/quiz.json';
+import { synthesesSequence } from '../../data/ressources';
 import projets from '../../data/projets.json';
 import { getActivites } from '../../data/activites';
 
@@ -47,6 +48,9 @@ function renvoi(act) {
   return null;
 }
 
+// La fiche de synthèse de la même séquence, ou du même projet.
+const synthese = synthesesSequence.find(s => s.seq === quiz.seq && s.niveau === quiz.niveau);
+
 const questions = quiz.questions.map(q => ({ ...q, renvoi: renvoi(q.act) }));
 ---
 <Base
@@ -61,7 +65,7 @@ const questions = quiz.questions.map(q => ({ ...q, renvoi: renvoi(q.act) }));
   <header class="bandeau">
     <div>
       <p class="bandeau-seq">Quiz · {quiz.niveauLabel}{vue.numero && ` · Séquence ${vue.numero}`}</p>
-      <h1>{quiz.seq === 'projets' ? quiz.titre.split(' — ')[0] : vue.nom}</h1>
+      <h1>{quiz.seq === 'projets' ? quiz.titre.replace(/, \dème$/, '') : vue.nom}</h1>
       <p class="bandeau-sous">{quiz.sous}</p>
     </div>
     <div class="bandeau-objet"><Objet nom={vue.objet} /></div>
@@ -99,6 +103,7 @@ const questions = quiz.questions.map(q => ({ ...q, renvoi: renvoi(q.act) }));
 
       <div class="docs">
         <button class="btn btn--fort" type="button" data-rejouer>Recommencer</button>
+        {synthese && <a class="btn" href={u(synthese.pdf)} download>La fiche de synthèse (PDF)</a>}
         <a class="btn" href={u('/reviser')}>Les autres quiz</a>
       </div>
     </section>

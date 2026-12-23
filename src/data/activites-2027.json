@@ -1023,7 +1023,9 @@
     "objectifEleve": "Tu sauras proposer un test pour vérifier l’origine d’une panne.",
     "materiel": "Une souris à fil et un tournevis pour deux",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Hypothèse"
+    ],
     "objectif": "Trois idées de panne et une seule souris de rechange. L'élève associe un test à chaque idée, remet un protocole en ordre, répare, puis note l'objet.",
     "competences": [
       "Identifier un dysfonctionnement et y remédier : proposer un test qui vérifie l'origine de la panne."
@@ -1081,7 +1083,9 @@
     "objectifEleve": "Tu sauras suivre l’énergie dans un objet, de la source au mouvement.",
     "materiel": "Un mini-ventilateur à piles pour deux",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Convertir"
+    ],
     "objectif": "Un mini-ventilateur muet malgré des piles neuves. L'élève suit l'énergie d'un élément à l'autre, puis trouve où elle s'arrête.",
     "competences": [
       "Décrire l'organisation interne d'un objet : identifier les constituants de la chaîne d'énergie, l'organisation étant donnée."
@@ -1109,7 +1113,9 @@
     "objectifEleve": "Tu sauras représenter le trajet d’un fichier dans Internet.",
     "materiel": "Un ordinateur connecté",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Réseau local"
+    ],
     "objectif": "Un devoir en retard de deux minutes. L'élève suit la vidéo de la maison au serveur, lit un relevé de trajet et trouve où le temps s'est perdu.",
     "competences": [
       "Identifier et représenter la circulation d'une information dans le réseau Internet."
@@ -1193,7 +1199,9 @@
     "objectifEleve": "Tu sauras expliquer comment un message trouve son chemin quand un routeur tombe en panne.",
     "materiel": "",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Table de routage"
+    ],
     "objectif": "Un routeur s'éteint et les messages passent quand même. Six élèves deviennent des routeurs, chacun avec sa seule table, puis découvrent pourquoi il faut les mettre à jour.",
     "competences": [
       "Justifier la nécessité d'un protocole de routage pour faire communiquer plusieurs réseaux, table fournie."
@@ -1361,7 +1369,9 @@
     "objectifEleve": "Tu sauras faire communiquer deux objets et vérifier la liaison.",
     "materiel": "Un ordinateur avec Filius",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Adresse IP"
+    ],
     "objectif": "Une bouée connectée et une alarme muette. L'élève trouve la mauvaise adresse, la corrige dans Filius, complète les deux programmes, puis argumente sur un métier.",
     "competences": [
       "Interfacer deux objets communicants ; argumenter sur le rôle du numérique dans un métier."
@@ -1445,7 +1455,9 @@
     "objectifEleve": "Tu sauras répondre à une question type brevet sur les réseaux.",
     "materiel": "",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Chiffrement"
+    ],
     "objectif": "La fin de la séquence 03. Un jeu pour retrouver les mots, puis une question type brevet sur une radio envoyée à l'hôpital.",
     "competences": [
       "Représenter la circulation d'une information et justifier le routage (1 et 2), choisir une adresse pour un objet (3), argumenter (4)."
@@ -1472,7 +1484,9 @@
     "objectifEleve": "Tu sauras lister les données d’un robot et écrire la règle qui lui manque.",
     "materiel": "Un ordinateur pour deux",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Algorithme"
+    ],
     "objectif": "Un robot qui cogne. L'élève repère ce que le programme sait, ajoute un capteur, liste les données utilisées et produites, écrit la règle et la teste.",
     "competences": [
       "Programmer une nouvelle fonctionnalité : données et évolutions à prévoir ; représenter les données d'un OST."
@@ -1724,7 +1738,9 @@
     "objectifEleve": "Tu sauras entraîner un petit modèle d’IA et chercher pourquoi il se trompe.",
     "materiel": "Un ordinateur avec une webcam",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Biais"
+    ],
     "objectif": "Un tri automatique qui se trompe. L'élève lit un jeu d'entraînement, entraîne son modèle, trouve son biais, le corrige et s'en sert dans une règle.",
     "competences": [
       "Représenter les données d'un OST (les images d'entraînement, partie 1) ; programmer un système réel avec une IHM. Entraîner un modèle d'IA et détecter ses biais est travaillé ici."
@@ -1779,7 +1795,9 @@
     "objectifEleve": "Tu sauras proposer des causes de panne et les vérifier dans un ordre utile.",
     "materiel": "Une lampe torche à piles, un multimètre",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Hypothèse"
+    ],
     "objectif": "Une lampe en panne. L'élève liste des causes à partir du circuit, les teste au multimètre, puis joue à cacher et trouver un défaut.",
     "competences": [
       "Formuler des hypothèses expliquant un dysfonctionnement."
@@ -2146,7 +2164,9 @@
     "objectifEleve": "Tu sauras fabriquer une maquette en suivant des étapes, la contrôler et l’améliorer.",
     "materiel": "Papier épais, règle, équerre, ciseaux, colle, ficelle",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Tolérance"
+    ],
     "objectif": "Une maquette ratée. L'élève lit un planning, assemble sa pièce avec une gamme, contrôle à ±2 mm, puis améliore une pièce.",
     "competences": [
       "Suivre un processus de réalisation avec des tâches identifiées, assembler et fabriquer une solution, l'améliorer."
@@ -2656,7 +2676,9 @@
     "objectifEleve": "Tu sauras trier et calculer des mesures dans un tableur pour conclure.",
     "materiel": "Un ordinateur avec un tableur, le fichier de mesures",
     "prerequis": "",
-    "masquerMots": [],
+    "masquerMots": [
+      "Formule"
+    ],
     "objectif": "Les mesures du défi. L'élève lit la structure, calcule, trie, filtre et interprète le compromis vitesse-précision.",
     "competences": [
       "Exploiter des mesures dans un tableur pour comparer des réglages."
