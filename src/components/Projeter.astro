@@ -112,15 +112,24 @@ const { titre, repere, couleur, situation, question, vote, etapes, materiel, mot
       if (['ArrowRight', 'PageDown'].includes(e.key) || (e.key === ' ' && !surBouton)) { e.preventDefault(); aller(i + 1); }
       if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); aller(i - 1); }
     });
-    d.addEventListener('close', () => { arreter(); if (document.fullscreenElement) document.exitFullscreen(); ouvrir.focus(); });
-    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && d.open) d.close(); });
+    d.addEventListener('close', () => {
+      if (d.open) return;   // rouverte aussitôt, voir plus bas
+      arreter();
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      ouvrir.focus();
+    });
 
-    ouvrir.addEventListener('click', async () => {
-      // Le plein écran d'abord : la fenêtre doit s'ouvrir par-dessus. Refusé, elle remplit l'onglet.
-      try { await document.documentElement.requestFullscreen(); } catch { /* sans plein écran */ }
+    // La projection s'ouvre tout de suite et remplit l'onglet. Le plein écran vient en
+    // plus : refusé, lent ou quitté, il ne doit jamais l'empêcher ni la fermer.
+    ouvrir.addEventListener('click', () => {
       aller(0);
       d.showModal();
       $('[data-apres]').focus();
+      document.documentElement.requestFullscreen?.().then(() => {
+        // La page passée en plein écran recouvre la fenêtre : on la rouvre par-dessus.
+        if (!d.open) return;
+        d.close(); d.showModal(); $('[data-apres]').focus();
+      }).catch(() => {});
     });
     ouvrir.hidden = false;
   }
