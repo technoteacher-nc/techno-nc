@@ -8,6 +8,7 @@ import { vueSequence, objetActivite, photoActivite, deuxTemps } from '../../../d
 import { getActivites, estRefaite } from '../../../data/activites';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
 import tutos from '../../../data/tutos.json';
+import { citationSequence } from '../../../data/citations';
 import { troisQuestions } from '../../../data/renvois';
 import { notionsDe } from '../../../data/consolidation';
 import demarche from '../../../data/demarche.json';
@@ -116,6 +117,8 @@ if (aFicheEnLigne) {
     if (!parties.length) parties = blocs.filter(b => b.type === 'partie').map(b => b.titre);
   } catch { citation = null; }
 }
+// Les fiches 2027 n'impriment plus de citation : la page porte celle de sa séquence.
+const phrase = citation ?? citationSequence(d.seq, d.niveau);
 // Un titre de partie porte parfois une indication de classe entre parenthèses
 // (« robot en main + schéma ci-dessous ») : utile sur papier, bruit ici.
 // « si tu as le temps » est gardé, mais devient une mention à part.
@@ -496,7 +499,7 @@ const donneesLd = [
       : <span></span>}
   </nav>
 
-  {citation && <Citation texte={citation.texte} auteur={citation.auteur} />}
+  {phrase && <Citation texte={phrase.texte} auteur={phrase.auteur} source={phrase.source} />}
   </div>
 
   <Projeter titre={titre} repere={`${d.niveauLabel} · Séquence ${vue.numero} · Activité ${rang}`} couleur={vue.couleur}

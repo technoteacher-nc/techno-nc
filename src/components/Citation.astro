@@ -17,15 +17,17 @@ import { citationDe } from '../data/citations';
 
 // `cle` accepte un repli : <Citation cle={[projet.slug, 'projets']} /> prend la
 // citation propre au projet si elle existe, celle de la catégorie sinon.
-const { cle, texte, auteur, variante } = Astro.props;
+const { cle, texte, auteur, source, variante } = Astro.props;
 const cles = Array.isArray(cle) ? cle : (cle ? [cle] : []);
 const c = cles.length
   ? cles.reduce((trouve, k) => trouve || citationDe(k), null)
-  : (texte ? { texte, auteur } : null);
+  : (texte ? { texte, auteur, source } : null);
+// Une longue phrase s'écrit plus petit : elle garde quatre lignes au plus sur un écran d'ordinateur.
+const longue = !!c && c.texte.length > 100;
 ---
 {c && (
-  <figure class:list={['citation', variante === 'fort' && 'citation--fort']}>
-    <blockquote>{c.texte}</blockquote>
-    {c.auteur && <figcaption>{c.auteur}</figcaption>}
+  <figure class:list={['citation', variante === 'fort' && 'citation--fort', longue && 'citation--longue']}>
+    <blockquote>{c.auteur ? `« ${c.texte} »` : c.texte}</blockquote>
+    {c.auteur && <figcaption><strong>{c.auteur}</strong>{c.source && <><br />{c.source}</>}</figcaption>}
   </figure>
 )}

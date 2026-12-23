@@ -1,5 +1,5 @@
 {
-  "note": "Tutos logiciels, côté élève. Une étape = une action, la valeur à taper isolée, une vérification. Modèle : la fiche Tinkercad 4-A4-E1. Aucun corrigé ici : le document professeur reste hors du site. Images : scripts/gen-tuto-cabane.cjs → src/visuels/tuto-cabane/.",
+  "note": "Protocoles logiciels, côté élève. Une étape = une action, la valeur à taper isolée, une vérification. Boutons et blocs : écriture [[ ]] et {{ }} de src/data/riche.ts. « ecran » et « raccourcis » font la fiche mémo à imprimer. Aucun corrigé ici. Noms relevés dans les logiciels en français (Sweet Home 3D 7.4, Excel 365, Scratch 3, MakeCode, Filius 2.7.1), jamais de mémoire.",
   "tutos": [
     {
       "slug": "sketchup-cabane",
@@ -11,8 +11,8 @@
       "unite": "Le croquis est coté en mètres : la maquette aussi. Tu tapes les valeurs en mètres, avec une virgule pour les décimales (0,2 = 20 cm).",
       "dossierVisuels": "tuto-cabane",
       "preparer": [
-        "Ouvre SketchUp. Dans la fenêtre d'accueil, choisis un modèle dont le nom se termine par « Mètres », puis clique sur Commencer à utiliser SketchUp.",
-        "Vérifie l'unité : menu Fenêtre › Infos sur le modèle › Unités. Format : Décimal, en Mètres.",
+        "Ouvre SketchUp. Dans la fenêtre d'accueil, choisis un modèle dont le nom se termine par « Mètres », puis clique sur [[Commencer à utiliser SketchUp]].",
+        "Vérifie l'unité : menu [[Fenêtre]] › [[Infos sur le modèle]] › [[Unités]]. Format : Décimal, en Mètres.",
         "Repère la case Mesures, en bas à droite de l'écran : c'est là que s'affiche ce que tu tapes."
       ],
       "regleClavier": "Tu ne cliques jamais dans la case Mesures : tu commences le geste à la souris, puis tu tapes la valeur au clavier et tu valides avec Entrée.",
@@ -20,7 +20,7 @@
         {
           "titre": "La dalle : le rectangle au sol",
           "faire": "Clique sur le point où les axes se croisent, éloigne un peu la souris, puis tape la valeur.",
-          "outil": "Rectangle",
+          "outil": "[[Rectangle]]",
           "touche": "R",
           "valeur": "5;3",
           "verifie": "La case Mesures affiche 5,00m; 3,00m. Le rectangle est posé à plat, entre l'axe rouge et l'axe vert."
@@ -28,7 +28,7 @@
         {
           "titre": "La dalle : son épaisseur",
           "faire": "Clique sur le rectangle, monte la souris, puis tape la valeur.",
-          "outil": "Pousser/Tirer",
+          "outil": "[[Pousser/Tirer]]",
           "touche": "P",
           "valeur": "0,2",
           "verifie": "La dalle a une épaisseur : 0,2 m, soit 20 cm."
@@ -36,7 +36,7 @@
         {
           "titre": "La limite de la terrasse",
           "faire": "Clique sur un petit côté du dessus de la dalle, glisse vers l'intérieur, puis tape la valeur.",
-          "outil": "Mètre",
+          "outil": "[[Mètre]]",
           "touche": "T",
           "valeur": "1",
           "verifie": "Une ligne en pointillés traverse la dalle, à 1 m du bord, parallèle à lui."
@@ -44,7 +44,7 @@
         {
           "titre": "Le sol de la cabane",
           "faire": "Clique au croisement de la ligne en pointillés et d'un grand côté, puis sur le coin opposé, au fond de la dalle.",
-          "outil": "Rectangle",
+          "outil": "[[Rectangle]]",
           "touche": "R",
           "valeur": "",
           "verifie": "La case Mesures affiche 4,00m; 3,00m. La terrasse de 1 m reste libre devant.",
@@ -53,7 +53,7 @@
         {
           "titre": "Les murs",
           "faire": "Clique sur le rectangle que tu viens de tracer, monte la souris, puis tape la valeur.",
-          "outil": "Pousser/Tirer",
+          "outil": "[[Pousser/Tirer]]",
           "touche": "P",
           "valeur": "2",
           "verifie": "Le volume de la cabane fait 2 m de haut. La terrasse, elle, ne monte pas."
@@ -61,7 +61,7 @@
         {
           "titre": "La ligne du faîtage",
           "faire": "Sur le dessus du volume, clique au milieu d'un petit côté, puis au milieu de l'autre. Attends que l'info-bulle « Point milieu » s'affiche avant chaque clic.",
-          "outil": "Ligne",
+          "outil": "[[Ligne]]",
           "touche": "L",
           "valeur": "",
           "verifie": "La ligne coupe le dessus en deux parties égales, dans le sens de la longueur.",
@@ -70,7 +70,7 @@
         {
           "titre": "Le toit à deux pans",
           "faire": "Clique sur la ligne du faîtage, monte la souris en suivant l'axe bleu (info-bulle « Sur l'axe bleu »), puis tape la valeur.",
-          "outil": "Déplacer",
+          "outil": "[[Déplacer]]",
           "touche": "M",
           "valeur": "1",
           "verifie": "Le toit apparaît tout seul : deux pans, et deux murs en pointe (les pignons) à l'avant et à l'arrière."
@@ -78,7 +78,7 @@
         {
           "titre": "Le repère de la porte",
           "faire": "Sur le mur avant, côté terrasse, clique sur le bord vertical de gauche, glisse vers la droite, puis tape la valeur.",
-          "outil": "Mètre",
+          "outil": "[[Mètre]]",
           "touche": "T",
           "valeur": "1,1",
           "verifie": "Une ligne en pointillés verticale apparaît sur le mur avant, à 1,1 m du bord."
@@ -86,7 +86,7 @@
         {
           "titre": "Le rectangle de la porte",
           "faire": "Clique en bas du mur, au pied de la ligne en pointillés. Tire vers le haut et vers la droite, puis tape la valeur.",
-          "outil": "Rectangle",
+          "outil": "[[Rectangle]]",
           "touche": "R",
           "valeur": "0,8;1,8",
           "verifie": "La case Mesures affiche 0,80m; 1,80m. La porte est posée sur le bas du mur, pas au milieu."
@@ -94,7 +94,7 @@
         {
           "titre": "Creuser la porte",
           "faire": "Clique sur le rectangle de la porte, pousse la souris vers l'intérieur de la cabane, puis tape la valeur.",
-          "outil": "Pousser/Tirer",
+          "outil": "[[Pousser/Tirer]]",
           "touche": "P",
           "valeur": "0,1",
           "verifie": "La porte s'enfonce de 10 cm dans le mur. Si elle ressort, tu as tiré au lieu de pousser : Ctrl + Z et recommence."
@@ -102,7 +102,7 @@
         {
           "titre": "Les matières, puis l'enregistrement",
           "faire": "Choisis une matière dans la fenêtre Matières, puis clique sur la face à peindre : béton pour la dalle, bois pour les murs, tuiles pour le toit. Efface les lignes en pointillés avec l'outil Effacer (touche E). Enregistre : Fichier › Enregistrer sous.",
-          "outil": "Colorier",
+          "outil": "[[Colorier]]",
           "touche": "B",
           "valeur": "cabane-prénom-classe",
           "verifie": "Chaque partie a sa matière, plus aucune ligne en pointillés, et le fichier est enregistré dans ton dossier.",
@@ -141,52 +141,52 @@
       ],
       "outils": [
         {
-          "outil": "Sélectionner",
+          "outil": "[[Sélectionner]]",
           "touche": "Espace",
           "role": "Choisir une face, une arête ou un objet."
         },
         {
-          "outil": "Ligne",
+          "outil": "[[Ligne]]",
           "touche": "L",
           "role": "Tracer une arête, d'un point à un autre."
         },
         {
-          "outil": "Rectangle",
+          "outil": "[[Rectangle]]",
           "touche": "R",
           "role": "Tracer un rectangle ; ses deux cotes se tapent séparées par un point-virgule."
         },
         {
-          "outil": "Pousser/Tirer",
+          "outil": "[[Pousser/Tirer]]",
           "touche": "P",
           "role": "Donner du volume à une face, ou la creuser."
         },
         {
-          "outil": "Déplacer",
+          "outil": "[[Déplacer]]",
           "touche": "M",
           "role": "Déplacer une arête, une face ou un objet, d'une distance tapée au clavier."
         },
         {
-          "outil": "Mètre",
+          "outil": "[[Mètre]]",
           "touche": "T",
           "role": "Mesurer, et poser une ligne de construction en pointillés à la distance voulue."
         },
         {
-          "outil": "Colorier",
+          "outil": "[[Colorier]]",
           "touche": "B",
           "role": "Appliquer une matière ou une couleur à une face."
         },
         {
-          "outil": "Effacer",
+          "outil": "[[Effacer]]",
           "touche": "E",
           "role": "Supprimer une arête ou une ligne de construction."
         },
         {
-          "outil": "Orbite",
+          "outil": "[[Orbite]]",
           "touche": "O",
           "role": "Tourner autour du modèle. Raccourci : maintenir la molette de la souris."
         },
         {
-          "outil": "Zoom étendu",
+          "outil": "[[Zoom étendu]]",
           "touche": "Maj + Z",
           "role": "Voir tout le modèle à l'écran."
         }
@@ -196,7 +196,53 @@
         "s5-a04-4eme"
       ],
       "objet": "cabane",
-      "couleur": "5"
+      "couleur": "5",
+      "ecran": [
+        {
+          "zone": "En haut",
+          "role": "les menus et la barre d’outils"
+        },
+        {
+          "zone": "Au centre",
+          "role": "la maquette et ses trois axes : rouge, vert, bleu"
+        },
+        {
+          "zone": "En bas à droite",
+          "role": "la case Mesures, où s’affiche ce que tu tapes"
+        }
+      ],
+      "raccourcis": [
+        {
+          "touches": [
+            "Ctrl + Z"
+          ],
+          "role": "annuler la dernière action"
+        },
+        {
+          "touches": [
+            "Échap"
+          ],
+          "role": "abandonner le geste en cours"
+        },
+        {
+          "touches": [
+            "Molette"
+          ],
+          "role": "zoomer sous la souris"
+        },
+        {
+          "touches": [
+            "Molette enfoncée"
+          ],
+          "role": "tourner autour de la maquette"
+        },
+        {
+          "touches": [
+            "Ctrl + S"
+          ],
+          "role": "enregistrer"
+        }
+      ]
     },
     {
       "slug": "makecode-afficheur",
@@ -213,7 +259,7 @@
       "titreRegle": "La règle d’or.",
       "preparer": [
         "Ouvre makecode.microbit.org dans le navigateur. Aucun compte n'est nécessaire.",
-        "Si le site est en anglais, clique sur la roue dentée en haut à droite, puis sur Language, et choisis Français.",
+        "Si le site est en anglais, clique sur la roue dentée en haut à droite, puis sur [[Language]], et choisis [[Français]].",
         "Le micro existe seulement sur la carte micro:bit V2. Son numéro est écrit au dos, en bas à droite. Le simulateur, lui, marche toujours."
       ],
       "regleClavier": "Un bloc bien placé s'accroche à l'autre. S'il devient gris, il n'est accroché à rien : la carte ne l'exécute pas.",
@@ -221,29 +267,29 @@
       "etapes": [
         {
           "titre": "Ouvrir un projet neuf",
-          "faire": "Clique sur Nouveau projet, donne un nom au projet, puis valide.",
+          "faire": "Clique sur [[Nouveau projet]], donne un nom au projet, puis valide.",
           "outil": "Page d’accueil",
           "valeur": "afficheur",
-          "verifie": "Deux blocs sont déjà là : « au démarrage » et « toujours »."
+          "verifie": "Deux blocs sont déjà là : {{base:au démarrage}} et {{base:toujours}}."
         },
         {
           "titre": "Montrer un nombre",
-          "faire": "Fais glisser le bloc « montrer nombre » à l'intérieur du bloc « toujours ».",
-          "outil": "Tiroir Base",
+          "faire": "Fais glisser le bloc {{base:montrer nombre (0)}} à l'intérieur du bloc {{base:toujours}}.",
+          "outil": "{{base:Base}}",
           "sansValeur": "Rien à taper.",
           "verifie": "Sur la carte dessinée à gauche, un 0 s'affiche."
         },
         {
           "titre": "Lire le micro",
-          "faire": "Fais glisser le bloc rond « niveau sonore » à la place du 0. Il est en bas du tiroir, sous « micro:bit (V2) ».",
-          "outil": "Tiroir Entrée",
+          "faire": "Fais glisser le bloc rond {{entree:niveau sonore}} à la place du 0. Il est en bas du tiroir, sous « micro:bit (V2) ».",
+          "outil": "{{entree:Entrée}}",
           "sansValeur": "Rien à taper.",
           "verifie": "Un petit curseur apparaît sur la carte dessinée. Déplace-le : le nombre change."
         },
         {
           "titre": "Ajouter un choix",
-          "faire": "Fais glisser « montrer nombre » vers les tiroirs pour l'effacer. Place ensuite le bloc « si vrai alors … sinon » dans « toujours ».",
-          "outil": "Tiroir Logique",
+          "faire": "Fais glisser {{base:montrer nombre (0)}} vers les tiroirs pour l'effacer. Place ensuite le bloc {{logique:si <vrai> alors … sinon}} dans {{base:toujours}}.",
+          "outil": "{{logique:Logique}}",
           "sansValeur": "Rien à taper.",
           "verifie": "Le bloc a deux places vides : une sous « si », une sous « sinon »."
         },
@@ -257,28 +303,28 @@
         {
           "titre": "Poser les deux comparaisons",
           "faire": "Fais glisser la comparaison « 0 < 0 » à la place de « vrai », puis une autre dans « sinon si ». Dans les deux, change < en ≥ avec la petite flèche.",
-          "outil": "Tiroir Logique",
+          "outil": "{{logique:Logique}}",
           "sansValeur": "Le signe ≥ se lit « supérieur ou égal à ».",
           "verifie": "Tu lis « 0 ≥ 0 » deux fois."
         },
         {
           "titre": "Le premier seuil",
-          "faire": "Dans la première comparaison, remplace le 0 de gauche par « niveau sonore ». Clique dans le 0 de droite et tape la valeur.",
-          "outil": "Tiroir Entrée",
+          "faire": "Dans la première comparaison, remplace le 0 de gauche par {{entree:niveau sonore}}. Clique dans le 0 de droite et tape la valeur.",
+          "outil": "{{entree:Entrée}}",
           "valeur": "140",
           "verifie": "Tu lis : si niveau sonore ≥ 140 alors."
         },
         {
           "titre": "Le deuxième seuil",
           "faire": "Fais la même chose dans la ligne « sinon si ».",
-          "outil": "Tiroir Entrée",
+          "outil": "{{entree:Entrée}}",
           "valeur": "80",
           "verifie": "Tu lis : sinon si niveau sonore ≥ 80 alors. Le plus grand seuil est bien en haut."
         },
         {
           "titre": "Les trois dessins",
           "faire": "Place un bloc « montrer l'icône » dans chacune des trois places. Clique sur l'image pour choisir le dessin.",
-          "outil": "Tiroir Base",
+          "outil": "{{base:Base}}",
           "sansValeur": "Rien à taper.",
           "verifie": "Les trois dessins sont différents, et on les reconnaît de loin."
         },
@@ -293,7 +339,7 @@
         {
           "titre": "Envoyer dans la carte",
           "faire": "Branche la carte à l'ordinateur avec le câble USB. Clique sur Télécharger, en bas à gauche, et suis ce qui s'affiche.",
-          "outil": "Bouton Télécharger",
+          "outil": "[[Télécharger]]",
           "sansValeur": "Rien à taper.",
           "verifie": "Un voyant clignote sur la carte pendant l'envoi. Parle doucement, puis plus fort : le dessin change."
         }
@@ -371,6 +417,51 @@
         "s4-a04-3eme",
         "s6-a02-3eme",
         "s6-a05-3eme"
+      ],
+      "ecran": [
+        {
+          "zone": "À gauche",
+          "role": "le simulateur : une carte dessinée qui exécute ton programme"
+        },
+        {
+          "zone": "Au milieu",
+          "role": "les tiroirs de blocs, un par couleur"
+        },
+        {
+          "zone": "À droite",
+          "role": "ton programme"
+        },
+        {
+          "zone": "En bas",
+          "role": "[[Télécharger]], puis le nom du projet"
+        }
+      ],
+      "raccourcis": [
+        {
+          "touches": [
+            "Ctrl + Z"
+          ],
+          "role": "annuler la dernière action"
+        },
+        {
+          "touches": [
+            "Ctrl + C",
+            "Ctrl + V"
+          ],
+          "role": "copier, puis coller le bloc choisi"
+        },
+        {
+          "touches": [
+            "Suppr"
+          ],
+          "role": "effacer le bloc choisi"
+        },
+        {
+          "touches": [
+            "Clic droit"
+          ],
+          "role": "ouvrir le menu du bloc : dupliquer, supprimer"
+        }
       ]
     },
     {
@@ -396,14 +487,14 @@
         {
           "titre": "Poser deux ordinateurs",
           "faire": "Fais glisser deux portables de la marge de gauche vers le centre.",
-          "outil": "Portable",
+          "outil": "[[Portable]]",
           "sansValeur": "Rien à taper.",
           "verifie": "Deux portables sont posés, côte à côte."
         },
         {
           "titre": "Tirer un câble",
           "faire": "Clique sur le câble dans la marge, puis sur le premier portable, puis sur le second.",
-          "outil": "Câble",
+          "outil": "[[Câble]]",
           "touche": "Alt + 1",
           "sansValeur": "Rien à taper.",
           "verifie": "Un trait relie les deux portables."
@@ -425,7 +516,7 @@
         {
           "titre": "Passer en simulation",
           "faire": "Clique sur la flèche verte, en haut.",
-          "outil": "Flèche verte",
+          "outil": "[[Flèche verte]]",
           "touche": "Ctrl + R",
           "sansValeur": "Rien à taper.",
           "verifie": "La marge des appareils a disparu : on ne construit plus, on essaie."
@@ -440,14 +531,14 @@
         {
           "titre": "Tester la liaison",
           "faire": "Ouvre la ligne de commande. Tape la commande, puis la touche Entrée.",
-          "outil": "Ligne de commande",
+          "outil": "[[Ligne de commande]]",
           "valeur": "ping 192.168.5.22",
           "verifie": "4 paquets transmis, 4 paquets reçus : les deux ordinateurs se parlent."
         },
         {
           "titre": "Ajouter un switch",
           "faire": "Reviens au marteau. Fais un clic droit sur le câble et choisis « Supprimer le cable ». Pose un switch au milieu, puis relie-le à chaque portable.",
-          "outil": "Switch / Wi-Fi",
+          "outil": "[[Switch / Wi-Fi]]",
           "touche": "Ctrl + D",
           "sansValeur": "Un switch n’a pas besoin de réglage.",
           "verifie": "Deux câbles partent du switch."
@@ -455,14 +546,14 @@
         {
           "titre": "Ajouter un troisième ordinateur",
           "faire": "Pose un portable, relie-le au switch et donne-lui une adresse libre.",
-          "outil": "Portable",
+          "outil": "[[Portable]]",
           "valeur": "192.168.5.23",
           "verifie": "Les trois adresses sont différentes."
         },
         {
           "titre": "Prouver que tout marche",
           "faire": "Repasse en simulation. Depuis le premier portable, teste le troisième.",
-          "outil": "Ligne de commande",
+          "outil": "[[Ligne de commande]]",
           "valeur": "ping 192.168.5.23",
           "verifie": "4 paquets reçus. Pendant l'essai, les câbles utilisés deviennent verts."
         }
@@ -526,7 +617,681 @@
         "s3-a02-4eme",
         "s3-a03-4eme",
         "s3-a04-3eme"
+      ],
+      "ecran": [
+        {
+          "zone": "En haut",
+          "role": "le marteau pour construire, la flèche verte pour essayer"
+        },
+        {
+          "zone": "À gauche",
+          "role": "les appareils à poser : portable, switch, câble"
+        },
+        {
+          "zone": "Au centre",
+          "role": "ton réseau"
+        },
+        {
+          "zone": "En bas",
+          "role": "les réglages de l’appareil sur lequel tu fais un double-clic"
+        }
+      ],
+      "raccourcis": [
+        {
+          "touches": [
+            "Alt + 1"
+          ],
+          "role": "prendre un câble"
+        },
+        {
+          "touches": [
+            "Ctrl + R"
+          ],
+          "role": "passer en simulation"
+        },
+        {
+          "touches": [
+            "Ctrl + D"
+          ],
+          "role": "revenir en conception"
+        },
+        {
+          "touches": [
+            "Ctrl + S"
+          ],
+          "role": "enregistrer"
+        }
       ]
+    },
+    {
+      "slug": "scratch-pointilles",
+      "titre": "Mon premier programme Scratch : la ligne en pointillés",
+      "logiciel": "Scratch",
+      "objet": "blocs",
+      "couleur": "6",
+      "resume": "Faire tracer une ligne en pointillés au lutin, compter les traits, réagir au bon moment. Dix étapes, un essai à chacune.",
+      "question": "Comment monter un programme bloc par bloc, et savoir à chaque fois s’il marche ?",
+      "pourquoi": "Tu retrouveras toujours les mêmes gestes : choisir une catégorie, glisser un bloc, taper une valeur, cliquer sur le drapeau. Ici, on les apprend sur un dessin simple.",
+      "titreRepere": "Les distances.",
+      "unite": "La scène mesure 480 pas de large. Le milieu est à x = 0, le bord gauche à x = -240.",
+      "dossierVisuels": "tuto-scratch",
+      "etiquetteOutil": "Où",
+      "preparer": [
+        "Ouvre Scratch sur l’ordinateur, ou va sur scratch.mit.edu et clique sur [[Créer]]. Aucun compte n’est nécessaire.",
+        "Si le logiciel est en anglais, clique sur le globe en haut, puis choisis [[Français]].",
+        "Sous la scène, dans la case [[Taille]], remplace 100 par 30. Le lutin, plus petit, ne cache plus ton dessin."
+      ],
+      "regleClavier": "Un programme se teste à chaque ajout. Clique sur le drapeau vert avant de prendre le bloc suivant.",
+      "etapes": [
+        {
+          "titre": "Ajouter le stylo",
+          "outil": "[[Ajouter une extension]]",
+          "faire": "Clique sur le bouton bleu tout en bas à gauche, puis choisis [[Stylo]].",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Une catégorie Stylo est apparue sous les autres."
+        },
+        {
+          "titre": "Donner le départ",
+          "outil": "{{evenements:Événements}}",
+          "faire": "Glisse {{evenements:quand ⚑ est cliqué}} au milieu de la zone de travail.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Le bloc est seul au milieu. Tout le reste s’accrochera dessous."
+        },
+        {
+          "titre": "Préparer la feuille",
+          "outil": "{{stylo:Stylo}} {{mouvement:Mouvement}}",
+          "faire": "Accroche {{stylo:effacer tout}}, puis {{mouvement:aller à x: (-200) y: (0)}}. Clique dans les cases blanches pour taper.",
+          "valeur": "-200 puis 0",
+          "verifie": "Clique sur le drapeau : le lutin part à gauche de la scène."
+        },
+        {
+          "titre": "Tracer un trait",
+          "outil": "{{stylo:Stylo}} {{mouvement:Mouvement}}",
+          "faire": "Accroche {{stylo:stylo en position d’écriture}}, puis {{mouvement:avancer de (20) pas}}.",
+          "valeur": "20",
+          "verifie": "Clique sur le drapeau : un petit trait est dessiné."
+        },
+        {
+          "titre": "Laisser un blanc",
+          "outil": "{{stylo:Stylo}} {{mouvement:Mouvement}}",
+          "faire": "Accroche {{stylo:relever le stylo}}, puis encore {{mouvement:avancer de (20) pas}}.",
+          "valeur": "20",
+          "verifie": "Le lutin avance plus loin, sans dessiner."
+        },
+        {
+          "titre": "Répéter",
+          "outil": "{{controle:Contrôle}}",
+          "faire": "Glisse {{controle:répéter (10) fois}} juste sous « aller à ». Les quatre blocs du trait et du blanc doivent se retrouver à l’intérieur. S’ils sont restés dessous, glisse-les dedans.",
+          "valeur": "10",
+          "verifie": "Dix traits traversent la scène."
+        },
+        {
+          "titre": "Créer un compteur",
+          "outil": "{{variables:Variables}}",
+          "faire": "Clique sur [[Créer une variable]], tape son nom, puis valide avec [[OK]].",
+          "valeur": "traits",
+          "verifie": "La variable et sa valeur s’affichent en haut à gauche de la scène."
+        },
+        {
+          "titre": "Compter les traits",
+          "outil": "{{variables:Variables}}",
+          "faire": "Place {{variables:mettre [traits] à (0)}} juste avant la boucle, et {{variables:ajouter (1) à [traits]}} tout en bas, dans la boucle. Dans la petite liste, choisis « traits ».",
+          "valeur": "0 puis 1",
+          "verifie": "Relance : le compteur monte jusqu’à 10."
+        },
+        {
+          "titre": "Réagir au bon moment",
+          "outil": "{{controle:Contrôle}} {{operateurs:Opérateurs}}",
+          "faire": "En bas de la boucle, ajoute {{controle:si < > alors}}. Dans le trou, glisse {{operateurs:( ) = ( )}}, puis la variable {{variables:traits}} à gauche du signe. À l’intérieur, place {{apparence:dire [La moitié !]}}.",
+          "valeur": "5",
+          "etiquetteValeur": "À droite du signe =",
+          "verifie": "Le lutin parle quand le compteur arrive à 5."
+        },
+        {
+          "titre": "Enregistrer",
+          "outil": "[[Fichier]]",
+          "faire": "Clique sur [[Fichier]] › [[Sauvegarder sur votre ordinateur]].",
+          "sansValeur": "Donne au fichier le nom demandé par ta fiche.",
+          "verifie": "Un fichier qui se termine par .sb3 est dans tes téléchargements."
+        }
+      ],
+      "siCaNeMarchePas": [
+        {
+          "probleme": "Rien ne se passe quand je clique sur le drapeau.",
+          "solution": "Vérifie que tous les blocs sont accrochés sous {{evenements:quand ⚑ est cliqué}}. Un bloc isolé ne s’exécute pas."
+        },
+        {
+          "probleme": "Le lutin avance mais ne dessine pas.",
+          "solution": "Il manque {{stylo:stylo en position d’écriture}} avant {{mouvement:avancer de (20) pas}}."
+        },
+        {
+          "probleme": "L’ancien dessin reste à l’écran.",
+          "solution": "Place {{stylo:effacer tout}} tout en haut, juste sous le drapeau."
+        },
+        {
+          "probleme": "Le lutin est coincé au bord.",
+          "solution": "Le bloc {{mouvement:aller à x: (-200) y: (0)}} doit être au début, avant la boucle."
+        },
+        {
+          "probleme": "Tout se passe trop vite.",
+          "solution": "Ajoute {{controle:attendre (1) secondes}} dans la boucle pour observer chaque tour."
+        }
+      ],
+      "touchesClavier": false,
+      "colonnes": [
+        "Catégorie",
+        "Bloc",
+        "À quoi il sert"
+      ],
+      "outils": [
+        {
+          "outil": "{{evenements:Événements}}",
+          "touche": "quand ⚑ est cliqué",
+          "role": "Lancer le programme."
+        },
+        {
+          "outil": "{{mouvement:Mouvement}}",
+          "touche": "avancer, tourner, aller à",
+          "role": "Déplacer le lutin."
+        },
+        {
+          "outil": "{{controle:Contrôle}}",
+          "touche": "répéter, si … alors, attendre",
+          "role": "Répéter, choisir, faire une pause."
+        },
+        {
+          "outil": "{{capteurs:Capteurs}}",
+          "touche": "couleur touchée ?",
+          "role": "Savoir ce que le lutin touche."
+        },
+        {
+          "outil": "{{operateurs:Opérateurs}}",
+          "touche": "=, <, >, et, ou",
+          "role": "Comparer des valeurs."
+        },
+        {
+          "outil": "{{variables:Variables}}",
+          "touche": "mettre à, ajouter",
+          "role": "Garder une valeur et la changer."
+        },
+        {
+          "outil": "{{stylo:Stylo}}",
+          "touche": "écrire, relever, effacer",
+          "role": "Dessiner le trajet du lutin."
+        }
+      ],
+      "ecran": [
+        {
+          "zone": "À gauche",
+          "role": "les catégories de blocs, une par couleur"
+        },
+        {
+          "zone": "Au milieu",
+          "role": "la zone de travail, où tu assembles ton programme"
+        },
+        {
+          "zone": "En haut à droite",
+          "role": "la scène, avec le drapeau vert et le bouton rouge d’arrêt"
+        },
+        {
+          "zone": "En bas à droite",
+          "role": "les réglages du lutin : nom, position, taille"
+        }
+      ],
+      "raccourcis": [
+        {
+          "touches": [
+            "Ctrl + Z"
+          ],
+          "role": "annuler la dernière action"
+        },
+        {
+          "touches": [
+            "Ctrl + C",
+            "Ctrl + V"
+          ],
+          "role": "copier, puis coller les blocs choisis"
+        },
+        {
+          "touches": [
+            "Suppr"
+          ],
+          "role": "effacer le bloc choisi"
+        },
+        {
+          "touches": [
+            "Clic droit"
+          ],
+          "role": "ouvrir le menu du bloc : dupliquer, supprimer"
+        },
+        {
+          "touches": [
+            "Glisser à gauche"
+          ],
+          "role": "jeter un bloc : ramène-le vers les catégories"
+        }
+      ],
+      "lienActivites": [
+        "s6-a02-5eme",
+        "s6-a03-5eme",
+        "s6-a04-5eme"
+      ]
+    },
+    {
+      "slug": "sweet-home-chambre",
+      "titre": "Meubler une chambre avec Sweet Home 3D",
+      "logiciel": "Sweet Home 3D",
+      "objet": "plan",
+      "couleur": "5",
+      "resume": "Ouvrir la chambre vide, poser une porte, une fenêtre et des meubles, mesurer un passage, visiter la pièce. Dix étapes.",
+      "question": "Comment vérifier sur l’écran que tout passe dans la pièce ?",
+      "pourquoi": "Le même plan s’affiche deux fois : vu de dessus et en volume. Tu travailles sur le plan, et le volume se met à jour tout seul.",
+      "titreRepere": "Les mesures.",
+      "unite": "Les cotes s’affichent en centimètres : 400 veut dire 4 m. Les règles autour du plan sont en mètres.",
+      "dossierVisuels": "tuto-sweet-home",
+      "etiquetteOutil": "Où",
+      "fichier": {
+        "href": "/2027/seq05/depart-chambre.sh3d",
+        "nom": "depart-chambre.sh3d",
+        "texte": "La chambre vide, 4 m sur 3 m, avec ses quatre murs."
+      },
+      "preparer": [
+        "Télécharge le fichier de départ ci-dessous, ou prends-le dans l’espace de la classe.",
+        "Ouvre Sweet Home 3D.",
+        "Si le plan est trop petit, tourne la molette en tenant la touche Ctrl."
+      ],
+      "regleClavier": "Avant de déplacer un meuble, vérifie que la flèche [[Sélectionner|sh3d-selection]] est active en haut. Sinon, tu dessines au lieu de déplacer.",
+      "etapes": [
+        {
+          "titre": "Ouvrir la chambre vide",
+          "outil": "[[Fichier]] › [[Ouvrir...|sh3d-ouvrir]]",
+          "touche": "Ctrl + O",
+          "faire": "Choisis le fichier de départ, puis valide.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Le plan affiche 400 en haut et 300 sur le côté."
+        },
+        {
+          "titre": "Poser la porte",
+          "outil": "[[Portes et fenêtres]]",
+          "faire": "En haut à gauche, fais un double-clic sur le dossier. Glisse [[Porte]] sur un mur du plan.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "La porte s’accroche au mur et se tourne toute seule. Son arc montre la place qu’elle prend en s’ouvrant."
+        },
+        {
+          "titre": "Poser la fenêtre",
+          "outil": "[[Portes et fenêtres]]",
+          "faire": "Glisse [[Fenêtre]] sur un autre mur.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Un trou apparaît dans le mur, dans la vue en volume."
+        },
+        {
+          "titre": "Placer le lit",
+          "outil": "[[Chambre]]",
+          "faire": "Ouvre le dossier, puis glisse [[Lit 90x190]] dans la pièce, contre un mur.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Le lit figure aussi dans la liste, en bas à gauche, avec sa largeur et sa profondeur."
+        },
+        {
+          "titre": "Ajouter les autres meubles",
+          "outil": "[[Chambre]] [[Salon]]",
+          "faire": "L’[[Armoire]] est dans le dossier Chambre, le [[Bureau]] est dans le dossier Salon.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "La liste compte cinq lignes : porte, fenêtre, lit, armoire, bureau."
+        },
+        {
+          "titre": "Tourner un meuble",
+          "outil": "[[Modifier...]]",
+          "touche": "Ctrl + E",
+          "faire": "Fais un double-clic sur le meuble dans le plan. Dans la fenêtre, change l’[[Angle (°)]], puis valide.",
+          "valeur": "90",
+          "verifie": "Le meuble a fait un quart de tour. S’il est mal placé, glisse-le."
+        },
+        {
+          "titre": "Mesurer un passage",
+          "outil": "[[Créer les cotes|sh3d-cotes]]",
+          "touche": "Ctrl + Maj + L",
+          "faire": "Clique au bord du meuble, clique sur le mur ou le meuble d’en face, écarte un peu la souris, puis clique une troisième fois.",
+          "sansValeur": "Trois clics : départ, arrivée, écart.",
+          "verifie": "La distance s’affiche en centimètres sur la ligne."
+        },
+        {
+          "titre": "Reprendre la flèche",
+          "outil": "[[Sélectionner|sh3d-selection]]",
+          "touche": "Ctrl + L",
+          "faire": "Clique sur la flèche, puis déplace un meuble. Efface l’ancienne cote avec la touche Suppr et mesure encore.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Tu as une nouvelle mesure, à la nouvelle place du meuble."
+        },
+        {
+          "titre": "Visiter la chambre",
+          "outil": "[[Vue 3D]] › [[Visite virtuelle|sh3d-visite]]",
+          "touche": "Ctrl + Maj + D",
+          "faire": "Tiens le bouton gauche dans la vue en volume et bouge la souris pour tourner la tête. La molette fait avancer. Reviens avec [[Vue aérienne|sh3d-aerienne]].",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Tu vois la chambre à hauteur d’yeux."
+        },
+        {
+          "titre": "Enregistrer sous ton nom",
+          "outil": "[[Fichier]] › [[Enregistrer sous...]]",
+          "faire": "Choisis ton dossier, puis tape le nom demandé par ta fiche.",
+          "sansValeur": "Le fichier se termine par .sh3d.",
+          "verifie": "Le nom est écrit tout en haut de la fenêtre."
+        }
+      ],
+      "siCaNeMarchePas": [
+        {
+          "probleme": "La porte flotte au milieu de la pièce.",
+          "solution": "Glisse-la jusqu’à toucher le mur : elle s’y accroche seule."
+        },
+        {
+          "probleme": "Je dessine des lignes au lieu de déplacer le meuble.",
+          "solution": "Reprends la flèche [[Sélectionner|sh3d-selection]]."
+        },
+        {
+          "probleme": "J’ai effacé un mur ou un meuble.",
+          "solution": "Clique sur [[Annuler|sh3d-annuler]], ou tape Ctrl + Z."
+        },
+        {
+          "probleme": "Je ne vois plus la chambre en volume.",
+          "solution": "Choisis [[Vue 3D]] › [[Vue aérienne|sh3d-aerienne]]."
+        },
+        {
+          "probleme": "Le meuble ne se tourne pas.",
+          "solution": "Fais un double-clic dessus et change l’[[Angle (°)]]."
+        }
+      ],
+      "outils": [
+        {
+          "outil": "[[Sélectionner|sh3d-selection]]",
+          "touche": "Ctrl + L",
+          "role": "Choisir et déplacer un objet."
+        },
+        {
+          "outil": "[[Créer les cotes|sh3d-cotes]]",
+          "touche": "Ctrl + Maj + L",
+          "role": "Mesurer une distance sur le plan."
+        },
+        {
+          "outil": "[[Modifier...]]",
+          "touche": "Ctrl + E",
+          "role": "Changer la taille, l’angle ou la couleur d’un meuble."
+        },
+        {
+          "outil": "[[Vue aérienne|sh3d-aerienne]]",
+          "touche": "Ctrl + D",
+          "role": "Voir la pièce d’en haut."
+        },
+        {
+          "outil": "[[Visite virtuelle|sh3d-visite]]",
+          "touche": "Ctrl + Maj + D",
+          "role": "Se promener à hauteur d’yeux."
+        }
+      ],
+      "imageEcran": {
+        "src": "/images/logiciels/sh3d-ecran.png",
+        "l": 1344,
+        "h": 820,
+        "alt": "La fenêtre de Sweet Home 3D : le catalogue en haut à gauche, la liste des meubles en bas à gauche, le plan en haut à droite, la vue en volume en bas à droite.",
+        "credit": "Sweet Home 3D, eTeks, logiciel libre (GNU GPL)."
+      },
+      "ecran": [
+        {
+          "zone": "En haut à gauche",
+          "role": "le catalogue : des dossiers de meubles, de portes et de fenêtres"
+        },
+        {
+          "zone": "En bas à gauche",
+          "role": "la liste de ce que tu as posé, avec les dimensions"
+        },
+        {
+          "zone": "En haut à droite",
+          "role": "le plan vu de dessus, où tu travailles"
+        },
+        {
+          "zone": "En bas à droite",
+          "role": "la même pièce en volume"
+        }
+      ],
+      "raccourcis": [
+        {
+          "touches": [
+            "Ctrl + Z"
+          ],
+          "role": "annuler la dernière action"
+        },
+        {
+          "touches": [
+            "Suppr"
+          ],
+          "role": "effacer ce qui est choisi"
+        },
+        {
+          "touches": [
+            "Échap"
+          ],
+          "role": "abandonner le tracé en cours"
+        },
+        {
+          "touches": [
+            "Ctrl + molette"
+          ],
+          "role": "agrandir ou réduire le plan"
+        },
+        {
+          "touches": [
+            "Ctrl + S"
+          ],
+          "role": "enregistrer"
+        }
+      ],
+      "lienActivites": [
+        "s5-a03-5eme"
+      ]
+    },
+    {
+      "slug": "tableur-rebonds",
+      "titre": "Calculer, trier, filtrer : les rebonds d’une balle",
+      "logiciel": "Excel",
+      "objet": "ordinateur",
+      "couleur": "6",
+      "resume": "Taper six mesures, faire calculer la moyenne, ranger les lignes, n’en garder que certaines. Neuf étapes.",
+      "question": "Comment faire parler un tableau de mesures ?",
+      "pourquoi": "Un tableur ne sert pas seulement à recopier. Il calcule, il range et il cache ce dont tu n’as pas besoin. Ici, on s’entraîne sur six mesures.",
+      "titreRepere": "Les adresses.",
+      "unite": "Une case s’appelle une cellule. Son adresse est sa colonne puis sa ligne : C2 est dans la colonne C, à la ligne 2.",
+      "dossierVisuels": "tuto-tableur",
+      "etiquetteOutil": "Où",
+      "preparer": [
+        "Ouvre Excel, puis [[Nouveau classeur]].",
+        "Les noms de boutons sont ceux d’Excel. Dans un autre tableur, le tri et le filtre se trouvent aussi dans le menu Données.",
+        "Une valeur décimale se tape avec une virgule : 5,4 et non 5.4."
+      ],
+      "regleClavier": "Une formule commence toujours par le signe =. Sans lui, le tableur croit que tu écris du texte.",
+      "etapes": [
+        {
+          "titre": "Taper les titres",
+          "outil": "Ligne 1",
+          "faire": "Clique dans la cellule A1. Après chaque mot, appuie sur Tab pour passer à droite.",
+          "valeur": "Balle, Sol, Rebond (cm)",
+          "etiquetteValeur": "A1, B1, C1",
+          "verifie": "Les trois titres occupent A1, B1 et C1."
+        },
+        {
+          "titre": "Taper les mesures",
+          "outil": "Lignes 2 à 7",
+          "faire": "Recopie les six lignes du dessin. Dans la colonne C, tape seulement le nombre.",
+          "sansValeur": "Une mesure par ligne.",
+          "verifie": "Les nombres se rangent à droite de leur cellule. S’ils restent à gauche, c’est du texte."
+        },
+        {
+          "titre": "Calculer la moyenne",
+          "outil": "Cellule C8",
+          "faire": "Clique en C8, tape la formule, puis appuie sur Entrée. Les deux points veulent dire « de C2 jusqu’à C7 ».",
+          "valeur": "=MOYENNE(C2:C7)",
+          "verifie": "C8 affiche 39,33 suivi d’autres 3. La formule reste visible dans la barre du haut."
+        },
+        {
+          "titre": "Trouver le plus grand",
+          "outil": "Cellule C9",
+          "faire": "Même geste, une ligne plus bas.",
+          "valeur": "=MAX(C2:C7)",
+          "verifie": "C9 affiche 71."
+        },
+        {
+          "titre": "Choisir les lignes à ranger",
+          "outil": "A1 à C7",
+          "faire": "Clique en A1, garde le bouton enfoncé et descends jusqu’en C7. Laisse les deux formules en dehors.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Un cadre entoure les trois colonnes, de la ligne 1 à la ligne 7."
+        },
+        {
+          "titre": "Trier",
+          "outil": "[[Données]] › [[Trier|xl-trier]]",
+          "faire": "Coche [[Mes données ont des en-têtes]]. Dans [[Trier par]], choisis « Rebond (cm) », du plus petit au plus grand, puis [[OK]].",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Le nombre 12 est en haut et 71 en bas. Chaque balle a gardé son sol."
+        },
+        {
+          "titre": "Poser les filtres",
+          "outil": "[[Données]] › [[Filtrer|xl-filtrer]]",
+          "faire": "Garde les lignes 1 à 7 choisies, puis clique sur le bouton.",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Une petite flèche apparaît à droite de chaque titre."
+        },
+        {
+          "titre": "Ne garder qu’un sol",
+          "outil": "[[Sol|xl-fleche]]",
+          "faire": "Clique sur la flèche du titre Sol. Décoche « herbe », puis [[OK]].",
+          "sansValeur": "Rien à taper.",
+          "verifie": "Il reste trois lignes. Les autres sont cachées, pas effacées : reclique sur [[Filtrer|xl-filtrer]] pour les revoir."
+        },
+        {
+          "titre": "Enregistrer",
+          "outil": "[[Fichier]] › [[Enregistrer sous]]",
+          "touche": "Ctrl + S",
+          "faire": "Choisis ton dossier, puis tape un nom clair.",
+          "sansValeur": "Le fichier se termine par .xlsx.",
+          "verifie": "Le nom est écrit tout en haut de la fenêtre."
+        }
+      ],
+      "siCaNeMarchePas": [
+        {
+          "probleme": "La cellule affiche #####.",
+          "solution": "La colonne est trop étroite. Fais un double-clic sur le trait entre deux lettres de colonnes."
+        },
+        {
+          "probleme": "La cellule affiche #NOM?",
+          "solution": "Le nom de la formule est mal écrit. Vérifie chaque lettre, sans espace."
+        },
+        {
+          "probleme": "La formule reste écrite telle quelle.",
+          "solution": "Il manque le signe = au début."
+        },
+        {
+          "probleme": "Après le tri, tout est mélangé.",
+          "solution": "Tu avais choisi une seule colonne. Tape Ctrl + Z, puis choisis toutes les colonnes avant de trier."
+        },
+        {
+          "probleme": "Des lignes ont disparu.",
+          "solution": "Un filtre est actif. Clique sur [[Filtrer|xl-filtrer]] pour l’enlever."
+        }
+      ],
+      "touchesClavier": false,
+      "colonnes": [
+        "Fonction",
+        "Je tape",
+        "À quoi elle sert"
+      ],
+      "outils": [
+        {
+          "outil": "MOYENNE",
+          "touche": "=MOYENNE(C2:C7)",
+          "role": "Calculer la moyenne."
+        },
+        {
+          "outil": "MIN",
+          "touche": "=MIN(C2:C7)",
+          "role": "Trouver la plus petite valeur."
+        },
+        {
+          "outil": "MAX",
+          "touche": "=MAX(C2:C7)",
+          "role": "Trouver la plus grande valeur."
+        },
+        {
+          "outil": "SOMME",
+          "touche": "=SOMME(C2:C7)",
+          "role": "Additionner."
+        }
+      ],
+      "imageEcran": {
+        "src": "/images/logiciels/xl-ruban.png",
+        "l": 892,
+        "h": 132,
+        "alt": "Le ruban d’Excel, onglet Données : les boutons Trier et Filtrer sont dans le groupe Trier et filtrer.",
+        "credit": "Excel, Microsoft : onglet Données."
+      },
+      "ecran": [
+        {
+          "zone": "En haut",
+          "role": "les onglets ; [[Données]] contient le tri et le filtre"
+        },
+        {
+          "zone": "Sous les onglets",
+          "role": "la barre de formule, qui montre ce que contient vraiment la cellule"
+        },
+        {
+          "zone": "À gauche et en haut",
+          "role": "les numéros de lignes et les lettres de colonnes"
+        },
+        {
+          "zone": "Au centre",
+          "role": "les cellules"
+        }
+      ],
+      "raccourcis": [
+        {
+          "touches": [
+            "Entrée"
+          ],
+          "role": "valider et descendre d’une ligne"
+        },
+        {
+          "touches": [
+            "Tab"
+          ],
+          "role": "valider et passer à droite"
+        },
+        {
+          "touches": [
+            "Échap"
+          ],
+          "role": "abandonner ce que tu tapes"
+        },
+        {
+          "touches": [
+            "F2"
+          ],
+          "role": "corriger la cellule choisie"
+        },
+        {
+          "touches": [
+            "Ctrl + C",
+            "Ctrl + V"
+          ],
+          "role": "copier, puis coller"
+        },
+        {
+          "touches": [
+            "Ctrl + Z"
+          ],
+          "role": "annuler la dernière action"
+        }
+      ],
+      "lienActivites": [
+        "s6-a06-4eme"
+      ],
+      "titreOutils": "Les fonctions utiles"
     }
   ]
 }

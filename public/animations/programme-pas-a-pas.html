@@ -10,14 +10,14 @@
 <style>:root{--th:#A8336B;--th-pale:#FBEAF2}
 .grille{max-width:360px;margin:0 auto}
 ol{padding-left:28px;min-height:44px}li.courant{background:var(--soleil);font-weight:700}
-rect.case{fill:#fff;stroke:var(--trait);cursor:pointer}rect.mur{fill:var(--encre)}</style>
+rect.case{fill:#fff;stroke:var(--trait);cursor:pointer}rect.mur{fill:var(--encre)}svg:focus-visible{outline:3px solid #0B5FA8;outline-offset:2px}</style>
 </head>
 <body>
 <header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le programme pas à pas</h1></header>
 <main>
 <p>Le robot nettoie la salle. Il doit aller jusqu'au <strong>drapeau</strong> sans toucher les tables (les carrés sombres).</p>
 <div class="barre" id="niveaux"></div>
-<div class="grille"><svg id="svg" viewBox="0 0 360 360" role="img" aria-label="Salle vue de dessus"></svg></div>
+<div class="grille"><svg id="svg" viewBox="0 0 360 360" role="application" aria-label="Salle vue de dessus. Flèches pour choisir une case, Entrée pour noter ta prévision."></svg></div>
 <h2>1. Écris le programme</h2>
 <div class="barre">
   <button data-i="A">Avancer</button><button data-i="D">Tourner à droite</button><button data-i="G">Tourner à gauche</button>
@@ -25,7 +25,7 @@ rect.case{fill:#fff;stroke:var(--trait);cursor:pointer}rect.mur{fill:var(--encre
 </div>
 <ol id="prog"></ol>
 <h2>2. Prédis</h2>
-<p>Avant d'exécuter, touche la case où le robot va s'arrêter. <span id="pred" class="note"></span></p>
+<p>Avant d'exécuter, touche la case où le robot va s'arrêter (au clavier : les flèches, puis Entrée). <span id="pred" class="note" role="status"></span></p>
 <h2>3. Exécute</h2>
 <div class="barre"><button id="pas" class="plein">Un pas</button><button id="tout">Tout</button><button id="rep">Revenir au départ</button></div>
 <p class="retour" id="retour" role="status"></p>
@@ -43,6 +43,18 @@ let n = 0, prog = [], rob, ip = 0, pred = null, minuteur = null;
 const NOM = { A: 'avancer', D: 'tourner à droite', G: 'tourner à gauche' };
 const plat = () => prog.flatMap((b, k) => Array(b.f).fill([b.i, k]));
 const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+// La grille au clavier : les flèches déplacent un repère, Entrée note la prévision.
+let vise = null;
+const libre = (x, y) => x >= 0 && y >= 0 && x < N && y < N && !NIV[n].murs.some(m => m[0] === x && m[1] === y);
+$('svg').tabIndex = 0;
+$('svg').addEventListener('keydown', e => {
+  const d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
+  if (d) { e.preventDefault(); const [x, y] = vise || rob; let a = x + d[0], b = y + d[1];
+    while (a >= 0 && b >= 0 && a < N && b < N && !libre(a, b)) { a += d[0]; b += d[1]; }   // on saute les murs
+    vise = libre(a, b) ? [a, b] : [x, y]; $('pred').textContent = `Colonne ${vise[0] + 1}, ligne ${vise[1] + 1}.`; dessin(); }
+  else if ((e.key === 'Enter' || e.key === ' ') && vise) { e.preventDefault(); pred = vise; $('pred').textContent = 'Prévision notée.'; dessin(); }
+});
+$('svg').addEventListener('blur', () => { vise = null; dessin(); });
 function dessin() {
   const s = $('svg'), v = NIV[n]; s.textContent = '';
   for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) {
@@ -50,6 +62,7 @@ function dessin() {
     const r = el('rect', { x: x * T, y: y * T, width: T, height: T, class: 'case' + (mur ? ' mur' : '') }, s);
     if (!mur) r.addEventListener('click', () => { pred = [x, y]; $('pred').textContent = 'Prévision notée.'; dessin(); });
   }
+  if (vise) el('rect', { x: vise[0] * T + 3, y: vise[1] * T + 3, width: T - 6, height: T - 6, fill: 'none', stroke: '#FFC83D', 'stroke-width': 6 }, s);
   if (pred) el('circle', { cx: pred[0] * T + 30, cy: pred[1] * T + 30, r: 22, fill: 'none', stroke: '#0B5FA8', 'stroke-width': 4, 'stroke-dasharray': '6 6' }, s);
   const [bx, by] = v.but; el('path', { d: `M ${bx * T + 20} ${by * T + 50} v -38 l 24 9 l -24 10`, fill: '#FFC83D', stroke: '#16324A', 'stroke-width': 3 }, s);
   const g = el('g', { transform: `translate(${rob[0] * T + 30} ${rob[1] * T + 30}) rotate(${rob[2] * 90})` }, s);
