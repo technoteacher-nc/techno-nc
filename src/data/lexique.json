@@ -213,7 +213,8 @@
             "s2-a07-5eme",
             "s5-a01-5eme",
             "s6-a01-3eme"
-          ]
+          ],
+          "nuance": "Le besoin est celui de la personne : aller vite au collège. La fonction est celle de l'objet : le vélo transporte son cycliste."
         },
         {
           "mot": "Cahier des charges (CDC)",
@@ -234,12 +235,14 @@
             "s2-a01-5eme",
             "s2-a06-4eme",
             "s1-a01-3eme"
-          ]
+          ],
+          "nuance": "L'utilité dit à quoi sert l'objet. L'usage dit qui s'en sert, où, quand et comment."
         },
         {
           "mot": "Utilité",
           "def": "Ce à quoi l'objet sert, sa raison d'exister. « Des écouteurs servent à écouter de la musique sans fil » décrit l'utilité.",
-          "activites": []
+          "activites": [],
+          "nuance": "L'utilité dit à quoi sert l'objet. L'usage dit qui s'en sert, où, quand et comment."
         },
         {
           "mot": "Expérience utilisateur (UX)",
@@ -252,7 +255,7 @@
         },
         {
           "mot": "Critère",
-          "def": "Ce qu'on décide de mesurer pour dire si l'objet convient. Un critère se vérifie avec un instrument, jamais au jugé : « tient 250 g pendant 1 minute » est un critère, « solide » n'en est pas un.",
+          "def": "Ce qu'on décide de regarder pour dire si l'objet convient : le prix, la masse, l'autonomie. Un critère se mesure ou se lit sur une notice, jamais au jugé. « Solide » n'en est pas un ; « la charge portée sans casser » en est un.",
           "activites": [
             "s1-a06-4eme",
             "s2-a06-4eme",
@@ -264,7 +267,8 @@
             "s1-a02-3eme",
             "s1-a03-3eme",
             "s1-a04-3eme"
-          ]
+          ],
+          "nuance": "Le critère dit ce qu'on regarde : la hauteur. L'exigence ajoute la valeur à atteindre : 30 cm au plus. La contrainte est une limite imposée, qu'on ne peut pas refuser : une règle de sécurité."
         },
         {
           "mot": "Compromis",
@@ -317,7 +321,8 @@
             "s5-a01-5eme",
             "s6-a03-3eme",
             "s7-a03-3eme"
-          ]
+          ],
+          "nuance": "Le critère dit ce qu'on regarde : la hauteur. L'exigence ajoute la valeur à atteindre : 30 cm au plus. La contrainte est une limite imposée, qu'on ne peut pas refuser : une règle de sécurité."
         },
         {
           "mot": "Cycle de vie",
@@ -335,7 +340,8 @@
             "s1-a05-5eme",
             "s2-a01-5eme",
             "s2-a01-4eme"
-          ]
+          ],
+          "nuance": "Le besoin est celui de la personne : aller vite au collège. La fonction est celle de l'objet : le vélo transporte son cycliste."
         },
         {
           "mot": "Fonction secondaire (FS)",
@@ -354,7 +360,8 @@
           "def": "Une pièce d'un objet technique. Chacune a un rôle précis, et aucune n'est là par hasard : dans l'unité centrale, le processeur calcule, le disque garde, l'alimentation fournit le courant.",
           "activites": [
             "s2-a02-5eme"
-          ]
+          ],
+          "nuance": "Une pièce tout court est un composant, par exemple une LED sur une carte. On dit constituant quand on regarde sa fonction dans une chaîne d'énergie ou d'information."
         },
         {
           "mot": "Domaine d'application",
@@ -429,7 +436,8 @@
           "def": "Remettre l'objet en marche, parfois avec une solution provisoire.",
           "activites": [
             "s5-a02-3eme"
-          ]
+          ],
+          "nuance": "Regonfler un pneu percé, c'est dépanner. Changer la chambre à air, c'est réparer."
         },
         {
           "mot": "Réparer",
@@ -437,7 +445,8 @@
           "activites": [
             "s5-a02-3eme",
             "s5-a04-3eme"
-          ]
+          ],
+          "nuance": "Regonfler un pneu percé, c'est dépanner. Changer la chambre à air, c'est réparer."
         },
         {
           "mot": "Croquis",
@@ -484,7 +493,8 @@
           "def": "Un phénomène que l'on comprend pour la première fois. Le laser est une découverte scientifique avant de devenir un outil.",
           "activites": [
             "s7-a01-3eme"
-          ]
+          ],
+          "nuance": "On découvre ce qui existait déjà dans la nature. On invente ce qui n'existait pas. L'invention devient une innovation quand beaucoup de gens l'adoptent."
         },
         {
           "mot": "Innovation",
@@ -492,7 +502,8 @@
           "activites": [
             "s7-a01-3eme",
             "s7-a03-3eme"
-          ]
+          ],
+          "nuance": "On découvre ce qui existait déjà dans la nature. On invente ce qui n'existait pas. L'invention devient une innovation quand beaucoup de gens l'adoptent."
         },
         {
           "mot": "Exigence",
@@ -500,7 +511,8 @@
           "activites": [
             "abat-jour-a01",
             "abat-jour-a02"
-          ]
+          ],
+          "nuance": "Le critère dit ce qu'on regarde : la hauteur. L'exigence ajoute la valeur à atteindre : 30 cm au plus. La contrainte est une limite imposée, qu'on ne peut pas refuser : une règle de sécurité."
         }
       ]
     },
@@ -521,7 +533,8 @@
           "def": "Tout ce dont l'objet est fait, et tout ce qu'il transforme ou déplace. Le carton de l'abat-jour, la feuille du pont, l'acier d'un vélo, les câbles du réseau. Un système technique reçoit de la matière, la travaille, et en ressort autre chose.",
           "activites": [
             "s1-a05-4eme"
-          ]
+          ],
+          "nuance": "La matière est un mot large : tout ce qui se touche et se transforme. Le matériau est la matière choisie pour fabriquer une pièce."
         },
         {
           "mot": "Énergie",
@@ -595,14 +608,16 @@
             "s2-a04-3eme",
             "s4-a01-3eme",
             "s4-a06-3eme"
-          ]
+          ],
+          "nuance": "Le capteur renseigne : il donne une information. L'actionneur agit : il bouge, éclaire ou chauffe."
         },
         {
           "mot": "Actionneur",
           "def": "La pièce qui transforme l'énergie reçue en action : un moteur tourne, un vérin pousse, une lampe éclaire.",
           "activites": [
             "s6-a01-4eme"
-          ]
+          ],
+          "nuance": "Le capteur renseigne : il donne une information. L'actionneur agit : il bouge, éclaire ou chauffe."
         },
         {
           "mot": "Microcontrôleur",
@@ -672,7 +687,8 @@
           "activites": [
             "s2-a09-5eme",
             "s2-a01-3eme"
-          ]
+          ],
+          "nuance": "Convertir change la forme de l'énergie. Transmettre la déplace sans changer sa forme."
         },
         {
           "mot": "Transmettre",
@@ -680,7 +696,8 @@
           "activites": [
             "s2-a09-5eme",
             "s2-a01-3eme"
-          ]
+          ],
+          "nuance": "Convertir change la forme de l'énergie. Transmettre la déplace sans changer sa forme."
         },
         {
           "mot": "Acquérir",
@@ -747,6 +764,15 @@
           "activites": [
             "s6-a04-3eme"
           ]
+        },
+        {
+          "mot": "Constituant",
+          "def": "Un élément d'un système, vu par la fonction qu'il remplit. Dans une lampe torche, la pile est le constituant qui alimente.",
+          "activites": [
+            "s2-a01-3eme",
+            "s2-a02-3eme"
+          ],
+          "nuance": "Une pièce tout court est un composant, par exemple une LED sur une carte. On dit constituant quand on regarde sa fonction dans une chaîne d'énergie ou d'information."
         }
       ]
     },
@@ -765,7 +791,8 @@
             "s4-a02-3eme",
             "s4-a06-3eme",
             "s6-a02-3eme"
-          ]
+          ],
+          "nuance": "L'algorithme se dit avec les mots de tous les jours. Le programme est ce même algorithme, écrit dans un langage que la machine comprend."
         },
         {
           "mot": "Programme (codage)",
@@ -778,7 +805,8 @@
             "s4-a03-3eme",
             "s4-a04-3eme",
             "s4-a06-3eme"
-          ]
+          ],
+          "nuance": "L'algorithme se dit avec les mots de tous les jours. Le programme est ce même algorithme, écrit dans un langage que la machine comprend."
         },
         {
           "mot": "Instruction conditionnelle",
@@ -852,7 +880,8 @@
             "s3-a01-4eme",
             "s3-a02-4eme",
             "s3-a04-5eme"
-          ]
+          ],
+          "nuance": "Le commutateur relie les machines d'un même réseau. Le routeur relie deux réseaux différents."
         },
         {
           "mot": "Routeur",
@@ -862,7 +891,8 @@
             "s3-a01-3eme",
             "s3-a02-3eme",
             "s3-a05-3eme"
-          ]
+          ],
+          "nuance": "Le commutateur relie les machines d'un même réseau. Le routeur relie deux réseaux différents."
         },
         {
           "mot": "Passerelle",
@@ -956,7 +986,8 @@
             "s5-a05-4eme",
             "s6-a05-3eme",
             "s6-a08-3eme"
-          ]
+          ],
+          "nuance": "La simulation prévoit par le calcul, sans rien fabriquer. Le prototype est fabriqué, puis essayé."
         },
         {
           "mot": "CAO / Modélisation numérique",
@@ -1016,7 +1047,8 @@
             "s5-a04-5eme",
             "s5-a06-4eme",
             "s6-a03-3eme"
-          ]
+          ],
+          "nuance": "La matière est un mot large : tout ce qui se touche et se transforme. Le matériau est la matière choisie pour fabriquer une pièce."
         },
         {
           "mot": "Procédé",
@@ -1034,7 +1066,8 @@
             "s5-a04-5eme",
             "s5-a06-4eme",
             "s6-a07-3eme"
-          ]
+          ],
+          "nuance": "La simulation prévoit par le calcul, sans rien fabriquer. Le prototype est fabriqué, puis essayé."
         },
         {
           "mot": "Maquette numérique",
@@ -1049,7 +1082,8 @@
           "activites": [
             "s5-a03-3eme",
             "s6-a06-3eme"
-          ]
+          ],
+          "nuance": "Le jeu est un espace voulu entre deux pièces. La tolérance est un écart accepté sur une dimension."
         },
         {
           "mot": "Tolérance",
@@ -1057,7 +1091,8 @@
           "activites": [
             "abat-jour-a05",
             "s5-a05-5eme"
-          ]
+          ],
+          "nuance": "Le jeu est un espace voulu entre deux pièces. La tolérance est un écart accepté sur une dimension."
         },
         {
           "mot": "Gamme de montage",
@@ -1189,7 +1224,8 @@
           "activites": [
             "s4-a01-4eme",
             "s3-a03-3eme"
-          ]
+          ],
+          "nuance": "Une lettre lue par un curieux a perdu sa confidentialité. Une lettre dont un mot a été changé a perdu son intégrité."
         },
         {
           "mot": "Intégrité",
@@ -1198,7 +1234,8 @@
             "s4-a01-4eme",
             "s3-a03-3eme",
             "s3-a05-3eme"
-          ]
+          ],
+          "nuance": "Une lettre lue par un curieux a perdu sa confidentialité. Une lettre dont un mot a été changé a perdu son intégrité."
         },
         {
           "mot": "Disponibilité",
@@ -1269,7 +1306,8 @@
           "activites": [
             "pont-a4-a01",
             "s5-a04-5eme"
-          ]
+          ],
+          "nuance": "La flexion est la déformation. La flèche est sa mesure, en millimètres."
         },
         {
           "mot": "Zone comprimée",
@@ -1302,7 +1340,8 @@
             "pont-a4-a04",
             "s5-a04-5eme",
             "s6-a07-3eme"
-          ]
+          ],
+          "nuance": "La flexion est la déformation. La flèche est sa mesure, en millimètres."
         }
       ]
     },

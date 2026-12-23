@@ -130,7 +130,7 @@ const donneesLd = {
           <span class="lex-theme-meta">{s.repere} · {s.termes.length} mots</span>
         </summary>
         <dl class="lexique">
-          {s.termes.map(([mot, def], j) => (<><dt id={ancres[i][j]}>{mot}</dt><dd>{def}</dd></>))}
+          {s.termes.map(([mot, def], j) => (<><dt id={ancres[i][j]}>{mot}</dt><dd>{def}{s.nuances[j] && <span class="nuance"><strong>À ne pas confondre.</strong> {s.nuances[j]}</span>}</dd></>))}
         </dl>
       </details>
     ))}

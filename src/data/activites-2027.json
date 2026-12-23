@@ -1465,7 +1465,7 @@
     "titre": "Une radio envoyée à l'hôpital",
     "question": "Comment être sûr que la bonne image arrive, sans être vue ni changée ?",
     "situation": [
-      "Dans un dispensaire, sur une île, un infirmier fait la radio de la main d'une fillette qui est tombée. Le médecin spécialiste travaille à l'hôpital, à 300 km de là.",
+      "Dans un dispensaire, sur une île, un infirmier fait la radio de la main d'une fillette. Le médecin est à l'hôpital, à 300 km de là.",
       "L'infirmier lui envoie l'image par le réseau. Trois minutes plus tard, le médecin répond qu'il n'y a pas de fracture."
     ],
     "etapes": [

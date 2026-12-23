@@ -569,6 +569,8 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   margin: .3rem 0 .95rem; color: var(--mine); max-width: var(--mesure);
   line-height: 1.55;
 }
+/* Deux mots proches : la différence, sur sa propre ligne. */
+.nuance { display: block; margin-top: .35rem; color: var(--encre); }
 /* Les synthèses de SÉQUENCE. Elles sont listées, pas mises en cartes : il y en
    a quinze, et ce qu'on y cherche est une ligne précise — « ma séquence, mon
    niveau » — pas une vitrine à parcourir. */

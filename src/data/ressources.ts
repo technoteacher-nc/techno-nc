@@ -113,6 +113,9 @@ export const lexique = donneesLexique.themes.map(t => ({
   // celle que lit la page du lexique et celle que lit `motsDe`. Seule la
   // SOURCE change.
   termes: t.termes.map(x => [x.mot, x.def, x.activites] as [string, string, string[]]),
+  // Les mots proches : une phrase « À ne pas confondre », dans le même ordre que `termes`.
+  // Lue par la seule page du lexique, car sur une activité elle donnerait parfois la réponse.
+  nuances: t.termes.map(x => (x as { nuance?: string }).nuance),
 }));
 
 // Chaque lien a été vérifié (réponse 200) au moment de la mise en ligne.
