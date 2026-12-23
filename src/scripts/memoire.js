@@ -28,7 +28,8 @@ const CLE = 'techno-nc:v1';
 //
 // rep  : les questions de quiz déjà jouées, mots : les cartes de vocabulaire,
 //        { empreinte: [réussites à des jours différents, date du dernier essai] } ;
-// seqs : les séquences que l'élève a cochées comme déjà vues, par niveau.
+// seqs : les séquences que l'élève a cochées comme déjà vues, par niveau ;
+// classe : la dernière page de classe ouverte (« 5eme »), pour l'établi de l'accueil.
 function lire() {
   let o = null;
   try { o = JSON.parse(localStorage.getItem(CLE)); } catch { /* mémoire vide */ }
@@ -36,6 +37,7 @@ function lire() {
   return {
     vues: objet('vues'), quiz: objet('quiz'), rep: objet('rep'), mots: objet('mots'), seqs: objet('seqs'),
     dernier: o && o.dernier ? o.dernier : null,
+    classe: o && /^[543]eme$/.test(o.classe) ? o.classe : null,
   };
 }
 
@@ -57,6 +59,8 @@ export function noterVisite(slug, titre, lien) {
   const e = lire();
   e.vues[slug] = Date.now();
   if (titre && lien) e.dernier = { slug, titre, lien };
+  const n = (slug.match(/-([543]eme)$/) || [])[1];
+  if (n) e.classe = n;
   ecrire(e);
 }
 
@@ -114,8 +118,15 @@ export function dernierePage() {
   return lire().dernier;
 }
 
-/** La classe de l'élève, déduite de la dernière activité ouverte. Rien de plus n'est retenu. */
-export const niveauConnu = () => (String(lire().dernier?.slug ?? '').match(/-(\deme)$/) || [])[1] ?? null;
+/** La classe de l'élève : la dernière page de classe ou d'activité ouverte. Rien de plus n'est retenu.
+ *  L'accueil la lit aussi avant l'affichage (script en tête d'index.astro) : garder la même règle. */
+export const niveauConnu = () => { const e = lire(); return e.classe ?? (String(e.dernier?.slug ?? '').match(/-([543]eme)$/) || [])[1] ?? null; };
+
+export function noterClasse(niveau) {
+  const e = lire();
+  e.classe = niveau;
+  ecrire(e);
+}
 
 /** Efface TOUT ce que le site a écrit sur l'appareil : le suivi, mais aussi les
  *  réponses, le nom et les mots de correction laissés par les fiches en ligne

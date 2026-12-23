@@ -1573,7 +1573,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 }
 .quiz-record--plein::before { content: '✓ '; font-weight: 700; }
 
-@media print { .reprendre, .semaine, .maillon-vu, .quiz-record { display: none; } }
+@media print { .semaine, .maillon-vu, .quiz-record { display: none; } }
 
 .mde-efface {
   align-self: center;
@@ -1681,13 +1681,11 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 .trouve button { min-height: 3rem; font-size: 1.05rem; padding: 0 1.4rem; cursor: pointer; }
 .trouve output { flex: 1 1 100%; font-weight: 600; }
 @media (max-width: 36rem) {
-  .trouve-champs { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+  .trouve-champs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
   .trouve select { min-width: 0; width: 100%; padding: 0 .4rem; }
   .trouve button, .trouve output { grid-column: 1 / -1; justify-content: center; }
 }
 
-.reprendre { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 1.6rem 0 0; }
-.reprendre-label { font-weight: 600; }
 .semaine { margin: 2.6rem 0 0; }
 .semaine-quand { margin: .2rem 0 1rem; color: var(--mine); }
 .semaine-niveaux { display: grid; gap: 1.2rem 2rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
@@ -2222,3 +2220,61 @@ main:has(.simu-tri [value="3eme"]:checked) .simu-groupe:not(:has([data-niveaux~=
 @media (max-width: 36rem) { [data-dys] .seq-sommaire { grid-template-columns: 1fr; } }
 [data-dys] main.wrap { max-width: calc(var(--col) / var(--loupe)); }
 [data-dys] main [class*="probleme"] p { line-height: 1.4; }
+
+/* ---------- l'établi (24/12/2026) ----------
+   Une activité, ses outils, puis le reste. Une seule action en jaune : ouvrir. */
+html:not([data-classe]) .si-etabli, html[data-classe] :is(.si-choix, .semaine) { display: none; }
+.hero h1:focus { outline: none; }
+[data-classe="5eme"] [data-pour]:not([data-pour="5eme"]), [data-classe="4eme"] [data-pour]:not([data-pour="4eme"]), [data-classe="3eme"] [data-pour]:not([data-pour="3eme"]) { display: none; }
+.etabli-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1.2rem; }
+.etabli-tete h1 { margin: 0; }
+.etabli { margin: 1.4rem 0 0; color: var(--encre); }
+.etabli [hidden] { display: none; }
+.etabli-piece { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: var(--th-pale); border-radius: 6px; overflow: hidden; }
+.etabli-texte { padding: 1.5rem 1.6rem 1.6rem; display: grid; align-content: center; justify-items: start; gap: .35rem; }
+.hero .etabli p { max-width: none; font-size: 1rem; }
+.hero .etabli .etabli-dit { font-weight: 700; color: var(--th); }
+.hero .etabli .etabli-num { font-size: .95rem; }
+.etabli-texte h2 { margin: 0 0 .6rem; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.12; text-wrap: balance; }
+.etabli-texte h2 small { display: block; margin-top: .25rem; font-size: 1.15rem; line-height: 1.25; }
+.etabli-texte .btn { min-height: 3rem; font-size: 1.15rem; padding: 0 1.4rem; }
+.etabli-photo { background: var(--th); }
+.etabli-photo img { display: block; width: 100%; height: 100%; min-height: 15rem; object-fit: cover; clip-path: polygon(2.6rem 0, 100% 0, 100% 100%, 0 100%); }
+.etabli-photo > div { display: grid; place-items: center; height: 100%; min-height: 7.5rem; padding: 1rem; }
+.etabli-photo .objet { max-width: 13rem; max-height: 13rem; }
+.etabli-outils { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: .7rem; }
+.etabli-outils li:has(> [hidden]) { display: none; }
+.etabli-outils a {
+  display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); align-items: center; gap: .8rem; height: 100%; min-height: 4.4rem; padding: .6rem .8rem;
+  background: #fff; color: var(--encre); border-radius: 6px; text-decoration: none; line-height: 1.25;
+}
+.etabli-outils a:hover { box-shadow: inset 0 -5px var(--soleil); }
+.etabli :is(a, button):focus-visible { outline: 3px solid var(--soleil); outline-offset: 3px; }
+.etabli-outils strong { display: block; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.etabli-outils [data-outil-dit] { font-size: .88rem; color: var(--mine); }
+.hero .etabli .etabli-defi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: 1rem 0 0; color: #fff; }
+.hero .etabli .etabli-autre { margin: .8rem 0 0; color: #fff; }
+.hero .etabli .etabli-autre a { color: #fff; font-weight: 600; }
+.etabli-autre span::after { content: ' :'; }
+.seq-titre, .seq-rang h2 { margin: 2.2rem 0 0; font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.2; scroll-margin-top: 5rem; }
+.seq-titre-note { margin: .2rem 0 0; color: var(--mine); }
+.seq-titre-note + .seq-sommaire { margin-top: 1.1rem; }
+:where(.seq-rang) ul { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .5rem 1rem; }
+.seq-rang a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); align-items: center; gap: .75rem; color: var(--encre); font-weight: 600; text-decoration: none; }
+.seq-rang a:hover span { text-decoration: underline; }
+.seq-rang b { display: grid; place-items: center; height: 2.6rem; border-radius: 4px; background: var(--th); color: #fff; font-family: var(--display); font-size: 1.3rem; }
+@media (max-width: 46rem) {
+  .etabli-piece { grid-template-columns: 1fr; }
+  .etabli-texte { padding: 1rem 1.1rem 1.2rem; }
+  .etabli-texte .btn { width: 100%; justify-content: center; }
+  .etabli-photo { order: -1; }
+  .etabli-photo img { min-height: 0; height: 7.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.1rem), 0 100%); }
+  .etabli-outils { grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .etabli-outils a { grid-template-columns: 1.9rem minmax(0, 1fr); gap: .45rem; padding: .5rem; }
+  .etabli-outils strong { font-size: 1.05rem; }
+  .etabli-outils [data-outil-dit] { font-size: .82rem; }
+}
+@media (max-width: 62rem) { [data-dys] .etabli-outils { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); } }
+@media (max-width: 24rem) { [data-dys] .trouve-champs { grid-template-columns: 1fr; } [data-dys] :is(.ouverture-titre h2, main p) { overflow-wrap: anywhere; } }
+@media print { .etabli, .seq-rang { display: none; } }
+

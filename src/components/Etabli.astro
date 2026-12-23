@@ -1,0 +1,51 @@
+---
+// L'ÉTABLI : l'activité en cours et ses outils, avant tout le reste (24/12/2026).
+// L'élève ne vient pas consulter un catalogue, il vient reprendre son travail.
+//
+// La page est écrite avec la première activité de l'année : sans JavaScript, ou au premier
+// passage, tout ce qui s'affiche est vrai. Le navigateur la remplace ensuite (scripts/etabli.js).
+import Objet from './Objet.astro';
+import { choisir } from '../scripts/etabli.js';
+import calendrier from '../data/calendrier.json';
+// `toutes` : les activités que ce bloc pourra afficher (les trois classes, sur l'accueil).
+const { liste, toutes = liste } = Astro.props;
+const dessins = [...new Set(toutes.filter(x => !x.p).map(x => x.o))];
+const niveau = liste[0].i.split('-').pop();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { act, dit, autre } = choisir(liste, {}, null);
+const OUTILS = [
+  ['f', 'Ma fiche', 'synthese'],
+  ['l', 'Logiciel', 'ordinateur'],
+  ['m', 'Animation', 'animation'],
+  ['g', 'Méthode', 'livre'],
+  ['q', 'Réviser', 'quiz'],
+];
+---
+<div class="etabli" data-etabli data-couleur={act.s} data-racine={base}>
+  <div class="etabli-piece">
+    <div class="etabli-texte">
+      <p class="etabli-dit" data-e-dit>{dit}</p>
+      <p class="etabli-num" data-e-num>Séquence {act.s}, activité {Number(act.a)}</p>
+      <h2><span data-e-titre>{act.t}</span><small data-e-suite hidden={!act.t2}>{act.t2}</small></h2>
+      <a class="btn btn--fort" data-e-ouvrir href={act.u}>Ouvrir l’activité <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="etabli-photo"><img data-e-photo src={`${base}/photos/${act.p}.webp`} alt="" width="900" height="520" decoding="async" />{dessins.map(o => <div data-e-objet={o} hidden><Objet nom={o} /></div>)}</div>
+  </div>
+  <ul class="etabli-outils" aria-label="Pour cette activité">
+    {OUTILS.map(([cle, nom, objet]) => (
+      <li>
+        <a data-outil={cle} href={act[cle]?.[0]} hidden={!act[cle] || (cle === 'g' && act.l && act.m)} download={cle === 'f' || cle === 'g' ? '' : undefined}>
+          <Objet nom={objet} />
+          <span><strong>{nom}</strong><span data-outil-dit>{act[cle]?.[1]}</span></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  {/* Se tester, un peu et souvent, sur des choses mélangées : c'est ce qui fait retenir. */}
+  <p class="etabli-defi" hidden>
+    <span><strong>Cinq minutes pour ne pas oublier.</strong> Dix questions prises dans ce que tu as déjà vu.</span>
+    <a class="btn" data-e-defi href={`${base}/reviser/defi/${niveau}`}>Me tester</a>
+  </p>
+  <p class="etabli-autre" data-e-autre hidden={!autre}><span>Ensuite</span> <a href={autre?.u}>{autre?.t}</a></p>
+  <script type="application/json" data-etabli-calendrier set:html={JSON.stringify({ ...calendrier, note: undefined })} />
+</div>

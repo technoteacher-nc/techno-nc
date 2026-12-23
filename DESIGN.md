@@ -63,6 +63,9 @@ secondes, souvent sur un téléphone et en 3G.
 - Le poids d'un fichier s'affiche avant de le télécharger.
 - L'accueil commence par « Tu es en quelle classe ? » : trois cartes, puis « Retrouve ta
   fiche » (classe, séquence, activité). Sans JavaScript, ce formulaire reste caché.
+- **L'établi** (24/12/2026, choix du user) : dès que l'appareil connaît la classe, l'accueil et la page
+  de classe montrent UNE activité, quatre outils au plus, puis « Me tester ». Une seule action en jaune.
+  Ne rien y ajouter : ce qui n'aide pas l'activité en cours va plus bas.
 - Ce qui parle au professeur (démarche, compétences, fiche Word) est replié en bas de page.
 - `src/visuels/*.svg` : l'accent des dessins de situation suit `--th`.
 

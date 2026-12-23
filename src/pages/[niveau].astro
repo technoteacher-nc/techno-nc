@@ -4,6 +4,8 @@ import Citation from '../components/Citation.astro';
 import Objet from '../components/Objet.astro';
 import Photo from '../components/Photo.astro';
 import Frise from '../components/Frise.astro';
+import Etabli from '../components/Etabli.astro';
+import { activitesEtabli } from '../data/etabli';
 import { getActivites } from '../data/activites';
 import { vueSequence, deuxTemps } from '../data/sequences';
 import donneesQuiz from '../data/quiz.json';
@@ -25,6 +27,7 @@ const { niveau } = Astro.params;
 const { label } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
+const etabli = await activitesEtabli(niveau);
 const acts = (await getActivites()).filter(a => a.data.niveau === niveau);
 
 // une section par séquence (triée par code de séquence), chaque séquence
@@ -60,19 +63,15 @@ const sequences = [...parSeq.entries()]
 
   <section class="hero">
     <h1>Technologie en {label}</h1>
-    <p>Choisis ta séquence. Le numéro est le même que sur ta fiche.</p>
-    {niveau === '3eme' && (
-      <p class="hero-note">
-        Les sept séquences de l'année sont prêtes. Chacune se termine par une
-        question du même type que celles du brevet.
-      </p>
-    )}
+    <Etabli liste={etabli} />
   </section>
 
   {/* Le sommaire : sur téléphone, la page fait cinq écrans de haut. Un élève
       qui cherche sa séquence y saute directement. */}
   {sequences.length > 1 && (
-  <nav class="seq-sommaire" id="sequences" aria-label="Séquences de l'année">
+  <h2 class="seq-titre" id="sequences">Mes séquences</h2>
+  <p class="seq-titre-note">Le numéro est le même que sur ta fiche.{niveau === '3eme' && ' Chaque séquence se termine par une question comme au brevet.'}</p>
+  <nav class="seq-sommaire" aria-label="Séquences de l'année">
     {sequences.map(seq => (
       <a href={`#${seq.code}`} data-sommaire={seq.code} data-couleur={seq.vue.couleur}>
         <Objet nom={seq.vue.objet} />
@@ -162,13 +161,20 @@ const sequences = [...parSeq.entries()]
     <p class="seq-revoir-liens">Aussi pour la {label} : <a href={`${base}/reviser?classe=${niveau}`}>tous les quiz</a>, <a href={`${base}/ressources/syntheses?classe=${niveau}`}>les fiches de synthèse</a> et <a href={`${base}/ressources/animations?classe=${niveau}`}>les animations</a>.</p>
   </section>
   <Citation cle={niveau} />
+  <script type="application/json" data-etabli-liste set:html={JSON.stringify({ [niveau]: etabli })} />
   {calendrier.statut === 'valide' && <script type="application/json" id="calendrier" set:html={JSON.stringify(calendrier)} />}
 
 </Base>
 
 <script>
-  import { activitesVues, dernierePage } from '../scripts/memoire.js';
+  import { activitesVues, dernierePage, noterClasse } from '../scripts/memoire.js';
+  import { choisir, poser } from '../scripts/etabli.js';
   import { semaineDeClasse } from '../scripts/calendrier.js';
+
+  const etabli = document.querySelector('[data-etabli]');
+  const [[classe, liste]] = Object.entries(JSON.parse(document.querySelector('[data-etabli-liste]').textContent));
+  poser(etabli, choisir(liste, activitesVues(), JSON.parse(etabli.querySelector('[data-etabli-calendrier]').textContent)), etabli.dataset.racine);
+  noterClasse(classe);
 
   // « En ce moment » : l'activité de la semaine de classe en cours (ou la
   // dernière commencée), d'après le calendrier. Rien pendant les vacances ni

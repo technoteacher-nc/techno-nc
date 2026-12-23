@@ -12,7 +12,7 @@
     {
      "q": "L'expérience utilisateur, c'est…",
      "r": [
-      "le prix affiché de l'objet",
+      "ce que le fabricant dit de son objet",
       "ce que vit la personne qui s'en sert",
       "la date de sa fabrication"
      ],
@@ -45,9 +45,9 @@
     {
      "q": "Quel critère aide à réparer un appareil ?",
      "r": [
-      "une couleur à la mode",
+      "un boîtier collé et sans aucune vis",
       "des pièces de rechange disponibles",
-      "un emballage solide"
+      "un emballage solide et recyclable"
      ],
      "bonne": 2,
      "expli": "Sans pièce de rechange, même un objet démontable finit à la poubelle.",
@@ -56,8 +56,8 @@
     {
      "q": "Dans une analyse multicritère, le coefficient dit…",
      "r": [
-      "le prix d'un critère",
-      "le nombre d'objets",
+      "la note donnée à un critère",
+      "le nombre d'objets comparés",
       "l'importance d'un critère"
      ],
      "bonne": 3,
@@ -78,9 +78,9 @@
     {
      "q": "Les trois piliers du développement durable sont…",
      "r": [
-      "rapide, solide, joli",
+      "matière, énergie, information",
       "social, économique, environnement",
-      "neuf, réparé, jeté"
+      "fabrication, usage, recyclage"
      ],
      "bonne": 2,
      "expli": "Un choix durable regarde les personnes, l'argent et la planète.",
@@ -111,8 +111,8 @@
     {
      "q": "Avant de jeter un appareil en panne, on vérifie d'abord…",
      "r": [
-      "sa couleur",
-      "son ancien prix",
+      "s'il est encore à la mode",
+      "s'il existe en plus récent",
       "s'il peut être réparé"
      ],
      "bonne": 3,
@@ -178,8 +178,8 @@
      "q": "Que transporte une prise RJ45 (Ethernet) ?",
      "r": [
       "Les données du réseau",
-      "Le son du casque",
-      "L'image de l'écran"
+      "Le courant du secteur",
+      "L'image vers l'écran"
      ],
      "bonne": 1,
      "expli": "La prise RJ45 relie le poste au réseau du collège. C'est par elle que passe tout ce qu'on étudiera en séquence 03.",
@@ -188,8 +188,8 @@
     {
      "q": "Qu'est-ce qui distingue un système technique d'un objet simple ?",
      "r": [
-      "Il coûte plus cher",
-      "Il contient de l'électronique",
+      "Il coûte plus cher à fabriquer",
+      "Il contient toujours un ordinateur",
       "Plusieurs OST reliés par des flux"
      ],
      "bonne": 3,
@@ -211,8 +211,8 @@
      "q": "Dans un cahier des charges, le « niveau exigé » est…",
      "r": [
       "une valeur chiffrée avec son unité",
-      "le nom de la contrainte",
-      "la façon de mesurer"
+      "une phrase qui décrit le besoin",
+      "le nom de la contrainte à respecter"
      ],
      "bonne": 1,
      "expli": "Le niveau dit à partir de quelle valeur c'est accepté : « ≥ 10 Mbit/s ». Sans unité, ce n'est pas un niveau.",
@@ -254,7 +254,7 @@
     {
      "q": "Que fait le processeur (CPU) ?",
      "r": [
-      "Il stocke les fichiers",
+      "Il garde les fichiers en mémoire",
       "Il exécute les instructions",
       "Il affiche les images"
      ],
@@ -331,9 +331,9 @@
     {
      "q": "Qu'est-ce qu'un OST (objet ou système technique) ?",
      "r": [
-      "Tout ce qui existe",
+      "Tout objet trouvé dans la nature",
       "Un objet conçu par des humains",
-      "Un objet en métal"
+      "Un objet qui marche à l'électricité"
      ],
      "bonne": 2,
      "expli": "Ce qui fait un OST, c'est d'avoir été conçu pour rendre un service. Sa matière et sa taille ne comptent pas.",
@@ -343,8 +343,8 @@
      "q": "Quel nom de fichier permet de retrouver ton travail ?",
      "r": [
       "PageDeGarde_Durand_5A",
-      "Document1",
-      "truc final"
+      "Document1_nouveau",
+      "travail_fini_version2"
      ],
      "bonne": 1,
      "expli": "Un bon nom dit ce que contient le fichier et à qui il est.",
@@ -441,8 +441,8 @@
     {
      "q": "Une commande donnée par le pilote passe par…",
      "r": [
-      "l'hélice",
-      "le châssis",
+      "le capteur de hauteur",
+      "la chaîne d'énergie",
       "l'interface homme-machine"
      ],
      "bonne": 3,
@@ -464,8 +464,8 @@
      "q": "Sur un schéma bloc, on écrit sur les flèches…",
      "r": [
       "la forme d'énergie et son unité",
-      "le prix de la pièce",
-      "le nom du fabricant"
+      "le nom et le prix de la pièce",
+      "le rôle de chaque composant"
      ],
      "bonne": 1,
      "expli": "Chaque flèche dit ce qui passe d'un bloc à l'autre.",
@@ -476,7 +476,7 @@
      "r": [
       "d'information",
       "d'énergie",
-      "de montage"
+      "de fabrication"
      ],
      "bonne": 1,
      "expli": "Acquérir, traiter, communiquer : c'est la chaîne d'information.",
@@ -519,8 +519,8 @@
      "q": "Une batterie collée dans le boîtier…",
      "r": [
       "fait baisser l'indice de réparabilité",
-      "protège mieux l'appareil",
-      "ne change rien à l'indice"
+      "rend l'appareil plus facile à réparer",
+      "ne change pas l'indice de réparabilité"
      ],
      "bonne": 1,
      "expli": "Une batterie collée ne se remplace pas : c'est le critère « démontabilité » qui chute.",
@@ -551,8 +551,8 @@
     {
      "q": "« Est-ce que je comprends comment m'en servir vite, sans notice ? »",
      "r": [
-      "Le confort",
-      "L'accessibilité",
+      "Le confort d'utilisation",
+      "L'accessibilité pour tous",
       "La facilité d'apprentissage"
      ],
      "bonne": 3,
@@ -564,7 +564,7 @@
      "r": [
       "L'accessibilité",
       "L'efficacité",
-      "Le confort"
+      "Le confort d'utilisation"
      ],
      "bonne": 1,
      "expli": "L'accessibilité, c'est « utilisable par tous », quels que soient l'âge et le handicap.",
@@ -585,8 +585,8 @@
      "q": "Pour choisir un ordinateur pour la salle, on s'appuie sur…",
      "r": [
       "les critères chiffrés du cahier des charges",
-      "la marque la plus connue",
-      "l'avis du vendeur"
+      "la marque que tout le monde connaît déjà",
+      "l'avis du vendeur et les publicités"
      ],
      "bonne": 1,
      "expli": "C'est le cahier des charges qui décide, pas la marque ni le vendeur.",
@@ -596,8 +596,8 @@
      "q": "Quels sont les trois flux qui traversent un objet technique ?",
      "r": [
       "Matière, énergie, information",
-      "Eau, air, lumière",
-      "Prix, masse, taille"
+      "Électricité, chaleur, lumière",
+      "Entrée, traitement, sortie"
      ],
      "bonne": 1,
      "expli": "Un congélateur reçoit du poisson, de l'électricité et des réglages : matière, énergie, information.",
@@ -617,9 +617,9 @@
     {
      "q": "La fonction principale d'un objet, c'est…",
      "r": [
-      "ce qu'il fait en plus",
+      "ce qu'il fait en plus pour être pratique",
       "la raison pour laquelle il a été inventé",
-      "sa matière"
+      "la matière dans laquelle il est fabriqué"
      ],
      "bonne": 2,
      "expli": "La FP est la raison d'être de l'objet : la retirer, c'est retirer sa raison d'exister.",
@@ -683,8 +683,8 @@
     {
      "q": "Chercher la cause d'une panne avant de réparer, c'est faire…",
      "r": [
-      "un croquis",
-      "un sommaire",
+      "un prototype",
+      "un cahier des charges",
       "un diagnostic"
      ],
      "bonne": 3,
@@ -716,7 +716,7 @@
     {
      "q": "Le modèle le moins cher est-il toujours le meilleur choix ?",
      "r": [
-      "Oui, c'est le seul critère",
+      "Oui, le prix passe avant le reste",
       "Oui, si la marque est connue",
       "Non : il doit répondre au besoin"
      ],
@@ -760,8 +760,8 @@
     {
      "q": "Une table de routage dit…",
      "r": [
-      "le mot de passe du réseau",
-      "la taille du fichier",
+      "quel mot de passe donner au voisin",
+      "combien de messages sont passés",
       "à quel voisin passer le message"
      ],
      "bonne": 3,
@@ -782,7 +782,7 @@
     {
      "q": "Chiffrer un message sert à…",
      "r": [
-      "le rendre plus court",
+      "le rendre plus court à envoyer",
       "le rendre illisible aux autres",
       "le faire arriver plus vite"
      ],
@@ -794,8 +794,8 @@
      "q": "La confidentialité veut dire que…",
      "r": [
       "seul le destinataire peut lire",
-      "tout le monde peut lire",
-      "personne ne peut écrire"
+      "le message arrive sans erreur",
+      "le message arrive à l'heure"
      ],
      "bonne": 1,
      "expli": "C'est l'un des buts de la sécurité, avec l'intégrité et la disponibilité.",
@@ -816,7 +816,7 @@
      "q": "Deux machines d'un même réseau local doivent avoir…",
      "r": [
       "des adresses différentes",
-      "la même adresse",
+      "exactement la même adresse",
       "aucune adresse"
      ],
      "bonne": 1,
@@ -893,7 +893,7 @@
      "q": "À quoi sert un serveur DNS ?",
      "r": [
       "À traduire une URL en adresse IP",
-      "À stocker les pages web",
+      "À garder une copie des pages web",
       "À chiffrer les mots de passe"
      ],
      "bonne": 1,
@@ -947,9 +947,9 @@
     {
      "q": "Un ping affiche « 0 % de perte ». Cela prouve que…",
      "r": [
-      "le PC est neuf",
+      "la connexion à Internet marche",
       "les deux machines communiquent",
-      "l'écran est allumé"
+      "le réseau est protégé des pirates"
      ],
      "bonne": 2,
      "expli": "Tous les messages envoyés ont reçu une réponse : la liaison fonctionne.",
@@ -959,8 +959,8 @@
      "q": "Un site s'ouvre avec son numéro, mais pas avec son nom. Que faut-il vérifier ?",
      "r": [
       "L'adresse du serveur DNS",
-      "Le clavier",
-      "L'imprimante"
+      "L'adresse IP de l'imprimante",
+      "La longueur du câble réseau"
      ],
      "bonne": 1,
      "expli": "Le serveur DNS traduit le nom en adresse. Sans lui, la machine ne trouve pas le site par son nom.",
@@ -981,8 +981,8 @@
      "q": "À quoi sert une adresse IP ?",
      "r": [
       "À identifier une machine sur le réseau",
-      "À protéger un fichier",
-      "À accélérer Internet"
+      "À protéger une machine des virus",
+      "À rendre la connexion plus rapide"
      ],
      "bonne": 1,
      "expli": "Chaque machine a son adresse, comme chaque maison a la sienne : sans elle, on ne sait pas où livrer.",
@@ -1002,8 +1002,8 @@
     {
      "q": "Quel appareil relie entre elles les machines d'une même salle ?",
      "r": [
-      "Le routeur",
-      "Le modem",
+      "Le modem (accès à Internet)",
+      "Le routeur (entre réseaux)",
       "Le switch (commutateur)"
      ],
      "bonne": 3,
@@ -1024,7 +1024,7 @@
     {
      "q": "Windows, Android et iOS sont…",
      "r": [
-      "des navigateurs",
+      "des navigateurs pour Internet",
       "des systèmes d'exploitation",
       "des moteurs de recherche"
      ],
@@ -1047,7 +1047,7 @@
      "q": "Qwant, Google Search et Ecosia sont…",
      "r": [
       "des moteurs de recherche",
-      "des navigateurs",
+      "des navigateurs Internet",
       "des réseaux sociaux"
      ],
      "bonne": 1,
@@ -1057,7 +1057,7 @@
     {
      "q": "À quoi sert la commande ping ?",
      "r": [
-      "À accélérer la connexion",
+      "À rendre la connexion plus rapide",
       "À vérifier qu'une machine répond",
       "À afficher une page web"
      ],
@@ -1068,7 +1068,7 @@
     {
      "q": "Un ping qui affiche « 0 % perdus » signifie que…",
      "r": [
-      "la machine ne répond pas",
+      "la machine n'a jamais répondu",
       "le câble est débranché",
       "la communication fonctionne"
      ],
@@ -1101,7 +1101,7 @@
     {
      "q": "Dans « si distance < 15 alors », la distance est une donnée…",
      "r": [
-      "produite par le moteur",
+      "envoyée par le programme",
       "sans aucun type",
       "utilisée par le programme"
      ],
@@ -1112,9 +1112,9 @@
     {
      "q": "Une fonction dans un programme, c'est…",
      "r": [
-      "un capteur de plus",
+      "une valeur qui change souvent",
       "un groupe d'instructions nommé",
-      "une erreur à corriger"
+      "une question posée au robot"
      ],
      "bonne": 2,
      "expli": "On l'écrit une fois et on l'appelle autant qu'on veut.",
@@ -1124,7 +1124,7 @@
      "q": "Tester une fonction seule permet de…",
      "r": [
       "trouver plus vite l'erreur",
-      "utiliser plus de piles",
+      "rendre le robot plus rapide",
       "écrire plus de lignes"
      ],
      "bonne": 1,
@@ -1134,7 +1134,7 @@
     {
      "q": "En Python, les lignes décalées sous « if »…",
      "r": [
-      "sont toujours ignorées",
+      "sont exécutées à chaque fois",
       "sont des commentaires",
       "dépendent de la condition"
      ],
@@ -1167,7 +1167,7 @@
     {
      "q": "Une boucle « répéter toujours » sert à…",
      "r": [
-      "arrêter le programme",
+      "arrêter le programme à la fin",
       "recommencer les mesures",
       "effacer la carte"
      ],
@@ -1190,8 +1190,8 @@
      "q": "Un biais d'un modèle d'IA, c'est…",
      "r": [
       "une erreur due aux exemples",
-      "une panne de la prise",
-      "un fil débranché"
+      "une panne de l'ordinateur",
+      "une réponse un peu lente"
      ],
      "bonne": 1,
      "expli": "Le modèle a appris un détail trompeur, comme la couleur du fond.",
@@ -1223,8 +1223,8 @@
      "q": "Que cherche à obtenir un message de phishing (hameçonnage) ?",
      "r": [
       "Mes identifiants ou mes coordonnées bancaires",
-      "Mon avis sur un produit",
-      "Une réponse polie"
+      "Mon avis sur un produit que j'ai acheté",
+      "De la place dans ma boîte de réception"
      ],
      "bonne": 1,
      "expli": "L'hameçonnage cherche à te faire donner toi-même ce qu'il ne peut pas voler.",
@@ -1233,7 +1233,7 @@
     {
      "q": "Devant un mail suspect, le premier réflexe est…",
      "r": [
-      "de cliquer pour voir",
+      "de cliquer sur le lien pour comprendre",
       "de vérifier l'adresse de l'expéditeur",
       "de le transférer à un ami"
      ],
@@ -1257,7 +1257,7 @@
      "r": [
       "la disponibilité",
       "la confidentialité",
-      "la publicité"
+      "l'authentification"
      ],
      "bonne": 2,
      "expli": "La sécurité protège trois choses : la confidentialité, l'intégrité et la disponibilité.",
@@ -1322,7 +1322,7 @@
      "q": "Dans un formulaire en ligne, je remplis…",
      "r": [
       "seulement les champs obligatoires",
-      "tous les champs",
+      "tous les champs, pour être complet",
       "les champs les plus courts"
      ],
      "bonne": 1,
@@ -1388,7 +1388,7 @@
      "q": "Témoin d'un cyberharcèlement, mon premier réflexe est…",
      "r": [
       "de ne pas partager et de prévenir un adulte",
-      "de répondre à l'auteur",
+      "de répondre à l'auteur pour le faire taire",
       "d'ignorer complètement"
      ],
      "bonne": 1,
@@ -1421,7 +1421,7 @@
      "q": "À quoi sert un cookie déposé par un site ?",
      "r": [
       "À me reconnaître d'un site à l'autre",
-      "À accélérer mon ordinateur",
+      "À protéger mon ordinateur des virus",
       "À bloquer les publicités"
      ],
      "bonne": 1,
@@ -1443,8 +1443,8 @@
      "q": "Je quitte mon poste quelques minutes. Je pense à…",
      "r": [
       "verrouiller ma session",
-      "baisser le son",
-      "ranger ma chaise"
+      "baisser la luminosité",
+      "fermer mon navigateur"
      ],
      "bonne": 1,
      "expli": "Une session ouverte permet à n'importe qui de lire et d'écrire à ma place.",
@@ -1508,9 +1508,9 @@
     {
      "q": "Avant d'ouvrir un appareil branché au secteur, on…",
      "r": [
-      "l'allume",
+      "éteint son bouton",
       "le débranche",
-      "le mouille"
+      "le nettoie"
      ],
      "bonne": 2,
      "expli": "Le courant du secteur est dangereux, même appareil éteint.",
@@ -1520,8 +1520,8 @@
      "q": "Réparer, c'est…",
      "r": [
       "régler le problème durablement",
-      "cacher le défaut",
-      "le remettre à plus tard"
+      "remplacer l'objet par un neuf",
+      "faire tenir jusqu'à demain"
      ],
      "bonne": 1,
      "expli": "Dépanner remet en marche vite ; réparer règle la cause.",
@@ -1530,7 +1530,7 @@
     {
      "q": "Le jeu d'une pièce, c'est…",
      "r": [
-      "son temps de fabrication",
+      "le temps qu'il faut pour la fabriquer",
       "sa couleur d'origine",
       "un petit espace pour l'emboîter"
      ],
@@ -1543,7 +1543,7 @@
      "r": [
       "un pied à coulisse",
       "un mètre ruban",
-      "une balance"
+      "une règle d'écolier"
      ],
      "bonne": 1,
      "expli": "Il mesure les longueurs au dixième de millimètre près.",
@@ -1585,9 +1585,9 @@
     {
      "q": "« Le support est stable. » Que manque-t-il pour pouvoir le vérifier ?",
      "r": [
-      "Un dessin",
+      "Un dessin en couleurs",
       "Une valeur à atteindre",
-      "Un nom"
+      "Un prix de fabrication"
      ],
      "bonne": 2,
      "expli": "Un critère se mesure, et son niveau dit la valeur à atteindre : par exemple, tenir 250 g pendant 1 minute.",
@@ -1598,7 +1598,7 @@
      "r": [
       "ce que l'objet doit faire",
       "comment le fabriquer",
-      "qui va l'acheter"
+      "dans quel ordre le monter"
      ],
      "bonne": 1,
      "expli": "Il fixe le résultat attendu et laisse libre du moyen d'y arriver.",
@@ -1630,8 +1630,8 @@
      "q": "Pour obtenir une rainure à la bonne largeur, on…",
      "r": [
       "tape la cote au clavier",
-      "dessine à l'œil",
-      "agrandit l'écran"
+      "dessine le trait à l'œil",
+      "agrandit la vue à l'écran"
      ],
      "bonne": 1,
      "expli": "Une cote tapée est exacte. On la contrôle ensuite avec l'outil de mesure.",
@@ -1640,8 +1640,8 @@
     {
      "q": "Le chemin critique d'un projet, c'est la suite de tâches…",
      "r": [
-      "la plus facile",
-      "la moins chère",
+      "qui demande le moins de travail",
+      "qui coûte le plus cher",
       "qui fixe la durée du projet"
      ],
      "bonne": 3,
@@ -1673,8 +1673,8 @@
     {
      "q": "Une simulation de flexion permet de…",
      "r": [
-      "peindre la pièce",
-      "peser la pièce",
+      "fabriquer la pièce plus vite",
+      "mesurer la pièce déjà fabriquée",
       "prévoir si la pièce va plier"
      ],
      "bonne": 3,
@@ -1708,7 +1708,7 @@
      "r": [
       "pourquoi l'objet existe",
       "ce que l'objet doit respecter",
-      "qui a dessiné l'objet"
+      "à quoi sert l'objet en premier"
      ],
      "bonne": 2,
      "expli": "Le besoin dit pourquoi l'objet existe. La contrainte dit ce qu'il doit respecter : le prix, la place, la pluie.",
@@ -1751,8 +1751,8 @@
      "q": "Sur un plan, une porte se dessine avec…",
      "r": [
       "un arc de cercle",
-      "une croix",
-      "un rond plein"
+      "une croix noire",
+      "un trait épais"
      ],
      "bonne": 1,
      "expli": "L'arc montre de quel côté la porte s'ouvre et la place qu'elle prend.",
@@ -1761,8 +1761,8 @@
     {
      "q": "À quoi sert une maquette numérique ?",
      "r": [
-      "À payer les meubles",
-      "À décorer la salle",
+      "À savoir exactement combien cela coûtera",
+      "À remplacer le plan et les calculs",
       "À mesurer et modifier avant de construire"
      ],
      "bonne": 3,
@@ -1772,9 +1772,9 @@
     {
      "q": "Pour comparer la flexion de trois règles, on garde…",
      "r": [
-      "la même couleur",
+      "la même règle et la même flèche",
       "la même portée et la même masse",
-      "la même marque"
+      "la même flèche et la même couleur"
      ],
      "bonne": 2,
      "expli": "Si on change autre chose que le matériau, on ne sait plus ce qui a fait plier la règle.",
@@ -1838,8 +1838,8 @@
     {
      "q": "Un cahier des charges contient…",
      "r": [
-      "la liste des élèves",
-      "le prix de la salle",
+      "les étapes de fabrication",
+      "le programme du prototype",
       "des exigences à vérifier"
      ],
      "bonne": 3,
@@ -1893,8 +1893,8 @@
     {
      "q": "Une simulation de flexion permet de…",
      "r": [
-      "fabriquer la pièce",
-      "peser l'élève",
+      "fabriquer la pièce plus vite",
+      "mesurer la pièce finie",
       "prévoir la déformation"
      ],
      "bonne": 3,
@@ -1905,8 +1905,8 @@
      "q": "Un bon protocole de test précise…",
      "r": [
       "le geste, le nombre d'essais, la réussite",
-      "seulement le nom de l'équipe",
-      "la couleur du boîtier"
+      "le nom de l'équipe et la date de l'essai",
+      "la forme, la matière et le prix du boîtier"
      ],
      "bonne": 1,
      "expli": "Une autre personne doit pouvoir refaire le même test.",
@@ -1927,8 +1927,8 @@
      "q": "On valide un prototype quand…",
      "r": [
       "les exigences sont respectées",
-      "il est joli",
-      "il est terminé vite"
+      "il a fonctionné une fois",
+      "toute l'équipe le trouve réussi"
      ],
      "bonne": 1,
      "expli": "Valider, c'est mesurer puis comparer au cahier des charges.",
@@ -1970,8 +1970,8 @@
     {
      "q": "Dans le mBot, quel élément TRAITE l'information ?",
      "r": [
-      "Le moteur",
-      "Le capteur",
+      "Le moteur droit",
+      "Le capteur à ultrasons",
       "La carte mCore"
      ],
      "bonne": 3,
@@ -1993,8 +1993,8 @@
      "q": "À quoi sert la structure SI / ALORS / SINON ?",
      "r": [
       "À décider selon la mesure d'un capteur",
-      "À répéter une action",
-      "À enregistrer une valeur"
+      "À répéter une action un nombre de fois",
+      "À garder une valeur en mémoire"
      ],
      "bonne": 1,
      "expli": "SI / ALORS / SINON est ce qui rend le robot capable de réagir au lieu de seulement répéter.",
@@ -2003,9 +2003,9 @@
     {
      "q": "Le robot tourne de 80° au lieu de 90°. Que faut-il faire ?",
      "r": [
-      "Changer de robot",
+      "Augmenter la distance parcourue en ligne droite",
       "Allonger la durée du virage et mesurer encore",
-      "Effacer le programme"
+      "Effacer le programme et tout recommencer"
      ],
      "bonne": 2,
      "expli": "Un robot réel se règle par essais : on change un réglage, puis on mesure.",
@@ -2069,9 +2069,9 @@
     {
      "q": "Qu'est-ce qu'un algorithme ?",
      "r": [
-      "Un logiciel payant",
+      "Un logiciel qui apprend tout seul à programmer",
       "Une suite d'instructions exécutées dans l'ordre",
-      "Un langage de programmation"
+      "Un langage que l'ordinateur comprend"
      ],
      "bonne": 2,
      "expli": "Un algorithme se décrit avant tout programme : c'est la méthode, pas le logiciel.",
@@ -2081,7 +2081,7 @@
      "q": "À quoi sert une boucle dans un programme ?",
      "r": [
       "À répéter des instructions",
-      "À arrêter le programme",
+      "À choisir entre deux actions",
       "À créer une variable"
      ],
      "bonne": 1,
@@ -2103,8 +2103,8 @@
      "q": "Dans Scratch, qu'est-ce qui déclenche le programme ?",
      "r": [
       "Un événement, comme le clic sur le drapeau vert",
-      "L'ouverture du fichier",
-      "Le branchement du câble"
+      "L'ouverture du fichier dans le logiciel",
+      "Le lutin, dès qu'il apparaît sur la scène"
      ],
      "bonne": 1,
      "expli": "Un programme Scratch attend un événement pour démarrer. Sans lui, rien ne se passe.",
@@ -2136,7 +2136,7 @@
      "q": "Un ordinateur exécute…",
      "r": [
       "exactement ce qu'on lui demande",
-      "ce qu'il pense être juste",
+      "ce qu'il pense être le plus juste",
       "ce qui est le plus rapide"
      ],
      "bonne": 1,
@@ -2235,8 +2235,8 @@
      "q": "Deux IA répondent différemment à la même question. On…",
      "r": [
       "vérifie avec une source fiable",
-      "croit la plus longue",
-      "tire au sort"
+      "croit la réponse la plus longue",
+      "garde celle qu'on préfère"
      ],
      "bonne": 1,
      "expli": "Une IA peut se tromper avec beaucoup d'assurance.",
@@ -2246,8 +2246,8 @@
      "q": "Dans une demande à une IA, on évite de donner…",
      "r": [
       "son nom et son adresse",
-      "le format voulu",
-      "le sujet"
+      "le format de la réponse",
+      "le sujet du travail"
      ],
      "bonne": 1,
      "expli": "Ce qu'on écrit peut être conservé par le service.",
@@ -2256,7 +2256,7 @@
     {
      "q": "Une IA fonctionne sur des serveurs qui…",
      "r": [
-      "ne consomment rien",
+      "ne consomment pas d'énergie",
       "consomment de l'énergie",
       "produisent de l'eau"
      ],
@@ -2267,9 +2267,9 @@
     {
      "q": "Une voiture autonome reconnaît mal les piétons la nuit. Cause possible :",
      "r": [
-      "des roues trop petites",
+      "une batterie presque vide",
       "trop peu d'images de nuit",
-      "un volant trop grand"
+      "une voiture trop rapide"
      ],
      "bonne": 2,
      "expli": "Le modèle apprend ce qu'on lui montre : c'est un biais.",
@@ -2279,8 +2279,8 @@
      "q": "Une contrainte sociétale imposée à un objet peut être…",
      "r": [
       "des essais de sécurité obligatoires",
-      "une couleur préférée",
-      "un slogan publicitaire"
+      "une vitesse mesurée pendant un essai",
+      "une matière facile à découper"
      ],
      "bonne": 1,
      "expli": "La société fixe des règles pour protéger les personnes.",
@@ -2366,8 +2366,8 @@
     {
      "q": "À quoi sert le PROTOTYPE en carton ?",
      "r": [
-      "À remplacer la pièce finale",
-      "À décorer la salle",
+      "À économiser la pièce finale en bois",
+      "À présenter le projet aux parents",
       "À essayer l'idée avant la pièce finale"
      ],
      "bonne": 3,
@@ -2520,7 +2520,7 @@
     {
      "q": "Pour savoir si une modification améliore le pont, on change…",
      "r": [
-      "tout en même temps",
+      "tout en même temps, pour aller vite",
       "au moins deux choses",
       "une seule chose à la fois"
      ],

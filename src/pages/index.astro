@@ -4,17 +4,18 @@ import Citation from '../components/Citation.astro';
 import CetteSemaine from '../components/CetteSemaine.astro';
 import Objet from '../components/Objet.astro';
 import Photo from '../components/Photo.astro';
+import Etabli from '../components/Etabli.astro';
+import { activitesEtabli } from '../data/etabli';
 import { getActivites } from '../data/activites';
-import { NIVEAUX } from '../data/sequences';
+import { NIVEAUX, vueSequence } from '../data/sequences';
 
 const acts = await getActivites();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-// « Retrouve ta fiche » : classe, séquence, activité — les trois repères écrits en
-// haut de chaque fiche papier. La liste est courte et connue : elle part avec la page.
-const fiches = acts
-  .map(a => ({ n: a.data.niveau, s: a.data.seq.replace(/\D/g, '').replace(/^0/, ''), a: a.data.code.split('-A')[1], t: a.data.titre, u: `${base}/${a.data.annee}/${a.data.seq}/${a.id}` }))
-  .sort((x, y) => x.s.localeCompare(y.s) || x.a.localeCompare(y.a));
+// La même liste sert à l'établi et à « Retrouve ta fiche » (classe, séquence, activité :
+// les trois repères écrits en haut de chaque fiche papier).
+const listes = Object.fromEntries(await Promise.all(NIVEAUX.map(async n => [n.id, await activitesEtabli(n.id)])));
+const sequencesDe = id => [...new Set(acts.filter(a => a.data.niveau === id).map(a => a.data.seq))].sort().map(c => ({ code: c, vue: vueSequence(c, id) }));
 
 function resume(niveauId) {
   const items = acts.filter(a => a.data.niveau === niveauId);
@@ -42,30 +43,45 @@ const donneesLd = {
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
+  {/* La classe se lit avant l'affichage, sinon la page saute. Même règle que niveauConnu(). */}
+  <script is:inline slot="tete">try { var e = JSON.parse(localStorage.getItem('techno-nc:v1')) || {}, m = /([543]eme)$/.exec(e.classe || (e.dernier || {}).slug || ''); if (m) document.documentElement.dataset.classe = m[1]; } catch (x) {}</script>
+
+  {/* L'appareil connaît la classe : l'établi. Sinon, et sans JavaScript : les trois classes. */}
   <section class="hero">
-    <h1>Tu es en quelle classe ?</h1>
-    <p>Retrouve ta fiche, rattrape une séance, révise avec les quiz.</p>
-    <div class="accueil-niveaux">
-      {NIVEAUX.map(n => {
-        const r = resume(n.id);
-        return (
-          <a class="accueil-carte" href={`${base}/${n.id}`}>
-            <Photo nom={n.photo} presse />
-            <span class="accueil-carte-titre">{n.label}</span>
-            <span class="accueil-carte-resume">{r.nbActivites} activité{r.nbActivites > 1 ? 's' : ''}</span>
-          </a>
-        );
-      })}
+    <div class="etabli-tete">
+      <h1 tabindex="-1">
+        <span class="si-choix">Tu es en quelle classe ?</span>
+        <span class="si-etabli">Ton établi {NIVEAUX.map(n => <span data-pour={n.id}>de {n.label}</span>)}</span>
+      </h1>
+      <button type="button" class="btn si-etabli" data-changer>Changer de classe</button>
+    </div>
+    <div class="si-etabli"><Etabli liste={listes['5eme']} toutes={Object.values(listes).flat()} /></div>
+    <div class="si-choix">
+      <p>Retrouve ta fiche, rattrape une séance, révise avec les quiz.</p>
+      <div class="accueil-niveaux">
+        {NIVEAUX.map(n => {
+          const r = resume(n.id);
+          return (
+            <a class="accueil-carte" href={`${base}/${n.id}`}>
+              <Photo nom={n.photo} presse />
+              <span class="accueil-carte-titre">{n.label}</span>
+              <span class="accueil-carte-resume">{r.nbActivites} activité{r.nbActivites > 1 ? 's' : ''}</span>
+            </a>
+          );
+        })}
+      </div>
     </div>
   </section>
-
-  <!-- « Reprendre » : rempli par le navigateur si la mémoire locale contient
-       une dernière activité ouverte. Caché tant qu'il n'y a rien à reprendre —
-       un bouton vide au premier passage ne servirait qu'à occuper la place. -->
-  <p class="reprendre" data-reprendre hidden>
-    <span class="reprendre-label">Tu étais sur</span>
-    <a class="btn btn--fort" data-reprendre-lien href="#"><span data-reprendre-titre></span> →</a>
-  </p>
+  <nav class="seq-rang si-etabli" aria-labelledby="mes-sequences">
+    <h2 id="mes-sequences">Mes séquences</h2>
+    {NIVEAUX.map(n => (
+      <ul data-pour={n.id}>
+        {sequencesDe(n.id).map(x => (
+          <li><a href={`${base}/${n.id}#${x.code}`} data-couleur={x.vue.couleur}><b>{x.vue.numero}</b><span>{x.vue.nom}</span></a></li>
+        ))}
+      </ul>
+    ))}
+  </nav>
 
   <!-- Caché sans JavaScript : la page de la classe mène aux mêmes fiches. -->
   <form class="trouve" data-trouve hidden>
@@ -80,7 +96,6 @@ const donneesLd = {
       <button class="btn btn--fort" type="submit">Ouvrir</button>
       <output data-trouve-titre></output>
     </div>
-    <script type="application/json" data-trouve-fiches set:html={JSON.stringify(fiches)} />
   </form>
 
   <form class="cherche" role="search" action={base + '/chercher/'} method="get">
@@ -94,6 +109,7 @@ const donneesLd = {
   <!-- Ce qui se fait en classe cette semaine : le premier geste d'un élève
        absent. Calculé dans le navigateur depuis le calendrier. -->
   <CetteSemaine />
+  <script type="application/json" data-etabli-liste set:html={JSON.stringify(listes)} />
 
   <!-- Avant d'expliquer l'outil, dire à quoi sert la matière. Un élève qui
        arrive ici en septembre ne sait pas ce qu'est la Technologie — beaucoup
@@ -161,33 +177,28 @@ const donneesLd = {
 </Base>
 
 <script>
-  import { dernierePage } from '../scripts/memoire.js';
+  import { activitesVues, niveauConnu } from '../scripts/memoire.js';
+  import { choisir, poser } from '../scripts/etabli.js';
 
-  const d = dernierePage();
-  const bloc = document.querySelector('[data-reprendre]');
-
-  // Le titre peut manquer : une mémoire écrite par une version antérieure du
-  // site n'en contenait pas, et `JSON.stringify` supprime les valeurs
-  // `undefined` au lieu de les conserver. Le bouton affichait alors « undefined »
-  // — ou, si le titre était une chaîne vide, une pastille noire vide, sans
-  // aucun texte : un élève voyait un bouton sans savoir où il menait.
-  //
-  // Le lien, lui, reste utilisable dans les deux cas. On ne cache donc pas le
-  // bloc : on remplace le titre manquant par un libellé qui a du sens tout seul.
-  if (d && d.lien && bloc) {
-    const a = bloc.querySelector('[data-reprendre-lien]');
-    const t = bloc.querySelector('[data-reprendre-titre]');
-    const titre = (d.titre || '').trim();
-    a.href = d.lien;
-    t.textContent = titre || 'la dernière activité ouverte';
-    bloc.hidden = false;
+  // L'établi de la dernière classe ouverte sur cet appareil. `data-classe` est posé en tête de
+  // page, avant l'affichage ; il ne reste ici qu'à poser la bonne activité.
+  const r = document.documentElement;
+  const listes = JSON.parse(document.querySelector('[data-etabli-liste]').textContent);
+  const etabli = document.querySelector('[data-etabli]');
+  if (r.dataset.classe) {
+    poser(etabli, choisir(listes[r.dataset.classe], activitesVues(), JSON.parse(etabli.querySelector('[data-etabli-calendrier]').textContent)), etabli.dataset.racine);
   }
+  // Changer de classe ne supprime rien : les trois cartes reviennent, le choix se fait au clic.
+  document.querySelector('[data-changer]').addEventListener('click', () => {
+    delete r.dataset.classe;
+    document.querySelector('.hero h1').focus(); scrollTo(0, 0);
+  });
 
   // Les trois listes se répondent : changer de classe ou de séquence ne laisse
   // au choix que des fiches qui existent. Le titre s'affiche avant d'ouvrir.
   const f = document.querySelector('[data-trouve]');
   if (f) {
-    const L = JSON.parse(f.querySelector('[data-trouve-fiches]').textContent);
+    const L = Object.entries(listes).flatMap(([n, l]) => l.map(x => ({ ...x, n })));
     const [n, s, a] = ['n', 's', 'a'].map(k => f.querySelector(`[data-t="${k}"]`));
     const titre = f.querySelector('[data-trouve-titre]');
     const remplir = (sel, valeurs, texte) => {
@@ -201,6 +212,7 @@ const donneesLd = {
       remplir(a, L.filter(x => x.n === n.value && x.s === s.value).map(x => x.a), v => String(Number(v)));
       titre.textContent = choix().t;
     };
+    n.value = niveauConnu() ?? n.value;
     f.addEventListener('change', maj);
     f.addEventListener('submit', e => { e.preventDefault(); location.href = choix().u; });
     maj();
