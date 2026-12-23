@@ -2,11 +2,13 @@
 // Le joueur de quiz, partagé par les quiz de séquence et le défi mélangé.
 //   questions : [{ q, r, bonne, expli, renvoi, s }] ; s = numéro de séquence (défi)
 //   tirage    : nombre de questions tirées au sort (0 = toutes, dans un ordre tiré au sort)
-const { id, questions, tirage = 0 } = Astro.props;
+//   court     : les trois questions d'une page d'activité, sans record ni lien vers les quiz
+const { id, questions, tirage = 0, court = false } = Astro.props;
+const T = court ? 'h3' : 'h2';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
 ---
-<div class="quiz" data-quiz data-quiz-id={id} data-tirage={tirage || undefined} hidden={tirage > 0}>
+<div class="quiz" data-quiz data-quiz-id={id} data-tirage={tirage || undefined} data-court={court || undefined} hidden={tirage > 0}>
   <script type="application/json" data-questions set:html={JSON.stringify(questions)} />
 
   <div class="quiz-barre">
@@ -23,7 +25,7 @@ const u = p => base + p;
   </section>
 
   <section class="quiz-fin" data-fin hidden>
-    <h2>Terminé</h2>
+    <T class="quiz-fin-titre">Terminé</T>
     <p class="quiz-score" data-score></p>
     <p class="quiz-conseil" data-conseil></p>
 
@@ -32,14 +34,14 @@ const u = p => base + p;
         Ici, chaque question ratée revient avec sa bonne réponse, son
         explication, et le lien vers l'activité qui la traite. */}
     <div class="quiz-revoir" data-revoir hidden>
-      <h3>À revoir</h3>
+      <p class="quiz-revoir-titre">À revoir</p>
       <ol data-manquees></ol>
     </div>
 
     <div class="docs">
       <button class="btn btn--fort" type="button" data-rejouer>{tirage ? 'Un autre défi' : 'Recommencer'}</button>
       <slot />
-      <a class="btn" href={u('/reviser')}>Les autres quiz</a>
+      {!court && <a class="btn" href={u('/reviser')}>Les autres quiz</a>}
     </div>
   </section>
 </div>
@@ -53,6 +55,7 @@ const u = p => base + p;
     const brutes = JSON.parse(racine.querySelector('[data-questions]').textContent).map(q => ({ ...q, cle: empreinte(q.q) }));
     // Un défi tire quelques questions dans les séquences cochées ; un quiz les pose toutes.
     const tirage = Number(racine.dataset.tirage) || 0;
+    const court = 'court' in racine.dataset;
     let sequences = null;
     const elQuestion = racine.querySelector('[data-question]');
     const elReponses = racine.querySelector('[data-reponses]');
@@ -146,7 +149,9 @@ const u = p => base + p;
       elScore.textContent = justes <= 1
         ? `${justes} bonne réponse sur ${liste.length}.`
         : `${justes} bonnes réponses sur ${liste.length}.`;
-      elConseil.textContent = justes === liste.length
+      elConseil.textContent = court
+        ? (justes === liste.length ? 'Tu as compris l\'essentiel. Vérifie dans quelques jours avec le défi mélangé.' : 'Relis ta fiche. Ces questions reviendront dans le défi mélangé.')
+        : justes === liste.length
         ? (tirage ? 'Rien à revoir. Reviens dans quelques jours pour vérifier que tu as retenu.' : 'Rien à revoir. Essaie un autre quiz.')
         : justes >= liste.length * 0.7
           ? (tirage ? 'Bien. Les questions ratées reviendront dans ton prochain défi.' : 'Bien. Relis les questions ci-dessous, puis recommence.')

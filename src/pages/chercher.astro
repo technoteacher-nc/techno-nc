@@ -1,0 +1,103 @@
+---
+// CHERCHER UN MOT. « Batterie » mène à l'activité, au mot du lexique, à l'animation. La
+// liste est courte (quelques centaines de lignes) : elle part avec la page et la recherche
+// se fait dans le navigateur. Rien de ce que l'élève tape ne quitte l'appareil.
+import Base from '../layouts/Base.astro';
+import { getActivites } from '../data/activites';
+import { NIVEAUX, vueSequence } from '../data/sequences';
+import { lexique, ancresLexique, simulateurs, motsDe, niveauxDe, syntheses, synthesesSequence } from '../data/ressources';
+import methodes from '../data/methodes-2027.json';
+import tutos from '../data/tutos.json';
+import quiz from '../data/quiz.json';
+import projets from '../data/projets.json';
+import { DEFI_PROJET } from '../data/sequences';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const u = p => base + p;
+const label = n => NIVEAUX.find(x => x.id === n)?.label ?? '';
+const acts = (await getActivites()).sort((a, b) => b.data.niveau.localeCompare(a.data.niveau) || a.id.localeCompare(b.id));
+const ancres = ancresLexique();
+const m = niveauSeq => niveauSeq.match(/^(seq\d+)-(\w+)$/);
+
+// g : groupe, t : titre, d : phrase affichée, p : repère, k : mots-clés non affichés
+const LISTE = [
+  ...acts.map(a => {
+    const masques = new Set(a.data.masquerMots ?? []);
+    return { g: 'Activités', t: a.data.titre, d: a.data.question, u: u(`/${a.data.annee}/${a.data.seq}/${a.id}`),
+      p: `${a.data.niveauLabel} · Séquence ${vueSequence(a.data.seq, a.data.niveau).numero} · Activité ${Number(a.data.code.split('-A')[1])}`,
+      k: [a.data.code, vueSequence(a.data.seq, a.data.niveau).nom, ...(a.data.situation ?? []), ...motsDe(a.id).filter(x => !masques.has(x.mot)).map(x => x.mot)].join(' ') };
+  }),
+  ...projets.projets.map(p => ({ g: 'Activités', t: p.titre, d: DEFI_PROJET[p.slug] ?? '', u: u(`/projets/${p.slug}`), p: `${label(p.niveau)} · Projet` })),
+  ...lexique.flatMap((s, i) => s.termes.map(([mot, def], j) => ({ g: 'Mots du lexique', t: mot, d: def, u: u('/ressources/lexique') + '#' + ancres[i][j], p: s.titre }))),
+  ...simulateurs.flatMap(g => g.items).map(s => ({ g: 'Animations et logiciels', t: s.nom, d: s.desc, u: s.url, p: [...niveauxDe(s).map(label), s.source === 'Notre animation' ? '' : s.source].filter(Boolean).join(' · ') })),
+  ...tutos.tutos.map(t => ({ g: 'Animations et logiciels', t: t.titre, d: t.resume, u: u(`/ressources/tutos/${t.slug}`), p: `Tuto ${t.logiciel}` })),
+  ...Object.entries(methodes).map(([cle, x]) => ({ g: 'Pour réviser', t: `Méthode : ${x.titre.replace(/^./, c => c.toLowerCase())}`, d: `À utiliser quand ${x.quand}`, u: u(x.pdf), p: `${label(m(cle)?.[2])} · PDF` })),
+  ...quiz.quiz.map(q => ({ g: 'Pour réviser', t: `Quiz : ${q.seq === 'projets' ? q.titre.replace(/, \dème$/, '') : vueSequence(q.seq, q.niveau).nom}`, d: q.sous, u: u(`/reviser/${q.id}`), p: q.niveauLabel })),
+  ...syntheses.map(s => ({ g: 'Pour réviser', t: s.titre, d: s.description, u: u(s.pdf), p: 'Fiche à lire · PDF' })),
+  ...synthesesSequence.map(s => ({ g: 'Pour réviser', t: `Synthèse : ${s.titre}`, d: 'À compléter à la fin.', u: u(s.pdf), p: `${s.niveauLabel} · ${s.detail} · PDF` })),
+];
+---
+<Base titre="Chercher sur le site" robots="noindex,follow"
+  description="Chercher un mot dans les activités, le lexique, les animations et les quiz de Technologie.">
+  <section class="hero">
+    <h1>Chercher</h1>
+  </section>
+  <form class="cherche" role="search" data-cherche action={u('/chercher/')} method="get">
+    <label for="q">Un mot, un objet, un titre</label>
+    <div>
+      <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+      <button class="btn btn--fort" type="submit">Chercher</button>
+    </div>
+  </form>
+  <p class="cherche-bilan" data-bilan role="status">Par exemple : <a href="?q=batterie">batterie</a>, <a href="?q=capteur">capteur</a>, <a href="?q=mot+de+passe">mot de passe</a>, <a href="?q=mBot">mBot</a>.</p>
+  <div data-resultats></div>
+  <noscript><p>La recherche a besoin de JavaScript. Le <a href={u('/ressources/lexique')}>lexique</a> et les pages de chaque classe restent accessibles.</p></noscript>
+  <script type="application/json" data-liste set:html={JSON.stringify(LISTE)} />
+</Base>
+
+<script>
+  import { chercher } from '../scripts/recherche.js';
+
+  const L = JSON.parse(document.querySelector('[data-liste]').textContent);
+  const f = document.querySelector('[data-cherche]'), champ = f.querySelector('input');
+  const bilan = document.querySelector('[data-bilan]'), zone = document.querySelector('[data-resultats]');
+  const conseil = bilan.innerHTML;
+  const PAR_GROUPE = 6;
+  const el = (nom, classe, texte) => { const e = document.createElement(nom); if (classe) e.className = classe; if (texte) e.textContent = texte; return e; };
+
+  function maj() {
+    const q = champ.value.trim();
+    history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname);
+    zone.replaceChildren();
+    const r = chercher(L, q);
+    if (!r) { bilan.innerHTML = conseil; return; }
+    bilan.textContent = r.length ? `${r.length} résultat${r.length > 1 ? 's' : ''}` : 'Rien trouvé. Vérifie l’orthographe, ou essaie un mot plus court.';
+    // Toujours le même ordre : l'activité d'abord, c'est ce qu'on vient chercher.
+    for (const g of [...new Set(L.map(x => x.g))].filter(g => r.some(x => x.g === g))) {
+      const items = r.filter(x => x.g === g), bloc = el('section', 'cherche-groupe');
+      const ul = el('ul');
+      items.forEach((x, k) => {
+        const li = el('li'), a = el('a');
+        a.href = x.u;
+        a.append(el('span', 'cherche-titre', x.t), el('span', 'cherche-repere', x.p));
+        li.append(a, el('p', '', x.d));
+        li.hidden = k >= PAR_GROUPE;
+        ul.append(li);
+      });
+      bloc.append(el('h2', '', g), ul);
+      if (items.length > PAR_GROUPE) {
+        const b = el('button', 'btn', `Voir les ${items.length - PAR_GROUPE} autres`);
+        b.type = 'button';
+        b.addEventListener('click', () => { const suite = [...ul.querySelectorAll('[hidden]')]; suite.forEach(li => { li.hidden = false; }); b.remove(); suite[0].querySelector('a').focus(); });
+        bloc.append(b);
+      }
+      zone.append(bloc);
+    }
+  }
+
+  let attente;
+  champ.addEventListener('input', () => { clearTimeout(attente); attente = setTimeout(maj, 150); });
+  f.addEventListener('submit', e => { e.preventDefault(); clearTimeout(attente); maj(); });
+  champ.value = new URLSearchParams(location.search).get('q') ?? '';
+  if (champ.value) maj(); else if (matchMedia('(hover: hover)').matches) champ.focus();
+</script>

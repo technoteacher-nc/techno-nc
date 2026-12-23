@@ -39,7 +39,7 @@ const liste = [...new Set(mots.map(m => m.s))].sort().map(s => {
 <Base titre={`Les mots à retenir, ${label}`}
   description={`${mots.length} mots de Technologie à retrouver à partir de leur définition, en ${label}. Huit cartes par série.`}>
   <nav class="fil" aria-label="Fil d'Ariane">
-    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / {label}
+    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / <a href={u(`/reviser?classe=${niveau}`)}>{label}</a> / Les mots à retenir
   </nav>
 
   <div class="activite">

@@ -3,10 +3,12 @@ import Base from '../../../layouts/Base.astro';
 import Citation from '../../../components/Citation.astro';
 import Photo from '../../../components/Photo.astro';
 import Projeter from '../../../components/Projeter.astro';
+import JoueurQuiz from '../../../components/JoueurQuiz.astro';
 import { vueSequence, objetActivite, photoActivite, deuxTemps } from '../../../data/sequences';
 import { getActivites, estRefaite } from '../../../data/activites';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
 import tutos from '../../../data/tutos.json';
+import { troisQuestions } from '../../../data/renvois';
 import { notionsDe } from '../../../data/consolidation';
 import demarche from '../../../data/demarche.json';
 import { THEMES, themeDe } from '../../../data/themes';
@@ -158,6 +160,10 @@ const mots = motsDe(act.id).filter(m => !motsMasques.has(m.mot));
 // dans /ressources au moment où il en a besoin — c'est-à-dire trop tard.
 const synthese = syntheseDe(act.id);
 const notions = notionsDe(act.id);
+
+// « Vérifie que tu as compris » : deux questions sur l'activité, une sur une activité plus
+// ancienne. Repliées : l'élève les ouvre quand sa fiche est finie.
+const verif = await troisQuestions(act.id, d.niveau, enr?.masquerMots ?? []);
 
 // La page « Méthode » de la séquence : un geste montré sur un exemple, puis refait.
 const methode = (methodes as Record<string, any>)[`${d.seq}-${d.niveau}`] ?? null;
@@ -366,6 +372,20 @@ const donneesLd = [
       </p>
     )}
   </section>
+
+  {verif.questions.length > 0 && (
+    <section class="verif" aria-labelledby="t-verif">
+      <h2 class="etiquette" id="t-verif">Vérifie que tu as compris</h2>
+      <details>
+        <summary>J'ai fini ma fiche, je me teste</summary>
+        <JoueurQuiz questions={verif.questions} court>
+          {verif.quiz && <a class="btn" href={u(`/reviser/${verif.quiz}`)}>Le quiz de la séquence</a>}
+          <a class="btn" href={u(`/reviser/defi/${d.niveau}`)}>Le défi mélangé</a>
+        </JoueurQuiz>
+      </details>
+      <p class="verif-note">{verif.questions.length} question{verif.questions.length > 1 && 's'}, correction immédiate, aucune note. {verif.note}</p>
+    </section>
+  )}
 
   {/* « Apprendre à faire » : la méthode de la séquence. */}
   {methode && (

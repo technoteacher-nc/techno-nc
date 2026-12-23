@@ -1302,7 +1302,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
   border: 2px solid var(--th-moyen); border-radius: 6px;
   padding: 1.6rem; background: var(--th-pale); text-align: center;
 }
-.quiz-fin h2 { font-family: var(--display); margin: 0 0 .5rem; font-size: 1.3rem; }
+.quiz-fin-titre { font-family: var(--display); margin: 0 0 .5rem; font-size: 1.3rem; }
 .quiz-score { margin: 0 0 .3rem; font-size: 1.9rem; color: var(--th); font-weight: 700; font-family: var(--display); }
 .quiz-conseil { margin: 0 0 1.2rem; color: var(--mine); max-width: var(--mesure); margin-inline: auto; }
 .quiz-fin .docs { justify-content: center; }
@@ -1468,7 +1468,7 @@ details.meta summary:focus-visible { outline: 2px solid var(--bleu); outline-off
 
 /* ---------- « à revoir » : les questions ratées, à la fin ---------- */
 .quiz-revoir { margin: 1.75rem 0 0; }
-.quiz-revoir h3 {
+.quiz-revoir-titre {
   font-family: var(--display); font-weight: 700; font-size: 1.05rem;
   margin: 0 0 .8rem;
 }
@@ -1830,7 +1830,7 @@ main h2, main h3 { font-family: var(--display); font-weight: 700; }
 .fil + .hero { padding-top: 1rem; }
 .situation-reperes li::before { background: var(--th); }
 .quiz-fin .quiz-revoir { text-align: left; }
-.quiz-revoir h3 { text-align: center; }
+p.quiz-revoir-titre { max-width: none; text-align: center; }
 /* Sans ce pixel, un filet blanc apparaît sous l'en-tête quand sa hauteur n'est pas entière. */
 main > .hero:first-child, .fil:has(+ .hero) { margin-top: -1px; }
 .hero .btn--fort { background: var(--soleil); border-color: var(--soleil); color: var(--encre); }
@@ -2026,9 +2026,97 @@ html:has(.projo[open]) { overflow: hidden; }
 .simu-tri input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .simu-tri label:has(:checked) { background: var(--encre); color: #fff; }
 .simu-tri label:has(:focus-visible) { outline: 3px solid var(--soleil, #FFC83D); outline-offset: 2px; }
-main:has(.simu-tri [value="5eme"]:checked) .simu-liste li:not([data-niveaux~="5eme"]),
+main:has(.simu-tri [value="5eme"]:checked) [data-niveaux]:not([data-niveaux~="5eme"]),
 main:has(.simu-tri [value="5eme"]:checked) .simu-groupe:not(:has([data-niveaux~="5eme"])) { display: none; }
-main:has(.simu-tri [value="4eme"]:checked) .simu-liste li:not([data-niveaux~="4eme"]),
+main:has(.simu-tri [value="4eme"]:checked) [data-niveaux]:not([data-niveaux~="4eme"]),
 main:has(.simu-tri [value="4eme"]:checked) .simu-groupe:not(:has([data-niveaux~="4eme"])) { display: none; }
-main:has(.simu-tri [value="3eme"]:checked) .simu-liste li:not([data-niveaux~="3eme"]),
+main:has(.simu-tri [value="3eme"]:checked) [data-niveaux]:not([data-niveaux~="3eme"]),
 main:has(.simu-tri [value="3eme"]:checked) .simu-groupe:not(:has([data-niveaux~="3eme"])) { display: none; }
+
+/* ---------- « Vérifie que tu as compris » : trois questions en bas de l'activité ---------- */
+.verif { margin: 2.2rem 0 0; }
+.verif summary {
+  display: flex; align-items: center; gap: .8rem; min-height: 3.2rem; padding: .7rem 1.2rem;
+  border-radius: 6px; background: var(--th); color: #fff; cursor: pointer; list-style: none;
+  font-family: var(--display); font-weight: 700; font-size: 1.12rem; line-height: 1.25;
+}
+.verif summary::-webkit-details-marker { display: none; }
+.verif summary::after { content: ''; flex: none; margin-left: auto; width: .6rem; height: .6rem; border: solid currentColor; border-width: 0 3px 3px 0; transform: translateY(-.15rem) rotate(45deg); }
+.verif details[open] summary::after { transform: translateY(.15rem) rotate(-135deg); }
+.verif summary:hover { filter: brightness(.92); }
+.verif summary:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.verif .quiz { margin-top: 1.1rem; }
+.verif-note { margin: .6rem 0 0; color: var(--mine); font-size: .95rem; }
+@media (min-width: 52rem) { .verif { max-width: calc(100% - 17.5rem - 2.75rem); } }
+
+/* ---------- chercher ---------- */
+.tete-cherche { order: 3; display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .3rem .6rem; color: #fff; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 1rem; }
+.tete-cherche svg { width: 1.25rem; height: 1.25rem; }
+.tete-cherche:hover { background: rgba(255, 255, 255, .16); }
+.tete-cherche:focus-visible { outline: 3px solid var(--soleil); outline-offset: -3px; }
+.tete-cherche[aria-current] { color: var(--soleil); box-shadow: inset 0 -4px var(--soleil); }
+@media (min-width: 46.01rem) { .site-head nav { margin-left: auto; } }
+@media (max-width: 46rem) {
+  .site-head .wrap { gap: 0 .5rem; align-items: center; }
+  .marque { min-width: 0; }
+  .tete-cherche { order: 0; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0; }
+  .tete-cherche span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tete-cherche svg { width: 1.5rem; height: 1.5rem; }
+  .tete-cherche[aria-current] { box-shadow: none; }
+}
+.cherche { margin: 1.6rem 0 0; }
+.cherche label { display: block; font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.cherche > div { display: flex; gap: .6rem; margin-top: .5rem; max-width: 34rem; }
+.cherche input { flex: 1; min-width: 0; min-height: 3rem; padding: 0 .9rem; border: 2px solid var(--mine); border-radius: 4px; background: #fff; color: var(--encre); font: inherit; font-size: 1.1rem; }
+.cherche input:focus-visible { outline: 3px solid var(--bleu); outline-offset: 1px; border-color: var(--bleu); }
+.cherche .btn { min-height: 3rem; cursor: pointer; }
+.cherche-bilan { margin: 1rem 0 0; color: var(--mine); }
+.cherche-bilan a { color: var(--bleu); }
+.cherche-groupe { margin: 1.8rem 0 0; }
+.cherche-groupe h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.35rem; }
+.cherche-groupe ul { list-style: none; margin: .4rem 0 .9rem; padding: 0; }
+.cherche-groupe li { padding: .8rem 0; border-top: 1px solid var(--trait); }
+.cherche-groupe li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; color: var(--bleu); }
+.cherche-titre { font-family: var(--display); font-weight: 700; font-size: 1.12rem; }
+.cherche-repere { color: var(--mine); font-size: .92rem; }
+.cherche-groupe li p { margin: .15rem 0 0; max-width: var(--mesure); line-height: 1.45; }
+.cherche-groupe .btn { cursor: pointer; }
+@media print { .verif, .cherche { display: none; } }
+
+/* ---------- page de classe : une séquence à la fois ---------- */
+.niveau-bloc[hidden] { display: none; }
+.seq-sommaire { scroll-margin-top: 5rem; }
+.seq-sommaire a[aria-current] { box-shadow: inset 0 -7px var(--soleil); }
+.seq-toutes { margin: 1rem 0 0; }
+.seq-toutes .btn { cursor: pointer; }
+.seq-toutes[hidden], .seq-haut[hidden] { display: none; }
+.seq-haut { margin: 1.8rem 0 0; }
+.seq-haut a, .seq-revoir-liens a { color: var(--bleu); }
+.seq-revoir-liens { margin: 1rem 0 0; }
+@media (max-width: 36rem) {
+  .seq-sommaire { gap: .6rem; }
+  .seq-sommaire .objet { width: 3.9rem; }
+  .niveau-bloc { margin-top: 1.8rem; }
+}
+@media print { .niveau-bloc[hidden] { display: block; } .seq-toutes, .seq-haut { display: none; } }
+
+/* ---------- le plan du site, en pied de page ---------- */
+.plan { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem 2rem; margin: 0 0 1.6rem; padding: 0 0 1.5rem; border-bottom: 1px solid rgba(255, 255, 255, .28); }
+.plan h2 { grid-column: 1 / -1; margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: #fff; }
+.plan h3 { margin: 0 0 .3rem; font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--soleil); }
+.plan ul { list-style: none; margin: 0; padding: 0; }
+.plan li a { display: inline-flex; align-items: center; min-height: 2.1rem; }
+@media (max-width: 46rem) { .plan { grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; } .plan li a { min-height: 2.5rem; } }
+.mde-plan { list-style: none; margin: .9rem 0 0; padding: 0; }
+.mde-plan li { display: grid; grid-template-columns: 9rem 1fr; gap: .2rem 1rem; padding: .65rem 0; border-top: 1px solid var(--trait); line-height: 1.5; max-width: 46rem; }
+@media (max-width: 36rem) { .mde-plan li { grid-template-columns: 1fr; } }
+@media (max-width: 36rem) {
+  .simu-tri legend { width: 100%; margin: 0 0 .5rem; }
+  .simu-tri label { padding: .3rem .8rem; }
+}
+
+/* Un lien sans style propre prend le bleu du site, pas celui du navigateur. */
+:where(main a) { color: var(--bleu); }
+.niveau-bloc .seq-avance-texte { color: var(--th); }
+.cherche-groupe li a { text-decoration: none; }
+.cherche-titre { text-decoration: underline; }

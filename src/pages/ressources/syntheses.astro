@@ -2,6 +2,7 @@
 // Fiches de synthèse — la ressource de révision n°1 avant une évaluation.
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
+import ChoixClasse from '../../components/ChoixClasse.astro';
 import Objet from '../../components/Objet.astro';
 import { vueSequence } from '../../data/sequences';
 import { syntheses, synthesesSequence } from '../../data/ressources';
@@ -20,13 +21,12 @@ function poids(rel) {
   } catch { return null; }
 }
 
-// Les synthèses de séquence, regroupées par niveau puis projets. L'ordre vient
+// Les synthèses de séquence, regroupées par niveau, projet compris. L'ordre vient
 // du fichier produit par le générateur : il suit la progression de l'année.
 const GROUPES = [
-  { code: '5eme', titre: '5ème', filtre: s => s.niveau === '5eme' && !s.projet },
-  { code: '4eme', titre: '4ème', filtre: s => s.niveau === '4eme' && !s.projet },
-  { code: '3eme', titre: '3ème', filtre: s => s.niveau === '3eme' && !s.projet },
-  { code: 'projets', titre: 'Projets de fabrication', filtre: s => s.projet },
+  { code: '5eme', titre: '5ème', filtre: s => s.niveau === '5eme' },
+  { code: '4eme', titre: '4ème', filtre: s => s.niveau === '4eme' },
+  { code: '3eme', titre: '3ème', filtre: s => s.niveau === '3eme' },
 ].map(g => ({ ...g, items: synthesesSequence.filter(g.filtre) }));
 
 const urlPage = new URL(u('/ressources/syntheses/'), Astro.site).href;
@@ -61,8 +61,9 @@ const donneesLd = {
       Un mot t'échappe ? Il est dans le <a href={u('/ressources/lexique')}>lexique</a>.
     </p>
 
+    <ChoixClasse />
     {GROUPES.map(g => (
-      <div class="synth-groupe">
+      <div class="synth-groupe" data-niveaux={g.code}>
         <h2 class="niveau-titre" id={g.code}>{g.titre}<span>{g.items.length} fiches</span></h2>
         <ul class="synth-liste">
           {g.items.map(s => {

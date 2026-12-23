@@ -39,7 +39,7 @@ const questions = await questionsAvecRenvoi(quiz);
   description={`${quiz.questions.length} questions pour réviser : ${quiz.sous}`}>
 
   <nav class="fil" aria-label="Fil d'Ariane">
-    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / {quiz.niveauLabel}
+    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / <a href={u(`/reviser?classe=${quiz.niveau}`)}>{quiz.niveauLabel}</a> / {vue.numero ? `Quiz de la séquence ${vue.numero}` : 'Quiz du projet'}
   </nav>
 
   <div class="activite" data-couleur={vue.couleur}>

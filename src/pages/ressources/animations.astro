@@ -6,6 +6,7 @@
 // pour l'élève qui cherche par notion plutôt que par activité.
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
+import ChoixClasse from '../../components/ChoixClasse.astro';
 import { simulateurs, nbSimulateurs, niveauxDe } from '../../data/ressources';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -43,12 +44,7 @@ const donneesLd = {
     </p>
   </section>
 
-  <fieldset class="simu-tri">
-    <legend>Je suis en</legend>
-    {[['tous', 'Tous les niveaux'], ['5eme', '5ème'], ['4eme', '4ème'], ['3eme', '3ème']].map(([v, t], i) => (
-      <label><input type="radio" name="niveau" value={v} checked={i === 0} />{t}</label>
-    ))}
-  </fieldset>
+  <ChoixClasse />
 
   {simulateurs.map(groupe => (
     <section class="simu-groupe">

@@ -13,7 +13,7 @@
 
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
-import { lexique, lexiquePdf, lexiqueDocx, nbTermes } from '../../data/ressources';
+import { ancresLexique, lexique, lexiquePdf, lexiqueDocx, nbTermes } from '../../data/ressources';
 import { consolidation, nbNotions, conversions } from '../../data/consolidation';
 import { dimensionsPng } from '../../data/dimensions';
 import { statSync } from 'node:fs';
@@ -27,12 +27,12 @@ const u = p => base + p;
 // s'éclairent l'un l'autre), l'ORDRE ALPHABÉTIQUE pour retrouver un mot dont
 // on ne sait plus à quel thème il appartient — ce qui est le cas le plus
 // fréquent quand on relit sa fiche.
-const idDe = (mot) => 'mot-' + String(mot)
-  .toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Un même mot peut avoir deux sens (« protocole » : en réseau, puis pour un essai). Le
+// second prend un numéro, sinon son lien mène à la première définition.
+const ancres = ancresLexique();
 
 const tousLesMots = lexique
-  .flatMap(sec => sec.termes.map(([mot]) => ({ mot, theme: sec.titre })))
+  .flatMap((sec, i) => sec.termes.map(([mot], j) => ({ mot, theme: sec.titre, ancre: ancres[i][j] })))
   .sort((x, y) => x.mot.localeCompare(y.mot, 'fr'));
 
 const parLettre = tousLesMots.reduce((acc, m) => {
@@ -114,7 +114,7 @@ const donneesLd = {
           <span class="lex-alpha-lettre" aria-hidden="true">{l}</span>
           <ul>
             {parLettre[l].map(m => (
-              <li><a href={'#' + idDe(m.mot)}>{m.mot}</a></li>
+              <li><a href={'#' + m.ancre}>{m.mot}</a></li>
             ))}
           </ul>
         </div>
@@ -130,7 +130,7 @@ const donneesLd = {
           <span class="lex-theme-meta">{s.repere} · {s.termes.length} mots</span>
         </summary>
         <dl class="lexique">
-          {s.termes.map(([mot, def]) => (<><dt id={idDe(mot)}>{mot}</dt><dd>{def}</dd></>))}
+          {s.termes.map(([mot, def], j) => (<><dt id={ancres[i][j]}>{mot}</dt><dd>{def}</dd></>))}
         </dl>
       </details>
     ))}

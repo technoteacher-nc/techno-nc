@@ -1,0 +1,20 @@
+---
+// « Je suis en… » : une page qui concerne les trois classes n'en montre qu'une. Le tri se
+// fait en CSS sur `data-niveaux`, donc aussi sans JavaScript. La classe est choisie d'avance
+// par l'adresse (?classe=5eme), sinon d'après la dernière activité ouverte sur l'appareil.
+const { tous = 'Tout voir' } = Astro.props;
+---
+<fieldset class="simu-tri" data-choix-classe>
+  <legend>Je suis en</legend>
+  {[['5eme', '5ème'], ['4eme', '4ème'], ['3eme', '3ème'], ['tous', tous]].map(([v, t]) => (
+    <label><input type="radio" name="niveau" value={v} checked={v === 'tous'} />{t}</label>
+  ))}
+</fieldset>
+
+<script>
+  import { niveauConnu } from '../scripts/memoire.js';
+  const c = document.querySelector('[data-choix-classe]');
+  const n = new URLSearchParams(location.search).get('classe') || niveauConnu();
+  const r = c && n && c.querySelector(`[value="${CSS.escape(n)}"]`);
+  if (r) r.checked = true;
+</script>

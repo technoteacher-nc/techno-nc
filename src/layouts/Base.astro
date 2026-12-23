@@ -59,11 +59,15 @@ const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'pag
         <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="5" fill="#FFC83D"/><path d="M5 7h30v10H25v17H15V17H5z" fill="#16324A"/><path d="M12.5 7v4M20 7v5.5M27.5 7v4" stroke="#FFC83D" stroke-width="2.4"/></svg>
         Académie Technologique
       </a>
+      <a class="tete-cherche" href={base + '/chercher'} aria-current={path.includes('/chercher') ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6" /><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" /></svg>
+        <span>Chercher</span>
+      </a>
       <nav aria-label="Navigation principale">
         <a href={base + '/5eme'} aria-current={courant('5eme')}>5ème</a>
         <a href={base + '/4eme'} aria-current={courant('4eme')}>4ème</a>
         <a href={base + '/3eme'} aria-current={courant('3eme')}>3ème</a>
-        <a href={base + '/projets'} aria-current={path.includes('/projets') ? 'page' : undefined}>Projets</a>
+        <a href={base + '/projets'} aria-current={path.startsWith(base + '/projets') ? 'page' : undefined}>Projets</a>
         <a href={base + '/ressources'} aria-current={path.includes('/ressources') ? 'page' : undefined}>Ressources</a>
         <a href={base + '/reviser'} aria-current={path.includes('/reviser') ? 'page' : undefined}>Réviser</a>
       </nav>
@@ -76,15 +80,23 @@ const courant = (n: string) => path.replace(/\/$/, '') === `${base}/${n}` ? 'pag
 
   <footer class="site-pied">
     <div class="wrap">
+      {/* Le plan du site : tout ce qui existe, rangé par ce que l'élève veut faire. */}
+      <nav class="plan" aria-labelledby="plan-titre">
+        <h2 id="plan-titre">Tout le site</h2>
+        {[
+          ['Mes activités', [['/5eme', '5ème'], ['/4eme', '4ème'], ['/3eme', '3ème'], ['/projets', 'Projets de fabrication']]],
+          ["M'entraîner", [['/reviser', 'Quiz, défi et mots'], ['/ressources/syntheses', 'Fiches de synthèse']]],
+          ["Trouver de l'aide", [['/chercher', 'Chercher un mot'], ['/ressources/lexique', 'Lexique'], ['/ressources/animations', 'Animations et logiciels'], ['/ressources/tutos', 'Tutos logiciels']]],
+          ['À propos du site', [['/mode-demploi', "Mode d'emploi"], ['/demarche', 'Comment on travaille'], ['/mentions-legales', 'Mentions légales']]],
+        ].map(([titre, liens]) => (
+          <div>
+            <h3>{titre}</h3>
+            <ul>{(liens as string[][]).map(([h, t]) => <li><a href={base + h}>{t}</a></li>)}</ul>
+          </div>
+        ))}
+      </nav>
       <p>© {annee} Collège d'Auteuil, Nouvelle-Calédonie · Programme 2024 (BO n°9)</p>
       <p>Ressources sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr" rel="license">CC BY-NC-SA 4.0</a>, réutilisables en citant la source.</p>
-      <p class="pied-liens">
-        <a href={base + '/mode-demploi'}>Mode d'emploi du site</a>
-        <a href={base + '/demarche'}>Comment on travaille</a>
-        <a href={base + '/ressources/lexique'}>Lexique</a>
-        <a href={base + '/reviser'}>Quiz de révision</a>
-        <a href={base + '/mentions-legales'}>Mentions légales</a>
-      </p>
       {/* La promesse est maintenue et précisée : depuis que le site retient les
           activités ouvertes et les scores de quiz, il faut dire OÙ cela reste.
           « Sur ton appareil » est vérifiable — le site est statique, il n'a pas

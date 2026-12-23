@@ -26,7 +26,7 @@ const questions = (await Promise.all(quiz.map(async q =>
 <Base titre={`Le défi mélangé, ${label}`}
   description={`Dix questions de Technologie tirées dans les séquences déjà vues en ${label}. Les erreurs reviennent, la correction est immédiate.`}>
   <nav class="fil" aria-label="Fil d'Ariane">
-    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / {label}
+    <a href={u('/')}>Accueil</a> / <a href={u('/reviser')}>Réviser</a> / <a href={u(`/reviser?classe=${niveau}`)}>{label}</a> / Le défi mélangé
   </nav>
 
   <div class="activite">

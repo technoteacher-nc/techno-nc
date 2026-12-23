@@ -82,3 +82,10 @@ en prend l'idée, jamais les textes, les images ni la composition exacte.
   régulièrement, donc jamais graduées. Une date qu'une fiche fait chercher n'y va pas.
 - **Fil des activités** : les carrés numérotés sont reliés, comme sur une frise verticale.
 - **Encadrés à onglet** : « Situation » et « Ton objectif ».
+
+## Navigation (24/12/2026)
+
+- Une page de classe montre une séquence à la fois : sur téléphone, l'élève ne fait pas défiler l'année.
+- La tuile choisie porte un trait jaune en bas, comme l'onglet actif de l'en-tête.
+- L'en-tête tient sur deux lignes à 360 px : « Chercher » y est réduit à la loupe, son nom reste lu à voix haute.
+- Le pied de page est le plan du site, rangé par ce que l'élève veut faire.

@@ -54,8 +54,27 @@ export function vueSequence(seq: string, niveau: string) {
   const n = String(Number(seq.replace(/\D/g, '')));
   return { ...v, numero: n, couleur: n };
 }
+// La photo montre l'objet de la situation, comme la fiche papier. Jamais la réponse : la bougie
+// illustre le choix d'une lampe, le ventilateur sur pied celui d'un ventilateur, et la maquette
+// remplace la machine que l'élève doit choisir. Sans ligne ici, la photo est celle de la séquence.
 // Les activités du mBot montrent le mBot dessiné, pas le robot de Mars de l'ouverture.
-const PHOTO_PROPRE: Record<string, string> = { 's2-a02-4eme': 'ampoule' };
+const PHOTO_PROPRE: Record<string, string> = {
+  's1-a01-5eme': 'clavier', 's1-a03-5eme': 'ecran', 's1-a04-5eme': 'appel-video', 's1-a05-5eme': 'bougie', 's1-a06-5eme': 'pupitre',
+  's2-a01-5eme': 'telephone', 's2-a03-5eme': 'porte-magasin', 's2-a04-5eme': 'batterie-telephone', 's2-a05-5eme': 'baladeur', 's2-a06-5eme': 'distributeur',
+  's2-a07-5eme': 'gourdes', 's2-a08-5eme': 'souris-seule', 's2-a09-5eme': 'ventilateur-table',
+  's3-a02-5eme': 'fibre', 's3-a03-5eme': 'telephone', 's4-a02-5eme': 'appareil-photo', 's4-a03-5eme': 'telephone',
+  's5-a01-5eme': 'maquette', 's5-a04-5eme': 'terrasse', 's5-a05-5eme': 'maquette', 's5-a06-5eme': 'maquette',
+  's6-a01-5eme': 'aspirateur', 's6-a03-5eme': 'aspirateur', 's6-a04-5eme': 'aspirateur',
+  's1-a01-4eme': 'clavier', 's1-a03-4eme': 'tour', 's1-a04-4eme': 'micro', 's1-a05-4eme': 'citerne', 's1-a06-4eme': 'casque',
+  's2-a01-4eme': 'congelateur', 's2-a02-4eme': 'ampoule', 's2-a04-4eme': 'telephone', 's2-a05-4eme': 'filament', 's2-a06-4eme': 'navire', 's2-a07-4eme': 'tour', 's2-a08-4eme': 'souris-seule',
+  's3-a04-4eme': 'telephone', 's4-a01-4eme': 'clavier', 's5-a04-4eme': 'imprimante',
+  's1-a01-3eme': 'cle-usb', 's1-a02-3eme': 'nettoyeur', 's1-a03-3eme': 'ilot', 's1-a04-3eme': 'ventilateur-pied',
+  's2-a02-3eme': 'drone-lumieres', 's2-a04-3eme': 'drone-lumieres', 's2-a06-3eme': 'navire',
+  's3-a01-3eme': 'fibre', 's3-a03-3eme': 'telephone', 's3-a04-3eme': 'bouee', 's3-a05-3eme': 'radiographie',
+  's4-a05-3eme': 'webcam', 's5-a01-3eme': 'torche', 's5-a02-3eme': 'ventilateur-table', 's5-a03-3eme': 'piles', 's5-a04-3eme': 'grille-pain',
+  's6-a01-3eme': 'bruit-parc', 's6-a02-3eme': 'bruit-feu', 's6-a03-3eme': 'imprimante', 's6-a06-3eme': 'imprimante',
+  's7-a01-3eme': 'phonographe', 's7-a02-3eme': 'ventilateur-table',
+};
 export const photoActivite = (id: string, seq: string, niveau: string) => seq === 'seq06' && niveau === '4eme' ? undefined : PHOTO_PROPRE[id] ?? (vueSequence(seq, niveau) as Partial<Vue>).photo;
 export const objetActivite = (id: string, seq: string, niveau: string) => PROPRE[id] ?? vueSequence(seq, niveau).objet;
 

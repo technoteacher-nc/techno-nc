@@ -419,6 +419,19 @@ export const simulateursDe = (slug: string): Simulateur[] =>
   simulateurs.flatMap(g => g.items).filter(s =>
     (slug in activites2027 ? s.activites2027 ?? s.activites : s.activites)?.includes(slug));
 
+// L'ancre de chaque mot sur la page du lexique, rangée comme `lexique`. Un mot présent dans
+// deux thèmes (« protocole ») reçoit un numéro la seconde fois.
+export function ancresLexique(): string[][] {
+  const vues = new Map<string, number>();
+  return lexique.map(s => s.termes.map(([mot]) => {
+    const a = 'mot-' + mot.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const n = (vues.get(a) ?? 0) + 1;
+    vues.set(a, n);
+    return n > 1 ? `${a}-${n}` : a;
+  }));
+}
+
 export const nbSimulateurs = simulateurs.reduce((n, g) => n + g.items.length, 0);
 export const nbTermes = lexique.reduce((n, s) => n + s.termes.length, 0);
 

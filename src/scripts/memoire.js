@@ -114,6 +114,9 @@ export function dernierePage() {
   return lire().dernier;
 }
 
+/** La classe de l'élève, déduite de la dernière activité ouverte. Rien de plus n'est retenu. */
+export const niveauConnu = () => (String(lire().dernier?.slug ?? '').match(/-(\deme)$/) || [])[1] ?? null;
+
 /** Efface TOUT ce que le site a écrit sur l'appareil : le suivi, mais aussi les
  *  réponses, le nom et les mots de correction laissés par les fiches en ligne
  *  de 2026. Le préfixe épargne les autres sites de la même adresse github.io. */

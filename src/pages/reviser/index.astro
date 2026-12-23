@@ -12,6 +12,7 @@
 
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
+import ChoixClasse from '../../components/ChoixClasse.astro';
 import Objet from '../../components/Objet.astro';
 import { vueSequence } from '../../data/sequences';
 import donnees from '../../data/quiz.json';
@@ -48,8 +49,10 @@ const donneesLd = {
     <p>Cinq minutes suffisent. La correction s'affiche tout de suite, sans compte et sans note.</p>
   </section>
 
+  <ChoixClasse />
+
   {parNiveau.map(g => (
-    <section class="niveau-bloc">
+    <section class="niveau-bloc" data-niveaux={g.niveau}>
       <h2 class="niveau-titre">
         {g.niveau === '5eme' ? '5ème' : g.niveau === '4eme' ? '4ème' : '3ème'}
         <span>{g.liste.length} quiz</span>

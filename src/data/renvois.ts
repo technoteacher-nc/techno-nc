@@ -18,3 +18,33 @@ export async function questionsAvecRenvoi(quiz: any) {
   };
   return quiz.questions.map((q: any) => ({ ...q, renvoi: renvoi(q.act) }));
 }
+
+// Les trois questions d'une page d'activité : deux sur l'activité, une sur une activité
+// plus ancienne du même niveau, pour revoir en espaçant. Une activité sans question à elle
+// en prend trois plus anciennes. Une question dont la réponse est un mot masqué de la fiche
+// est écartée. Le choix est fixe : il ne change pas d'une construction à l'autre.
+import donnees from './quiz.json';
+
+export async function troisQuestions(slug: string, niveau: string, masques: string[]) {
+  const ordre = (await getActivites()).filter((a: any) => a.data.niveau === niveau)
+    .map((a: any) => a.id as string).sort();
+  const rang = ordre.indexOf(slug);
+  const quizNiveau = (donnees.quiz as any[]).filter(q => q.niveau === niveau && q.seq !== 'projets');
+  const interdits = masques.map(m => m.toLowerCase().split(' (')[0]);
+  const toutes = (await Promise.all(quizNiveau.map(questionsAvecRenvoi))).flat()
+    .filter((q: any) => !interdits.some(m => `${q.r[q.bonne - 1]}`.toLowerCase().includes(m)));
+  const siennes = toutes.filter((q: any) => q.act === slug);
+  // On recule d'au moins trois activités : le temps d'oublier un peu.
+  const anciennes = toutes.map((q: any) => ({ q, r: ordre.indexOf(q.act) }))
+    .filter(x => x.r >= 0 && x.r < rang).sort((a, b) => b.r - a.r).map(x => ({ ...x, loin: rang - x.r >= 3 }));
+  const vivier = [...anciennes.filter(x => x.loin), ...anciennes.filter(x => !x.loin)];
+  // Une question par activité ancienne, pour varier.
+  const vues = new Set<string>(); const choix: any[] = [];
+  for (const x of vivier) if (!vues.has(x.q.act)) { vues.add(x.q.act); choix.push(x.q); }
+  const propres = siennes.slice(0, choix.length ? 2 : 3);
+  const revues = choix.slice(0, 3 - propres.length);
+  const note = !revues.length ? '' : !propres.length ? 'Elles portent sur des activités plus anciennes.'
+    : revues.length > 1 ? 'Elles mélangent cette activité et des plus anciennes.' : 'L\'une d\'elles porte sur une activité plus ancienne.';
+  const quiz = quizNiveau.find(q => q.seq === 'seq0' + slug[1]);
+  return { questions: [...propres, ...revues], note, quiz: quiz?.id ?? null };
+}

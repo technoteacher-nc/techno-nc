@@ -10,6 +10,8 @@ import donneesQuiz from '../data/quiz.json';
 import { synthesesSequence } from '../data/ressources';
 import methodes from '../data/methodes-2027.json';
 import calendrier from '../data/calendrier.json';
+import projets from '../data/projets.json';
+import { DEFI_PROJET, OBJET_PROJET } from '../data/sequences';
 
 export async function getStaticPaths() {
   return [
@@ -37,6 +39,9 @@ for (const a of acts) {
 // la révise : il fallait passer par l'onglet « Réviser » et retrouver le bon
 // parmi quinze. La question « et maintenant ? » se pose là, pas ailleurs.
 const quizExistants = new Set(donneesQuiz.quiz.map(q => q.id));
+
+// Le projet de l'année. En 3ème, il occupe la séquence 06 et n'a pas de page à part.
+const projet = projets.projets.find(p => p.niveau === niveau);
 
 const sequences = [...parSeq.entries()]
   .sort(([codeA], [codeB]) => codeA.localeCompare(codeB))
@@ -67,15 +72,22 @@ const sequences = [...parSeq.entries()]
   {/* Le sommaire : sur téléphone, la page fait cinq écrans de haut. Un élève
       qui cherche sa séquence y saute directement. */}
   {sequences.length > 1 && (
-  <nav class="seq-sommaire" aria-label="Séquences de l'année">
+  <nav class="seq-sommaire" id="sequences" aria-label="Séquences de l'année">
     {sequences.map(seq => (
       <a href={`#${seq.code}`} data-sommaire={seq.code} data-couleur={seq.vue.couleur}>
         <Objet nom={seq.vue.objet} />
         <span><span class="seq-sommaire-num">Séquence {seq.vue.numero}</span>{seq.vue.nom}</span>
       </a>
     ))}
+    {projet && (
+      <a href={`${base}/projets/${projet.slug}`} data-couleur="5">
+        <Objet nom={OBJET_PROJET[projet.slug]} />
+        <span><span class="seq-sommaire-num">Projet de l'année</span>{projet.titre}</span>
+      </a>
+    )}
   </nav>
   )}
+  <p class="seq-toutes" data-toutes hidden><button type="button" class="btn">Voir toutes les séquences à la suite</button></p>
 
   {sequences.map(seq => (
     <section class="niveau-bloc" id={seq.code} aria-labelledby={`titre-${seq.code}`}
@@ -140,12 +152,14 @@ const sequences = [...parSeq.entries()]
       ))}
     </section>
   ))}
+  <p class="seq-haut" data-haut hidden><a href="#sequences">Choisir une autre séquence ↑</a></p>
   <section class="seq-revoir">
     <h2>Pour ne rien oublier</h2>
     <div class="entrainement">
       <a href={`${base}/reviser/defi/${niveau}`}><strong>Le défi mélangé</strong><span>Dix questions prises dans tout ce que tu as déjà vu.</span></a>
       <a href={`${base}/reviser/mots/${niveau}`}><strong>Les mots à retenir</strong><span>Huit définitions, à toi de retrouver le mot.</span></a>
     </div>
+    <p class="seq-revoir-liens">Aussi pour la {label} : <a href={`${base}/reviser?classe=${niveau}`}>tous les quiz</a>, <a href={`${base}/ressources/syntheses?classe=${niveau}`}>les fiches de synthèse</a> et <a href={`${base}/ressources/animations?classe=${niveau}`}>les animations</a>.</p>
   </section>
   <Citation cle={niveau} />
   {calendrier.statut === 'valide' && <script type="application/json" id="calendrier" set:html={JSON.stringify(calendrier)} />}
@@ -153,7 +167,7 @@ const sequences = [...parSeq.entries()]
 </Base>
 
 <script>
-  import { activitesVues } from '../scripts/memoire.js';
+  import { activitesVues, dernierePage } from '../scripts/memoire.js';
   import { semaineDeClasse } from '../scripts/calendrier.js';
 
   // « En ce moment » : l'activité de la semaine de classe en cours (ou la
@@ -176,6 +190,30 @@ const sequences = [...parSeq.entries()]
         document.querySelector(`[data-sommaire="${a.dataset.sequence}"]`)?.classList.add('seq-sommaire--maintenant');
       });
     }
+  }
+
+  // UNE SÉQUENCE À LA FOIS. Toutes à la suite, la page faisait treize écrans de téléphone.
+  // On ouvre celle de l'adresse (#seq03), sinon celle du moment, sinon la dernière consultée.
+  // Sans JavaScript, tout reste affiché.
+  const blocs = [...document.querySelectorAll('.niveau-bloc')];
+  const tuiles = [...document.querySelectorAll('[data-sommaire]')];
+  if (blocs.length > 1) {
+    const existe = c => blocs.some(b => b.id === c);
+    const montrer = code => {
+      blocs.forEach(b => { b.hidden = code !== null && b.id !== code; });
+      tuiles.forEach(t => (t.dataset.sommaire === code ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+      document.querySelector('[data-toutes]').hidden = document.querySelector('[data-haut]').hidden = code === null;
+    };
+    const cible = () => decodeURIComponent(location.hash.slice(1));
+    const slug = dernierePage()?.slug ?? '';
+    const consultee = slug.endsWith('-' + location.pathname.replace(/\/$/, '').split('/').pop()) ? 'seq0' + slug[1] : '';
+    const duMoment = document.querySelector('.seq-sommaire--maintenant')?.dataset.sommaire;
+    montrer([cible(), duMoment, consultee].find(existe) ?? blocs[0].id);
+    if (existe(cible())) document.getElementById(cible()).scrollIntoView();
+    // Le bloc est affiché avant que le navigateur suive le lien : le défilement tombe juste.
+    tuiles.forEach(t => t.addEventListener('click', () => montrer(t.dataset.sommaire)));
+    addEventListener('hashchange', () => { if (existe(cible())) { montrer(cible()); document.getElementById(cible()).scrollIntoView(); } });
+    document.querySelector('[data-toutes] button').addEventListener('click', () => { montrer(null); blocs[0].scrollIntoView(); });
   }
 
   // Une pastille sur les activités déjà ouvertes. Elle ne dit pas « réussi »

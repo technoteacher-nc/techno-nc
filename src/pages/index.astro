@@ -83,6 +83,14 @@ const donneesLd = {
     <script type="application/json" data-trouve-fiches set:html={JSON.stringify(fiches)} />
   </form>
 
+  <form class="cherche" role="search" action={base + '/chercher/'} method="get">
+    <label for="q">Ou cherche un mot</label>
+    <div>
+      <input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" enterkeyhint="search" />
+      <button class="btn" type="submit">Chercher</button>
+    </div>
+  </form>
+
   <!-- Ce qui se fait en classe cette semaine : le premier geste d'un élève
        absent. Calculé dans le navigateur depuis le calendrier. -->
   <CetteSemaine />
@@ -100,7 +108,7 @@ const donneesLd = {
     </p>
     <ul class="accueil-annee">
       <li><Objet nom="pont" /><span><strong>5ème</strong> Tu dessines une maison, puis tu construis un pont avec une seule feuille de papier.</span></li>
-      <li><Objet nom="lampe" /><span><strong>4ème</strong> Tu programmes un robot et tu fabriques un abat-jour qui éclaire sans éblouir.</span></li>
+      <li><Objet nom="lampe" /><span><strong>4ème</strong> Tu programmes un robot et tu fabriques un abat-jour qui affiche un message.</span></li>
       <li><Objet nom="afficheur" /><span><strong>3ème</strong> Tu répares un drone, tu programmes un robot et tu fabriques un afficheur de bruit.</span></li>
     </ul>
   </section>
