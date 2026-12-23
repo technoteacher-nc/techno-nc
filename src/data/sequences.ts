@@ -42,7 +42,7 @@ export const OBJET_PROJET: Record<string, string> = {
 // Le résumé de projets.json parle au professeur ; celui-ci parle à l'élève.
 export const DEFI_PROJET: Record<string, string> = {
   'pont-a4': 'Une feuille A4, 30 cm de ruban adhésif, un vide à franchir. Trouve la forme qui porte le plus lourd.',
-  'abat-jour': 'Plus tu perces l’abat-jour, plus la lumière passe, mais moins il tient. Trouve le bon équilibre.',
+  'abat-jour': 'La lampe de la classe s’allume, mais personne ne sait ce qu’elle veut dire. Fabrique un abat-jour qui affiche un message lisible à 2 m.',
   'amplificateur-passif': 'Sans pile ni haut-parleur, ton objet doit rendre plus fort le son d’un téléphone. Tu le vérifies en décibels.',
 };
 // L'activité qui porte sur un objet précis montre le sien.

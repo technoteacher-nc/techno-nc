@@ -221,9 +221,9 @@
           "mot": "Cahier des charges (CDC)",
           "def": "La liste écrite de ce que l'objet doit faire et des limites à respecter : les fonctions attendues, les contraintes et les critères mesurables. Il dit ce qu'il faut obtenir, jamais comment s'y prendre.",
           "activites": [
-            "abat-jour-a01",
             "amplificateur-passif-a01",
             "pont-a4-a01",
+            "abat-jour-a01",
             "s1-a06-5eme",
             "s1-a06-4eme",
             "s5-a01-5eme",
@@ -393,6 +393,7 @@
           "mot": "Interacteur",
           "def": "Ce qui agit avec l'objet quand il fonctionne : l'utilisateur, un autre objet, la pluie, le sol.",
           "activites": [
+            "abat-jour-a01",
             "s2-a01-5eme"
           ]
         },
@@ -456,6 +457,7 @@
           "def": "Un dessin rapide à main levée, avec des légendes et les cotes utiles. Il montre une idée avant de la fabriquer.",
           "activites": [
             "pont-a4-a03",
+            "abat-jour-a01",
             "s1-a01-3eme",
             "s6-a02-3eme"
           ]
@@ -503,6 +505,14 @@
           "activites": [
             "s7-a01-3eme",
             "s7-a03-3eme"
+          ]
+        },
+        {
+          "mot": "Exigence",
+          "def": "Ce que l'objet doit faire, avec ce qu'on regarde et la valeur à atteindre. « Le message se lit à 2 m » est une exigence : on peut la vérifier.",
+          "activites": [
+            "abat-jour-a01",
+            "abat-jour-a02"
           ]
         }
       ]
@@ -958,9 +968,9 @@
           "mot": "Prototypage",
           "def": "Fabriquer un modèle simplifié pour tester une solution avant la fabrication finale.",
           "activites": [
-            "abat-jour-a05",
             "pont-a4-a03",
             "pont-a4-a05",
+            "abat-jour-a03",
             "s5-a05-5eme",
             "s5-a05-4eme",
             "s6-a05-3eme",
@@ -971,6 +981,7 @@
           "mot": "CAO / Modélisation numérique",
           "def": "Dessiner une pièce en 3D sur l'ordinateur, aux bonnes dimensions. On peut la mesurer et la modifier avant de la fabriquer. Exemples : Tinkercad, SketchUp, Sweet Home 3D.",
           "activites": [
+            "abat-jour-a04",
             "s5-a03-5eme",
             "s5-a03-4eme"
           ]
@@ -999,7 +1010,9 @@
         {
           "mot": "STL",
           "def": "Le format de fichier envoyé à l'imprimante 3D. Il contient un volume.",
-          "activites": []
+          "activites": [
+            "abat-jour-a04"
+          ]
         },
         {
           "mot": "Temps machine",
@@ -1018,6 +1031,7 @@
           "mot": "Matériau",
           "def": "La matière choisie pour fabriquer une pièce. On distingue de grandes familles : les métaux, les matières plastiques, les matières organiques comme le bois, les céramiques.",
           "activites": [
+            "abat-jour-a05",
             "s5-a04-5eme",
             "s5-a06-4eme",
             "s6-a03-3eme"
@@ -1060,6 +1074,7 @@
           "mot": "Tolérance",
           "def": "L'écart accepté entre la cote demandée et la cote mesurée. « 50 mm ± 1 mm » accepte de 49 à 51 mm.",
           "activites": [
+            "abat-jour-a05",
             "s5-a05-5eme"
           ]
         },
@@ -1322,6 +1337,7 @@
             "pont-a4-a02",
             "pont-a4-a04",
             "pont-a4-a05",
+            "abat-jour-a05",
             "s5-a05-4eme",
             "s6-a04-4eme",
             "s6-a07-3eme"
@@ -1370,6 +1386,13 @@
           "activites": [
             "amplificateur-passif-a01"
           ]
+        },
+        {
+          "mot": "Pied à coulisse",
+          "def": "L'instrument qui serre l'objet entre deux becs. Il mesure une épaisseur, un diamètre ou une profondeur, au dixième de millimètre.",
+          "activites": [
+            "abat-jour-a02"
+          ]
         }
       ]
     },
@@ -1381,8 +1404,8 @@
           "mot": "Développé",
           "def": "Le dessin à plat d'un objet en volume, tel qu'il faut le découper avant de le rouler ou de le plier. Le développé d'un cylindre est un rectangle de longueur π × D.",
           "activites": [
-            "abat-jour-a03",
-            "amplificateur-passif-a03"
+            "amplificateur-passif-a03",
+            "abat-jour-a03"
           ]
         },
         {
@@ -1395,14 +1418,11 @@
         {
           "mot": "Entraxe",
           "def": "La distance entre les centres de deux perçages voisins. Elle se mesure de centre à centre, pas de bord à bord.",
-          "activites": [
-            "abat-jour-a02",
-            "abat-jour-a03"
-          ]
+          "activites": []
         },
         {
           "mot": "Pont de matière",
-          "def": "Ce qui reste de matière entre deux perçages. En dessous de 3 mm, le carton se déchire au montage.",
+          "def": "Ce qui reste de matière entre deux découpes. Il retient le centre d'un O dans un pochoir. Trop fin, il se déchire.",
           "activites": [
             "abat-jour-a03"
           ]
@@ -1410,10 +1430,7 @@
         {
           "mot": "Taux d'ajour",
           "def": "Le pourcentage de la surface qui est percée. Plus il est élevé, plus la lumière passe, et moins la pièce tient.",
-          "activites": [
-            "abat-jour-a02",
-            "abat-jour-a06"
-          ]
+          "activites": []
         },
         {
           "mot": "Cotation",

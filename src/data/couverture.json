@@ -72,11 +72,10 @@
     "s6-a04-4eme": ["programmation-4e1", "nouvelle-fonctionnalite-4e1"],
     "s6-a05-4eme": ["choix-energie-4e1", "choix-ost-4e2"],
     "s6-a06-4eme": ["donnees-4e2"],
-    "abat-jour-a01": ["environnement-4e2"],
-    "abat-jour-a02": ["modelisation-4e1"],
-    "abat-jour-a03": ["modelisation-4e1"],
-    "abat-jour-a04": ["materiaux-4e1", "modelisation-4e2"],
-    "abat-jour-a05": ["validation-performances-4e1", "mecanique-4e2"],
-    "abat-jour-a06": ["validation-performances-4e1"]
+    "abat-jour-a01": ["environnement-4e2", "prototypage-4e1"],
+    "abat-jour-a02": ["performance-4e1"],
+    "abat-jour-a03": ["prototypage-4e1"],
+    "abat-jour-a04": ["modelisation-4e1", "modelisation-4e2"],
+    "abat-jour-a05": ["choix-materiaux-4e1", "performance-4e1"]
   }
 }

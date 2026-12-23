@@ -1881,6 +1881,8 @@ main > .hero:first-child, .fil:has(+ .hero) { margin-top: -1px; }
 /* Le bandeau d'activité reprend la photo de sa séquence. */
 .bandeau { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0; padding: 0; min-height: 15rem; overflow: hidden; align-items: stretch; }
 .bandeau > div:first-child { align-self: end; padding: 1.5rem 0 0 1.7rem; }
+/* Sans rangée d'étapes dessous (projet, quiz), le texte garde sa marge basse. */
+.bandeau > div:first-child:has(+ .bandeau-objet) { padding-bottom: 1.5rem; }
 .bandeau .bandeau-etapes { grid-column: 1; margin: 1.2rem 0 1.5rem 1.7rem; }
 .bandeau .photo { grid-column: 2; grid-row: 1 / span 2; min-height: 100%; clip-path: polygon(3.2rem 0, 100% 0, 100% 100%, 0 100%); }
 .bandeau .photo img { position: absolute; inset: 0; }

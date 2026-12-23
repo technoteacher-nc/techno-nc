@@ -2426,117 +2426,117 @@
    "seqTitre": "Projets de fabrication",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "L'abat-jour paramétrique, 4ème",
-   "sous": "Critères antagonistes, taux d'ajour, développé du cylindre et procédés.",
+   "titre": "L'abat-jour qui affiche un message, 4ème",
+   "sous": "Exigences, mesure, développé, modèle 3D et choix d'un matériau.",
    "questions": [
     {
-     "q": "Deux critères sont ANTAGONISTES quand…",
+     "q": "Une EXIGENCE bien écrite donne…",
      "r": [
-      "ils se mesurent pareil",
-      "améliorer l'un dégrade l'autre",
-      "ils sont tous les deux chiffrés"
+      "une idée générale de l'objet",
+      "une valeur qu'on peut vérifier",
+      "le nom de la personne qui fabrique"
      ],
      "bonne": 2,
-     "expli": "C'est ce qui interdit de tout optimiser en même temps : il faudra choisir un compromis.",
+     "expli": "« Le message se lit à 2 m » se vérifie. « Il doit être beau » ne se vérifie pas.",
      "act": null
     },
     {
-     "q": "En quelle unité mesure-t-on l'éclairement ?",
+     "q": "Quel instrument mesure un diamètre au dixième de millimètre ?",
      "r": [
-      "En lux",
-      "En watts",
-      "En décibels"
+      "Le pied à coulisse",
+      "La ficelle et la règle",
+      "Le mètre ruban"
      ],
      "bonne": 1,
-     "expli": "Le lux mesure l'éclairement reçu par une surface ; le watt mesure une puissance.",
+     "expli": "Il serre directement l'objet entre ses becs. La ficelle se tend plus ou moins.",
      "act": null
     },
     {
-     "q": "Comment calcule-t-on l'aire d'un disque ?",
+     "q": "Le DÉVELOPPÉ d'un cylindre est…",
      "r": [
-      "π × D",
-      "2 × π × r",
-      "π × r × r"
+      "un disque",
+      "un triangle",
+      "un rectangle"
      ],
      "bonne": 3,
-     "expli": "π × D donne le périmètre, pas l'aire. L'aire se calcule avec le rayon, multiplié deux fois.",
-     "act": null
-    },
-    {
-     "q": "Le développé d'un cylindre est…",
-     "r": [
-      "un cercle",
-      "un rectangle de longueur π × D",
-      "un triangle"
-     ],
-     "bonne": 2,
      "expli": "Déroulé, le tour du cylindre devient la longueur du rectangle.",
      "act": null
     },
     {
-     "q": "Pour un diamètre de 120 mm, la longueur développée vaut environ…",
+     "q": "Un cylindre a un diamètre de 100 mm. Son tour mesure environ…",
      "r": [
-      "377 mm",
-      "120 mm",
-      "240 mm"
-     ],
-     "bonne": 1,
-     "expli": "3,14 × 120 = 377 : le panneau est trois fois plus long que le diamètre.",
-     "act": null
-    },
-    {
-     "q": "Le pont de matière entre deux perçages doit valoir au moins…",
-     "r": [
-      "1 mm",
-      "10 mm",
-      "3 mm"
-     ],
-     "bonne": 3,
-     "expli": "En dessous de cette valeur, le carton se déchire au montage.",
-     "act": null
-    },
-    {
-     "q": "Une pièce PLATE se fabrique de préférence…",
-     "r": [
-      "à l'imprimante 3D",
-      "à la découpeuse laser",
-      "à la main"
+      "200 mm",
+      "314 mm",
+      "100 mm"
      ],
      "bonne": 2,
-     "expli": "Le laser travaille à plat et va vite ; imprimer en 3D une pièce plate serait long et inutile.",
+     "expli": "Le tour vaut 3,14 fois le diamètre : 3,14 × 100 = 314 mm.",
      "act": null
     },
     {
-     "q": "Quel format exporte-t-on pour la découpe laser ?",
+     "q": "Pourquoi garde-t-on un pont de matière dans un O découpé ?",
      "r": [
-      "DXF",
-      "STL",
-      "OBJ"
+      "Pour retenir le centre de la lettre",
+      "Pour que la lettre soit plus large",
+      "Pour économiser le ruban"
      ],
      "bonne": 1,
-     "expli": "Le DXF décrit des tracés à plat, ce que la découpeuse sait suivre.",
+     "expli": "Si tout le contour est coupé, le centre du O tombe.",
      "act": null
     },
     {
-     "q": "Le taux d'ajour d'un panneau est…",
+     "q": "À quoi sert le PROTOTYPE en carton ?",
      "r": [
-      "une longueur",
-      "une masse",
-      "un pourcentage"
+      "À remplacer la pièce finale",
+      "À décorer la salle",
+      "À essayer l'idée avant la pièce finale"
      ],
      "bonne": 3,
-     "expli": "C'est la part percée de la surface totale : un rapport, donc un pourcentage.",
+     "expli": "On le fabrique vite et on le corrige vite. Il montre ce qui ne va pas.",
      "act": null
     },
     {
-     "q": "Le point de compromis, c'est le réglage où…",
+     "q": "Dans Tinkercad, quand le perçage creuse-t-il la pièce ?",
      "r": [
-      "la lumière est maximale",
-      "les deux critères passent encore",
-      "la structure est la plus solide"
+      "Dès qu'on le pose sur le plan",
+      "Après l'Union des deux formes",
+      "Au moment de l'impression"
      ],
      "bonne": 2,
-     "expli": "Le compromis n'est le meilleur nulle part : il est le moins mauvais partout.",
+     "expli": "Sans l'Union, la pièce exportée est pleine.",
+     "act": null
+    },
+    {
+     "q": "Quel fichier envoie-t-on à l'imprimante 3D ?",
+     "r": [
+      "Un fichier STL",
+      "Une photo du prototype",
+      "Un fichier texte"
+     ],
+     "bonne": 1,
+     "expli": "Le fichier STL décrit le volume de la pièce, avec ses dimensions.",
+     "act": null
+    },
+    {
+     "q": "Pour comparer trois matériaux, on garde…",
+     "r": [
+      "le même groupe d'élèves",
+      "la même couleur de papier",
+      "le même protocole d'essai"
+     ],
+     "bonne": 3,
+     "expli": "Si l'essai change, on ne sait plus si l'écart vient du matériau ou de l'essai.",
+     "act": null
+    },
+    {
+     "q": "La tolérance est de 1 mm. La pièce mesure 86,1 mm au lieu de 86,5 mm. Elle est…",
+     "r": [
+      "trop petite, à refaire",
+      "conforme",
+      "trop grande, à limer"
+     ],
+     "bonne": 2,
+     "expli": "L'écart est de 0,4 mm : il est plus petit que 1 mm, donc accepté.",
      "act": null
     }
    ]

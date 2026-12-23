@@ -62,7 +62,7 @@ export const syntheses = [
     docx: '/ressources/SYNTHESE_Materiaux_Cycle4.docx',
   },
   {
-    titre: 'Trouver et réparer une panne', objet: 'lampe', couleur: '2',
+    titre: 'Trouver et réparer une panne', objet: 'ampoule', couleur: '2',
     description:
       "La démarche du technicien en cinq étapes, et où chercher la cause.",
     pdf: '/ressources/SYNTHESE_PannesDiagnostic_Cycle4.pdf',

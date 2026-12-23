@@ -128,86 +128,108 @@
    "slug": "abat-jour",
    "niveau": "4eme",
    "niveauLabel": "4ème",
-   "titre": "L'abat-jour paramétrique",
-   "sousTitre": "Éclairer sans éblouir",
-   "resume": "Un cahier des charges à critères opposés : plus on ajoure, mieux la lumière passe, moins la structure tient. L'élève paramètre un motif de perforation, développe le panneau en CAO, découpe et mesure — puis cherche le point de compromis.",
-   "defi": "Le compromis diffusion / résistance",
+   "titre": "L'abat-jour qui affiche un message",
+   "sousTitre": "Faire parler la lampe de la classe",
+   "resume": "La lampe de la classe s'allume, mais personne ne sait ce que cela veut dire. Le groupe remplace son globe par un abat-jour qui affiche un mot. Il mesure la lampe, fabrique un prototype en matière récupérée, dessine la pièce en 3D, puis compare les matériaux avant de choisir.",
+   "defi": "Un message lisible à 2 m, dans un abat-jour juste au bon diamètre",
    "etat": "pret",
    "activites": [
     {
      "id": "abat-jour-a01",
-     "code": "S5-A01",
-     "semaine": "S26",
+     "code": "A01",
+     "semaine": null,
      "phase": "Analyser",
-     "titre": "Éclairer sans éblouir : un CDC à critères opposés",
-     "question": "Que faire quand deux exigences du cahier des charges se contredisent ?",
-     "objectif": "Analyser l'existant, puis rédiger un CDC comportant deux critères antagonistes (éclairement diffusé minimal à 300 mm / tenue sans déformation) et une contrainte de production (≤ 10 min laser, ≤ 45 min impression par groupe).",
+     "titre": "Une lampe allumée, et personne ne comprend",
+     "question": "Comment savoir, avant de fabriquer, si l'abat-jour sera réussi ?",
+     "objectif": "Tu sauras écrire une exigence qu'on peut vérifier et dessiner ta solution.",
+     "duree": "1 h",
      "competences": [
-      "Thème 1 — Caractériser et choisir un objet ou un système technique selon différents critères",
+      "Thème 1 — Décrire les interactions entre un objet ou un système technique, son environnement et les utilisateurs",
       "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
      ],
      "codesCompetences": [
-      "T1c",
+      "T1b",
       "T3a"
      ],
-     "prerequis": "Retour du brevet blanc.",
-     "materiel": "Fiche S5-A01 · abat-jours du commerce · lampe de smartphone · phyphox (luxmètre)",
-     "transversal": "Physique-chimie : source primaire, objet diffusant.",
-     "fichePdf": "/2026/projets/FICHE_S5-A01_CDCCompromis_4eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A01_CDCCompromis_4eme.pdf"
+     "prerequis": null,
+     "materiel": "la lampe et son globe",
+     "transversal": null,
+     "fichePdf": "/2027/projets/FICHE_PROJET_abat-jour-A01_BesoinExigences_4eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_abat-jour-A01_BesoinExigences_4eme.pdf"
     },
     {
      "id": "abat-jour-a02",
-     "code": "S5-A02",
-     "semaine": "S27",
-     "phase": "Représenter",
-     "titre": "Paramétrer un motif : diamètre, entraxe, taux d'ajour",
-     "question": "Comment définir un motif par des grandeurs, au lieu de le dessiner trou par trou ?",
-     "objectif": "Décrire le motif par trois paramètres (Ø de perçage, entraxe, nombre de rangées), produire trois variantes de densité et calculer à la main le taux d'ajour de chacune.",
+     "code": "A02",
+     "semaine": null,
+     "phase": "Analyser",
+     "titre": "Le même globe, deux diamètres",
+     "question": "Comment trouver un diamètre sur lequel tout le monde est d'accord ?",
+     "objectif": "Tu sauras choisir un instrument et mesurer un diamètre au dixième de millimètre.",
+     "duree": "1 h",
      "competences": [
-      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin",
       "Thème 1 — Caractériser et choisir un objet ou un système technique selon différents critères"
      ],
      "codesCompetences": [
-      "T3a",
       "T1c"
      ],
-     "prerequis": "S5-A01 (CDC à critères opposés).",
-     "materiel": "Fiche S5-A02 · calculatrice · papier quadrillé · réglet",
-     "transversal": "Mathématiques : aire du disque, pourcentage.",
-     "fichePdf": "/2026/projets/FICHE_S5-A02_Parametrage_4eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A02_Parametrage_4eme.pdf"
+     "prerequis": "L'activité 1 du projet.",
+     "materiel": "deux gabarits, ficelle, règle, pied à coulisse, calculatrice",
+     "transversal": "Mathématiques : tour et diamètre d'un cercle.",
+     "fichePdf": "/2027/projets/FICHE_PROJET_abat-jour-A02_MesurerLampe_4eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_abat-jour-A02_MesurerLampe_4eme.pdf"
     },
     {
      "id": "abat-jour-a03",
-     "code": "S5-A03",
-     "semaine": "S28",
-     "phase": "Modéliser",
-     "titre": "SketchUp (1) : le panneau développé, L = π × D",
-     "question": "Pourquoi un objet cylindrique se dessine-t-il à plat avant d'être roulé ?",
-     "objectif": "Établir que le panneau à plat mesure π × D de long, tracer le rectangle développé, y répartir la trame de perçages par copies régulières et contrôler les ponts de matière (≥ 3 mm).",
+     "code": "A03",
+     "semaine": null,
+     "phase": "Fabriquer",
+     "titre": "Un objet rond dans une feuille plate",
+     "question": "Quelle longueur de feuille faut-il pour un diamètre de 86,5 mm ?",
+     "objectif": "Tu sauras tracer un cylindre à plat, le découper et essayer ton prototype.",
+     "duree": "2 h",
      "competences": [
-      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin",
-      "Thème 1 — Caractériser et choisir un objet ou un système technique selon différents critères"
+      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
      ],
      "codesCompetences": [
-      "T3a",
-      "T1c"
+      "T3a"
      ],
-     "prerequis": "S5-A02 (variante retenue, taux d'ajour calculé).",
-     "materiel": "SketchUp · fiche S5-A03",
-     "transversal": "Mathématiques : périmètre du cercle, développement du cylindre.",
-     "fichePdf": "/2026/projets/FICHE_S5-A03_PanneauDeveloppe_4eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A03_PanneauDeveloppe_4eme.pdf"
+     "prerequis": "L'activité 2 du projet.",
+     "materiel": "papier, carton ou bouteille récupérés, règle, équerre, ciseaux, ruban",
+     "transversal": "Mathématiques : patron d'un cylindre.",
+     "fichePdf": "/2027/projets/FICHE_PROJET_abat-jour-A03_Prototype_4eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_abat-jour-A03_Prototype_4eme.pdf"
     },
     {
      "id": "abat-jour-a04",
-     "code": "S5-A04",
-     "semaine": "S29",
+     "code": "A04",
+     "semaine": null,
      "phase": "Modéliser",
-     "titre": "SketchUp (2) : la collerette et le bureau des méthodes",
-     "question": "Quel procédé pour quelle pièce, et combien de temps machine cela coûte-t-il ?",
-     "objectif": "Modéliser la collerette (pièce volumique tenant le panneau roulé et la source), exporter DXF pour le laser et STL pour la Witbox, relever temps machine et masse dans les deux chaînes et justifier la règle « à plat = laser, volume = 3D ».",
+     "titre": "La machine ne lit pas les croquis",
+     "question": "Comment décrire l'abat-jour à une machine ?",
+     "objectif": "Tu sauras creuser une pièce dans Tinkercad et l'enregistrer pour l'imprimante 3D.",
+     "duree": "2 h",
+     "competences": [
+      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
+     ],
+     "codesCompetences": [
+      "T3a"
+     ],
+     "prerequis": "L'activité 3 du projet.",
+     "materiel": "un ordinateur, Tinkercad, la fiche de l'activité 2",
+     "transversal": null,
+     "fichePdf": "/2027/projets/FICHE_PROJET_abat-jour-A04_Modele3D_4eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_abat-jour-A04_Modele3D_4eme.pdf",
+     "aidePdf": "/2027/projets/RESSOURCE_PROJET_abat-jour-A04_Modele3D_4eme.pdf"
+    },
+    {
+     "id": "abat-jour-a05",
+     "code": "A05",
+     "semaine": null,
+     "phase": "Tester",
+     "titre": "Claire ou solide, il faut choisir",
+     "question": "Quel matériau convient le mieux à l'abat-jour ?",
+     "objectif": "Tu sauras comparer des matériaux avec le même protocole et justifier ton choix.",
+     "duree": "2 h",
      "competences": [
       "Thème 1 — Caractériser et choisir un objet ou un système technique selon différents critères",
       "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
@@ -216,57 +238,14 @@
       "T1c",
       "T3a"
      ],
-     "prerequis": "S5-A03 (panneau développé validé).",
-     "materiel": "SketchUp · trancheur (Cura/PrusaSlicer) · xTool Creative Space · fiche S5-A04",
-     "transversal": null,
-     "fichePdf": "/2026/projets/FICHE_S5-A04_ColleretteMethodes_4eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A04_ColleretteMethodes_4eme.pdf"
-    },
-    {
-     "id": "abat-jour-a05",
-     "code": "S5-A05",
-     "semaine": "S30",
-     "phase": "Fabriquer",
-     "titre": "Découpe, montage et double mesure",
-     "question": "Comment prouver un compromis, plutôt que de l'affirmer ?",
-     "objectif": "Découper les panneaux au laser (carton), monter l'objet avec la collerette imprimée, puis mesurer l'éclairement diffusé au luxmètre à 300 mm et la charge à la première déformation permanente.",
-     "competences": [
-      "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests",
-      "Thème 3 — Imaginer, concevoir et réaliser une ou des solutions en réponse à un besoin"
-     ],
-     "codesCompetences": [
-      "T3b",
-      "T3a"
-     ],
-     "prerequis": "S5-A04 (fichiers exportés et validés).",
-     "materiel": "Découpeuse xTool · carton · Witbox 2 · phyphox (luxmètre) · masses ou gobelet d'eau · balance · fiche S5-A05",
-     "transversal": "Physique-chimie : propagation rectiligne, ombre propre et ombre portée.",
-     "fichePdf": "/2026/projets/FICHE_S5-A05_DecoupeDeuxMesures_4eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A05_DecoupeDeuxMesures_4eme.pdf"
-    },
-    {
-     "id": "abat-jour-a06",
-     "code": "S5-A06",
-     "semaine": "S31",
-     "phase": "Produire",
-     "titre": "Les deux courbes et le point de compromis",
-     "question": "Où placer le curseur entre diffuser et résister, et comment le défendre ?",
-     "objectif": "Tracer éclairement et tenue en fonction du taux d'ajour à partir des données de la classe, désigner et défendre son point de fonctionnement, puis comparer carton et PLA (masse, coût, temps machine, fin de vie).",
-     "competences": [
-      "Thème 3 — Valider les solutions techniques par des simulations ou par des protocoles de tests",
-      "Thème 2 — Décrire et caractériser l'organisation interne d'un objet ou d'un système technique et ses échanges avec son environnement (énergies, données)"
-     ],
-     "codesCompetences": [
-      "T3b",
-      "T2a"
-     ],
-     "prerequis": "S5-A05 (relevés de la classe).",
-     "materiel": "Tableur · vidéoprojecteur · fiche S5-A06",
-     "transversal": "Mathématiques : lecture graphique, croisement de deux courbes.",
-     "fichePdf": "/2026/projets/FICHE_S5-A06_Compromis_4eme.pdf",
-     "ebepPdf": "/2026/projets/EBEP_S5-A06_Compromis_4eme.pdf"
+     "prerequis": "L'activité 4 du projet.",
+     "materiel": "les prototypes, la pièce imprimée, téléphone avec phyphox, balance, livres",
+     "transversal": "Mathématiques : pourcentages.",
+     "fichePdf": "/2027/projets/FICHE_PROJET_abat-jour-A05_TesterChoisir_4eme.pdf",
+     "ebepPdf": "/2027/projets/EBEP_PROJET_abat-jour-A05_TesterChoisir_4eme.pdf"
     }
-   ]
+   ],
+   "annee": "2027"
   },
   {
    "slug": "amplificateur-passif",

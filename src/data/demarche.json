@@ -88,30 +88,30 @@
     {
       "cle": "investigation",
       "label": "Démarche d'investigation",
-      "nombre": 53
+      "nombre": 55
     },
     {
       "cle": "dirige",
       "label": "Travail dirigé",
-      "nombre": 20
+      "nombre": 19
     },
     {
       "cle": "tp",
       "label": "Travaux pratiques",
-      "nombre": 24
+      "nombre": 23
     },
     {
       "cle": "projet",
       "label": "Démarche de projet",
-      "nombre": 13
+      "nombre": 12
     }
   ],
   "chiffres": {
-    "activites": 117,
+    "activites": 116,
     "sequences": 19,
     "projets": 3,
-    "ebep": 117,
-    "termesLexique": 174,
+    "ebep": 116,
+    "termesLexique": 176,
     "quizSeries": 22,
     "quizQuestions": 220,
     "activitesAvecProjection": 25
@@ -1214,10 +1214,10 @@
         },
         {
           "seq": "projet-4eme",
-          "titre": "Projet 4ème — L'abat-jour paramétrique",
+          "titre": "Projet 4ème : L'abat-jour qui affiche un message",
           "semaines": "",
           "heures": null,
-          "presentation": "Éclairer sans éblouir. Les élèves rédigent un cahier des charges à deux exigences qui s'opposent — diffuser assez de lumière, tenir sans se déformer — puis paramètrent un motif de perçage par trois grandeurs. Ils tracent le panneau développé, modélisent la collerette, choisissent entre découpe laser et impression 3D en justifiant par le temps machine, fabriquent et mesurent à l'éclairemètre. Chacun défend ensuite son point de compromis devant la classe.",
+          "presentation": "Une lampe allumée ne dit rien à celui qui arrive. Les élèves écrivent les exigences d'un abat-jour qui affiche un message, mesurent le globe au pied à coulisse, fabriquent un prototype en matière récupérée et construisent le modèle 3D. Ils essaient ensuite plusieurs matériaux avec le même protocole, contrôlent la pièce imprimée et justifient leur choix.",
           "theme": "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire",
           "attendu": "Imaginer, concevoir et programmer des objets et des systèmes techniques répondant à un besoin, en respectant un cahier des charges.",
           "crcn": [
@@ -1235,73 +1235,61 @@
           "activites": [
             {
               "slug": "abat-jour-a01",
-              "code": "S5-A01",
-              "titre": "Éclairer sans éblouir : un CDC à critères opposés",
-              "semaine": "S26",
+              "code": "A01",
+              "titre": "Une lampe allumée, et personne ne comprend",
+              "semaine": "",
               "phase": "Analyser",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras écrire un cahier des charges avec deux exigences qui s'opposent.",
+              "objectif": "Tu sauras écrire une exigence qu'on peut vérifier et dessiner ta solution.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "abat-jour-a02",
-              "code": "S5-A02",
-              "titre": "Paramétrer un motif : diamètre, entraxe, taux d'ajour",
-              "semaine": "S27",
-              "phase": "Représenter",
-              "demarche": "dirige",
-              "demarcheLabel": "Travail dirigé",
-              "objectif": "Tu sauras décrire ton motif par trois paramètres et calculer son taux d'ajour.",
+              "code": "A02",
+              "titre": "Le même globe, deux diamètres",
+              "semaine": "",
+              "phase": "Analyser",
+              "demarche": "investigation",
+              "demarcheLabel": "Démarche d'investigation",
+              "objectif": "Tu sauras choisir un instrument et mesurer un diamètre au dixième de millimètre.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "abat-jour-a03",
-              "code": "S5-A03",
-              "titre": "SketchUp (1) : le panneau développé, L = π × D",
-              "semaine": "S28",
-              "phase": "Modéliser",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras tracer le panneau à plat et vérifier les ponts de matière.",
+              "code": "A03",
+              "titre": "Un objet rond dans une feuille plate",
+              "semaine": "",
+              "phase": "Fabriquer",
+              "demarche": "projet",
+              "demarcheLabel": "Démarche de projet",
+              "objectif": "Tu sauras tracer un cylindre à plat, le découper et essayer ton prototype.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "abat-jour-a04",
-              "code": "S5-A04",
-              "titre": "SketchUp (2) : la collerette et le bureau des méthodes",
-              "semaine": "S29",
+              "code": "A04",
+              "titre": "La machine ne lit pas les croquis",
+              "semaine": "",
               "phase": "Modéliser",
               "demarche": "tp",
               "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras modéliser la collerette et choisir entre laser et impression 3D.",
+              "objectif": "Tu sauras creuser une pièce dans Tinkercad et l'enregistrer pour l'imprimante 3D.",
               "projete": false,
               "ebep": true
             },
             {
               "slug": "abat-jour-a05",
-              "code": "S5-A05",
-              "titre": "Découpe, montage et double mesure",
-              "semaine": "S30",
-              "phase": "Fabriquer",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras monter l'abat-jour et mesurer l'éclairement au luxmètre.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "abat-jour-a06",
-              "code": "S5-A06",
-              "titre": "Les deux courbes et le point de compromis",
-              "semaine": "S31",
-              "phase": "Produire",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras tracer tes résultats et défendre le taux d'ajour que tu as choisi.",
+              "code": "A05",
+              "titre": "Claire ou solide, il faut choisir",
+              "semaine": "",
+              "phase": "Tester",
+              "demarche": "investigation",
+              "demarcheLabel": "Démarche d'investigation",
+              "objectif": "Tu sauras comparer des matériaux avec le même protocole et justifier ton choix.",
               "projete": false,
               "ebep": true
             }
