@@ -25,7 +25,7 @@ const VUES: Record<string, Vue> = {
   'seq03-3eme': { nom: 'Les réseaux', objet: 'routeur', photo: 'reseau', frise: 'reseau' },
   'seq04-3eme': { nom: 'Programmer un robot', objet: 'robot', photo: 'aspirateur', frise: 'robot' },
   'seq05-3eme': { nom: 'Réparer', objet: 'ampoule', photo: 'souris', frise: 'eclairer' },
-  'seq06-3eme': { nom: 'Le projet', objet: 'blocs', photo: 'imprimante', frise: 'coder' },
+  'seq06-3eme': { nom: 'L’afficheur de bruit', objet: 'afficheur', photo: 'microbit', frise: 'coder' },
   'seq07-3eme': { nom: 'Ce qui change tout', objet: 'montre', photo: 'navette', frise: 'inventions' },
 };
 export const NIVEAUX = [
@@ -36,14 +36,13 @@ export const NIVEAUX = [
 // Un quiz ou une activité de projet n'a pas de numéro de séquence : elle prend
 // l'objet du projet et le vert de la conception.
 export const OBJET_PROJET: Record<string, string> = {
-  'pont-a4': 'pont', 'abat-jour': 'lampe', 'amplificateur-passif': 'enceinte',
-  '5eme': 'pont', '4eme': 'lampe', '3eme': 'enceinte',
+  'pont-a4': 'pont', 'abat-jour': 'lampe',
+  '5eme': 'pont', '4eme': 'lampe',
 };
 // Le résumé de projets.json parle au professeur ; celui-ci parle à l'élève.
 export const DEFI_PROJET: Record<string, string> = {
   'pont-a4': 'Une feuille A4, 30 cm de ruban adhésif, un vide à franchir. Trouve la forme qui porte le plus lourd.',
   'abat-jour': 'La lampe de la classe s’allume, mais personne ne sait ce qu’elle veut dire. Fabrique un abat-jour qui affiche un message lisible à 2 m.',
-  'amplificateur-passif': 'Sans pile ni haut-parleur, ton objet doit rendre plus fort le son d’un téléphone. Tu le vérifies en décibels.',
 };
 // L'activité qui porte sur un objet précis montre le sien.
 const PROPRE: Record<string, string> = { 's2-a02-4eme': 'ampoule', 's2-a03-4eme': 'montre', 's5-a02-4eme': 'telephone' };

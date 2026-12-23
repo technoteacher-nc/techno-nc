@@ -2259,11 +2259,11 @@
     "competences": [
       "Élaborer un processus de conception avec des tâches identifiées : mobilisé, non évalué ; l'équipe sera évaluée sur le prototype (A05-A06)."
     ],
-    "titre": "Une salle de classe trop chaude",
+    "titre": "Une classe où l'on ne s'entend plus",
     "question": "Que doit faire notre objet, et comment s'organiser pour le produire ?",
     "situation": [
-      "À 14 heures, il fait 34 °C dans la salle de classe. Les élèves ont du mal à se concentrer, mais personne ne pense à ouvrir les fenêtres ou à allumer le ventilateur.",
-      "La classe décide de fabriquer un objet qui signale quand il fait trop chaud."
+      "Pendant un travail en équipe, chacun parle un peu plus fort que ses voisins pour se faire entendre. Au bout de dix minutes, plus personne ne s'entend.",
+      "La classe décide de fabriquer un afficheur qui montre le niveau de bruit."
     ],
     "etapes": [
       "À quel besoin répond notre objet ?",
@@ -2343,10 +2343,10 @@
     "competences": [
       "Proposer un ensemble de solutions pour produire un nouvel objet (croquis, algorithme)."
     ],
-    "titre": "Trois idées pour alerter la classe",
+    "titre": "Trois idées pour montrer le bruit",
     "question": "Quelle solution retenir, et comment la montrer ?",
     "situation": [
-      "Pour signaler qu'il fait trop chaud, Manon propose une sirène, Iosefa un drapeau qui monte et Sione des LED de couleur.",
+      "Pour montrer le niveau de bruit, Manon propose une sirène, Iosefa une aiguille qui tourne et Sione trois dessins lumineux.",
       "L'équipe doit retenir une seule idée et expliquer son choix."
     ],
     "etapes": [
@@ -2427,10 +2427,10 @@
     "competences": [
       "Choisir un matériau et justifier ce choix et son procédé au regard des contraintes."
     ],
-    "titre": "Un boîtier pour le signal de chaleur",
+    "titre": "Un boîtier pour l'afficheur",
     "question": "Quel matériau choisir, avec quel procédé ?",
     "situation": [
-      "Le signal sera accroché au mur, près de la porte. Son boîtier doit protéger la carte, durer toute l'année et coûter peu cher.",
+      "L'afficheur sera posé sur une étagère, près du tableau. Son boîtier doit protéger la carte, durer toute l'année et coûter peu cher.",
       "L'équipe hésite entre le carton, le contreplaqué et le PLA."
     ],
     "etapes": [
@@ -2511,16 +2511,16 @@
     "competences": [
       "Choisir une source d'énergie en argumentant sur les critères."
     ],
-    "titre": "Un signal sans câble au sol",
-    "question": "Quelle source d'énergie choisir pour notre signal ?",
+    "titre": "Un afficheur sans câble au sol",
+    "question": "Quelle source d'énergie choisir pour notre afficheur ?",
     "situation": [
-      "Le signal doit fonctionner de 7 h à 17 h, près de la porte. Aucun câble ne doit passer au sol, pour des raisons de sécurité.",
+      "L'afficheur doit fonctionner de 7 h à 17 h, près du tableau. Aucun câble ne doit passer au sol, pour des raisons de sécurité.",
       "L'équipe peut utiliser des piles, une batterie, un petit panneau solaire ou une prise de courant."
     ],
     "etapes": [
       "Combien de temps dure chaque source ?",
       "Comparer",
-      "Quelle est la chaîne d'énergie du signal ?"
+      "Quelle est la chaîne d'énergie de l'afficheur ?"
     ],
     "fichePdf": "/2027/seq06/FICHE_S6-A04_Energie_3eme.pdf",
     "ficheDocx": "/2027/seq06/FICHE_S6-A04_Energie_3eme.docx",
@@ -2590,10 +2590,10 @@
     "demarche": "projet",
     "demarcheLabel": "Démarche de projet",
     "objectifEleve": "Tu sauras assembler un prototype et vérifier chaque fonction.",
-    "materiel": "Une carte micro:bit, sa batterie, un câble",
+    "materiel": "Une carte micro:bit V2, sa batterie, un câble",
     "prerequis": "",
     "masquerMots": [],
-    "objectif": "L'équipe choisit les constituants, assemble dans l'ordre, programme le seuil et vérifie chaque fonction.",
+    "objectif": "L'équipe choisit les constituants, assemble dans l'ordre, programme les trois niveaux et règle les seuils avec des mesures.",
     "competences": [
       "Choisir les constituants et assembler un prototype, vérifier ses fonctions."
     ],
@@ -2606,7 +2606,7 @@
     "etapes": [
       "Quels constituants utiliser ?",
       "Dans quel ordre assembler ?",
-      "Vérifier"
+      "Comment régler les seuils ?"
     ],
     "fichePdf": "/2027/seq06/FICHE_S6-A05_Prototype_3eme.pdf",
     "ficheDocx": "/2027/seq06/FICHE_S6-A05_Prototype_3eme.docx",
@@ -2708,10 +2708,10 @@
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras valider un objet par une simulation, puis par une mesure.",
-    "materiel": "Le fichier de simulation, deux appuis, une masse",
+    "materiel": "Le fichier de simulation, deux appuis, une masse, l’afficheur, un téléphone",
     "prerequis": "",
     "masquerMots": [],
-    "objectif": "L'équipe simule la flexion, cherche la limite, propose un protocole, mesure le réel, puis teste la portée du signal.",
+    "objectif": "L'équipe simule la flexion, cherche la limite, propose un protocole, mesure le réel, puis teste l'afficheur : bon niveau et distance de lecture.",
     "competences": [
       "Valider la tenue mécanique par simulation et protocole, et les performances par un protocole mesuré."
     ],
@@ -2720,15 +2720,15 @@
       "fichier": "/2027/seq06/SIMULATION_flexion.xlsx"
     },
     "titre": "Une étagère qui ne doit pas plier",
-    "question": "Comment prouver que l'étagère et le signal respectent le cahier des charges ?",
+    "question": "Comment prouver que l'étagère et l'afficheur respectent le cahier des charges ?",
     "situation": [
-      "Le signal est posé sur une petite étagère qui porte 200 g.",
+      "L'afficheur est posé sur une petite étagère qui porte 200 g.",
       "Le cahier des charges impose une limite : au milieu, l'étagère doit descendre de moins de 1 mm."
     ],
     "etapes": [
       "Simuler",
       "Quel protocole pour mesurer la flèche réelle ?",
-      "Le signal se voit-il d'assez loin ?"
+      "L'afficheur montre-t-il le bon niveau ?"
     ],
     "fichePdf": "/2027/seq06/FICHE_S6-A07_Validation_3eme.pdf",
     "ficheDocx": "/2027/seq06/FICHE_S6-A07_Validation_3eme.docx",

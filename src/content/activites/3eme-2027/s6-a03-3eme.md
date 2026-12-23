@@ -4,7 +4,7 @@ niveau: "3eme"
 niveauLabel: "3ème"
 semaine: "S27"
 phase: "Représenter"
-titre: "Un boîtier pour le signal de chaleur"
+titre: "Un boîtier pour l'afficheur"
 question: "Quel matériau choisir, avec quel procédé ?"
 objectif: "Trois matériaux notés et comparés, dont l'empreinte carbone ; choix, procédé et fiche du matériau."
 competences: ["Choisir un matériau et justifier ce choix et son procédé au regard des contraintes."]

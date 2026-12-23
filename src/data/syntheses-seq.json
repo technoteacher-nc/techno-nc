@@ -336,22 +336,6 @@
       "docx": "/ressources/SYNTHESE_PROJET_abat-jour.docx",
       "pdfEbep": "/ressources/SYNTHESE_PROJET_abat-jour_EBEP.pdf",
       "docxEbep": "/ressources/SYNTHESE_PROJET_abat-jour_EBEP.docx"
-    },
-    {
-      "nom": "SYNTHESE_PROJET_amplificateur-passif",
-      "cle": "projet-amplificateur-passif",
-      "niveau": "3eme",
-      "niveauLabel": "3ème",
-      "seq": "projets",
-      "titre": "L’amplificateur de son passif",
-      "detail": "Projet de fabrication",
-      "projet": true,
-      "mots": 10,
-      "sections": 3,
-      "pdf": "/ressources/SYNTHESE_PROJET_amplificateur-passif.pdf",
-      "docx": "/ressources/SYNTHESE_PROJET_amplificateur-passif.docx",
-      "pdfEbep": "/ressources/SYNTHESE_PROJET_amplificateur-passif_EBEP.pdf",
-      "docxEbep": "/ressources/SYNTHESE_PROJET_amplificateur-passif_EBEP.docx"
     }
   ]
 }

@@ -88,32 +88,32 @@
     {
       "cle": "investigation",
       "label": "Démarche d'investigation",
-      "nombre": 55
+      "nombre": 54
     },
     {
       "cle": "dirige",
       "label": "Travail dirigé",
-      "nombre": 19
+      "nombre": 18
     },
     {
       "cle": "tp",
       "label": "Travaux pratiques",
-      "nombre": 23
+      "nombre": 21
     },
     {
       "cle": "projet",
       "label": "Démarche de projet",
-      "nombre": 12
+      "nombre": 10
     }
   ],
   "chiffres": {
-    "activites": 116,
+    "activites": 110,
     "sequences": 19,
     "projets": 3,
-    "ebep": 116,
-    "termesLexique": 176,
-    "quizSeries": 22,
-    "quizQuestions": 220,
+    "ebep": 110,
+    "termesLexique": 173,
+    "quizSeries": 21,
+    "quizQuestions": 210,
     "activitesAvecProjection": 25
   },
   "parcours": [
@@ -1642,7 +1642,7 @@
           "titre": "Séquence 06 : Le projet",
           "semaines": "S26 → S33",
           "heures": 12,
-          "presentation": "En équipe, tu produis un objet qui prévient quand il fait trop chaud en classe, du besoin à la revue de projet.",
+          "presentation": "En équipe, tu fabriques un afficheur qui montre le niveau de bruit de la classe, du besoin à la revue de projet.",
           "theme": "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire",
           "attendu": "Concevoir et réaliser tout ou partie d'un objet ou d'un système technique répondant à un besoin.",
           "crcn": [],
@@ -1650,7 +1650,7 @@
             {
               "slug": "s6-a01-3eme",
               "code": "S6-A01",
-              "titre": "Une salle de classe trop chaude",
+              "titre": "Une classe où l'on ne s'entend plus",
               "semaine": "S26",
               "demarche": "projet",
               "demarcheLabel": "Démarche de projet",
@@ -1661,7 +1661,7 @@
             {
               "slug": "s6-a02-3eme",
               "code": "S6-A02",
-              "titre": "Trois idées pour alerter la classe",
+              "titre": "Trois idées pour montrer le bruit",
               "semaine": "S27",
               "demarche": "projet",
               "demarcheLabel": "Démarche de projet",
@@ -1672,7 +1672,7 @@
             {
               "slug": "s6-a03-3eme",
               "code": "S6-A03",
-              "titre": "Un boîtier pour le signal de chaleur",
+              "titre": "Un boîtier pour l'afficheur",
               "semaine": "S27",
               "demarche": "dirige",
               "demarcheLabel": "Travail dirigé",
@@ -1683,7 +1683,7 @@
             {
               "slug": "s6-a04-3eme",
               "code": "S6-A04",
-              "titre": "Un signal sans câble au sol",
+              "titre": "Un afficheur sans câble au sol",
               "semaine": "S28",
               "demarche": "dirige",
               "demarcheLabel": "Travail dirigé",
@@ -1777,101 +1777,6 @@
               "demarche": "evaluation",
               "demarcheLabel": "Synthèse et question type brevet",
               "objectif": "Tu sauras argumenter sur les effets d’une innovation, comme au brevet.",
-              "projete": false,
-              "ebep": true
-            }
-          ]
-        },
-        {
-          "seq": "projet-3eme",
-          "titre": "Projet 3ème — L'amplificateur de son passif",
-          "semaines": "",
-          "heures": null,
-          "presentation": "Amplifier un téléphone sans aucune électricité. Les élèves constatent qu'un pavillon passif n'a ni chaîne d'énergie ni chaîne d'information, construisent ensemble un plan d'expérience — une variable par groupe, une configuration de référence commune —, calculent le développé du cône par Pythagore, fabriquent, puis mesurent le gain en décibels selon un protocole partagé. Niveau non enseigné cette année : le projet est prêt, il n'a jamais été mené.",
-          "theme": "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire",
-          "attendu": "Imaginer, concevoir et programmer des objets et des systèmes techniques répondant à un besoin, en respectant un cahier des charges.",
-          "crcn": [
-            {
-              "code": "C3.2",
-              "intitule": "Développer des documents multimédia",
-              "niveauVise": 3
-            },
-            {
-              "code": "C3.4",
-              "intitule": "Programmer",
-              "niveauVise": 3
-            }
-          ],
-          "activites": [
-            {
-              "slug": "amplificateur-passif-a01",
-              "code": "S5-A01",
-              "titre": "Amplifier ou diriger : deux objets, deux chaînes",
-              "semaine": "S26",
-              "phase": "Analyser",
-              "demarche": "investigation",
-              "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras montrer qu'un pavillon amplifie sans aucune énergie électrique.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "amplificateur-passif-a02",
-              "code": "S5-A02",
-              "titre": "Le plan d'expérience de la classe",
-              "semaine": "S27",
-              "phase": "Représenter",
-              "demarche": "dirige",
-              "demarcheLabel": "Travail dirigé",
-              "objectif": "Tu sauras construire un plan d'expérience où une seule chose change.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "amplificateur-passif-a03",
-              "code": "S5-A03",
-              "titre": "Le développé du cône : Pythagore puis proportion",
-              "semaine": "S28",
-              "phase": "Modéliser",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras calculer le développé du cône et l'exporter pour la découpe.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "amplificateur-passif-a04",
-              "code": "S5-A04",
-              "titre": "Découpe laser des développés et montage",
-              "semaine": "S29",
-              "phase": "Fabriquer",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras fabriquer ton pavillon et vérifier que rien d'autre n'a changé.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "amplificateur-passif-a05",
-              "code": "S5-A05",
-              "titre": "Campagne de mesures : le gain en décibels",
-              "semaine": "S30",
-              "phase": "Tester",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras mesurer le gain en décibels selon un protocole commun.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "amplificateur-passif-a06",
-              "code": "S5-A06",
-              "titre": "Les gains s'additionnent-ils ? Bilan et risques auditifs",
-              "semaine": "S31",
-              "phase": "Produire",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras désigner la meilleure solution et parler des risques pour l'audition.",
               "projete": false,
               "ebep": true
             }

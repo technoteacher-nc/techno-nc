@@ -40,8 +40,8 @@ export const citations: Record<string, Citation> = {
   },
 
   // La première version — « on le charge jusqu'à ce qu'il cède » — ne décrivait
-  // que le pont A4 : on ne charge jusqu'à la rupture ni un abat-jour ni un
-  // amplificateur. Celle-ci vaut pour les trois, et dit ce qu'un projet apporte
+  // que le pont A4 : on ne charge pas un abat-jour jusqu'à la
+  // rupture. Celle-ci vaut pour tous, et dit ce qu'un projet apporte
   // de plus qu'une séquence : la fabrication fait apparaître ce que le dessin
   // laissait passer.
   projets: {
@@ -54,9 +54,6 @@ export const citations: Record<string, Citation> = {
   },
   'abat-jour': {
     texte: "Quand deux exigences se contredisent, on ne choisit pas un camp : on cherche l'endroit où l'on perd le moins des deux côtés.",
-  },
-  'amplificateur-passif': {
-    texte: "On ne crée pas de son : on l'empêche seulement de partir dans toutes les directions.",
   },
 
   ressources: {

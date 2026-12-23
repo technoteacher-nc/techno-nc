@@ -221,7 +221,6 @@
           "mot": "Cahier des charges (CDC)",
           "def": "La liste écrite de ce que l'objet doit faire et des limites à respecter : les fonctions attendues, les contraintes et les critères mesurables. Il dit ce qu'il faut obtenir, jamais comment s'y prendre.",
           "activites": [
-            "amplificateur-passif-a01",
             "pont-a4-a01",
             "abat-jour-a01",
             "s1-a06-5eme",
@@ -1333,7 +1332,6 @@
           "mot": "Protocole",
           "def": "La liste précise des gestes à faire pour une mesure, écrite avant de mesurer. Deux résultats ne se comparent que s'ils viennent du même protocole.",
           "activites": [
-            "amplificateur-passif-a05",
             "pont-a4-a02",
             "pont-a4-a04",
             "pont-a4-a05",
@@ -1347,45 +1345,26 @@
           "mot": "Grandeur contrôlée",
           "def": "Une grandeur qu'on maintient identique exprès, pour qu'elle n'explique pas le résultat.",
           "activites": [
-            "amplificateur-passif-a02",
-            "amplificateur-passif-a04"
+            "abat-jour-a05",
+            "s6-a07-3eme"
           ]
         },
         {
           "mot": "Variable expérimentale",
           "def": "La grandeur qu'on fait varier exprès, et la seule. Si on en change deux à la fois, on ne sait plus laquelle a produit l'effet.",
           "activites": [
-            "amplificateur-passif-a02"
+            "abat-jour-a05"
           ]
         },
         {
           "mot": "Plan d'expérience",
           "def": "L'organisation d'une campagne de mesures entre plusieurs groupes : une variable par groupe, tout le reste identique. C'est ce qui rend le tableau de classe exploitable.",
-          "activites": [
-            "amplificateur-passif-a02"
-          ]
+          "activites": []
         },
         {
           "mot": "Étendue",
           "def": "L'écart entre la plus grande et la plus petite de plusieurs mesures répétées. Une étendue faible veut dire que la mesure est fiable.",
-          "activites": [
-            "amplificateur-passif-a05"
-          ]
-        },
-        {
-          "mot": "Gain",
-          "def": "La différence entre une mesure et une mesure de référence. Un gain seul ne veut rien dire : il faut savoir par rapport à quoi.",
-          "activites": [
-            "amplificateur-passif-a01",
-            "amplificateur-passif-a05"
-          ]
-        },
-        {
-          "mot": "Objet passif",
-          "def": "Un objet qui ne consomme aucune énergie : ni pile, ni branchement. Il ne crée rien, il se contente de mieux diriger ce qui existe déjà.",
-          "activites": [
-            "amplificateur-passif-a01"
-          ]
+          "activites": []
         },
         {
           "mot": "Pied à coulisse",
@@ -1404,15 +1383,7 @@
           "mot": "Développé",
           "def": "Le dessin à plat d'un objet en volume, tel qu'il faut le découper avant de le rouler ou de le plier. Le développé d'un cylindre est un rectangle de longueur π × D.",
           "activites": [
-            "amplificateur-passif-a03",
             "abat-jour-a03"
-          ]
-        },
-        {
-          "mot": "Génératrice",
-          "def": "Sur un cône, la distance qui va de la pointe au bord du cercle en suivant la surface. Elle se calcule avec le théorème de Pythagore.",
-          "activites": [
-            "amplificateur-passif-a03"
           ]
         },
         {

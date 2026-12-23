@@ -4,7 +4,7 @@ niveau: "3eme"
 niveauLabel: "3ème"
 semaine: "S27"
 phase: "Produire"
-titre: "Trois idées pour alerter la classe"
+titre: "Trois idées pour montrer le bruit"
 question: "Quelle solution retenir, et comment la montrer ?"
 objectif: "Trois solutions dessinées, notées et débattues ; l'algorithme de la solution retenue est complété."
 competences: ["Proposer un ensemble de solutions pour produire un nouvel objet (croquis, algorithme)."]

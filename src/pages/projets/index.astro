@@ -1,12 +1,13 @@
 ---
 // Projets de fabrication — le pendant concret des séquences.
 //
-// Pourquoi une section à part plutôt qu'une septième séquence : ces trois
+// Pourquoi une section à part plutôt qu'une septième séquence : ces
 // projets ne se déroulent pas comme les autres. Ils partent d'un objet à
 // fabriquer, tiennent sur six semaines consécutives, et se terminent par une
 // mesure — pas par un bilan écrit. Les ranger avec les séquences aurait
 // masqué ce qui fait leur intérêt, et créé une collision de codes : le
 // registre les numérote S5-A01…A06, comme la séquence 05 déjà en ligne.
+// En 3ème, le projet EST une séquence (la 06) : la dernière carte y mène.
 
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
@@ -31,7 +32,7 @@ const donneesLd = {
 ---
 <Base
   titre="Projets de fabrication, Technologie cycle 4"
-  description="Trois projets de fabrication, un par niveau : la passerelle en une feuille A4 (5ème), l'abat-jour qui affiche un message (4ème), l'amplificateur de son passif (3ème).">
+  description="Un projet de fabrication par niveau : la passerelle en une feuille A4 (5ème), l'abat-jour qui affiche un message (4ème), l'afficheur de bruit de la classe (3ème).">
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
@@ -59,6 +60,19 @@ const donneesLd = {
         </div>
       </article>
     ))}
+      <article class="proj-carte">
+        <Objet nom="afficheur" />
+        <div>
+        <div class="proj-tete"><span class="proj-niveau">3ème</span></div>
+        <h2><a href={u('/3eme#seq06')}>L'afficheur de bruit de la classe</a></h2>
+        <p class="proj-resume">Quand tout le monde parle plus fort que son voisin, plus personne ne s'entend. Programme et fabrique un afficheur qui montre le niveau de bruit.</p>
+        <dl class="proj-chiffres">
+          <div><dt>Ce qu'on mesure</dt><dd>Huit essais réussis sur neuf</dd></div>
+          <div><dt>Durée</dt><dd>8 séances (séquence 06)</dd></div>
+        </dl>
+        <a class="btn" href={u('/3eme#seq06')}>Voir la séquence</a>
+        </div>
+      </article>
   </div>
 
   <section class="proj-note">
@@ -68,15 +82,15 @@ const donneesLd = {
       donné et les solutions à tester sont fournies : on découvre qu'une
       <strong>forme</strong> fait la résistance. En 4ème, les exigences
       s'opposent (plus l'abat-jour est clair, moins il tient) et il faut trouver un
-      <strong>compromis</strong> chiffré. En 3ème, la classe construit son propre
-      <strong>plan d'expérience</strong> et n'accepte une conclusion que si la
-      mesure la soutient.
+      <strong>compromis</strong> chiffré. En 3ème, l'équipe mène tout le projet, du
+      besoin à la revue, et prouve par un <strong>protocole</strong> que son
+      objet dit vrai.
     </p>
     <p>
       Chaque projet mobilise aussi des maths et de la physique-chimie
       identifiées à l'avance : proportionnalité et échelles pour le pont,
-      périmètre et développé pour l'abat-jour, théorème de Pythagore et niveau
-      sonore pour l'amplificateur. Ces notions sont rassemblées dans la
+      périmètre et développé pour l'abat-jour, courant électrique et durées pour
+      l'afficheur. Ces notions sont rassemblées dans la
       <a href={u('/ressources/lexique#consolidation')}>consolidation du lexique</a>.
     </p>
   </section>

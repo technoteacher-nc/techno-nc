@@ -83,9 +83,11 @@ export const OBJETS: Record<string, { nom: string; svg: string }> = {
   lampe: { nom: 'une lampe et son abat-jour qui affiche STOP', svg:
     r(12, 78, 96, 16, G, 4) + r(12, 78, 96, 5, B, 4) + r(22, 70, 76, 8, E, 2) + r(28, 6, 64, 64, '#FFF0BF', 3) + p('M78 6h11a3 3 0 0 1 3 3v61H78z', '#FFDF8A') + r(28, 6, 64, 6, S, 3) +
     r(36, 26, 48, 22, B, 2) + `<text x="60" y="43" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="16.500" fill="${E}">STOP</text>` + r(80, 58, 12, 12, E, 1) + r(88, 61, 9, 6, O, 1) },
-  enceinte: { nom: 'un amplificateur de son', svg:
-    r(16, 24, 62, 70, '#C98B4E', 6) + p('M66 24h6a6 6 0 0 1 6 6v58a6 6 0 0 1-6 6h-6z', '#A66D36') + r(28, 4, 34, 38, E, 5) + r(32, 8, 26, 34, '#A9E4EB', 2) + r(22, 36, 46, 7, '#A66D36', 2) +
-    c(45, 68, 19, E) + c(45, 68, 13, '#8A5727') + c(45, 68, 6, E) + l('M88 56a18 18 0 0 1 0 24M97 46a32 32 0 0 1 0 44', S, 5) },
+  afficheur: { nom: 'un afficheur de bruit, avec son visage de lumière', svg:
+    r(14, 12, 74, 74, '#C98B4E', 8) + r(14, 78, 74, 8, '#A66D36', 4) + r(24, 22, 54, 50, E, 6) +
+    [[36, 34], [66, 34], [30, 52], [72, 52], [39, 60], [51, 62], [63, 60]].map(([x, y]) => r(x - 3.5, y - 3.5, 7, 7, C, 2)).join('') +
+    [[48, 34], [54, 48], [42, 46]].map(([x, y]) => r(x - 2, y - 2, 4, 4, '#2C4A63', 1)).join('') +
+    l('M96 38a18 18 0 0 1 0 24M104 29a32 32 0 0 1 0 42', S, 5) },
   livre: { nom: 'un dictionnaire', svg:
     p('M60 22C46 10 26 10 8 15v68c18-5 38-5 52 7 14-12 34-12 52-7V15c-18-5-38-5-52 7z', E) + p('M60 26C47 16 30 15 14 18v58c16-3 33-2 46 7z', B) + p('M60 26c13-10 30-11 46-8v58c-16-3-33-2-46 7z', G) +
     `<text x="24" y="44" font-family="Arial,sans-serif" font-weight="700" font-size="20" fill="${C}">Aa</text>` + l('M24 54c8-1 18 0 26 4M24 64c8-1 18 0 26 4M70 38c8-4 18-5 26-4M70 48c8-4 18-5 26-4M70 58c8-4 18-5 26-4', O, 3) },

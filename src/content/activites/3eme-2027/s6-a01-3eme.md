@@ -4,7 +4,7 @@ niveau: "3eme"
 niveauLabel: "3ème"
 semaine: "S26"
 phase: "Produire"
-titre: "Une salle de classe trop chaude"
+titre: "Une classe où l'on ne s'entend plus"
 question: "Que doit faire notre objet, et comment s'organiser pour le produire ?"
 objectif: "Le lancement du projet. L'élève formule le besoin, complète le cahier des charges, répartit les tâches et prépare les revues."
 competences: ["Élaborer un processus de conception avec des tâches identifiées : mobilisé, non évalué ; l'équipe sera évaluée sur le prototype (A05-A06)."]
