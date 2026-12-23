@@ -1,5 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { readFileSync } from 'node:fs';
+
+// Les activités retirées de l'année gardent leur page (QR imprimés), hors du plan du site.
+const retirees = JSON.parse(readFileSync(new URL('./src/data/retirees.json', import.meta.url), 'utf8'));
 
 export default defineConfig({
   site: 'https://technoteacher-nc.github.io',
@@ -12,5 +16,5 @@ export default defineConfig({
   // pas des mots collés dans un texte lu par des élèves.
   compressHTML: false,
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: page => !retirees.some(r => page.includes(`/${r}/`)) })],
 });

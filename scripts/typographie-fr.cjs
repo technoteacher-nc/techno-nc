@@ -150,6 +150,10 @@ function pages(dir) {
   return out;
 }
 
+// Un outil peut prendre la règle seule : require('./typographie-fr.cjs').corriger
+module.exports = { corriger };
+if (require.main !== module) return;
+
 const liste = pages(DIST);
 if (!liste.length) {
   console.error('typographie-fr : aucun fichier .html dans ' + DIST);

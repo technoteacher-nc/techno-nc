@@ -5,7 +5,7 @@ import Photo from '../../../components/Photo.astro';
 import Projeter from '../../../components/Projeter.astro';
 import JoueurQuiz from '../../../components/JoueurQuiz.astro';
 import { vueSequence, objetActivite, photoActivite, deuxTemps } from '../../../data/sequences';
-import { getActivites, estRefaite } from '../../../data/activites';
+import { getActivites, getToutes, estRefaite, estRetiree } from '../../../data/activites';
 import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
 import tutos from '../../../data/tutos.json';
 import { citationSequence } from '../../../data/citations';
@@ -21,20 +21,24 @@ import path from 'node:path';
 
 export async function getStaticPaths() {
   const acts = await getActivites();
-  return acts.map(a => {
+  const numero = x => Number(x.data.code.split('-A')[1]);
+  return (await getToutes()).map(a => {
     const freres = acts
       .filter(x => x.data.niveau === a.data.niveau && x.data.seq === a.data.seq)
       .sort((x, y) => x.data.code.localeCompare(y.data.code));
     const i = freres.findIndex(x => x.id === a.id);
-    const etapes = freres.map(x => ({ id: x.id, titre: x.data.titre, lien: `/${x.data.annee}/${x.data.seq}/${x.id}` }));
+    // Le numéro est celui de la fiche papier : une activité retirée laisse un trou dans la suite.
+    const etapes = freres.map(x => ({ id: x.id, n: numero(x), titre: x.data.titre, lien: `/${x.data.annee}/${x.data.seq}/${x.id}` }));
     return {
       params: { annee: a.data.annee, seq: a.data.seq, slug: a.id },
-      props: { act: a, prec: freres[i - 1] ?? null, suiv: freres[i + 1] ?? null, rang: i + 1, total: freres.length, etapes },
+      props: { act: a, prec: freres[i - 1] ?? null, suiv: i < 0 ? null : freres[i + 1] ?? null, etapes },
     };
   });
 }
 
-const { act, prec, suiv, rang, total, etapes } = Astro.props;
+const { act, prec, suiv, etapes } = Astro.props;
+const numero = x => Number(x.data.code.split('-A')[1]);
+const retiree = estRetiree(act.id);
 const d = act.data;
 const vue = vueSequence(d.seq, d.niveau);
 const [titre, sousTitre] = deuxTemps(d.titre);
@@ -97,6 +101,11 @@ const NIVEAU_CRCN = { 1: 'découverte', 2: 'application', 3: 'autonomie', 4: 'ex
 // abouti (tools/extraire-fiches.cjs) : le bouton ne s'affiche que dans ce cas.
 const cheminFiche = path.join(process.cwd(), 'src', 'data', 'fiches', act.id + '.json');
 const aFicheEnLigne = !refaite && existsSync(cheminFiche);
+
+// La correction d'une fiche 2027, chiffrée (tools/corrections-2027/gen.cjs). Elle s'ouvre avec
+// le mot donné en classe ; pas de fichier, pas de rubrique.
+const cheminCorrige = path.join(process.cwd(), 'src', 'data', 'corriges-2027', act.id + '.json');
+const corrige = refaite && !retiree && existsSync(cheminCorrige) ? readFileSync(cheminCorrige, 'utf8').trim() : null;
 
 // La citation de la fiche. Elle est imprimée en bas du PDF depuis le début, et
 // l'extraction la conserve — mais aucune page du site ne la montrait, sauf
@@ -198,7 +207,7 @@ const donneesLd = [
   },
 ];
 ---
-<Base titre={`${d.code} ${d.niveauLabel} : ${d.titre}`} description={question}>
+<Base titre={`${d.code} ${d.niveauLabel} : ${d.titre}`} description={question} robots={retiree ? 'noindex,follow' : undefined}>
 
   <script type="application/ld+json" slot="tete" set:html={JSON.stringify(donneesLd)} />
 
@@ -218,15 +227,17 @@ const donneesLd = [
     <Photo nom={photoActivite(act.id, d.seq, d.niveau)} objet={objetActivite(act.id, d.seq, d.niveau)} presse />
     <ol class="bandeau-etapes" aria-label="Les activités de la séquence">
       <li aria-hidden="true">Activité</li>
-      {etapes.map((e, i) => (
+      {etapes.map(e => (
         <li>
           {e.id === act.id
-            ? <span class="etape etape--ici" aria-current="step"><span class="hors-ecran">Activité </span>{i + 1}<span class="hors-ecran"> (tu es ici) : {e.titre}</span></span>
-            : <a class="etape" href={u(e.lien)} title={e.titre}><span class="hors-ecran">Activité </span>{i + 1}<span class="hors-ecran"> : {e.titre}</span></a>}
+            ? <span class="etape etape--ici" aria-current="step"><span class="hors-ecran">Activité </span>{e.n}<span class="hors-ecran"> (tu es ici) : {e.titre}</span></span>
+            : <a class="etape" href={u(e.lien)} title={e.titre}><span class="hors-ecran">Activité </span>{e.n}<span class="hors-ecran"> : {e.titre}</span></a>}
         </li>
       ))}
     </ol>
   </header>
+
+  {retiree && <p class="act-retiree">Cette activité ne fait plus partie de l'année. Ta fiche reste ici si tu veux la revoir. <a href={u('/' + d.niveau) + '#' + d.seq}>Voir les activités de la séquence {vue.numero}</a></p>}
 
   {/* La fiche papier passe en premier : c'est elle qu'on vient chercher, en
       quelques secondes, depuis le QR code. Le reste de la page se lit après. */}
@@ -246,6 +257,7 @@ const donneesLd = [
     {d.classeur && <a class="btn" href={u(d.classeur.fichier)} download>
       {d.classeur.nom}<span class="btn-meta">tableur · {poids(d.classeur.fichier)}</span>
     </a>}
+    {corrige && <a class="btn" href="#corrige">Corriger ma fiche<span class="btn-meta">mot de la classe</span></a>}
     <button class="btn btn--projeter" type="button" data-projeter hidden>Projeter au tableau</button>
   </div>
 
@@ -376,6 +388,22 @@ const donneesLd = [
     )}
   </section>
 
+  {corrige && (
+    <section class="corrige" id="corrige" aria-labelledby="t-corrige" data-corrige>
+      <h2 class="etiquette" id="t-corrige">Corrige ta fiche</h2>
+      <p>Finis d'abord ta fiche. Compare ensuite tes réponses, puis recopie ce qui est <strong class="cor-rouge">en rouge</strong>.</p>
+      <form>
+        <label for="mot-corrige">Le mot donné en classe</label>
+        <input id="mot-corrige" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" />
+        <button class="btn btn--fort" type="submit">Ouvrir la correction</button>
+        <p class="corrige-aide">Tu étais absent ? Fais ta fiche, puis demande le mot à ton professeur.</p>
+      </form>
+      <p class="corrige-msg" data-message role="status"></p>
+      <div class="corrige-sortie" data-sortie tabindex="-1" aria-label="La correction" role="region" hidden></div>
+      <script type="application/json" id="fl-corrige-donnees" set:html={corrige} />
+    </section>
+  )}
+
   {verif.questions.length > 0 && (
     <section class="verif" aria-labelledby="t-verif">
       <h2 class="etiquette" id="t-verif">Vérifie que tu as compris</h2>
@@ -487,13 +515,13 @@ const donneesLd = [
   <nav class="suite" aria-label="Activités voisines dans la séquence">
     {prec
       ? <a class="suite-lien" rel="prev" href={u(`/${prec.data.annee}/${prec.data.seq}/${prec.id}`)}>
-          <span class="suite-dir">← Activité {rang - 1}</span>
+          <span class="suite-dir">← Activité {numero(prec)}</span>
           <span class="suite-titre">{prec.data.titre}</span>
         </a>
       : <span></span>}
     {suiv
       ? <a class="suite-lien suite-lien--droite" rel="next" href={u(`/${suiv.data.annee}/${suiv.data.seq}/${suiv.id}`)}>
-          <span class="suite-dir">Activité {rang + 1} →</span>
+          <span class="suite-dir">Activité {numero(suiv)} →</span>
           <span class="suite-titre">{suiv.data.titre}</span>
         </a>
       : <span></span>}
@@ -502,20 +530,22 @@ const donneesLd = [
   {phrase && <Citation texte={phrase.texte} auteur={phrase.auteur} source={phrase.source} />}
   </div>
 
-  <Projeter titre={titre} repere={`${d.niveauLabel} · Séquence ${vue.numero} · Activité ${rang}`} couleur={vue.couleur}
+  <Projeter titre={titre} repere={`${d.niveauLabel} · Séquence ${vue.numero} · Activité ${numero(act)}`} couleur={vue.couleur}
     situation={situation} question={question} vote={laDemarche?.demarche === 'investigation'}
     etapes={aFaire} materiel={d.materiel} mots={mots} qr={u(d.qr)} />
 
   {/* Les données passent par des attributs plutôt que par `define:vars` : un
       script à variables injectées reste en ligne et n'est pas assemblé par
       Astro, donc son `import` ne serait pas résolu. */}
-  <div hidden data-visite data-slug={act.id} data-titre={d.titre}
-       data-lien={u(`/${d.annee}/${d.seq}/${act.id}`)}></div>
+  {!retiree && <div hidden data-visite data-slug={act.id} data-titre={d.titre}
+       data-lien={u(`/${d.annee}/${d.seq}/${act.id}`)}></div>}
 
 </Base>
 
 <script>
   import { noterVisite } from '../../../scripts/memoire.js';
+  import { brancher } from '../../../scripts/correction.js';
+  brancher();
   // Ouvrir la page suffit à marquer l'activité : l'élève n'a rien à cocher.
   const n = document.querySelector('[data-visite]');
   if (n) noterVisite(n.dataset.slug, n.dataset.titre, n.dataset.lien);

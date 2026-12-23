@@ -1779,6 +1779,7 @@ a.etape:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .bandeau-etapes li:first-child { flex: 1 0 100%; }
 }
 .act-docs { margin: 1.2rem 0 0; }
+.act-retiree { margin: 1.2rem 0 0; padding: .9rem 1.1rem; border-radius: 6px; background: var(--calque); }
 .activite .btn--fort { background: var(--th); border-color: var(--th); }
 .activite .btn--fort:hover { background: var(--encre); border-color: var(--encre); }
 .etiquette { display: block; margin: 0 0 .5rem; font-family: var(--display); font-weight: 700; font-size: 1.3rem; line-height: 1.2; color: var(--th); }
@@ -2138,7 +2139,38 @@ main:has(.simu-tri [value="3eme"]:checked) .simu-groupe:not(:has([data-niveaux~=
 .cherche-repere { color: var(--mine); font-size: .92rem; }
 .cherche-groupe li p { margin: .15rem 0 0; max-width: var(--mesure); line-height: 1.45; }
 .cherche-groupe .btn { cursor: pointer; }
-@media print { .verif, .cherche { display: none; } }
+@media print { .verif, .cherche, .corrige { display: none; } }
+
+/* ---------- la correction, ouverte avec le mot de la classe ----------
+   En rouge, ce que l'élève recopie : le même rouge que sur la correction papier. */
+.corrige { margin: 2.2rem 0 0; scroll-margin-top: 1rem; }
+.corrige > p { max-width: var(--mesure); }
+.cor-rouge { color: #C00000; font-weight: 700; }
+.corrige form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; max-width: 40rem; margin: 1rem 0 0; padding: 1.1rem 1.2rem; border-radius: 6px; background: var(--th-pale, var(--calque)); }
+.corrige form[hidden] { display: none; }
+.corrige label { flex: 1 0 100%; font-weight: 600; }
+.corrige input { flex: 1 1 13rem; min-width: 0; min-height: 2.9rem; padding: .5rem .8rem; border: 2px solid var(--encre); border-radius: 6px; background: var(--papier); color: var(--encre); font: 600 1.1rem var(--mono); }
+.corrige input:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.corrige-aide { flex: 1 0 100%; margin: 0; color: var(--mine); }
+.corrige-msg { margin: .7rem 0 0; font-weight: 600; }
+.corrige-msg:empty { display: none; }
+.corrige-sortie { overflow-wrap: anywhere; }
+.corrige-sortie:focus { outline: none; }
+.cor-bloc { margin: 1.6rem 0 0; }
+.cor-bloc h3, .cor-adaptee summary { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.25; color: var(--th); }
+.cor-q { margin: .8rem 0 0; }
+.cor-q p, .cor-bloc > p { margin: 0; max-width: var(--mesure); }
+.cor-consigne { font-weight: 600; }
+.cor-q .cor-pourquoi { margin-top: .3rem; white-space: pre-line; color: var(--mine); }
+.cor-lignes { list-style: none; margin: .3rem 0 0; padding: 0; max-width: 44rem; }
+.cor-lignes li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .1rem 1rem; padding: .4rem 0; border-bottom: 1px solid var(--trait); }
+.cor-lignes li > :only-child { grid-column: 1 / -1; }
+.cor-pb, .cor-retiens { max-width: 44rem; padding: 1rem 1.2rem 1.1rem; border-radius: 6px; background: var(--th-pale, var(--calque)); }
+.cor-bloc.cor-retiens p + p { margin-top: .4rem; }
+.cor-pb h3, .cor-retiens h3 { margin-bottom: .3rem; }
+.cor-adaptee { margin: 1.6rem 0 0; }
+.cor-adaptee summary { cursor: pointer; padding: .5rem 0; }
+@media (max-width: 30rem) { .cor-lignes li { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- page de classe : une séquence à la fois ---------- */
 .niveau-bloc[hidden] { display: none; }

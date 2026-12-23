@@ -249,7 +249,7 @@
    "niveau": "5eme",
    "niveauLabel": "5ème",
    "titre": "L'ordinateur, 5ème",
-   "sous": "L'unité centrale, les périphériques, les objets techniques et le cahier des charges.",
+   "sous": "L'unité centrale, les périphériques, les objets techniques et leurs contraintes.",
    "questions": [
     {
      "q": "Que fait le processeur (CPU) ?",
@@ -351,15 +351,15 @@
      "act": "s1-a01-5eme"
     },
     {
-     "q": "Que dit un cahier des charges ?",
+     "q": "Une trousse doit tenir dans le cartable. Pour la trousse, c'est…",
      "r": [
-      "Comment fabriquer l'objet",
-      "Le prix de l'objet",
-      "Ce que l'objet doit obtenir"
+      "sa fonction principale",
+      "un interacteur",
+      "une contrainte"
      ],
      "bonne": 3,
-     "expli": "Le CDC dit ce qu'il faut OBTENIR, jamais comment le faire : c'est ce qui laisse plusieurs solutions possibles.",
-     "act": "s1-a06-5eme"
+     "expli": "La trousse sert à ranger les stylos : c'est sa fonction principale. Tenir dans le cartable, elle doit le respecter en plus.",
+     "act": "s1-a05-5eme"
     }
    ]
   },
@@ -590,7 +590,7 @@
      ],
      "bonne": 1,
      "expli": "C'est le cahier des charges qui décide, pas la marque ni le vendeur.",
-     "act": "s2-a07-4eme"
+     "act": "s1-a06-4eme"
     },
     {
      "q": "Quels sont les trois flux qui traversent un objet technique ?",
@@ -670,15 +670,15 @@
      "act": "s2-a04-5eme"
     },
     {
-     "q": "Que désigne « UX » ?",
+     "q": "Dans un sèche-mains automatique, qu'est-ce qui détecte les mains ?",
      "r": [
-      "Un type de fichier",
-      "L'expérience utilisateur",
-      "Une marque d'ordinateur"
+      "le moteur",
+      "le capteur",
+      "la carte"
      ],
      "bonne": 2,
-     "expli": "UX vient de l'anglais « user experience » : ce que tu ressens en te servant de l'objet, pas ce qu'il fait.",
-     "act": "s2-a06-5eme"
+     "expli": "Le capteur reçoit l'information et la donne à la carte. La carte décide, puis le moteur souffle l'air.",
+     "act": "s2-a03-5eme"
     },
     {
      "q": "Chercher la cause d'une panne avant de réparer, c'est faire…",
@@ -854,7 +854,7 @@
    "niveau": "4eme",
    "niveauLabel": "4ème",
    "titre": "Réseaux, 4ème",
-   "sous": "Commutateur, routeur, passerelle, DNS et services gratuits.",
+   "sous": "Commutateur, routeur, adresses, test du réseau et services gratuits.",
    "questions": [
     {
      "q": "Dans 192.168.0.10, que désigne le DERNIER nombre ?",
@@ -879,26 +879,26 @@
      "act": "s3-a01-4eme"
     },
     {
-     "q": "La passerelle configurée sur un PC, c'est…",
+     "q": "Une tablette rejoint le réseau 192.168.0. Le PC a déjà l'adresse 192.168.0.25. Laquelle choisir ?",
      "r": [
-      "l'adresse du serveur de fichiers du collège",
-      "l'adresse du serveur web à joindre",
-      "l'adresse du routeur, sa porte de sortie"
+      "192.168.0.25",
+      "192.168.5.40",
+      "192.168.0.40"
      ],
      "bonne": 3,
-     "expli": "La passerelle est l'adresse du routeur : tout ce qui ne part pas vers le réseau local sort par elle.",
-     "act": "s3-a03-4eme"
+     "expli": "Le début dit le même réseau, 192.168.0. Le dernier nombre doit être libre : 25 est déjà pris par le PC.",
+     "act": "s3-a01-4eme"
     },
     {
-     "q": "À quoi sert un serveur DNS ?",
+     "q": "Six postes d'une même salle doivent communiquer entre eux. Quel appareil suffit ?",
      "r": [
-      "À traduire une URL en adresse IP",
-      "À garder une copie des pages web",
-      "À chiffrer les mots de passe"
+      "un commutateur",
+      "un routeur",
+      "un serveur"
      ],
      "bonne": 1,
-     "expli": "Le DNS traduit un nom lisible en adresse IP. Sans lui, il faudrait retenir les chiffres.",
-     "act": "s3-a03-4eme"
+     "expli": "Le commutateur connecte les machines d'un même réseau. Le routeur sert quand il faut passer d'un réseau à un autre.",
+     "act": "s3-a01-4eme"
     },
     {
      "q": "Que montre la commande ipconfig ?",
@@ -956,15 +956,15 @@
      "act": "s3-a02-4eme"
     },
     {
-     "q": "Un site s'ouvre avec son numéro, mais pas avec son nom. Que faut-il vérifier ?",
+     "q": "Un jeu gratuit demande l'accès à tes contacts. Avant de répondre, tu…",
      "r": [
-      "L'adresse du serveur DNS",
-      "L'adresse IP de l'imprimante",
-      "La longueur du câble réseau"
+      "regardes s'il en a besoin",
+      "acceptes, car il est gratuit",
+      "acceptes, comme tes amis"
      ],
      "bonne": 1,
-     "expli": "Le serveur DNS traduit le nom en adresse. Sans lui, la machine ne trouve pas le site par son nom.",
-     "act": "s3-a03-4eme"
+     "expli": "Un jeu marche très bien sans tes contacts. S'il les demande, c'est qu'ils ont de la valeur pour lui.",
+     "act": "s3-a04-4eme"
     }
    ]
   },

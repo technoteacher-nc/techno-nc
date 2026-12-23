@@ -88,17 +88,17 @@
     {
       "cle": "investigation",
       "label": "Démarche d'investigation",
-      "nombre": 54
+      "nombre": 52
     },
     {
       "cle": "dirige",
       "label": "Travail dirigé",
-      "nombre": 18
+      "nombre": 17
     },
     {
       "cle": "tp",
       "label": "Travaux pratiques",
-      "nombre": 21
+      "nombre": 20
     },
     {
       "cle": "projet",
@@ -107,10 +107,10 @@
     }
   ],
   "chiffres": {
-    "activites": 110,
+    "activites": 106,
     "sequences": 19,
     "projets": 3,
-    "ebep": 110,
+    "ebep": 106,
     "termesLexique": 173,
     "quizSeries": 21,
     "quizQuestions": 210,
@@ -127,7 +127,7 @@
           "titre": "Séquence 01 : L'ordinateur",
           "semaines": "S1 → S6",
           "heures": 9,
-          "presentation": "Tu apprends à ranger tes fichiers et ton classeur, puis tu ouvres l'ordinateur pour savoir ce que fait chaque pièce. La séquence se termine par deux choix d'objets : une lampe et un bureau, avec un cahier des charges.",
+          "presentation": "Tu apprends à ranger tes fichiers et ton classeur, puis tu ouvres l'ordinateur pour savoir ce que fait chaque pièce. La séquence se termine par le choix d'une lampe : tu écris ce qu'elle doit faire et ce qu'elle doit respecter.",
           "theme": "Structure, fonctionnement, comportement : des objets et des systèmes techniques à comprendre",
           "attendu": "Décrire l'organisation interne d'un objet ou d'un système technique et ses échanges avec son environnement.",
           "crcn": [
@@ -200,17 +200,6 @@
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras écrire la fonction principale et les contraintes d’un objet.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s1-a06-5eme",
-              "code": "S1-A06",
-              "titre": "Trois bureaux qui ne conviennent pas",
-              "semaine": "S5",
-              "demarche": "dirige",
-              "demarcheLabel": "Travail dirigé",
-              "objectif": "Tu sauras écrire une commande assez précise pour recevoir le bon objet.",
               "projete": false,
               "ebep": true
             }
@@ -315,21 +304,10 @@
               "ebep": true
             },
             {
-              "slug": "s2-a06-5eme",
-              "code": "S2-A06",
-              "titre": "Deux distributeurs de boissons",
-              "semaine": "S11",
-              "demarche": "investigation",
-              "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras repérer ce qui gêne l’utilisateur d’un objet et proposer une amélioration.",
-              "projete": false,
-              "ebep": true
-            },
-            {
               "slug": "s2-a07-5eme",
               "code": "S2-A07",
               "titre": "Quelle gourde pour le camping ?",
-              "semaine": "S12",
+              "semaine": "S11",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras comparer des objets avec des critères et justifier ton choix.",
@@ -811,7 +789,7 @@
           "titre": "Séquence 02 : Usages des objets techniques",
           "semaines": "S7 → S14",
           "heures": 12,
-          "presentation": "Congélateur, éclairage automatique, montre connectée : tu suis les flux et les informations dans des systèmes. Tu compares, tu répares et tu justifies un achat.",
+          "presentation": "Congélateur, éclairage automatique, montre connectée : tu suis les flux et les informations dans des systèmes. Tu compares deux choix de téléphone, tu cherches une panne et tu juges une application.",
           "theme": "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser",
           "attendu": "Décrire les liens entre usages et évolutions technologiques des objets et des systèmes techniques.",
           "crcn": [
@@ -903,17 +881,6 @@
               "objectif": "Tu sauras juger une application et dessiner un écran plus facile à utiliser.",
               "projete": false,
               "ebep": true
-            },
-            {
-              "slug": "s2-a07-4eme",
-              "code": "S2-A07",
-              "titre": "Cinq ordinateurs à commander",
-              "semaine": "S13",
-              "demarche": "investigation",
-              "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras comparer des devis et justifier une commande.",
-              "projete": false,
-              "ebep": true
             }
           ]
         },
@@ -922,7 +889,7 @@
           "titre": "Séquence 03 : Réseaux et Internet",
           "semaines": "S15 → S19",
           "heures": 7,
-          "presentation": "Tu lis des adresses, tu construis deux réseaux dans un simulateur et tu prouves qu'ils communiquent. Tu regardes ensuite qui paie les applications gratuites.",
+          "presentation": "Tu lis des adresses, tu construis un réseau dans un simulateur et tu prouves qu'il fonctionne. Tu regardes ensuite qui paie les applications gratuites.",
           "theme": "Usages et impacts sociétaux du numérique",
           "attendu": "Décrire et caractériser l'organisation interne d'un système d'information et la circulation des données.",
           "crcn": [
@@ -957,17 +924,6 @@
               "demarche": "tp",
               "demarcheLabel": "Travaux pratiques",
               "objectif": "Tu sauras construire un réseau dans un simulateur et prouver qu’il fonctionne.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s3-a03-4eme",
-              "code": "S3-A03",
-              "titre": "Le site s'ouvre avec un numéro, pas avec son nom",
-              "semaine": "S17",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras relier deux réseaux et expliquer comment un nom devient une adresse.",
               "projete": false,
               "ebep": true
             },

@@ -208,11 +208,9 @@
           "mot": "Besoin",
           "def": "Ce qui manque à quelqu'un et que l'objet doit venir combler. On le formule du point de vue de l'utilisateur, pas de celui qui fabrique.",
           "activites": [
-            "s1-a06-5eme",
             "s2-a05-5eme",
             "s2-a05-4eme",
             "s2-a07-5eme",
-            "s2-a07-4eme",
             "s5-a01-5eme",
             "s6-a01-3eme"
           ]
@@ -223,7 +221,6 @@
           "activites": [
             "pont-a4-a01",
             "abat-jour-a01",
-            "s1-a06-5eme",
             "s1-a06-4eme",
             "s5-a01-5eme",
             "s5-a01-4eme",
@@ -235,7 +232,6 @@
           "def": "La façon dont on se sert d'un objet, et dans quelles circonstances. « Je mets mes écouteurs le soir, pour ne pas déranger » décrit un usage.",
           "activites": [
             "s2-a01-5eme",
-            "s2-a06-5eme",
             "s2-a06-4eme",
             "s1-a01-3eme"
           ]
@@ -243,15 +239,12 @@
         {
           "mot": "Utilité",
           "def": "Ce à quoi l'objet sert, sa raison d'exister. « Des écouteurs servent à écouter de la musique sans fil » décrit l'utilité.",
-          "activites": [
-            "s2-a06-5eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Expérience utilisateur (UX)",
           "def": "Ce que ressent une personne pendant qu'elle se sert d'un objet : facile ou pénible, agréable ou agaçant. Un objet peut être très utile et désagréable à utiliser.",
           "activites": [
-            "s2-a06-5eme",
             "s2-a06-4eme",
             "s1-a01-3eme",
             "s1-a04-3eme"
@@ -284,7 +277,6 @@
           "activites": [
             "s2-a04-5eme",
             "s2-a04-4eme",
-            "s2-a07-4eme",
             "s1-a02-3eme"
           ]
         },
@@ -321,7 +313,6 @@
           "def": "Une obligation que le concepteur ne peut pas contourner : la sécurité, le prix, la place disponible, le respect de l'environnement. Elle limite les solutions possibles.",
           "activites": [
             "s1-a05-5eme",
-            "s1-a06-5eme",
             "s2-a01-4eme",
             "s5-a01-5eme",
             "s6-a03-3eme",
@@ -342,7 +333,6 @@
           "def": "Le service pour lequel l'objet a été inventé. Si on la retire, l'objet n'a plus de raison d'exister : un téléphone sans appel ni message n'est plus qu'un petit écran.",
           "activites": [
             "s1-a05-5eme",
-            "s1-a06-5eme",
             "s2-a01-5eme",
             "s2-a01-4eme"
           ]
@@ -399,9 +389,7 @@
         {
           "mot": "Caractéristique",
           "def": "Une information vérifiable sur un objet : sa masse, son prix, sa mémoire. Elle se lit sur la notice ou se mesure.",
-          "activites": [
-            "s2-a07-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Coefficient",
@@ -848,7 +836,6 @@
             "s3-a01-4eme",
             "s3-a02-5eme",
             "s3-a02-4eme",
-            "s3-a03-4eme",
             "s3-a04-5eme",
             "s3-a04-3eme"
           ]
@@ -872,7 +859,6 @@
           "def": "Appareil qui fait communiquer deux réseaux différents. Il possède une adresse dans chacun d'eux et aiguille les données de l'un vers l'autre.",
           "activites": [
             "s3-a01-4eme",
-            "s3-a03-4eme",
             "s3-a01-3eme",
             "s3-a02-3eme",
             "s3-a05-3eme"
@@ -881,16 +867,12 @@
         {
           "mot": "Passerelle",
           "def": "L'adresse du routeur, enregistrée dans chaque machine : c'est la porte de sortie du réseau. Sans elle, une machine ne peut joindre que ses voisines directes.",
-          "activites": [
-            "s3-a03-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Serveur DNS",
           "def": "L'annuaire d'Internet : il traduit une adresse écrite en toutes lettres (www.exemple.nc) en adresse IP, la seule que les machines savent utiliser.",
-          "activites": [
-            "s3-a03-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "ping",

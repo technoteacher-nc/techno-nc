@@ -28,7 +28,8 @@ import donnees from './quiz.json';
 export async function troisQuestions(slug: string, niveau: string, masques: string[]) {
   const ordre = (await getActivites()).filter((a: any) => a.data.niveau === niveau)
     .map((a: any) => a.id as string).sort();
-  const rang = ordre.indexOf(slug);
+  // Le rang qu'aurait l'activité : une activité retirée de l'année n'est plus dans la liste.
+  const rang = ordre.filter(x => x < slug).length;
   const quizNiveau = (donnees.quiz as any[]).filter(q => q.niveau === niveau && q.seq !== 'projets');
   const interdits = masques.map(m => m.toLowerCase().split(' (')[0]);
   const toutes = (await Promise.all(quizNiveau.map(questionsAvecRenvoi))).flat()
