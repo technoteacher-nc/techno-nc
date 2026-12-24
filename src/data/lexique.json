@@ -180,16 +180,12 @@
         {
           "mot": "Tableur",
           "def": "Le logiciel qui range des nombres dans un tableau, les calcule, les trie et en fait des graphiques.",
-          "activites": [
-            "s6-a06-4eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Formule",
           "def": "Un calcul écrit dans une case du tableur. Elle commence toujours par le signe =. Si un nombre change, le résultat change tout seul.",
-          "activites": [
-            "s6-a06-4eme"
-          ]
+          "activites": []
         }
       ]
     },
@@ -288,7 +284,6 @@
           "mot": "Panne",
           "def": "Un objet en panne ne fait plus ce pour quoi il est fait. Attention : en panne ne veut pas dire cassé : un cheveu dans une molette suffit à mettre une souris en panne.",
           "activites": [
-            "s2-a02-5eme",
             "s2-a08-5eme",
             "s2-a08-4eme",
             "s5-a01-3eme",
@@ -317,7 +312,6 @@
           "def": "Une obligation que le concepteur ne peut pas contourner : la sécurité, le prix, la place disponible, le respect de l'environnement. Elle limite les solutions possibles.",
           "activites": [
             "s1-a05-5eme",
-            "s2-a01-4eme",
             "s5-a01-5eme",
             "s6-a03-3eme",
             "s7-a03-3eme"
@@ -338,8 +332,7 @@
           "def": "Le service pour lequel l'objet a été inventé. Si on la retire, l'objet n'a plus de raison d'exister : un téléphone sans appel ni message n'est plus qu'un petit écran.",
           "activites": [
             "s1-a05-5eme",
-            "s2-a01-5eme",
-            "s2-a01-4eme"
+            "s2-a01-5eme"
           ],
           "nuance": "Le besoin est celui de la personne : aller vite au collège. La fonction est celle de l'objet : le vélo transporte son cycliste."
         },
@@ -358,9 +351,7 @@
         {
           "mot": "Composant",
           "def": "Une pièce d'un objet technique. Chacune a un rôle précis, et aucune n'est là par hasard : dans l'unité centrale, le processeur calcule, le disque garde, l'alimentation fournit le courant.",
-          "activites": [
-            "s2-a02-5eme"
-          ],
+          "activites": [],
           "nuance": "Une pièce tout court est un composant, par exemple une LED sur une carte. On dit constituant quand on regarde sa fonction dans une chaîne d'énergie ou d'information."
         },
         {
@@ -524,8 +515,7 @@
           "mot": "Système technique",
           "def": "Un objet, ou un ensemble d'objets, qui rend un service en faisant circuler trois choses : de la matière, de l'énergie et de l'information. Le réseau du collège en est un : des câbles et un commutateur (matière), les prises qui les alimentent (énergie), les données qui y circulent (information).",
           "activites": [
-            "s1-a05-4eme",
-            "s2-a01-4eme"
+            "s1-a05-4eme"
           ]
         },
         {
@@ -660,8 +650,7 @@
           "mot": "Flux",
           "def": "Ce qui circule dans un système : de la matière, de l'énergie ou de l'information.",
           "activites": [
-            "s1-a05-4eme",
-            "s2-a01-4eme"
+            "s1-a05-4eme"
           ]
         },
         {
@@ -1117,23 +1106,17 @@
         {
           "mot": "Navigateur",
           "def": "Le logiciel qui affiche les pages web : Chrome, Firefox, Edge, Safari. Ce n'est pas un moteur de recherche : c'est la fenêtre dans laquelle la page s'affiche.",
-          "activites": [
-            "s3-a03-5eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Moteur de recherche",
           "def": "Le service qui cherche des pages à partir de mots-clés : Google, Qwant, Ecosia. Il s'utilise dans un navigateur.",
-          "activites": [
-            "s3-a03-5eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Système d'exploitation",
           "def": "Le logiciel de base qui fait fonctionner l'appareil et lance tous les autres : Windows, Android, iOS, Linux.",
-          "activites": [
-            "s3-a03-5eme"
-          ]
+          "activites": []
         },
         {
           "mot": "Serveur",

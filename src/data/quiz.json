@@ -601,7 +601,7 @@
      ],
      "bonne": 1,
      "expli": "Un congélateur reçoit du poisson, de l'électricité et des réglages : matière, énergie, information.",
-     "act": "s2-a01-4eme"
+     "act": "s1-a05-4eme"
     }
    ]
   },
@@ -634,7 +634,7 @@
      ],
      "bonne": 1,
      "expli": "Chaque partie a un rôle : le corps tient, les boutons actionnent, la pointe écrit, le clip accroche.",
-     "act": "s2-a02-5eme"
+     "act": "s2-a09-5eme"
     },
     {
      "q": "Une porte automatique capte une information, puis…",
@@ -975,7 +975,7 @@
    "niveau": "5eme",
    "niveauLabel": "5ème",
    "titre": "Réseaux, 5ème",
-   "sous": "Serveur, paquets, adresse IP, navigateur et moteur de recherche.",
+   "sous": "Serveur, paquets, adresse IP, commutateur et test du réseau.",
    "questions": [
     {
      "q": "À quoi sert une adresse IP ?",
@@ -1022,37 +1022,37 @@
      "act": "s3-a02-5eme"
     },
     {
-     "q": "Windows, Android et iOS sont…",
+     "q": "Deux machines du même réseau ont la même adresse IP. Que se passe-t-il ?",
      "r": [
-      "des navigateurs pour Internet",
-      "des systèmes d'exploitation",
-      "des moteurs de recherche"
+      "Elles vont deux fois plus vite",
+      "Elles ne communiquent plus bien",
+      "Elles partagent leurs fichiers"
      ],
      "bonne": 2,
-     "expli": "Le système d'exploitation fait fonctionner la machine elle-même ; il est là avant toute application.",
-     "act": "s3-a03-5eme"
+     "expli": "Le réseau ne sait plus à qui livrer le message. Chaque machine doit avoir une adresse différente.",
+     "act": "s3-a04-5eme"
     },
     {
-     "q": "Chrome, Firefox et Edge sont…",
+     "q": "Ton exposé est commencé au poste 4. Comment le retrouver au poste 9 ?",
      "r": [
-      "des moteurs de recherche",
-      "des systèmes d'exploitation",
-      "des navigateurs"
+      "En copiant le poste 4 par câble",
+      "En rallumant d'abord le poste 4",
+      "En ouvrant ta propre session"
      ],
      "bonne": 3,
-     "expli": "Le navigateur AFFICHE les pages web. Il ne les cherche pas : c'est le moteur qui cherche.",
-     "act": "s3-a03-5eme"
+     "expli": "Ton exposé n'est pas dans le poste 4 : il est gardé sur le serveur, et ta session te le rend sur n'importe quel poste.",
+     "act": "s3-a01-5eme"
     },
     {
-     "q": "Qwant, Google Search et Ecosia sont…",
+     "q": "Un câble sous-marin est coupé, mais un autre marche. Que font les paquets ?",
      "r": [
-      "des moteurs de recherche",
-      "des navigateurs Internet",
-      "des réseaux sociaux"
+      "Ils passent par l'autre câble",
+      "Ils attendent la réparation",
+      "Ils reviennent en arrière"
      ],
      "bonne": 1,
-     "expli": "Le moteur de recherche CHERCHE les pages, et on s'en sert DANS un navigateur.",
-     "act": "s3-a03-5eme"
+     "expli": "Il existe plusieurs chemins sur Internet. Si l'un est coupé, les paquets en prennent un autre.",
+     "act": "s3-a02-5eme"
     },
     {
      "q": "À quoi sert la commande ping ?",
@@ -1943,7 +1943,7 @@
    "niveau": "4eme",
    "niveauLabel": "4ème",
    "titre": "Robotique mBot, 4ème",
-   "sous": "Chaînes d'énergie et d'information, programme, réglages, énergie et tableur.",
+   "sous": "Chaînes d'énergie et d'information, programme, réglages, essais et source d'énergie.",
    "questions": [
     {
      "q": "Dans quel ordre se lit la chaîne d'information ?",
@@ -1979,15 +1979,15 @@
      "act": "s6-a01-4eme"
     },
     {
-     "q": "Dans un tableur, une formule commence toujours par…",
+     "q": "Deux groupes comparent la vitesse de leurs robots. Le test est juste si…",
      "r": [
-      "un point",
-      "une majuscule",
-      "le signe ="
+      "chaque groupe choisit sa distance",
+      "le plus rapide part en dernier",
+      "les deux font la même distance"
      ],
      "bonne": 3,
-     "expli": "Sans le signe =, le tableur croit que tu écris du texte et ne calcule rien.",
-     "act": "s6-a06-4eme"
+     "expli": "On ne change qu'une chose à la fois. Même distance, même départ, même instrument : seul le robot change.",
+     "act": "s6-a04-4eme"
     },
     {
      "q": "À quoi sert la structure SI / ALORS / SINON ?",

@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-23",
+  "genere": "2026-12-24",
   "programme": {
     "reference": "Programme de technologie du cycle 4 — BO n°9 du 29 février 2024",
     "url": "https://www.education.gouv.fr/bo/2024/Hebdo9/MENE2402580A",
@@ -88,7 +88,7 @@
     {
       "cle": "investigation",
       "label": "Démarche d'investigation",
-      "nombre": 52
+      "nombre": 49
     },
     {
       "cle": "dirige",
@@ -98,7 +98,7 @@
     {
       "cle": "tp",
       "label": "Travaux pratiques",
-      "nombre": 20
+      "nombre": 19
     },
     {
       "cle": "projet",
@@ -107,11 +107,11 @@
     }
   ],
   "chiffres": {
-    "activites": 106,
+    "activites": 102,
     "sequences": 19,
     "projets": 3,
-    "ebep": 106,
-    "termesLexique": 173,
+    "ebep": 102,
+    "termesLexique": 174,
     "quizSeries": 21,
     "quizQuestions": 210,
     "activitesAvecProjection": 25
@@ -210,7 +210,7 @@
           "titre": "Séquence 02 : Usages des objets techniques",
           "semaines": "S7 → S14",
           "heures": 12,
-          "presentation": "Un téléphone, un stylo, une porte de magasin, une souris : chaque objet a un problème, et tu cherches à quoi servent ses pièces. Tu apprends aussi à réparer et à choisir avec des critères.",
+          "presentation": "Un téléphone, une porte de magasin, une souris : chaque objet a un problème, et tu cherches à quoi servent ses pièces. Tu apprends aussi à réparer et à choisir avec des critères.",
           "theme": "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser",
           "attendu": "Décrire les liens entre usages et évolutions technologiques des objets et des systèmes techniques.",
           "crcn": [
@@ -238,21 +238,10 @@
               "ebep": true
             },
             {
-              "slug": "s2-a02-5eme",
-              "code": "S2-A02",
-              "titre": "La mine rouge ne rentre plus",
-              "semaine": "S7",
-              "demarche": "investigation",
-              "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras associer chaque pièce d’un objet à son rôle.",
-              "projete": false,
-              "ebep": true
-            },
-            {
               "slug": "s2-a03-5eme",
               "code": "S2-A03",
               "titre": "La porte du magasin ne s'ouvre plus",
-              "semaine": "S8",
+              "semaine": "S7",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras reconnaître un objet qui agit tout seul et suivre l’information qui le commande.",
@@ -263,7 +252,7 @@
               "slug": "s2-a04-5eme",
               "code": "S2-A04",
               "titre": "Un téléphone qui s'éteint à midi",
-              "semaine": "S9",
+              "semaine": "S8",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras ranger les étapes de la vie d’un objet et lire un indice de réparabilité.",
@@ -285,7 +274,7 @@
               "slug": "s2-a05-5eme",
               "code": "S2-A05",
               "titre": "Du baladeur au téléphone",
-              "semaine": "S10",
+              "semaine": "S9",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras distinguer le besoin, qui dure, de la solution technique, qui change.",
@@ -296,7 +285,7 @@
               "slug": "s2-a09-5eme",
               "code": "S2-A09",
               "titre": "Le mini-ventilateur ne démarre pas",
-              "semaine": "S11",
+              "semaine": "S10",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras suivre l’énergie dans un objet, de la source au mouvement.",
@@ -360,21 +349,10 @@
               "ebep": true
             },
             {
-              "slug": "s3-a03-5eme",
-              "code": "S3-A03",
-              "titre": "Un appel au secours de l'oncle Paul",
-              "semaine": "S16",
-              "demarche": "investigation",
-              "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras distinguer le système, le navigateur et le moteur de recherche.",
-              "projete": false,
-              "ebep": true
-            },
-            {
               "slug": "s3-a04-5eme",
               "code": "S3-A04",
               "titre": "Un ordinateur qui ne répond pas",
-              "semaine": "S17",
+              "semaine": "S16",
               "demarche": "tp",
               "demarcheLabel": "Travaux pratiques",
               "objectif": "Tu sauras relier trois ordinateurs dans un simulateur et vérifier qu’ils se répondent.",
@@ -789,7 +767,7 @@
           "titre": "Séquence 02 : Usages des objets techniques",
           "semaines": "S7 → S14",
           "heures": 12,
-          "presentation": "Congélateur, éclairage automatique, montre connectée : tu suis les flux et les informations dans des systèmes. Tu compares deux choix de téléphone, tu cherches une panne et tu juges une application.",
+          "presentation": "Éclairage automatique, montre connectée, téléphone : tu suis les informations dans des systèmes. Tu compares deux choix de téléphone, tu cherches une panne et tu juges une application.",
           "theme": "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser",
           "attendu": "Décrire les liens entre usages et évolutions technologiques des objets et des systèmes techniques.",
           "crcn": [
@@ -806,17 +784,6 @@
           ],
           "activites": [
             {
-              "slug": "s2-a01-4eme",
-              "code": "S2-A01",
-              "titre": "Quarante kilos de poisson perdus",
-              "semaine": "S7",
-              "demarche": "investigation",
-              "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras repérer les contraintes d’un objet et les flux qui entrent et sortent.",
-              "projete": false,
-              "ebep": true
-            },
-            {
               "slug": "s2-a02-4eme",
               "code": "S2-A02",
               "titre": "La lampe s'allume en plein jour",
@@ -831,7 +798,7 @@
               "slug": "s2-a03-4eme",
               "code": "S2-A03",
               "titre": "3 000 pas comptés sur un canapé",
-              "semaine": "S9",
+              "semaine": "S8",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras dire ce que mesure un capteur et vérifier si on peut le tromper.",
@@ -853,7 +820,7 @@
               "slug": "s2-a08-4eme",
               "code": "S2-A08",
               "titre": "Le clic gauche ne répond plus",
-              "semaine": "S10",
+              "semaine": "S9",
               "demarche": "tp",
               "demarcheLabel": "Travaux pratiques",
               "objectif": "Tu sauras proposer un test pour vérifier l’origine d’une panne.",
@@ -1152,17 +1119,6 @@
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras comparer des sources d’énergie avec des chiffres et en choisir une.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a06-4eme",
-              "code": "S6-A06",
-              "titre": "Douze mesures à comparer",
-              "semaine": "S34",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras trier et calculer des mesures dans un tableur pour conclure.",
               "projete": false,
               "ebep": true
             }

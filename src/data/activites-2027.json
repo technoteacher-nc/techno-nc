@@ -654,7 +654,7 @@
   },
   "s2-a03-4eme": {
     "anneeClasse": "2027",
-    "semaine": "S9",
+    "semaine": "S8",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras dire ce que mesure un capteur et vérifier si on peut le tromper.",
@@ -682,7 +682,7 @@
   },
   "s2-a03-5eme": {
     "anneeClasse": "2027",
-    "semaine": "S8",
+    "semaine": "S7",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras reconnaître un objet qui agit tout seul et suivre l’information qui le commande.",
@@ -766,7 +766,7 @@
   },
   "s2-a04-5eme": {
     "anneeClasse": "2027",
-    "semaine": "S9",
+    "semaine": "S8",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras ranger les étapes de la vie d’un objet et lire un indice de réparabilité.",
@@ -850,7 +850,7 @@
   },
   "s2-a05-5eme": {
     "anneeClasse": "2027",
-    "semaine": "S10",
+    "semaine": "S9",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras distinguer le besoin, qui dure, de la solution technique, qui change.",
@@ -1017,7 +1017,7 @@
   },
   "s2-a08-4eme": {
     "anneeClasse": "2027",
-    "semaine": "S10",
+    "semaine": "S9",
     "demarche": "tp",
     "demarcheLabel": "Travaux pratiques",
     "objectifEleve": "Tu sauras proposer un test pour vérifier l’origine d’une panne.",
@@ -1077,7 +1077,7 @@
   },
   "s2-a09-5eme": {
     "anneeClasse": "2027",
-    "semaine": "S11",
+    "semaine": "S10",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras suivre l’énergie dans un objet, de la source au mouvement.",
@@ -1421,7 +1421,7 @@
   },
   "s3-a04-5eme": {
     "anneeClasse": "2027",
-    "semaine": "S17",
+    "semaine": "S16",
     "demarche": "tp",
     "demarcheLabel": "Travaux pratiques",
     "objectifEleve": "Tu sauras relier trois ordinateurs dans un simulateur et vérifier qu’ils se répondent.",
