@@ -2642,7 +2642,7 @@
   },
   "s6-a06-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S33",
+    "semaine": "S34",
     "demarche": "tp",
     "demarcheLabel": "Travaux pratiques",
     "objectifEleve": "Tu sauras modéliser un boîtier, le fabriquer et le contrôler.",
@@ -2704,7 +2704,7 @@
   },
   "s6-a07-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S34",
+    "semaine": "S35",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras valider un objet par une simulation, puis par une mesure.",

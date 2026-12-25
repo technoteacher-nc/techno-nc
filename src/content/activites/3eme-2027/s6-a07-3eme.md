@@ -2,7 +2,7 @@
 code: "S6-A07"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S34"
+semaine: "S35"
 phase: "Analyser"
 titre: "Une étagère qui ne doit pas plier"
 question: "Comment prouver que l'étagère et l'afficheur respectent le cahier des charges ?"
