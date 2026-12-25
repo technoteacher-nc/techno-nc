@@ -2,7 +2,7 @@
 code: "S7-A01"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S34"
+semaine: "S26"
 phase: "Analyser"
 titre: "Du disque à la musique en ligne"
 question: "Comment une découverte peut-elle changer une société ?"

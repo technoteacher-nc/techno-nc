@@ -2,7 +2,7 @@
 code: "S6-A02"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S27"
+semaine: "S30"
 phase: "Produire"
 titre: "Trois idées pour montrer le bruit"
 question: "Quelle solution retenir, et comment la montrer ?"

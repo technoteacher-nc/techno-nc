@@ -14,7 +14,7 @@ import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
 import ChoixClasse from '../../components/ChoixClasse.astro';
 import Objet from '../../components/Objet.astro';
-import { vueSequence } from '../../data/sequences';
+import { parOrdre, vueSequence } from '../../data/sequences';
 import donnees from '../../data/quiz.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -22,7 +22,7 @@ const u = p => base + p;
 
 const ORDRE = ['5eme', '4eme', '3eme'];
 const parNiveau = ORDRE
-  .map(n => ({ niveau: n, liste: donnees.quiz.filter(q => q.niveau === n) }))
+  .map(n => ({ niveau: n, liste: donnees.quiz.filter(q => q.niveau === n).sort((a, b) => parOrdre(n)(a.seq, b.seq)) }))
   .filter(g => g.liste.length);
 
 const total = donnees.quiz.reduce((n, q) => n + q.questions.length, 0);

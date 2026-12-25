@@ -2,11 +2,11 @@
 code: "S7-A03"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S35"
+semaine: "S28"
 phase: "Représenter"
 titre: "Une navette sans conducteur"
 question: "Quels effets une innovation a-t-elle sur la société ?"
-objectif: "La fin de l'année. Un jeu pour les mots, puis une question type brevet sur une navette autonome."
+objectif: "La fin de la séquence. Un jeu pour les mots, puis une question type brevet sur une navette autonome."
 competences: ["Les deux compétences : découverte et innovation (1, 2), argumenter sur les incidences (3)."]
 prerequis: ""
 materiel: ""

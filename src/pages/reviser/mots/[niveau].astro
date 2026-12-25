@@ -5,7 +5,7 @@
 import Base from '../../../layouts/Base.astro';
 import Objet from '../../../components/Objet.astro';
 import ChoixSequences from '../../../components/ChoixSequences.astro';
-import { NIVEAUX, vueSequence } from '../../../data/sequences';
+import { NIVEAUX, parOrdre, vueSequence } from '../../../data/sequences';
 import { getActivites } from '../../../data/activites';
 import lexique from '../../../data/lexique.json';
 
@@ -19,7 +19,7 @@ const u = p => base + p;
 const enLigne = new Set((await getActivites()).map(a => a.id));
 const PROJET = { '5eme': /^pont-a4/, '4eme': /^abat-jour/ }[niveau];
 const seqDuMot = m => {
-  const n = m.activites.filter(a => a.endsWith('-' + niveau) && enLigne.has(a)).map(a => a[1]).sort()[0];
+  const n = m.activites.filter(a => a.endsWith('-' + niveau) && enLigne.has(a)).map(a => a[1]).sort((a, b) => parOrdre(niveau)('seq0' + a, 'seq0' + b))[0];
   return n ?? (PROJET && m.activites.some(a => PROJET.test(a)) ? 'P' : null);
 };
 // La définition ne doit pas donner le mot : ses mots, et leur famille, y sont remplacés.
@@ -31,7 +31,7 @@ const cacher = m => {
 };
 const mots = lexique.themes.flatMap(t => t.termes)
   .map(m => ({ mot: m.mot, def: m.def, trou: cacher(m), s: seqDuMot(m) })).filter(m => m.s);
-const liste = [...new Set(mots.map(m => m.s))].sort().map(s => {
+const liste = [...new Set(mots.map(m => m.s))].sort((a, b) => parOrdre(niveau)('seq0' + a, 'seq0' + b)).map(s => {
   const v = vueSequence(s === 'P' ? 'projets' : `seq0${s}`, niveau);
   return { s, nom: v.nom, couleur: v.couleur };
 });

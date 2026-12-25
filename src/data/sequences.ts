@@ -5,6 +5,7 @@
 // le contenu, dans la progression et sur la fiche. Le site, lui, dit de quoi ça parle.
 // Une séquence absente d'ici fait échouer la construction, comme un thème inconnu.
 import { OBJETS } from './objets';
+import ordre from './ordre-sequences.json';
 
 type Vue = { nom: string; objet: keyof typeof OBJETS; photo?: string; frise: string };
 const VUES: Record<string, Vue> = {
@@ -46,6 +47,15 @@ export const DEFI_PROJET: Record<string, string> = {
 };
 // L'activité qui porte sur un objet précis montre le sien.
 const PROPRE: Record<string, string> = { 's2-a02-4eme': 'ampoule', 's2-a03-4eme': 'montre', 's5-a02-4eme': 'telephone' };
+
+// L'ORDRE DE L'ANNÉE n'est pas toujours celui des numéros : en 3ème, la séquence 07 se fait avant
+// le projet (06), à cause du brevet. Écrit par tools/activites-2027/gen-demarche-2027.cjs.
+// Une séquence absente de la liste (un projet de 5ème ou de 4ème) passe après, par ordre de nom.
+const ORDRE = ordre as Record<string, string[]>;
+export const parOrdre = (niveau: string) => (a: string, b: string) => {
+  const rang = (s: string) => { const i = (ORDRE[niveau] ?? []).indexOf(s); return i < 0 ? 99 : i; };
+  return rang(a) - rang(b) || a.localeCompare(b);
+};
 
 export function vueSequence(seq: string, niveau: string) {
   if (seq === 'projets') return { numero: null, couleur: '5', nom: 'Projet de fabrication', objet: OBJET_PROJET[niveau] };

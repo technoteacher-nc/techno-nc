@@ -2248,7 +2248,7 @@
   },
   "s6-a01-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S26",
+    "semaine": "S29",
     "demarche": "projet",
     "demarcheLabel": "Démarche de projet",
     "objectifEleve": "Tu sauras formuler un besoin et répartir les tâches d’une équipe.",
@@ -2332,7 +2332,7 @@
   },
   "s6-a02-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S27",
+    "semaine": "S30",
     "demarche": "projet",
     "demarcheLabel": "Démarche de projet",
     "objectifEleve": "Tu sauras montrer une solution avec un croquis et un algorithme.",
@@ -2416,7 +2416,7 @@
   },
   "s6-a03-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S27",
+    "semaine": "S30",
     "demarche": "dirige",
     "demarcheLabel": "Travail dirigé",
     "objectifEleve": "Tu sauras choisir un matériau et son procédé, et justifier ce choix.",
@@ -2500,7 +2500,7 @@
   },
   "s6-a04-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S28",
+    "semaine": "S31",
     "demarche": "dirige",
     "demarcheLabel": "Travail dirigé",
     "objectifEleve": "Tu sauras choisir une source d’énergie avec un calcul de durée.",
@@ -2586,7 +2586,7 @@
   },
   "s6-a05-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S29",
+    "semaine": "S32",
     "demarche": "projet",
     "demarcheLabel": "Démarche de projet",
     "objectifEleve": "Tu sauras assembler un prototype et vérifier chaque fonction.",
@@ -2642,7 +2642,7 @@
   },
   "s6-a06-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S30",
+    "semaine": "S33",
     "demarche": "tp",
     "demarcheLabel": "Travaux pratiques",
     "objectifEleve": "Tu sauras modéliser un boîtier, le fabriquer et le contrôler.",
@@ -2704,7 +2704,7 @@
   },
   "s6-a07-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S31",
+    "semaine": "S34",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras valider un objet par une simulation, puis par une mesure.",
@@ -2736,7 +2736,7 @@
   },
   "s6-a08-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S33",
+    "semaine": "S36",
     "demarche": "evaluation",
     "demarcheLabel": "Synthèse et question type brevet",
     "objectifEleve": "Tu sauras rendre compte d’un projet et répondre à une question type brevet.",
@@ -2763,7 +2763,7 @@
   },
   "s7-a01-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S34",
+    "semaine": "S26",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras relier une découverte, une innovation et ses effets.",
@@ -2791,7 +2791,7 @@
   },
   "s7-a02-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S35",
+    "semaine": "S27",
     "demarche": "investigation",
     "demarcheLabel": "Démarche d'investigation",
     "objectifEleve": "Tu sauras écrire une demande précise à une IA et vérifier sa réponse.",
@@ -2819,14 +2819,14 @@
   },
   "s7-a03-3eme": {
     "anneeClasse": "2027",
-    "semaine": "S35",
+    "semaine": "S28",
     "demarche": "evaluation",
     "demarcheLabel": "Synthèse et question type brevet",
     "objectifEleve": "Tu sauras argumenter sur les effets d’une innovation, comme au brevet.",
     "materiel": "",
     "prerequis": "",
     "masquerMots": [],
-    "objectif": "La fin de l'année. Un jeu pour les mots, puis une question type brevet sur une navette autonome.",
+    "objectif": "La fin de la séquence. Un jeu pour les mots, puis une question type brevet sur une navette autonome.",
     "competences": [
       "Les deux compétences : découverte et innovation (1, 2), argumenter sur les incidences (3)."
     ],

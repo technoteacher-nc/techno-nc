@@ -6,7 +6,7 @@ import Base from '../../../layouts/Base.astro';
 import Objet from '../../../components/Objet.astro';
 import JoueurQuiz from '../../../components/JoueurQuiz.astro';
 import ChoixSequences from '../../../components/ChoixSequences.astro';
-import { NIVEAUX, vueSequence } from '../../../data/sequences';
+import { NIVEAUX, parOrdre, vueSequence } from '../../../data/sequences';
 import { questionsAvecRenvoi } from '../../../data/renvois';
 import donnees from '../../../data/quiz.json';
 
@@ -19,7 +19,7 @@ const u = p => base + p;
 const quiz = donnees.quiz.filter(q => q.niveau === niveau)
   .map(q => ({ ...q, vue: vueSequence(q.seq, q.niveau) }))
   .map(q => ({ ...q, s: q.vue.numero ?? 'P' }))
-  .sort((a, b) => a.s.localeCompare(b.s));
+  .sort((a, b) => parOrdre(niveau)(a.seq, b.seq));
 const questions = (await Promise.all(quiz.map(async q =>
   (await questionsAvecRenvoi(q)).map(x => ({ ...x, s: q.s }))))).flat();
 ---

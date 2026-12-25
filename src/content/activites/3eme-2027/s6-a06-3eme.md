@@ -2,7 +2,7 @@
 code: "S6-A06"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S30"
+semaine: "S33"
 phase: "Modéliser"
 titre: "Une boîte trop petite pour la carte"
 question: "Comment modéliser et produire la forme voulue ?"

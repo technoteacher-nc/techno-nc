@@ -3,6 +3,7 @@
 // les deviner.
 import projets from './projets.json';
 import { getActivites } from './activites';
+import { parOrdre } from './sequences';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -26,10 +27,13 @@ export async function questionsAvecRenvoi(quiz: any) {
 import donnees from './quiz.json';
 
 export async function troisQuestions(slug: string, niveau: string, masques: string[]) {
+  // L'ordre de l'année : une question « plus ancienne » porte sur une activité déjà faite.
+  const seqDe = (id: string) => 'seq0' + id[1];
+  const compare = (x: string, y: string) => parOrdre(niveau)(seqDe(x), seqDe(y)) || x.localeCompare(y);
   const ordre = (await getActivites()).filter((a: any) => a.data.niveau === niveau)
-    .map((a: any) => a.id as string).sort();
+    .map((a: any) => a.id as string).sort(compare);
   // Le rang qu'aurait l'activité : une activité retirée de l'année n'est plus dans la liste.
-  const rang = ordre.filter(x => x < slug).length;
+  const rang = ordre.filter(x => compare(x, slug) < 0).length;
   const quizNiveau = (donnees.quiz as any[]).filter(q => q.niveau === niveau && q.seq !== 'projets');
   const interdits = masques.map(m => m.toLowerCase().split(' (')[0]);
   const toutes = (await Promise.all(quizNiveau.map(questionsAvecRenvoi))).flat()

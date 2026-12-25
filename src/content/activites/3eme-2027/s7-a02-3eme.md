@@ -2,7 +2,7 @@
 code: "S7-A02"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S35"
+semaine: "S27"
 phase: "Analyser"
 titre: "Deux demandes, deux réponses"
 question: "Comment bien demander à une IA, et que faut-il vérifier ?"

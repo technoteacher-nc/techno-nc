@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-24",
+  "genere": "2026-12-25",
   "programme": {
     "reference": "Programme de technologie du cycle 4 — BO n°9 du 29 février 2024",
     "url": "https://www.education.gouv.fr/bo/2024/Hebdo9/MENE2402580A",
@@ -1550,109 +1550,9 @@
           ]
         },
         {
-          "seq": "seq06",
-          "titre": "Séquence 06 : Le projet",
-          "semaines": "S26 → S33",
-          "heures": 12,
-          "presentation": "En équipe, tu fabriques un afficheur qui montre le niveau de bruit de la classe, du besoin à la revue de projet.",
-          "theme": "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire",
-          "attendu": "Concevoir et réaliser tout ou partie d'un objet ou d'un système technique répondant à un besoin.",
-          "crcn": [],
-          "activites": [
-            {
-              "slug": "s6-a01-3eme",
-              "code": "S6-A01",
-              "titre": "Une classe où l'on ne s'entend plus",
-              "semaine": "S26",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras formuler un besoin et répartir les tâches d’une équipe.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a02-3eme",
-              "code": "S6-A02",
-              "titre": "Trois idées pour montrer le bruit",
-              "semaine": "S27",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras montrer une solution avec un croquis et un algorithme.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a03-3eme",
-              "code": "S6-A03",
-              "titre": "Un boîtier pour l'afficheur",
-              "semaine": "S27",
-              "demarche": "dirige",
-              "demarcheLabel": "Travail dirigé",
-              "objectif": "Tu sauras choisir un matériau et son procédé, et justifier ce choix.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a04-3eme",
-              "code": "S6-A04",
-              "titre": "Un afficheur sans câble au sol",
-              "semaine": "S28",
-              "demarche": "dirige",
-              "demarcheLabel": "Travail dirigé",
-              "objectif": "Tu sauras choisir une source d’énergie avec un calcul de durée.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a05-3eme",
-              "code": "S6-A05",
-              "titre": "Rien ne s'allume",
-              "semaine": "S29",
-              "demarche": "projet",
-              "demarcheLabel": "Démarche de projet",
-              "objectif": "Tu sauras assembler un prototype et vérifier chaque fonction.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a06-3eme",
-              "code": "S6-A06",
-              "titre": "Une boîte trop petite pour la carte",
-              "semaine": "S30",
-              "demarche": "tp",
-              "demarcheLabel": "Travaux pratiques",
-              "objectif": "Tu sauras modéliser un boîtier, le fabriquer et le contrôler.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a07-3eme",
-              "code": "S6-A07",
-              "titre": "Une étagère qui ne doit pas plier",
-              "semaine": "S31",
-              "demarche": "investigation",
-              "demarcheLabel": "Démarche d'investigation",
-              "objectif": "Tu sauras valider un objet par une simulation, puis par une mesure.",
-              "projete": false,
-              "ebep": true
-            },
-            {
-              "slug": "s6-a08-3eme",
-              "code": "S6-A08",
-              "titre": "Présenter le projet en cinq minutes",
-              "semaine": "S33",
-              "demarche": "evaluation",
-              "demarcheLabel": "Synthèse et question type brevet",
-              "objectif": "Tu sauras rendre compte d’un projet et répondre à une question type brevet.",
-              "projete": false,
-              "ebep": true
-            }
-          ]
-        },
-        {
           "seq": "seq07",
           "titre": "Séquence 07 : Innovation et société",
-          "semaines": "S34 → S36",
+          "semaines": "S26 → S28",
           "heures": 4,
           "presentation": "Tu relies des découvertes à leurs effets sur la société, et tu apprends à demander à une IA, puis à vérifier sa réponse.",
           "theme": "Les objets et les systèmes techniques : leurs usages et leurs interactions à découvrir et à analyser",
@@ -1663,7 +1563,7 @@
               "slug": "s7-a01-3eme",
               "code": "S7-A01",
               "titre": "Du disque à la musique en ligne",
-              "semaine": "S34",
+              "semaine": "S26",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras relier une découverte, une innovation et ses effets.",
@@ -1674,7 +1574,7 @@
               "slug": "s7-a02-3eme",
               "code": "S7-A02",
               "titre": "Deux demandes, deux réponses",
-              "semaine": "S35",
+              "semaine": "S27",
               "demarche": "investigation",
               "demarcheLabel": "Démarche d'investigation",
               "objectif": "Tu sauras écrire une demande précise à une IA et vérifier sa réponse.",
@@ -1685,10 +1585,110 @@
               "slug": "s7-a03-3eme",
               "code": "S7-A03",
               "titre": "Une navette sans conducteur",
-              "semaine": "S35",
+              "semaine": "S28",
               "demarche": "evaluation",
               "demarcheLabel": "Synthèse et question type brevet",
               "objectif": "Tu sauras argumenter sur les effets d’une innovation, comme au brevet.",
+              "projete": false,
+              "ebep": true
+            }
+          ]
+        },
+        {
+          "seq": "seq06",
+          "titre": "Séquence 06 : Le projet",
+          "semaines": "S29 → S36",
+          "heures": 12,
+          "presentation": "En équipe, tu fabriques un afficheur qui montre le niveau de bruit de la classe, du besoin à la revue de projet.",
+          "theme": "Concevoir, créer, réaliser : des objets et des systèmes techniques à imaginer et à produire",
+          "attendu": "Concevoir et réaliser tout ou partie d'un objet ou d'un système technique répondant à un besoin.",
+          "crcn": [],
+          "activites": [
+            {
+              "slug": "s6-a01-3eme",
+              "code": "S6-A01",
+              "titre": "Une classe où l'on ne s'entend plus",
+              "semaine": "S29",
+              "demarche": "projet",
+              "demarcheLabel": "Démarche de projet",
+              "objectif": "Tu sauras formuler un besoin et répartir les tâches d’une équipe.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a02-3eme",
+              "code": "S6-A02",
+              "titre": "Trois idées pour montrer le bruit",
+              "semaine": "S30",
+              "demarche": "projet",
+              "demarcheLabel": "Démarche de projet",
+              "objectif": "Tu sauras montrer une solution avec un croquis et un algorithme.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a03-3eme",
+              "code": "S6-A03",
+              "titre": "Un boîtier pour l'afficheur",
+              "semaine": "S30",
+              "demarche": "dirige",
+              "demarcheLabel": "Travail dirigé",
+              "objectif": "Tu sauras choisir un matériau et son procédé, et justifier ce choix.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a04-3eme",
+              "code": "S6-A04",
+              "titre": "Un afficheur sans câble au sol",
+              "semaine": "S31",
+              "demarche": "dirige",
+              "demarcheLabel": "Travail dirigé",
+              "objectif": "Tu sauras choisir une source d’énergie avec un calcul de durée.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a05-3eme",
+              "code": "S6-A05",
+              "titre": "Rien ne s'allume",
+              "semaine": "S32",
+              "demarche": "projet",
+              "demarcheLabel": "Démarche de projet",
+              "objectif": "Tu sauras assembler un prototype et vérifier chaque fonction.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a06-3eme",
+              "code": "S6-A06",
+              "titre": "Une boîte trop petite pour la carte",
+              "semaine": "S33",
+              "demarche": "tp",
+              "demarcheLabel": "Travaux pratiques",
+              "objectif": "Tu sauras modéliser un boîtier, le fabriquer et le contrôler.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a07-3eme",
+              "code": "S6-A07",
+              "titre": "Une étagère qui ne doit pas plier",
+              "semaine": "S34",
+              "demarche": "investigation",
+              "demarcheLabel": "Démarche d'investigation",
+              "objectif": "Tu sauras valider un objet par une simulation, puis par une mesure.",
+              "projete": false,
+              "ebep": true
+            },
+            {
+              "slug": "s6-a08-3eme",
+              "code": "S6-A08",
+              "titre": "Présenter le projet en cinq minutes",
+              "semaine": "S36",
+              "demarche": "evaluation",
+              "demarcheLabel": "Synthèse et question type brevet",
+              "objectif": "Tu sauras rendre compte d’un projet et répondre à une question type brevet.",
               "projete": false,
               "ebep": true
             }

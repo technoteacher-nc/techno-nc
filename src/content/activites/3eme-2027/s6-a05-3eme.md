@@ -2,7 +2,7 @@
 code: "S6-A05"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S29"
+semaine: "S32"
 phase: "Produire"
 titre: "Rien ne s'allume"
 question: "Comment assembler et vérifier le prototype ?"

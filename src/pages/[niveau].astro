@@ -7,7 +7,7 @@ import Frise from '../components/Frise.astro';
 import Etabli from '../components/Etabli.astro';
 import { activitesEtabli } from '../data/etabli';
 import { getActivites } from '../data/activites';
-import { vueSequence, deuxTemps } from '../data/sequences';
+import { parOrdre, vueSequence, deuxTemps } from '../data/sequences';
 import donneesQuiz from '../data/quiz.json';
 import { synthesesSequence } from '../data/ressources';
 import methodes from '../data/methodes-2027.json';
@@ -47,7 +47,7 @@ const quizExistants = new Set(donneesQuiz.quiz.map(q => q.id));
 const projet = projets.projets.find(p => p.niveau === niveau);
 
 const sequences = [...parSeq.entries()]
-  .sort(([codeA], [codeB]) => codeA.localeCompare(codeB))
+  .sort(([codeA], [codeB]) => parOrdre(niveau)(codeA, codeB))
   .map(([code, v]) => ({
     code,
     titre: v.titre,
@@ -70,7 +70,7 @@ const sequences = [...parSeq.entries()]
       qui cherche sa séquence y saute directement. */}
   {sequences.length > 1 && (
   <h2 class="seq-titre" id="sequences">Mes séquences</h2>
-  <p class="seq-titre-note">Le numéro est le même que sur ta fiche.{niveau === '3eme' && ' Chaque séquence se termine par une question comme au brevet.'}</p>
+  <p class="seq-titre-note">Le numéro est le même que sur ta fiche.{niveau === '3eme' && ' La séquence 7 se fait avant le projet, qui est la séquence 6. Chaque séquence se termine par une question comme au brevet.'}</p>
   <nav class="seq-sommaire" aria-label="Séquences de l'année">
     {sequences.map(seq => (
       <a href={`#${seq.code}`} data-sommaire={seq.code} data-couleur={seq.vue.couleur}>

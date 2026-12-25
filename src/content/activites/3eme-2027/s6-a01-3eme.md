@@ -2,7 +2,7 @@
 code: "S6-A01"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S26"
+semaine: "S29"
 phase: "Produire"
 titre: "Une classe où l'on ne s'entend plus"
 question: "Que doit faire notre objet, et comment s'organiser pour le produire ?"

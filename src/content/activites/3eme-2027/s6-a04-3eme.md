@@ -2,7 +2,7 @@
 code: "S6-A04"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S28"
+semaine: "S31"
 phase: "Représenter"
 titre: "Un afficheur sans câble au sol"
 question: "Quelle source d'énergie choisir pour notre afficheur ?"

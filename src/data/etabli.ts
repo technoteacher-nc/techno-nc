@@ -5,7 +5,7 @@
 import { statSync } from 'node:fs';
 import path from 'node:path';
 import { getActivites } from './activites';
-import { vueSequence, photoActivite, objetActivite, deuxTemps } from './sequences';
+import { parOrdre, vueSequence, photoActivite, objetActivite, deuxTemps } from './sequences';
 import { simulateursDe } from './ressources';
 import tutos from './tutos.json';
 import methodes from './methodes-2027.json';
@@ -43,6 +43,6 @@ export async function activitesEtabli(niveau: string) {
       g: methode ? [base + methode.pdf, methode.titre] : null,
       q: quiz.has(cle) ? [`${base}/reviser/${cle}`, `Quiz de la séquence ${Number(d.seq.replace(/\D/g, ''))}`] : [`${base}/reviser/defi/${niveau}`, 'Dix questions mélangées'],
     };
-  }).sort((x, y) => x.s.localeCompare(y.s) || x.a.localeCompare(y.a));
+  }).sort((x, y) => parOrdre(niveau)('seq' + x.s, 'seq' + y.s) || x.a.localeCompare(y.a));
 }
 export type ActiviteEtabli = Awaited<ReturnType<typeof activitesEtabli>>[number];

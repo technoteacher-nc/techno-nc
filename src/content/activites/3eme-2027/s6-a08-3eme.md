@@ -2,7 +2,7 @@
 code: "S6-A08"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S33"
+semaine: "S36"
 phase: "Représenter"
 titre: "Présenter le projet en cinq minutes"
 question: "Comment rendre compte du projet et réutiliser la méthode ?"

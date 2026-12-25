@@ -2,7 +2,7 @@
 code: "S6-A03"
 niveau: "3eme"
 niveauLabel: "3ème"
-semaine: "S27"
+semaine: "S30"
 phase: "Représenter"
 titre: "Un boîtier pour l'afficheur"
 question: "Quel matériau choisir, avec quel procédé ?"

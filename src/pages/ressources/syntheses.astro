@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
 import ChoixClasse from '../../components/ChoixClasse.astro';
 import Objet from '../../components/Objet.astro';
-import { vueSequence } from '../../data/sequences';
+import { parOrdre, vueSequence } from '../../data/sequences';
 import { syntheses, synthesesSequence } from '../../data/ressources';
 import { statSync } from 'node:fs';
 import path from 'node:path';
@@ -22,12 +22,12 @@ function poids(rel) {
 }
 
 // Les synthèses de séquence, regroupées par niveau, projet compris. L'ordre vient
-// du fichier produit par le générateur : il suit la progression de l'année.
+// d'ordre-sequences.json : il suit la progression de l'année.
 const GROUPES = [
   { code: '5eme', titre: '5ème', filtre: s => s.niveau === '5eme' },
   { code: '4eme', titre: '4ème', filtre: s => s.niveau === '4eme' },
   { code: '3eme', titre: '3ème', filtre: s => s.niveau === '3eme' },
-].map(g => ({ ...g, items: synthesesSequence.filter(g.filtre) }));
+].map(g => ({ ...g, items: synthesesSequence.filter(g.filtre).sort((a, b) => parOrdre(g.code)(a.seq, b.seq)) }));
 
 const urlPage = new URL(u('/ressources/syntheses/'), Astro.site).href;
 const donneesLd = {
