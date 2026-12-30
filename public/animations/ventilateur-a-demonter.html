@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Le mini-ventilateur à démonter, animation de Technologie</title>
+<meta name="description" content="Tourne, démonte et répare un mini-ventilateur à piles en 3D.">
+<link rel="stylesheet" href="commun.css">
+<script src="retour.js" defer></script>
+<style>:root{--th:#B0452B;--th-pale:#FBEDE8}
+main{max-width:1120px;display:grid;gap:8px 28px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);align-items:start}}
+.scene{position:relative;background:var(--calque);border-radius:6px}
+canvas{display:block;width:100%;height:min(calc(100vh - 300px),500px);min-height:260px;touch-action:pan-y;cursor:grab;border-radius:6px}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--soleil);outline-offset:2px}
+.coin{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.coin button{width:44px;padding:0;font-size:24px;line-height:1}
+h2{margin:14px 0 4px}h2:first-child{margin-top:4px}p{margin:6px 0}
+.indice{background:var(--th-pale);border-radius:6px;padding:10px 14px;min-height:3.2em}
+.indice p{margin:0 0 8px}.indice p:last-child{margin:0}
+label{margin-top:12px}
+/* Au téléphone, l'objet reste en vue pendant qu'on lit les questions. */
+@media(max-width:899px){main{display:flex;flex-direction:column}main>section{display:contents}main>section:first-child>*{order:-1}main>section:first-child>.scene,.observer{order:-2}.scene{position:sticky;top:0;z-index:1;box-shadow:0 0 0 6px #fff}canvas{height:min(42vh,360px);min-height:0}}
+</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le mini-ventilateur à démonter</h1></header>
+<main>
+<section aria-label="Le ventilateur en 3D">
+  <div class="scene">
+    <canvas id="toile" tabindex="0" role="img" aria-label="Un mini-ventilateur à piles en 3D. Les flèches du clavier le font tourner."></canvas>
+    <div class="coin"><button id="moins" aria-label="Voir de plus loin">−</button><button id="plus" aria-label="Voir de plus près">+</button></div>
+  </div>
+  <label for="demonter">Démonter</label>
+  <input type="range" id="demonter" min="0" max="100" value="0">
+  <div class="barre">
+    <button id="marche" class="plein">Allumer</button>
+    <button id="clair" aria-pressed="false">Voir à travers</button>
+    <button id="derriere">Voir de l'autre côté</button>
+    <button id="debut">Tout remettre</button>
+    <button id="suivante">Pièce suivante</button>
+  </div>
+</section>
+<section>
+  <div class="observer">
+    <p>Fais tourner le ventilateur avec le doigt ou la souris. Touche une pièce pour l'observer.</p>
+    <div class="indice" id="observe" role="status"><p>L'objet se charge…</p></div>
+  </div>
+  <h2>Cherche la pièce</h2>
+  <p id="question"></p>
+  <div class="barre"><button id="valider" class="plein">C'est celle-là</button><button id="autre">Autre question</button></div>
+  <p class="retour" id="retour" role="status"></p>
+  <h2>Répare le ventilateur</h2>
+  <p>Trois ventilateurs. Deux ne marchent pas. Compare-les pour trouver ce qui ne va pas.</p>
+  <div class="barre" id="modeles"></div>
+  <p class="retour" id="panne" role="status"></p>
+  <div class="barre"><button id="reparer" hidden>Réparer</button></div>
+  <p class="note">Sur un vrai ventilateur, éteins-le d'abord et n'ouvre que la trappe des piles.</p>
+</section>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script src="3d/visionneuse.js"></script>
+<script src="3d/ventilateur.js"></script>
+<script>const $ = id => document.getElementById(id);
+const { formes: F, infos: I } = OBJET;
+const octets = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
+
+// Ce que l'élève voit. Jamais le nom de la pièce : c'est à lui de le trouver.
+const VU = {
+  coque: 'Elle se tient dans la main et porte toutes les autres pièces.',
+  trappe: 'Un couvercle à l’arrière. Il se retire sans outil.',
+  pile: 'Un cylindre. Un petit bouton dépasse d’un côté, l’autre côté est plat.',
+  contacts: 'Des lames et des ressorts en métal. Ils touchent les deux bouts des cylindres.',
+  interrupteur: 'Une petite pièce qui glisse sous le pouce. Elle a deux positions.',
+  moteur: 'Un boîtier en métal. Un axe fin sort devant, deux fils arrivent derrière.',
+  helice: 'Trois pales inclinées, fixées au bout d’un axe.',
+  grille: 'Des cercles serrés. L’air passe, les doigts restent dehors.',
+  fil: 'Un fil de cuivre dans une gaine de couleur. Il relie deux pièces.',
+};
+// Démontage : décalage en mm, puis début et fin du mouvement sur la glissière.
+const D = I.demontage;
+const genre = n => n.replace(/_.*/, '');
+const pieces = Object.keys(F).map(nom => ({
+  nom, genre: genre(nom), couleur: I.pieces[nom].couleur, zones: I.pieces[nom].zones, metal: ['contacts', 'moteur'].includes(genre(nom)), dec: [0, 0, 0],
+  pos: Float32Array.from(new Int16Array(octets(F[nom].p)), x => x / 100), nor: Float32Array.from(new Int8Array(octets(F[nom].n)), x => x / 127), ind: new Uint16Array(octets(F[nom].i)),
+}));
+const P = Object.fromEntries(pieces.map(p => [p.nom, p]));
+Object.assign(P.helice, { axe: I.helice.axe, pivot: I.helice.pivot });
+const vide = () => ({ pos: new Float32Array(9), nor: new Float32Array(9), ind: new Uint16Array(3), dec: [0, 0, 0] });
+const fils = I.fils.map((f, i) => ({ ...vide(), nom: 'fil_' + i, genre: 'fil', couleur: f.couleur, f }));
+pieces.push(...fils);
+
+const V = Visionneuse($('toile'), pieces);
+if (!V) {
+  $('observe').textContent = 'Cet ordinateur ne sait pas afficher la 3D. Essaie avec un autre navigateur ou un téléphone.';
+  document.querySelectorAll('main button, main input').forEach(b => b.disabled = true);
+} else {
+  let t = 0, marche = false, pousse = false, modele = 0, choix = null, q = 0, avant = 0, repare = [true, false, false];
+  const doux = x => x * x * (3 - 2 * x);
+  const enPanne = () => !repare[modele];
+
+  function poser() {
+    pieces.forEach(p => { const d = D[p.nom]; if (d) { const k = doux(Math.max(0, Math.min(1, (t - d.de) / (d.a - d.de)))); p.dec = d.vers.map(x => x * k); } });
+    if (pousse) P.interrupteur.dec = P.interrupteur.dec.map((x, i) => x + I.marche[i]);
+    // Panne A : un fil n'arrive plus au moteur. Panne B : une pile est à l'envers.
+    const pile = P[I.pannes.pile]; Object.assign(pile, { axe: [0, 1, 0], pivot: I.pannes.pivot, angle: modele === 2 && enPanne() ? Math.PI : 0 });
+    fils.forEach(w => {
+      const f = w.f, bout = (p, sur) => p.map((x, i) => x + (P[sur] ? P[sur].dec[i] : 0));
+      let pts = [bout(f.points[0], f.de), ...f.points.slice(1, -1).map(p => { const a = P[f.de].dec, b = P[f.a].dec; return p.map((x, i) => x + (a[i] + b[i]) / 2); }), bout(f.points[f.points.length - 1], f.a)];
+      if (modele === 1 && enPanne() && w === fils[I.pannes.fil]) pts = [...pts.slice(0, -1), pts[pts.length - 1].map((x, i) => x + I.pannes.ecart[i])];
+      V.fil(w, pts, 0.8);
+    });
+    const recul = doux(Math.min(1, t * 2.6));
+    V.cam.rayon = I.rayon[0] + (I.rayon[1] - I.rayon[0]) * recul;
+    V.cam.centre = I.centre[0].map((x, i) => x + (I.centre[1][i] - x) * recul);
+    V.redessiner();
+  }
+  function choisir(p) {
+    choix = p; pieces.forEach(x => x.choisi = p && (x === p));
+    $('observe').innerHTML = p ? '<p>' + VU[p.genre] + '</p>' : '<p>Aucune pièce choisie.</p>';
+    $('valider').disabled = !p; $('retour').textContent = ''; voirPanne(); V.redessiner();
+  }
+  function tourner(h) {
+    if (!marche) return;
+    P.helice.angle = ((P.helice.angle || 0) + Math.min(60, h - avant || 16) * 0.021) % (2 * Math.PI); avant = h;
+    V.redessiner(); requestAnimationFrame(tourner);
+  }
+  function allumer(oui) {
+    const etait = marche;
+    pousse = oui; $('marche').textContent = oui ? 'Éteindre' : 'Allumer'; poser();
+    marche = oui && !enPanne() && t < 0.02;
+    if (marche && !etait) { avant = performance.now(); requestAnimationFrame(tourner); }
+    if (oui && enPanne()) $('panne').textContent = 'Rien ne se passe. Démonte-le, regarde aussi derrière.';
+  }
+
+  const Q = [
+    ['Quelle pièce empêche de toucher les pales ?', 'grille'],
+    ['Sur quelle pièce appuie le pouce ?', 'interrupteur'],
+    ['Quelle pièce porte l’axe qui fait tourner les pales ?', 'moteur'],
+    ['Quelle pièce pousse l’air ?', 'helice'],
+    ['Quelle pièce retire-t-on pour changer les piles ?', 'trappe'],
+    ['Quelle pièce touche les deux bouts des piles ?', 'contacts'],
+  ];
+  const poserQuestion = () => { $('question').textContent = Q[q][0]; $('retour').textContent = ''; };
+
+  function voirPanne() {
+    const bon = choix && enPanne() && ((modele === 1 && choix === fils[I.pannes.fil]) || (modele === 2 && choix.genre === 'pile'));
+    $('reparer').hidden = !bon;
+    if (bon) $('panne').textContent = modele === 1 ? 'Oui. Un bout de ce fil ne touche plus rien.' : 'Oui. Compare le sens des deux piles avec le ventilateur 1.';
+  }
+  function charger(k) {
+    modele = k; allumer(false); [...$('modeles').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+    choisir(null); poser(); $('panne').textContent = enPanne() ? 'Allume-le pour voir.' : 'Celui-ci marche.';
+  }
+  ['Ventilateur 1', 'Ventilateur 2', 'Ventilateur 3'].forEach((n, k) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => charger(k); $('modeles').appendChild(b); });
+
+  $('demonter').oninput = e => { t = e.target.value / 100; if (t >= 0.02 && pousse) allumer(false); else poser(); };
+  const glisser = v => { $('demonter').value = v * 100; t = v; poser(); };
+  $('marche').onclick = () => { const oui = !pousse; if (oui) glisser(0); allumer(oui); };
+  $('clair').onclick = e => { const oui = e.target.getAttribute('aria-pressed') !== 'true'; e.target.setAttribute('aria-pressed', oui); ['coque', 'trappe'].forEach(n => P[n].clair = oui); V.redessiner(); };
+  $('derriere').onclick = () => { const a = V.cam.cap, d = performance.now(), sans = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    (function va(h) { const k = sans ? 1 : Math.min(1, Math.max(0, h - d) / 600); V.cam.cap = a + Math.PI * doux(k); V.redessiner(); if (k < 1) requestAnimationFrame(va); })(d); };
+  $('debut').onclick = () => { Object.assign(V.cam, { cap: -0.6, haut: 0.28, zoom: 1 }); if ($('clair').getAttribute('aria-pressed') === 'true') $('clair').click(); glisser(0); repare = [true, false, false]; charger(0); };
+  const zoom = k => { V.cam.zoom = Math.max(0.6, Math.min(4, V.cam.zoom * k)); V.redessiner(); };
+  $('plus').onclick = () => zoom(1.25); $('moins').onclick = () => zoom(0.8);
+  $('suivante').onclick = () => { const l = pieces.filter(p => !p.cache); choisir(l[(l.indexOf(choix) + 1) % l.length]); };
+  $('valider').onclick = () => { const oui = choix.genre === Q[q][1]; $('retour').textContent = oui ? 'Oui. Quel est son nom ? Cherche dans ta fiche.' : 'Non. Relis la question, puis démonte un peu plus.'; };
+  $('autre').onclick = () => { q = (q + 1) % Q.length; poserQuestion(); };
+  $('reparer').onclick = () => { repare[modele] = true; choisir(null); poser(); $('panne').textContent = 'C’est réparé. Allume-le pour vérifier.'; $('reparer').hidden = true; };
+
+  const c = $('toile'); let appui = null;
+  c.onpointerdown = e => { appui = { x: e.clientX, y: e.clientY, n: 0 }; c.setPointerCapture(e.pointerId); };
+  c.onpointermove = e => { if (!appui) return; const x = e.clientX - appui.x, y = e.clientY - appui.y; appui.n += Math.abs(x) + Math.abs(y); appui.x = e.clientX; appui.y = e.clientY;
+    if (appui.n < 5) return; V.cam.cap -= x * 0.009; V.cam.haut = Math.max(-1.45, Math.min(1.45, V.cam.haut + y * 0.009)); V.redessiner(); };
+  c.onpointerup = e => { if (appui && appui.n < 5) choisir(V.toucher(e.clientX, e.clientY)); appui = null; }; c.onpointercancel = () => appui = null;
+  c.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); zoom(e.deltaY < 0 ? 1.1 : 0.9); } }, { passive: false });
+  c.onkeydown = e => { const k = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15] }[e.key]; if (!k) return; e.preventDefault(); V.cam.cap += k[0]; V.cam.haut = Math.max(-1.45, Math.min(1.45, V.cam.haut + k[1])); V.redessiner(); };
+
+  poserQuestion(); charger(0);
+}
+</script>
+</body>
+</html>
