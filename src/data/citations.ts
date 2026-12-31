@@ -27,7 +27,7 @@ export type Citation = { texte: string; auteur?: string; source?: string };
  *  la performance — un élève de 5ème doit se reconnaître dans le métier avant
  *  de se demander s'il est bon dans la matière. */
 export const citationPrincipale: Citation = {
-  texte: "Tout ce qui t'entoure a été imaginé par quelqu'un. Un jour, ce sera toi.",
+  texte: "Tout ce qui t'entoure a été imaginé par quelqu'un.",
 };
 
 /** Une citation par page de repère, indexée par la clé passée au composant. */
@@ -72,7 +72,7 @@ export const citations: Record<string, Citation> = {
   },
 
   reviser: {
-    texte: "Se tromper ici ne coûte rien. C'est exactement pour cela qu'il faut se tromper ici.",
+    texte: "Se tromper ici ne coûte rien.",
   },
 
   'mode-demploi': {

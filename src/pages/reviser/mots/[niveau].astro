@@ -86,10 +86,10 @@ const liste = [...new Set(mots.map(m => m.s))].sort((a, b) => parOrdre(niveau)('
 
 <script>
   import { noterEssai, essais } from '../../../scripts/memoire.js';
-  import { empreinte, tirer } from '../../../scripts/revision.js';
+  import { empreinte, tirer, typo } from '../../../scripts/revision.js';
   const r = document.querySelector('[data-cartes]');
   const $ = n => r.querySelector(`[data-${n}]`);
-  const tous = JSON.parse($('mots').textContent).map(m => ({ ...m, cle: empreinte(m.mot) }));
+  const tous = JSON.parse($('mots').textContent).map(m => ({ ...m, cle: empreinte(m.mot), mot: typo(m.mot), def: typo(m.def), trou: typo(m.trou) }));
   let sequences = [], file = [], serie = [], rates = new Set(), sus = 0;
 
   function lancer() {

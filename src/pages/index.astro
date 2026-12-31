@@ -210,7 +210,7 @@ const donneesLd = {
     const maj = () => {
       remplir(s, L.filter(x => x.n === n.value).map(x => x.s), v => v);
       remplir(a, L.filter(x => x.n === n.value && x.s === s.value).map(x => x.a), v => String(Number(v)));
-      titre.textContent = choix().t;
+      titre.textContent = 'Titre de la fiche : ' + choix().t;
     };
     n.value = niveauConnu() ?? n.value;
     f.addEventListener('change', maj);

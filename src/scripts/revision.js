@@ -18,6 +18,9 @@ export function melanger(t) {
   return a;
 }
 
+/** Apostrophes et espaces insécables, pour les textes affichés par un script (typographie-fr.cjs ne voit que le HTML). */
+export const typo = t => String(t).replace(/([A-Za-zÀ-ÿ])'/g, '$1’').replace(/ ([;:!?%»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+
 /** Une empreinte courte du texte : elle suit la question même si l'ordre change. */
 export function empreinte(texte) {
   let h = 5381;

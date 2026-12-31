@@ -358,10 +358,14 @@ const donneesLd = [
   {mots.length > 0 && (
     <section class="mots" aria-labelledby="t-mots">
       <h2 class="etiquette" id="t-mots">Les mots de l'activité</h2>
-      <dl>
-        {mots.map(m => (<div><dt>{m.mot}</dt><dd>{m.def}</dd></div>))}
-      </dl>
-      <p class="mots-lien"><a href={u('/ressources/lexique')}>Tout le lexique →</a></p>
+      {/* Repliés : une définition peut donner la réponse d'un exercice (audit du 31/12/2026). */}
+      <details class="mots-repli">
+        <summary>J'ai fini ma fiche, je revois les mots</summary>
+        <dl>
+          {mots.map(m => (<div><dt>{m.mot}</dt><dd>{m.def}</dd></div>))}
+        </dl>
+        <p class="mots-lien"><a href={u('/ressources/lexique')}>Tout le lexique →</a></p>
+      </details>
     </section>
   )}
 

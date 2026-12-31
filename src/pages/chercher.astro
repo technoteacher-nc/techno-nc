@@ -56,7 +56,7 @@ const LISTE = [
 </Base>
 
 <script>
-  import { chercher } from '../scripts/recherche.js';
+  import { chercher, chercherProche } from '../scripts/recherche.js';
 
   const L = JSON.parse(document.querySelector('[data-liste]').textContent);
   const f = document.querySelector('[data-cherche]'), champ = f.querySelector('input');
@@ -69,9 +69,10 @@ const LISTE = [
     const q = champ.value.trim();
     history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname);
     zone.replaceChildren();
-    const r = chercher(L, q);
+    let r = chercher(L, q), proche = r && !r.length ? chercherProche(L, q) : null;
+    if (proche?.r.length) r = proche.r; else proche = null;
     if (!r) { bilan.innerHTML = conseil; return; }
-    bilan.textContent = r.length ? `${r.length} résultat${r.length > 1 ? 's' : ''}` : 'Rien trouvé. Vérifie l’orthographe, ou essaie un mot plus court.';
+    bilan.textContent = proche ? `Rien pour « ${q} ». Voici les résultats pour « ${proche.mots} ».` : r.length ? `${r.length} résultat${r.length > 1 ? 's' : ''}` : 'Rien trouvé. Vérifie l’orthographe, ou essaie un mot plus court.';
     // Toujours le même ordre : l'activité d'abord, c'est ce qu'on vient chercher.
     for (const g of [...new Set(L.map(x => x.g))].filter(g => r.some(x => x.g === g))) {
       const items = r.filter(x => x.g === g), bloc = el('section', 'cherche-groupe');

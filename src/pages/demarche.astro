@@ -256,7 +256,7 @@ const donneesLd = {
       </details>
     ))}
     <details class="seq">
-      <summary><span class="seq-nom">Les {d.programme.competences.length} compétences de fin de cycle</span></summary>
+      <summary style="padding:.4rem 0"><span class="seq-nom">Les {d.programme.competences.length} compétences de fin de cycle</span></summary>
       <ul class="competences">
         {d.programme.competences.map(c => <li><b>{c.code}</b> {c.libelle}</li>)}
       </ul>
@@ -311,7 +311,7 @@ const donneesLd = {
 
   .puce { display: inline-block; font-size: .8rem; padding: .12rem .5rem; border-radius: 999px;
     border: 1px solid currentColor; white-space: nowrap; }
-  .puce--inv  { color: #1E7A5F; }
+  .puce--inv  { color: #17654E; }
   .puce--dir  { color: #8A5A00; }
   .puce--tp   { color: #0A3D8F; }
   .puce--proj { color: #7A2E86; }

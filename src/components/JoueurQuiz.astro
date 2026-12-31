@@ -48,11 +48,11 @@ const u = p => base + p;
 
 <script>
   import { noterEssai, noterQuiz, essais } from '../scripts/memoire.js';
-  import { melanger, empreinte, tirer } from '../scripts/revision.js';
+  import { melanger, empreinte, tirer, typo } from '../scripts/revision.js';
 
   const racine = document.querySelector('[data-quiz]');
   if (racine) {
-    const brutes = JSON.parse(racine.querySelector('[data-questions]').textContent).map(q => ({ ...q, cle: empreinte(q.q) }));
+    const brutes = JSON.parse(racine.querySelector('[data-questions]').textContent).map(q => ({ ...q, cle: empreinte(q.q), q: typo(q.q), r: q.r.map(typo), expli: q.expli && typo(q.expli) }));
     // Un défi tire quelques questions dans les séquences cochées ; un quiz les pose toutes.
     const tirage = Number(racine.dataset.tirage) || 0;
     const court = 'court' in racine.dataset;
