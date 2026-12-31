@@ -5,33 +5,35 @@ function Visionneuse(toile, pieces) {
   if (!gl) return null;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
   const pr = gl.createProgram();
-  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec3 p;attribute vec3 n;uniform mat4 m;uniform mat4 vp;varying vec3 N;varying vec3 P;varying vec3 O;
-    void main(){O=p;vec4 w=m*vec4(p,1.);P=w.xyz;N=mat3(m)*n;gl_Position=vp*w;}`));
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `attribute vec3 p;attribute vec3 n;attribute vec3 k;varying vec3 K;uniform mat4 m;uniform mat4 vp;varying vec3 N;varying vec3 P;varying vec3 O;
+    void main(){O=p;K=k;vec4 w=m*vec4(p,1.);P=w.xyz;N=mat3(m)*n;gl_Position=vp*w;}`));
   gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#ifdef GL_FRAGMENT_PRECISION_HIGH
     precision highp float;
     #else
     precision mediump float;
     #endif
-    varying vec3 N;varying vec3 P;varying vec3 O;uniform vec3 c;uniform vec3 za[2];uniform vec3 zc[2];uniform vec2 zl[2];uniform vec3 oeil;uniform float a;uniform float choisi;uniform float metal;
-    void main(){vec3 c0=c;for(int i=0;i<2;i++){float s=dot(O,za[i]);if(s>zl[i].x&&s<=zl[i].y)c0=zc[i];}
+    varying vec3 N;varying vec3 P;varying vec3 O;varying vec3 K;uniform vec3 c;uniform vec3 za[2];uniform vec3 zc[2];uniform vec2 zl[2];uniform vec3 oeil;uniform float a;uniform float choisi;uniform float metal;uniform float lueur;
+    void main(){vec3 c0=c*K;for(int i=0;i<2;i++){float s=dot(O,za[i]);if(s>zl[i].x&&s<=zl[i].y)c0=zc[i];}
     vec3 v=normalize(oeil-P);vec3 n=normalize(N);if(dot(n,v)<0.)n=-n;
     vec3 l=normalize(v+vec3(.25,0.,.75));float d=max(dot(n,l),0.);float h=.5+.5*n.z;
     vec3 k=c0*(.34+.2*h+.56*d)+pow(max(dot(n,normalize(l+v)),0.),mix(22.,48.,metal))*mix(.12,.38,metal);
-    k=mix(k,vec3(.93,.13,.52)*(.5+.6*d),choisi);
+    k=mix(k,c0,lueur);k=mix(k,vec3(.93,.13,.52)*(.5+.6*d),choisi);
     float bord=1.-abs(dot(n,v));gl_FragColor=vec4(k,mix(a,min(1.,a+.45*bord*bord),step(a,.99)));}`));
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
   gl.useProgram(pr);
-  const U = {}; ['m', 'vp', 'c', 'oeil', 'a', 'choisi', 'metal', 'za', 'zc', 'zl'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
-  const aP = gl.getAttribLocation(pr, 'p'), aN = gl.getAttribLocation(pr, 'n');
-  gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aN);
+  const U = {}; ['m', 'vp', 'c', 'oeil', 'a', 'choisi', 'metal', 'lueur', 'za', 'zc', 'zl'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+  const aP = gl.getAttribLocation(pr, 'p'), aN = gl.getAttribLocation(pr, 'n'), aK = gl.getAttribLocation(pr, 'k');
+  gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aN); gl.enableVertexAttribArray(aK);
   gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
   const cam = { cap: -0.6, haut: 0.28, zoom: 1, centre: [0, 0, 0], rayon: 100 };
   let attente = 0;
 
   function charger(q) { // q.pos : Float32Array, q.nor : Float32Array, q.ind : Uint16Array
-    q.bp = q.bp || gl.createBuffer(); q.bn = q.bn || gl.createBuffer(); q.bi = q.bi || gl.createBuffer();
+    q.bp = q.bp || gl.createBuffer(); q.bn = q.bn || gl.createBuffer(); q.bi = q.bi || gl.createBuffer(); q.bk = q.bk || gl.createBuffer();
+    if (!q.col || q.col.length !== q.pos.length) q.col = new Uint8Array(q.pos.length).fill(255);
+    gl.bindBuffer(gl.ARRAY_BUFFER, q.bk); gl.bufferData(gl.ARRAY_BUFFER, q.col, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, q.bp); gl.bufferData(gl.ARRAY_BUFFER, q.pos, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ARRAY_BUFFER, q.bn); gl.bufferData(gl.ARRAY_BUFFER, q.nor, gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.bi); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, q.ind, gl.STATIC_DRAW);
@@ -67,13 +69,14 @@ function Visionneuse(toile, pieces) {
     gl.viewport(0, 0, w, h); gl.clearColor(...(pieces.fond || [0.929, 0.957, 0.973]), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const v = vue(); gl.uniformMatrix4fv(U.vp, false, v.vp); gl.uniform3fv(U.oeil, v.o);
     const trace = q => {
-      gl.uniformMatrix4fv(U.m, false, matrice(q)); gl.uniform3fv(U.c, q.couleur); gl.uniform1f(U.a, q.clair ? 0.16 : 1);
+      gl.uniformMatrix4fv(U.m, false, matrice(q)); gl.uniform3fv(U.c, q.lueur || q.couleur); gl.uniform1f(U.lueur, q.lueur ? 1 : 0); gl.uniform1f(U.a, q.clair ? 0.16 : 1);
       gl.uniform1f(U.choisi, q.choisi ? 1 : 0); gl.uniform1f(U.metal, q.metal ? 1 : 0);
       // Bandes de couleur : deux au plus par pièce, entre deux cotes le long d'un axe.
-      const Z = [0, 1].map(i => (q.zones || [])[i]);
+      const Z = [0, 1].map(i => q.lueur ? null : (q.zones || [])[i]);
       gl.uniform3fv(U.za, Z.flatMap(z => [0, 1, 2].map(i => z && z.axe === i ? 1 : 0))); gl.uniform3fv(U.zc, Z.flatMap(z => z ? z.couleur : [0, 0, 0])); gl.uniform2fv(U.zl, Z.flatMap(z => z ? [z.de, z.a] : [1e4, 1e4]));
       gl.bindBuffer(gl.ARRAY_BUFFER, q.bp); gl.vertexAttribPointer(aP, 3, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, q.bn); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, q.bk); gl.vertexAttribPointer(aK, 3, gl.UNSIGNED_BYTE, true, 0, 0);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, q.bi); gl.drawElements(gl.TRIANGLES, q.ind.length, gl.UNSIGNED_SHORT, 0);
     };
     gl.disable(gl.BLEND); gl.depthMask(true); pieces.forEach(q => { if (!q.cache && !q.clair) trace(q); });
