@@ -20,20 +20,25 @@ if (!V) {
   $('observe').textContent = 'Cet ordinateur ne sait pas afficher la 3D. Essaie avec un autre navigateur ou un téléphone.';
   document.querySelectorAll('main button, main input').forEach(b => b.disabled = true);
 } else {
-  let t = 0, marche = false, pousse = false, modele = 0, choix = null, q = 0, avant = 0, repare = [true, false, false];
+  let t = 0, marche = false, pousse = false, modele = 0, choix = null, q = 0, avant = 0, repare = [true, false, false], avance = 0, horloge = 0, boucle = 0;
   const doux = x => x * x * (3 - 2 * x);
-  const enPanne = () => !repare[modele];
+  const enPanne = () => !repare[modele], panneVue = () => enPanne() ? I.pannes[modele - 1] : {};
+  const lent = M.glisse.some(g => g.lent), va = M.va || [];
 
   // Une pièce peut avoir une pose de panne (retournée, déplacée, absente) et tourner en marche.
   function poser() {
     pieces.forEach(p => { const d = D[p.nom]; p.dec = [0, 0, 0]; p.angle = 0; p.cache = !!(I.pieces[p.nom] || {}).masquee; p.lueur = null;
       if (d) { const k = doux(Math.max(0, Math.min(1, (t - d.de) / (d.a - d.de)))); p.dec = d.vers.map(x => x * k); if (d.disparait && k === 1) p.cache = true; } });
     const ajoute = (p, v) => p.dec = p.dec.map((x, i) => x + v[i]);
-    if (pousse) M.glisse.forEach(g => ajoute(P[g.piece], g.vers));
+    // Mouvements : d'un coup (glisse), lent (glisse + lent, portail) ou de va-et-vient (va, tête d'imprimante).
+    const pan = panneVue(), libre = g => !(pan.fige || []).includes(g.piece);
+    M.glisse.filter(libre).forEach(g => ajoute(P[g.piece], g.vers.map(x => x * (g.lent ? avance : pousse ? 1 : 0))));
+    va.filter(libre).forEach(g => ajoute(P[g.piece], g.vers.map(x => x * Math.min(1, horloge) * Math.sin(2 * Math.PI * (horloge / g.periode + (g.phase || 0))))));
     if (marche) M.allume.forEach(a => P[a.piece].lueur = a.couleur);
     M.tourne.forEach(r => Object.assign(P[r.piece], { axe: r.axe, pivot: r.pivot, angle: r.angle || 0 }));
-    const effets = enPanne() ? I.pannes[modele - 1].effets : [];
+    const effets = pan.effets || [];
     effets.forEach(e => { const p = P[e.piece]; if (!p) return; if (e.vers) ajoute(p, e.vers); if (e.absente) p.cache = true; if (e.presente) p.cache = false; if (e.tour) Object.assign(p, { axe: e.axe, pivot: e.pivot, angle: e.tour * Math.PI / 180 }); });
+    if (pousse) (pan.remplace || M.remplace || []).forEach(c => { P[c.cache].cache = true; P[c.montre].cache = false; }); // ressort comprimé, mine sortie
     fils.forEach((w, n) => {
       const f = w.f, dec = s => P[s] ? P[s].dec : [0, 0, 0], A = dec(f.de), B = dec(f.a), l = f.points.length - 1;
       const pts = f.points.map((p, j) => p.map((x, i) => x + (j === 0 ? A[i] : j === l ? B[i] : (A[i] + B[i]) / 2)));
@@ -50,16 +55,19 @@ if (!V) {
     $('observe').innerHTML = p ? '<p>' + VU[p.genre] + '</p>' : '<p>Aucune pièce choisie.</p>';
     $('valider').disabled = !p; $('retour').textContent = ''; voirPanne(); V.redessiner();
   }
-  function tourner(h) {
-    if (!marche || !M.tourne.length || (enPanne() && I.pannes[modele - 1].reste === 'allume')) return;
-    const s = Math.max(0, Math.min(60, h - avant)) / 1000; avant = h;
-    M.tourne.forEach(r => P[r.piece].angle = r.angle = ((r.angle || 0) + s * r.vitesse * 2 * Math.PI) % (2 * Math.PI));
-    V.redessiner(); requestAnimationFrame(tourner);
+  function tourner(h, n) {
+    const pan = panneVue(), sens = marche ? 1 : -1;
+    if (n !== boucle || (marche ? (!M.tourne.length && !va.length && !lent) || pan.reste === 'allume' : !avance)) return;
+    const s = Math.max(0, Math.min(200, h - avant)) / 1000; avant = h; horloge += s;
+    if (lent) { const la = avance; avance = Math.max(0, Math.min(pan.butee || 1, avance + sens * s / M.duree)); if (s && avance === la) return; } // s = 0 : première image, pas encore en butée
+    M.tourne.filter(r => !(pan.fige || []).includes(r.piece)).forEach(r => P[r.piece].angle = r.angle = ((r.angle || 0) + sens * s * r.vitesse * 2 * Math.PI) % (2 * Math.PI));
+    if (lent || va.length) poser(); else V.redessiner();
+    requestAnimationFrame(k => tourner(k, n));
   }
   function allumer(oui) {
     const etait = marche;
-    pousse = oui; marche = oui && t < 0.02 && (!enPanne() || !!I.pannes[modele - 1].reste); $('marche').textContent = oui ? T.eteindre : T.allumer; poser();
-    if (marche && !etait) { avant = performance.now(); requestAnimationFrame(tourner); }
+    pousse = oui; marche = oui && t < 0.02 && (!enPanne() || !!I.pannes[modele - 1].reste); if (!oui) horloge = 0; if (t >= 0.02) avance = 0; $('marche').textContent = oui ? T.eteindre : T.allumer; poser();
+    if (marche !== etait) { avant = performance.now(); const n = ++boucle; requestAnimationFrame(k => tourner(k, n)); }
     if (oui && enPanne()) $('panne').textContent = I.pannes[modele - 1].symptome || T.rien;
   }
 
@@ -71,7 +79,7 @@ if (!V) {
     if (bon) $('panne').textContent = p.message;
   }
   function charger(k) {
-    modele = k; allumer(false); [...$('modeles').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+    allumer(false); modele = k; avance = 0; [...$('modeles').children].forEach((b, i) => b.setAttribute('aria-pressed', i === k));
     choisir(null); poser(); $('panne').textContent = enPanne() ? T.aEssayer : T.enMarche;
   }
   T.modeles.forEach((n, k) => { const b = document.createElement('button'); b.textContent = n; b.onclick = () => charger(k); $('modeles').appendChild(b); });
@@ -93,7 +101,7 @@ if (!V) {
   $('suivante').onclick = () => { const l = pieces.filter(p => !p.cache); choisir(l[(l.indexOf(choix) + 1) % l.length]); };
   $('valider').onclick = () => { const oui = choix.genre === Q[q][1]; $('retour').textContent = oui ? 'Oui. Quel est son nom ? Cherche dans ta fiche.' : 'Non. Relis la question, puis démonte un peu plus.'; };
   $('autre').onclick = () => { q = (q + 1) % Q.length; poserQuestion(); };
-  $('reparer').onclick = () => { repare[modele] = true; choisir(null); poser(); $('panne').textContent = T.repare; $('reparer').hidden = true; };
+  $('reparer').onclick = () => { repare[modele] = true; avance = 0; choisir(null); poser(); $('panne').textContent = T.repare; $('reparer').hidden = true; };
 
   const c = $('toile'); let appui = null;
   c.onpointerdown = e => { voyage++; appui = { x: e.clientX, y: e.clientY, n: 0 }; c.setPointerCapture(e.pointerId); };

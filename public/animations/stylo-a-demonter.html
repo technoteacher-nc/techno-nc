@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Le stylo quatre couleurs à démonter, animation de Technologie</title>
+<meta name="description" content="Regarde dans un stylo quatre couleurs en 3D, sors une mine et trouve deux pannes.">
+<link rel="stylesheet" href="commun.css">
+<script src="retour.js" defer></script>
+<style>:root{--th:#B0452B;--th-pale:#FBEDE8}
+main{max-width:1120px;display:grid;gap:8px 28px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);align-items:start}}
+.scene{position:relative;background:var(--calque);border-radius:6px}
+canvas{display:block;width:100%;height:min(calc(100vh - 300px),500px);min-height:260px;touch-action:pan-y;cursor:grab;border-radius:6px}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--soleil);outline-offset:2px}
+.coin{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.coin button{width:44px;padding:0;font-size:24px;line-height:1}
+h2{margin:14px 0 4px}h2:first-child{margin-top:4px}p{margin:6px 0}
+.indice{background:var(--th-pale);border-radius:6px;padding:10px 14px;min-height:3.2em}
+.indice p{margin:0 0 8px}.indice p:last-child{margin:0}
+label{margin-top:12px}
+/* Au téléphone, l'objet reste en vue pendant qu'on lit les questions. */
+@media(max-width:899px){main{display:flex;flex-direction:column}main>section{display:contents}main>section:first-child>*{order:-1}main>section:first-child>.scene,.observer{order:-2}.scene{position:sticky;top:0;z-index:1;box-shadow:0 0 0 6px #fff}canvas{height:min(42vh,360px);min-height:0}}
+</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le stylo quatre couleurs à démonter</h1></header>
+<main>
+<section aria-label="L'objet en 3D">
+  <div class="scene">
+    <canvas id="toile" tabindex="0" role="img" aria-label="Un stylo quatre couleurs en 3D. Les flèches du clavier le font tourner."></canvas>
+    <div class="coin"><button id="moins" aria-label="Voir de plus loin">−</button><button id="plus" aria-label="Voir de plus près">+</button></div>
+  </div>
+  <label for="demonter">Démonter</label>
+  <input type="range" id="demonter" min="0" max="100" value="0">
+  <div class="barre">
+    <button id="marche" class="plein">Baisser le bleu</button>
+    <button id="clair" aria-pressed="false">Voir à travers</button>
+    <button id="derriere">Voir de l'autre côté</button>
+    <button id="debut">Tout remettre</button>
+    <button id="suivante">Pièce suivante</button>
+  </div>
+</section>
+<section>
+  <div class="observer">
+    <p>Fais tourner le stylo avec le doigt ou la souris. Touche une pièce pour l'observer.</p>
+    <div class="indice" id="observe" role="status"><p>L'objet se charge…</p></div>
+  </div>
+  <h2>Cherche la pièce</h2>
+  <p id="question"></p>
+  <div class="barre"><button id="valider" class="plein">C'est celle-là</button><button id="autre">Autre question</button></div>
+  <p class="retour" id="retour" role="status"></p>
+  <h2>Répare le stylo</h2>
+  <p>Trois stylos. Deux n'écrivent pas en bleu. Compare-les pour trouver ce qui ne va pas.</p>
+  <div class="barre" id="modeles"></div>
+  <p class="retour" id="panne" role="status"></p>
+  <div class="barre"><button id="reparer" hidden>Réparer</button></div>
+  <p class="note">Ouvre un vrai stylo loin des yeux : une pièce peut sauter.</p>
+</section>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script src="3d/visionneuse.js"></script>
+<script src="3d/stylo.js"></script>
+<script src="3d/atelier.js"></script>
+</body>
+</html>
