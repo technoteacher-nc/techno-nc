@@ -7,7 +7,7 @@ const octets = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer;
 const T = I.textes, VU = I.vu, Q = I.questions, D = I.demontage, M = I.marche;
 const genre = n => n.replace(/_.*/, '');
 const pieces = Object.keys(F).map(nom => ({
-  nom, genre: genre(nom), couleur: I.pieces[nom].couleur || [1, 1, 1], zones: I.pieces[nom].zones, metal: I.pieces[nom].metal, clairToujours: I.pieces[nom].verre, clair: I.pieces[nom].verre, dec: [0, 0, 0],
+  nom, genre: genre(nom), couleur: I.pieces[nom].couleur || [1, 1, 1], zones: I.pieces[nom].zones, metal: I.pieces[nom].metal, mate: I.pieces[nom].mat, brillant: I.pieces[nom].brillant, clairToujours: I.pieces[nom].verre, clair: I.pieces[nom].verre, dec: [0, 0, 0],
   pos: Float32Array.from(new Int16Array(octets(F[nom].p)), x => x / (I.finesse || 100)), col: F[nom].c && new Uint8Array(octets(F[nom].c)), nor: Float32Array.from(new Int8Array(octets(F[nom].n)), x => x / 127), ind: new Uint16Array(octets(F[nom].i)),
 }));
 const P = Object.fromEntries(pieces.map(p => [p.nom, p]));
@@ -15,7 +15,7 @@ const vide = () => ({ pos: new Float32Array(9), nor: new Float32Array(9), ind: n
 const fils = I.fils.map((f, i) => ({ ...vide(), nom: 'fil_' + i, genre: 'fil', couleur: f.couleur, f }));
 pieces.push(...fils);
 
-const V = Visionneuse($('toile'), pieces);
+const V = Visionneuse($('toile'), pieces, OBJET.etiquettes);
 if (!V) {
   $('observe').textContent = 'Cet ordinateur ne sait pas afficher la 3D. Essaie avec un autre navigateur ou un téléphone.';
   document.querySelectorAll('main button, main input').forEach(b => b.disabled = true);

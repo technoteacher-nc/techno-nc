@@ -6,7 +6,7 @@ import Projeter from '../../../components/Projeter.astro';
 import JoueurQuiz from '../../../components/JoueurQuiz.astro';
 import { vueSequence, objetActivite, photoActivite, deuxTemps } from '../../../data/sequences';
 import { getActivites, getToutes, estRefaite, estRetiree } from '../../../data/activites';
-import { simulateursDe, motsDe, syntheseDe } from '../../../data/ressources';
+import { simulateursDe, en3D, motsDe, syntheseDe } from '../../../data/ressources';
 import tutos from '../../../data/tutos.json';
 import { citationSequence } from '../../../data/citations';
 import { troisQuestions } from '../../../data/renvois';
@@ -344,7 +344,9 @@ const donneesLd = [
         {aManipuler.map(s => (
           <li>
             <a href={s.url}>
-              <span class="manip-signe" aria-hidden="true"></span>
+              {en3D(s)
+                ? <img class="manip-vue" src={en3D(s).image} alt="" width="480" height="300" loading="lazy" decoding="async" />
+                : <span class="manip-signe" aria-hidden="true"></span>}
               <span><strong>{s.nom}</strong><span>{s.desc}</span></span>
             </a>
           </li>

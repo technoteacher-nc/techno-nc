@@ -92,3 +92,23 @@ en prend l'idée, jamais les textes, les images ni la composition exacte.
 - La tuile choisie porte un trait jaune en bas, comme l'onglet actif de l'en-tête.
 - L'en-tête tient sur deux lignes à 360 px : « Chercher » y est réduit à la loupe, son nom reste lu à voix haute.
 - Le pied de page est le plan du site, rangé par ce que l'élève veut faire.
+
+## La 3D (31/12/2026)
+
+Elle montre un objet, un mécanisme ou un phénomène qu'un dessin à plat explique mal. Elle ne décore pas.
+
+- **Où** : dans une page de `public/animations/`, jamais dans une page du site. L'accueil et l'établi
+  n'en portent pas. Ailleurs, le site montre une **vignette** (image fixe) qui ouvre l'animation :
+  la 3D ne se charge que si l'élève appuie.
+- **Poids** : 300 Ko compressés au plus pour une animation, 15 Ko pour une vignette.
+- **Exception de style** : ombres, reflets et dégradés sont permis **dans l'image 3D et sa vignette**,
+  jamais autour. Titres, boutons et couleurs restent ceux du site.
+- **Matières** : bois, métal, plastique, verre, papier, reconnaissables au premier regard. Pas de décor.
+- **Couleurs de calcul** : bleu = comprimé, rouge = tendu, violet = cisaillé. Toujours avec une
+  légende écrite. Une flèche de force est bleu nuit.
+- **Honnêteté** : une déformation exagérée ou un calcul simplifié se dit dans la page.
+- **Deux versions** : une légère, qui marche partout, et une avancée. La page légère reste celle
+  qu'on ouvre d'abord, tant que les essais au collège n'ont pas dit le contraire.
+- **Accès** : la vue tourne au doigt, à la souris et avec les flèches du clavier ; tout réglage a son
+  étiquette ; sans 3D, la page le dit et le reste marche.
+- **Pas de marque** ni de logo sur un objet. Une forme courante peut être reprise, jamais un nom.

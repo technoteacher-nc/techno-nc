@@ -12,7 +12,7 @@ import Citation from '../../components/Citation.astro';
 import Objet from '../../components/Objet.astro';
 import { OBJET_PROJET, DEFI_PROJET } from '../../data/sequences';
 import donnees from '../../data/projets.json';
-import { synthesesSequence } from '../../data/ressources';
+import { synthesesSequence, simulateursDe } from '../../data/ressources';
 import { objectifsDe } from '../../data/programme';
 
 export function getStaticPaths() {
@@ -104,6 +104,9 @@ const donneesLd = {
                 {a.transversal && <><dt>Autres disciplines</dt><dd>{a.transversal}</dd></>}
               </dl>
             </details>
+            {simulateursDe(a.id).filter(s => s.source === 'Notre animation').map(s => (
+              <p class="proj-simu"><a href={s.url}>{s.nom}</a> <span>(simulation 3D)</span></p>
+            ))}
             {a.fichePdf && (
               <p class="proj-fiche">
                 <a class="btn btn--fiche" href={u(a.fichePdf)} download>

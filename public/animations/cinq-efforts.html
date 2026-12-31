@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Tirer, pousser, plier, tordre, couper, simulation de Technologie</title>
+<meta name="description" content="Déforme une barre de mousse en 3D et regarde où la matière est comprimée, tendue ou cisaillée.">
+<link rel="stylesheet" href="commun.css">
+<script src="retour.js" defer></script>
+<style>:root{--th:#2F7D32;--th-pale:#E8F3E9}
+main{max-width:1180px;display:grid;gap:8px 28px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);align-items:start}}
+.scene{position:relative;background:var(--calque);border-radius:6px}
+canvas{display:block;width:100%;height:min(calc(100vh - 250px),560px);min-height:260px;touch-action:pan-y;cursor:grab;border-radius:6px}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--soleil);outline-offset:2px}
+.coin{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.coin button{width:44px;padding:0;font-size:24px;line-height:1}
+.mesures{position:absolute;left:10px;top:8px;display:flex;gap:22px;pointer-events:none}.mesures div{font-size:14px;line-height:1.2}.mesures b{display:block;font:700 30px Rajdhani,system-ui,sans-serif}
+.legende{position:absolute;left:10px;bottom:10px;font-size:14px;display:flex;flex-direction:column;gap:3px;pointer-events:none}.legende i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+[hidden]{display:none!important}
+h2{margin:14px 0 4px}h2:first-child{margin-top:4px}p{margin:6px 0}
+#etat{min-height:3em}
+svg text{font-size:12px;fill:var(--mine)}
+@media(max-width:899px){main{display:flex;flex-direction:column}.scene{position:sticky;top:0;z-index:1;box-shadow:0 0 0 6px #fff}canvas{height:min(44vh,360px);min-height:0}.mesures b{font-size:22px}}
+</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Tirer, pousser, plier, tordre, couper</h1></header>
+<main>
+<section aria-label="Le banc d'essai en 3D">
+  <div class="scene">
+    <canvas id="toile" tabindex="0" role="img" aria-label="Une barre de mousse quadrillée, déformée par un banc d'essai. Les flèches du clavier font tourner la vue."></canvas>
+    <div class="legende" id="legende"></div>
+    <div class="coin"><button id="moins" aria-label="Voir de plus loin">−</button><button id="plus" aria-label="Voir de plus près">+</button></div>
+  </div>
+  <label for="force">Force : <span id="vf"></span></label><input type="range" id="force" min="0" max="100" value="0">
+  <div class="barre">
+    <button id="jouer" class="plein">Appliquer la force</button>
+    <button id="coupe" aria-pressed="false">Couper la barre en deux</button>
+  </div>
+</section>
+<section>
+  <h2>Choisis un effort</h2>
+  <div class="barre" id="efforts"></div>
+  <p id="etat" role="status"></p>
+  <h2>À l'intérieur, au milieu de la barre</h2>
+  <svg viewBox="0 0 400 190" role="img" aria-labelledby="tg"><title id="tg">Force dans la matière, du bas vers le haut de la barre</title><g id="graphe"></g></svg>
+  <p id="lecture"></p>
+  <h2>Quel effort reconnais-tu ?</h2>
+  <div class="defi"><p id="question"></p><div class="barre" id="choix"></div><p class="retour" id="retour" role="status"></p><button id="autre">Autre situation</button></div>
+  <p class="note">La barre est en mousse souple et sa déformation est exagérée, pour qu'on la voie. Une barre d'acier se déforme de la même façon, mais beaucoup moins. Les couleurs vont du plus faible au plus fort pour l'effort choisi : on ne peut pas comparer deux efforts entre eux.</p>
+</section>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script src="3d/avance/visionneuse.js"></script>
+<script src="3d/avance/efforts.js"></script>
+<script src="3d/avance/scene-efforts.js"></script>
+</body>
+</html>

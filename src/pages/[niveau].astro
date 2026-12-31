@@ -9,7 +9,7 @@ import { activitesEtabli } from '../data/etabli';
 import { getActivites } from '../data/activites';
 import { parOrdre, vueSequence, deuxTemps } from '../data/sequences';
 import donneesQuiz from '../data/quiz.json';
-import { synthesesSequence } from '../data/ressources';
+import { synthesesSequence, simulateursDe, en3D } from '../data/ressources';
 import methodes from '../data/methodes-2027.json';
 import calendrier from '../data/calendrier.json';
 import projets from '../data/projets.json';
@@ -54,6 +54,8 @@ const sequences = [...parSeq.entries()]
     // La couleur de la fiche papier, un objet, un nom d'élève (data/sequences.ts).
     vue: vueSequence(code, niveau),
     quiz: quizExistants.has(`${code}-${niveau}`) ? `${code}-${niveau}` : null,
+    // Les objets et simulations 3D de la séquence : trois au plus, chacun une fois.
+    en3D: [...new Set(v.items.flatMap(a => simulateursDe(a.id)))].filter(en3D).slice(0, 3),
     items: v.items.sort((x, y) => x.data.code.localeCompare(y.data.code)),
   }));
 ---
@@ -122,6 +124,16 @@ const sequences = [...parSeq.entries()]
           </li>
         ))}
       </ol>
+      {seq.en3D.length > 0 && (
+        <div class="vues3d vues3d--seq">
+          <h3>À voir en 3D</h3>
+          <ul>
+            {seq.en3D.map(s => (
+              <li><a href={s.url}><img src={en3D(s).image} alt="" width="480" height="300" loading="lazy" decoding="async" /><strong>{s.nom}</strong></a></li>
+            ))}
+          </ul>
+        </div>
+      )}
       {methodes[`${seq.code}-${niveau}`] && (
         <p class="seq-quiz">
           <a href={base + methodes[`${seq.code}-${niveau}`].pdf} download>

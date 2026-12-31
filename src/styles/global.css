@@ -2317,3 +2317,26 @@ html:not([data-classe]) .si-etabli, html[data-classe] :is(.si-choix, .semaine) {
 @media (max-width: 24rem) { [data-dys] .trouve-champs { grid-template-columns: 1fr; } [data-dys] :is(.ouverture-titre h2, main p) { overflow-wrap: anywhere; } }
 @media print { .etabli, .seq-rang { display: none; } }
 
+/* ---------- 3D : une image fixe ouvre l'animation, qui ne se charge pas avant ---------- */
+.vues3d ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.4rem 1.2rem; }
+.vues3d li > a { display: grid; gap: .5rem; color: var(--encre); text-decoration: none; }
+.vues3d img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--trait); background: var(--calque); }
+.vues3d strong { font-family: var(--display); font-size: 1.15rem; line-height: 1.2; }
+.vues3d li > a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.vues3d li > a:focus-visible, .vues3d .simu-meta a:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; border-radius: 6px; }
+.vues3d li p { margin: .25rem 0 0; line-height: 1.45; }
+.vues3d .simu-meta a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--encre); }
+.vues3d--seq { margin: 1.4rem 0 1.6rem; }
+.vues3d--seq h3 { margin: 0; font-family: var(--display); font-size: 1.15rem; }
+.vues3d--seq ul { margin-top: .6rem; grid-template-columns: repeat(3, minmax(0, 13rem)); gap: 1rem; }
+.vues3d--seq strong { font-size: 1rem; }
+.manip-vue { flex: none; width: 9.5rem; height: auto; border-radius: 4px; background: #fff; }
+.proj-simu { margin: .5rem 0 0; }
+.proj-simu a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--encre); }
+@media (max-width: 40rem) {
+  .vues3d ul { grid-template-columns: 1fr 1fr; gap: 1.1rem .8rem; }
+  .vues3d--seq ul { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+  .vues3d--seq strong { font-size: .92rem; }
+  .manip-vue { width: 6rem; }
+}
+@media print { .vues3d { display: none !important; } }

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg?v=3" type="image/svg+xml">
+<title>Le pont en papier, simulation de Technologie</title>
+<meta name="description" content="Plie une feuille A4, pose des poids au milieu et regarde le pont fléchir puis céder.">
+<link rel="stylesheet" href="commun.css">
+<script src="retour.js" defer></script>
+<style>:root{--th:#00728A;--th-pale:#E3F4F7}
+main{max-width:1180px;display:grid;gap:8px 28px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);align-items:start}}
+.scene{position:relative;background:var(--calque);border-radius:6px}
+canvas{display:block;width:100%;height:min(calc(100vh - 250px),560px);min-height:260px;touch-action:pan-y;cursor:grab;border-radius:6px}
+canvas:active{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--soleil);outline-offset:2px}
+.coin{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}.coin button{width:44px;padding:0;font-size:24px;line-height:1}
+.mesures{position:absolute;left:10px;top:8px;display:flex;gap:22px;pointer-events:none}.mesures div{font-size:14px;line-height:1.2}.mesures b{display:block;font:700 30px Rajdhani,system-ui,sans-serif}
+.legende{position:absolute;left:10px;bottom:10px;font-size:14px;display:flex;flex-direction:column;gap:3px;pointer-events:none}.legende i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+[hidden]{display:none!important}
+h2{margin:14px 0 4px}h2:first-child{margin-top:4px}p{margin:6px 0}
+#etat{min-height:3em}
+svg text{font-size:12px;fill:var(--mine)}
+@media(max-width:899px){main{display:flex;flex-direction:column}.scene{position:sticky;top:0;z-index:1;box-shadow:0 0 0 6px #fff}canvas{height:min(44vh,360px);min-height:0}.mesures b{font-size:22px}}
+</style>
+</head>
+<body>
+<header><a href="../ressources/animations/">← Toutes les animations</a><h1>Le pont en papier</h1></header>
+<main>
+<section aria-label="Le banc d'essai en 3D">
+  <div class="scene">
+    <canvas id="toile" tabindex="0" role="img" aria-label="Une feuille de papier pliée, posée sur deux appuis en bois, avec une charge au milieu. Les flèches du clavier font tourner la vue."></canvas>
+    <div class="mesures"><div>Masse posée<b id="masse">0 g</b></div><div>Descente au milieu<b id="fleche">0 mm</b></div></div>
+    <div class="legende"><span id="legende-f" hidden><i style="background:#16324A"></i>forces : la charge pousse vers le bas, chaque appui en repousse la moitié</span><span id="legende" hidden><span><i style="background:#2F62C9"></i>comprimé &nbsp; <i style="background:#D9532C"></i>tendu</span></div>
+    <div class="coin"><button id="moins" aria-label="Voir de plus loin">−</button><button id="plus" aria-label="Voir de plus près">+</button></div>
+  </div>
+  <div class="barre">
+    <button id="verser" class="plein"></button>
+    <button id="filer"></button>
+    <button id="vider">Nouvelle feuille</button>
+    <button id="forces" aria-pressed="false">Voir les forces</button>
+    <button id="efforts" aria-pressed="false">Voir où le papier travaille</button>
+  </div>
+  <p id="etat" role="status"></p>
+</section>
+<section>
+  <h2>Prépare ton pont</h2>
+  <p>Une seule feuille A4, qui pèse 5 g. Choisis sa forme.</p>
+  <div class="barre" id="formes"></div>
+  <div id="bloc-h"><label for="h"><span id="nom-h"></span> : <span id="vh"></span></label><input type="range" id="h"><p class="note" id="info-h" hidden></p></div>
+  <label for="L">Portée, entre les deux appuis : <span id="vL"></span> mm</label><input type="range" id="L" min="150" max="270" step="10" value="200">
+  <p class="barre">Charger avec : <button id="c-poids">des poids de 50 g</button><button id="c-eau">de l'eau</button></p>
+  <h2>Descente pendant l'essai</h2>
+  <svg viewBox="0 0 400 190" role="img" aria-label="Courbe de la descente en fonction de la masse posée">
+    <path d="M44 10V156H392" fill="none" stroke="#16324A" stroke-width="1.5"/><g id="grille"></g>
+    <path id="anciennes" fill="none" stroke="#C6D5E0" stroke-width="2"/><path id="courbe" fill="none" stroke="#00728A" stroke-width="3" stroke-linejoin="round"/>
+    <text x="392" y="186" text-anchor="end">masse posée (g)</text><text x="48" y="14">descente (mm)</text>
+  </svg>
+  <h2>Mes essais</h2>
+  <table><thead><tr><th>Forme</th><th>Dimension</th><th>Portée</th><th>Dernière charge tenue</th></tr></thead><tbody id="essais"><tr><td colspan="4">Aucun essai pour l'instant.</td></tr></tbody></table>
+  <h2>Les cinq formes, coupées au milieu</h2>
+  <svg viewBox="0 0 400 168" role="img" aria-labelledby="tc"><title id="tc">Coupe de chaque forme : le haut est comprimé, le bas est tendu</title><g id="coupes"></g></svg>
+  <p>Même feuille, même charge de 100 g. En haut le papier est comprimé (bleu), en bas il est tendu (rouge). Plus la couleur est forte, plus la forme est près de céder.</p>
+  <h2>Défi</h2>
+  <div class="defi"><p id="consigne"></p><p class="retour" id="defi" role="status"></p><button id="autre">Autre défi</button></div>
+  <p class="note">Modèle simplifié : papier de 80 g/m², calcul de poutre et de voilement. Il donne un ordre de grandeur. Un vrai pont dépend aussi du soin du pliage et du collage : ce sont tes mesures en classe qui comptent.</p>
+</section>
+</main>
+<footer>Animation de l'Académie Technologique · CC BY-NC-SA 4.0 · fonctionne sans compte et ne retient rien.</footer>
+<script src="3d/avance/visionneuse.js"></script>
+<script src="3d/avance/pont.js"></script>
+<script src="3d/avance/scene-pont.js"></script>
+</body>
+</html>

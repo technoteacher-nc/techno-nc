@@ -7,10 +7,16 @@
 import Base from '../../layouts/Base.astro';
 import Citation from '../../components/Citation.astro';
 import ChoixClasse from '../../components/ChoixClasse.astro';
-import { simulateurs, nbSimulateurs, niveauxDe } from '../../data/ressources';
+import { simulateurs, nbSimulateurs, niveauxDe, en3D } from '../../data/ressources';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const u = p => base + p;
+
+// Les objets et simulations 3D sont montrés en images, de la 5ème à la 3ème ; ils ne reviennent pas dans la liste du dessous.
+const galerie = simulateurs.flatMap(g => g.items).filter(en3D)
+  .sort((a, b) => niveauxDe(b)[0].localeCompare(niveauxDe(a)[0]));
+const autres = simulateurs.map(g => ({ ...g, items: g.items.filter(s => !en3D(s)) })).filter(g => g.items.length);
+const classes = s => niveauxDe(s).map(n => n.replace('eme', 'ème')).join(', ');
 
 const urlPage = new URL(u('/ressources/animations/'), Astro.site).href;
 const donneesLd = {
@@ -46,7 +52,21 @@ const donneesLd = {
 
   <ChoixClasse />
 
-  {simulateurs.map(groupe => (
+  <section class="simu-groupe vues3d">
+    <h2 class="simu-groupe-titre">Objets et simulations en 3D</h2>
+    <p class="simu-intro">Appuie sur une image pour l'ouvrir. La version 3D avancée est plus réaliste, mais demande un appareil récent.</p>
+    <ul>
+      {galerie.map(s => (
+        <li data-niveaux={niveauxDe(s).join(' ')}>
+          <a href={s.url}><img src={en3D(s).image} alt="" width="480" height="300" loading="lazy" decoding="async" /><strong>{s.nom}</strong></a>
+          <p>{s.desc}</p>
+          <p class="simu-meta"><span>{classes(s)}</span>{en3D(s).url3d && <a href={en3D(s).url3d}>Version 3D avancée<span class="hors-ecran"> : {s.nom}</span></a>}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {autres.map(groupe => (
     <section class="simu-groupe">
       <h2 class="simu-groupe-titre">
         {groupe.titre}

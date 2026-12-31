@@ -5,6 +5,7 @@
 // impriment. Modifier un terme se fait donc dans le JSON.
 import donneesLexique from './lexique.json';
 import activites2027 from './activites-2027.json';
+import vignettes from './vignettes.json';
 
 // Les animations maison vivent dans public/animations/ : adresse avec la base du site.
 const ICI = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/animations`;
@@ -235,7 +236,7 @@ export const simulateurs: GroupeSimulateurs[] = [
         url: `${ICI}/ou-est-la-panne.html`,
         activites: ['s2-a09-5eme', 's5-a01-3eme', 's5-a02-3eme', 's5-a04-3eme'] },
       { nom: "Le mini-ventilateur à démonter", source: 'Notre animation', navigateur: true,
-        desc: "Un ventilateur en 3D : tourne-le, démonte-le, puis répare les deux qui ne marchent pas (300 Ko).",
+        desc: "Un ventilateur en 3D : tourne-le, démonte-le, puis répare les deux qui ne marchent pas.",
         url: `${ICI}/ventilateur-a-demonter.html`,
         activites: ['s2-a09-5eme'] },
       { nom: 'La chaîne d’énergie à monter', source: 'Notre animation', navigateur: true,
@@ -328,6 +329,14 @@ export const simulateurs: GroupeSimulateurs[] = [
         desc: "Regarde travailler une imprimante 3D sans danger, démonte-la, puis trouve deux pannes.",
         url: `${ICI}/imprimante-a-demonter.html`,
         activites: ['s5-a06-5eme'] },
+      { nom: "Tirer, pousser, plier, tordre, couper", source: 'Notre animation', navigateur: true,
+        desc: "Déforme une barre de mousse et regarde où la matière est comprimée, tendue ou cisaillée.",
+        url: `${ICI}/cinq-efforts.html`,
+        activites: ['s6-a07-3eme', 'pont-a4-a05', 'pont-a4-a06'] },
+      { nom: "Le pont en papier", source: 'Notre animation', navigateur: true,
+        desc: "Après ton essai en classe : plie une feuille A4, charge-la et regarde pourquoi elle cède.",
+        url: `${ICI}/pont-en-papier.html`,
+        activites: ['pont-a4-a05', 'pont-a4-a06'] },
       { nom: "Combien d'essais faut-il ?", source: 'Notre animation', navigateur: true,
         desc: "Dix essais ou mille : regarde le hasard s'effacer, puis compare deux objets.",
         url: `${ICI}/combien-d-essais.html`,
@@ -461,6 +470,16 @@ export const simulateurs: GroupeSimulateurs[] = [
   },
 ];
 
+// Les animations qui existent en 3D ont une vignette (tools/objets-3d/vignettes.cjs, dépôt local).
+// `url3d` : la version avancée, quand la page ouverte d'abord est la version légère.
+const SANS_LEGERE: Record<string, string> = { 'pont-en-papier': '', 'cinq-efforts': '', 'ajouter-ou-enlever': 'trois-machines' };
+export const en3D = (s: Simulateur) => {
+  const page = s.url.startsWith(ICI) ? s.url.slice(ICI.length + 1).replace('.html', '') : '';
+  if (!vignettes.includes(page)) return null;
+  const avance = SANS_LEGERE[page] ?? `${page}-avance`;
+  return { image: `${ICI}/vignettes/${page}.webp`, url3d: avance && `${ICI}/${avance}.html` };
+};
+
 /** Les simulateurs à proposer sur la page d'une activité donnée. */
 export const simulateursDe = (slug: string): Simulateur[] =>
   simulateurs.flatMap(g => g.items).filter(s =>
@@ -495,6 +514,7 @@ export const motsDe = (slug: string) =>
 // Les niveaux où une ressource est proposée, d'après ses activités en vigueur.
 // Les numéros de séquence ne se correspondent plus d'un niveau à l'autre : la
 // page des animations se trie donc par niveau, pas par séquence.
+// Les séances d'un projet (pont-a4-a05) ne portent pas le niveau dans leur nom : tous les projets sont en 3ème.
 export const niveauxDe = (s: Simulateur) => ['5eme', '4eme', '3eme'].filter(n =>
-  [...new Set([...(s.activites ?? []), ...(s.activites2027 ?? [])])].some(slug => slug.endsWith(n)
+  [...new Set([...(s.activites ?? []), ...(s.activites2027 ?? [])])].some(slug => (slug.endsWith(n) || (n === '3eme' && !slug.endsWith('eme')))
     && (slug in activites2027 ? s.activites2027 ?? s.activites : s.activites)?.includes(slug)));
