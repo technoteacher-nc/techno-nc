@@ -38,7 +38,7 @@ const lignes = paires => el('ul', 'cor-lignes', ...paires.map(([quoi, rep]) =>
 /** Construit la correction, dans l'ordre de la fiche. */
 export function construire(c) {
   const blocs = c.blocs.map(b => {
-    if (b.pb) return el('section', 'cor-bloc cor-pb', el('h3', '', 'Je réponds au problème'), el('p', '', b.pb + ' ', ...riche(b.r)));
+    if (b.pb !== undefined) return el('section', 'cor-bloc cor-pb', el('h3', '', 'Je réponds au problème'), el('p', '', b.pb && b.pb + ' ', ...riche(b.r)));
     if (b.retiens) return el('section', 'cor-bloc cor-retiens', el('h3', '', 'Je retiens'), ...b.retiens.map(t => el('p', '', ...riche(t))));
     return el('section', 'cor-bloc', el('h3', '', b.t), ...b.q.map(([consigne, rep, pourquoi]) => el('div', 'cor-q',
       el('p', 'cor-consigne', consigne),
