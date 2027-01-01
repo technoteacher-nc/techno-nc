@@ -2318,6 +2318,7 @@ html:not([data-classe]) .si-etabli, html[data-classe] :is(.si-choix, .semaine) {
 @media print { .etabli, .seq-rang { display: none; } }
 
 /* ---------- 3D : une image fixe ouvre l'animation, qui ne se charge pas avant ---------- */
+.vues3d { scroll-margin-top: 5rem; }
 .vues3d ul { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.4rem 1.2rem; }
 .vues3d li > a { display: grid; gap: .5rem; color: var(--encre); text-decoration: none; }
 .vues3d img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--trait); background: var(--calque); }

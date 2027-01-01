@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import { getActivites } from '../data/activites';
 import { NIVEAUX, vueSequence } from '../data/sequences';
-import { lexique, ancresLexique, simulateurs, motsDe, niveauxDe, syntheses, synthesesSequence } from '../data/ressources';
+import { lexique, ancresLexique, simulateurs, motsDe, niveauxDe, vuesEclatees, syntheses, synthesesSequence } from '../data/ressources';
 import methodes from '../data/methodes-2027.json';
 import tutos from '../data/tutos.json';
 import quiz from '../data/quiz.json';
@@ -30,6 +30,7 @@ const LISTE = [
   ...projets.projets.map(p => ({ g: 'Activités', t: p.titre, d: DEFI_PROJET[p.slug] ?? '', u: u(`/projets/${p.slug}`), p: `${label(p.niveau)} · Projet` })),
   ...lexique.flatMap((s, i) => s.termes.map(([mot, def], j) => ({ g: 'Mots du lexique', t: mot, d: def, u: u('/ressources/lexique') + '#' + ancres[i][j], p: s.titre }))),
   ...simulateurs.flatMap(g => g.items).map(s => ({ g: 'Animations et logiciels', t: s.nom, d: s.desc, u: s.url, p: [...niveauxDe(s).map(label), s.source === 'Notre animation' ? '' : s.source].filter(Boolean).join(' · ') })),
+  ...vuesEclatees.map(v => ({ g: 'Animations et logiciels', t: v.objet.nom.replace(/ à démonter.*$/, '') + ' en vue éclatée', d: "Chaque pièce avec son nom, et sa place dans la chaîne d'information ou la chaîne d'énergie.", u: v.url, p: niveauxDe(v.objet).map(label).join(' · ') })),
   ...tutos.tutos.map(t => ({ g: 'Animations et logiciels', t: t.titre, d: t.resume, u: u(`/ressources/tutos/${t.slug}`), p: `Tuto ${t.logiciel}` })),
   ...Object.entries(methodes).map(([cle, x]) => ({ g: 'Pour réviser', t: `Méthode : ${x.titre.replace(/^./, c => c.toLowerCase())}`, d: `À utiliser quand ${x.quand}`, u: u(x.pdf), p: `${label(m(cle)?.[2])} · PDF` })),
   ...quiz.quiz.map(q => ({ g: 'Pour réviser', t: `Quiz : ${q.seq === 'projets' ? q.titre.replace(/, \dème$/, '') : vueSequence(q.seq, q.niveau).nom}`, d: q.sous, u: u(`/reviser/${q.id}`), p: q.niveauLabel })),

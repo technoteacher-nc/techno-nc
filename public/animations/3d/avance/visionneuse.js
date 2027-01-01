@@ -14,7 +14,7 @@ function Visionneuse(toile, pieces, etiquettes) {
     precision mediump float;
     #endif
     varying vec3 N;varying vec3 P;varying vec3 O;varying vec4 K;varying vec3 S0;varying vec3 S1;
-    uniform vec3 c;uniform vec3 za[2];uniform vec3 zc[2];uniform vec2 zl[2];uniform vec3 oeil;uniform vec3 lampe;uniform vec3 appoint;uniform float a;uniform float choisi;uniform float metal;uniform float lueur;uniform float ombres;uniform float grain;uniform vec4 sol;uniform vec3 brosse;uniform vec3 fil3;uniform float brillant;uniform float colle;uniform sampler2D t2;
+    uniform vec3 c;uniform vec3 za[2];uniform vec3 zc[2];uniform vec2 zl[2];uniform vec3 oeil;uniform vec3 lampe;uniform vec3 appoint;uniform float a;uniform float choisi;uniform float metal;uniform float lueur;uniform float ombres;uniform float grain;uniform vec4 sol;uniform vec3 brosse;uniform vec3 fil3;uniform float brillant;uniform float colle;uniform vec3 teinte;uniform sampler2D t2;
     uniform sampler2D t0;uniform sampler2D t1;
     float prof(sampler2D t,vec2 u){return dot(texture2D(t,u),vec4(1.,1./255.,1./65025.,0.));}
     float ombre(sampler2D t,vec3 s,float r,float g){
@@ -54,13 +54,13 @@ function Visionneuse(toile, pieces, etiquettes) {
       vec3 k=mix(c0*(am+li)+st*(.035+.4*fr)*(1.-.85*mat_)*(1.-brillant)+br*mix(.2,.03,mat_),mix(c0,vec3(1.),fr*.6)*(st*.95+am*.16+li*.22)+c0*br*.7,mt);
       k+=brillant*(st*(.02+.5*fr)+br*.5);k=k*1.12/(1.+.36*k); // les blancs gardent leur relief
       k=pow(clamp(k,0.,1.),vec3(1./2.2));
-      k=mix(k,e0+brillant*st*(.03+.25*fr),lueur);k=mix(k,vec3(.93,.13,.52)*(.42+.35*am.g+.35*l*ob),choisi);
+      k=mix(k,e0+brillant*st*(.03+.25*fr),lueur);k=mix(k,teinte*(.42+.35*am.g+.35*l*ob),choisi);
       float bord=1.-nv;gl_FragColor=vec4(k,mix(a,min(1.,a+.5*bord*bord+.5*br),step(a,.99))*ec.a);}`);
   if (!pr) return null;
   const po = programme('attribute vec3 p;uniform mat4 m;uniform mat4 vp;void main(){gl_Position=vp*m*vec4(p,1.);}',
     `precision highp float;void main(){vec3 e=fract(gl_FragCoord.z*vec3(1.,255.,65025.));e-=e.yzz*vec3(1./255.,1./255.,0.);gl_FragColor=vec4(e,1.);}`);
   gl.useProgram(pr);
-  const U = {}; ['m', 'vp', 'c', 'oeil', 'a', 'choisi', 'metal', 'lueur', 'za', 'zc', 'zl', 'o0', 'o1', 'ecart', 'lampe', 'appoint', 'ombres', 'grain', 'sol', 'brosse', 'fil3', 'vers', 'brillant', 'colle', 't2', 't0', 't1'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
+  const U = {}; ['m', 'vp', 'c', 'oeil', 'a', 'choisi', 'metal', 'lueur', 'za', 'zc', 'zl', 'o0', 'o1', 'ecart', 'lampe', 'appoint', 'ombres', 'grain', 'sol', 'brosse', 'fil3', 'vers', 'brillant', 'colle', 'teinte', 't2', 't0', 't1'].forEach(k => U[k] = gl.getUniformLocation(pr, k));
   const W = po && { m: gl.getUniformLocation(po, 'm'), vp: gl.getUniformLocation(po, 'vp') };
   const aP = 0, aN = gl.getAttribLocation(pr, 'n'), aK = gl.getAttribLocation(pr, 'k');
   gl.enableVertexAttribArray(aP); gl.enableVertexAttribArray(aN); gl.enableVertexAttribArray(aK);
@@ -76,6 +76,7 @@ function Visionneuse(toile, pieces, etiquettes) {
   const METAL = ['201,206,212', '140,150,161', '216,176,74', '201,116,58'], CIRCUIT = ['30,107,76'], BOIS = ['207,166,112', '176,133,84'], MAT = ['17,22,27', '28,33,39'];
   const carre = { bp: gl.createBuffer() }; gl.bindBuffer(gl.ARRAY_BUFFER, carre.bp); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 0, 1, -1, 0, -1, 1, 0, 1, 1, 0]), gl.STATIC_DRAW);
 
+  const ROSE = [.93, .13, .52]; // couleur d'une pièce choisie, sauf si la pièce a sa teinte
   const cam = { cap: -0.6, haut: 0.28, zoom: 1, centre: [0, 0, 0], rayon: 100 };
   let attente = 0, leger = false;
 
@@ -153,7 +154,7 @@ function Visionneuse(toile, pieces, etiquettes) {
     gl.disable(gl.BLEND); gl.depthMask(false); gl.uniformMatrix4fv(U.vp, false, un); gl.uniformMatrix4fv(U.m, false, un); gl.uniform4f(U.sol, 0, 0, 0, -1); droit(); gl.uniformMatrix4fv(U.vp, false, v.vp);
     const trace = q => {
       gl.uniformMatrix4fv(U.m, false, mats.get(q)); gl.uniform3fv(U.c, q.lueur || q.couleur); gl.uniform1f(U.lueur, q.lueur ? 1 : 0); gl.uniform1f(U.a, q.clair ? q.alpha || 0.16 : 1);
-      gl.uniform1f(U.choisi, q.choisi ? 1 : 0); gl.uniform1f(U.metal, q.metal ? 1 : 0); gl.uniform1f(U.brillant, q.brillant ? 1 : 0);
+      gl.uniform1f(U.choisi, q.choisi ? 1 : 0); gl.uniform3fv(U.teinte, q.teinte || ROSE); gl.uniform1f(U.metal, q.metal ? 1 : 0); gl.uniform1f(U.brillant, q.brillant ? 1 : 0);
       // Bandes de couleur : deux au plus par pièce, entre deux cotes le long d'un axe.
       const Z = [0, 1].map(i => q.lueur ? null : (q.zones || [])[i]);
       gl.uniform3fv(U.za, Z.flatMap(z => [0, 1, 2].map(i => z && z.axe === i ? 1 : 0))); gl.uniform3fv(U.zc, Z.flatMap(z => z ? z.couleur : [0, 0, 0])); gl.uniform2fv(U.zl, Z.flatMap(z => z ? [z.de, z.a] : [1e4, 1e4]));
@@ -167,7 +168,7 @@ function Visionneuse(toile, pieces, etiquettes) {
     gl.enable(gl.BLEND); gl.depthMask(false);
     if (colles.length) {
       gl.uniform1f(U.colle, 1); gl.uniform1f(U.lueur, 0); gl.uniform1f(U.a, 1); gl.uniform1f(U.metal, 0); gl.uniform1f(U.brillant, 0); gl.uniform2fv(U.zl, [1e4, 1e4, 1e4, 1e4]); gl.activeTexture(gl.TEXTURE2);
-      colles.forEach(e => { if (!mats.has(e.q) || e.q.clair) return; gl.bindTexture(gl.TEXTURE_2D, e.t); gl.uniformMatrix4fv(U.m, false, mats.get(e.q)); gl.uniform1f(U.choisi, e.q.choisi ? 1 : 0); lier(e);
+      colles.forEach(e => { if (!mats.has(e.q) || e.q.clair) return; gl.bindTexture(gl.TEXTURE_2D, e.t); gl.uniformMatrix4fv(U.m, false, mats.get(e.q)); gl.uniform1f(U.choisi, e.q.choisi ? 1 : 0); gl.uniform3fv(U.teinte, e.q.teinte || ROSE); lier(e);
         gl.bindBuffer(gl.ARRAY_BUFFER, e.bn); gl.vertexAttribPointer(aN, 3, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, e.bu); gl.vertexAttribPointer(aK, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e.bi); gl.drawElements(gl.TRIANGLES, e.n, gl.UNSIGNED_SHORT, 0); });
       gl.uniform1f(U.colle, 0); gl.uniform1f(U.choisi, 0);
     }
@@ -177,6 +178,7 @@ function Visionneuse(toile, pieces, etiquettes) {
       droit();
     }
     pieces.forEach(q => { if (!q.cache && q.clair) trace(q); }); gl.depthMask(true);
+    if (pieces.apres) pieces.apres(v); // noms posés sur l'image (vue éclatée)
   }
   function redessiner() { if (!attente) attente = requestAnimationFrame(dessiner); }
   // La pièce sous le doigt. Une pièce transparente ne compte que s'il n'y a rien derrière.

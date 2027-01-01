@@ -480,6 +480,14 @@ export const en3D = (s: Simulateur) => {
   return { image: `${ICI}/vignettes/${page}.webp`, url3d: avance && `${ICI}/${avance}.html` };
 };
 
+// Vues éclatées (tools/objets-3d/eclater.cjs, dépôt local) : les pièces y portent leur nom et les deux chaînes sont
+// remplies. Elles donnent des réponses de fiches : elles restent sur la page Animations, jamais sur une page d'activité.
+export const vuesEclatees = simulateurs.flatMap(g => g.items).flatMap(s => {
+  const objet = s.url.startsWith(ICI) ? s.url.slice(ICI.length + 1).replace('-a-demonter.html', '') : '';
+  const page = `${objet}-vue-eclatee`;
+  return vignettes.includes(page) ? [{ objet: s, url: `${ICI}/${page}.html`, image: `${ICI}/vignettes/${page}.webp` }] : [];
+});
+
 /** Les simulateurs à proposer sur la page d'une activité donnée. */
 export const simulateursDe = (slug: string): Simulateur[] =>
   simulateurs.flatMap(g => g.items).filter(s =>
